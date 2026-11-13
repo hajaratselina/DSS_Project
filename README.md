@@ -2,7 +2,7 @@
 
 Module II project for **Decision Support Systems (801AA)** · MSc in Data Science · University of Pisa
 
-**Team:** _name 1_, _name 2_, _name 3_ · **Group ID:** _to fill in_
+**Team:** Selina Hajarat, Diandra Chioze, Leslie Azucena Zamora Huamancha · **Group ID:**21
 
 ---
 
@@ -11,10 +11,11 @@ Module II project for **Decision Support Systems (801AA)** · MSc in Data Scienc
 We build a data warehouse on posts, users and events (likes, retruths, replies and similar) from Truth Social. The project covers the whole pipeline:
 
 1. Clean and integrate the source data.
-2. Design a warehouse schema.
-3. Load it with Python and with SSIS.
-4. Answer analytical questions with queries.
-5. Build a datacube, and query and visualize it with MDX and dashboards.
+2. Define categories for the posts.
+3. Design a warehouse schema.
+4. Load it with Python and with SSIS.
+5. Answer analytical questions with queries.
+6. Build a datacube, and query and visualize it with MDX and dashboards.
 
 ## Data
 
@@ -25,14 +26,15 @@ We build a data warehouse on posts, users and events (likes, retruths, replies a
 | Trump Truth Social archive ([stiles](https://github.com/stiles/trump-truth-social-archive)) | Extra posts in `additional_truths.arff` |
 | `subsample_events.xml` | Events (provided with the course) |
 
-**The data files are not in this repository.** They come from the course material. Each notebook has a `DATA` path at the top that you set to the folder where you keep them.
+**The data files are not in this repository.** They come from the course material, and the cleaned files the notebooks write (the `cleaned` folder) are too large to upload. Each notebook has a path at the top (`DATA` for the course files, `OUT` for the `cleaned` folder) that you set to the folder where you keep them.
 
 ## Repository structure
 
 ```
 .
 ├── README.md              this file
-└── Assignment 1/          data preparation and cleaning (12 notebooks + README)
+├── Assignment 1/          data preparation and cleaning (12 notebooks + README)
+└── Assignment 2/          post categories (4 notebooks + README + hand-check files)
 ```
 
 Each assignment gets its own folder with its own README. More folders are added as the work progresses.
@@ -42,8 +44,8 @@ Each assignment gets its own folder with its own README. More folders are added 
 | # | Assignment | Status |
 |---|---|---|
 | 1 | Data preparation and cleaning | Done (small items open, see the folder README) |
-| 2 | Post profiling (categories) | Not started |
-| 3 | Warehouse schema (`python` and `IS` copies) | Not started |
+| 2 | Post profiling (categories) | Done: 14 categories, one per post (the team's re-read of the 200-post hand check is open, see the folder README) |
+| 3 | Warehouse schema (`python` and `IS` copies) | Next |
 | 4 | Python: split the data into one CSV per table | Not started |
 | 5 | Python: populate the `python` tables | Not started |
 | 6 | Python: download at least 5% of the events to JSON | Not started |
@@ -65,10 +67,12 @@ Each assignment gets its own folder with its own README. More folders are added 
 
 ## Tools
 
-- **Python:** the standard library only in the cleaning code, so it can be reused in Assignments 4–6 (where pandas-like packages are not allowed).
-- **Jupyter notebooks** for profiling and cleaning.
+- **Python, cleaning code (Assignment 1):** the standard library only, so it can be reused in Assignments 4–6 (where pandas-like packages are not allowed).
+- **Python, post categories (Assignment 2):** pandas, scikit-learn and mlxtend (any package is allowed there, and the code is not reused later).
+- **Jupyter notebooks** for profiling, cleaning and the categories.
 - **SQL Server and SSIS** for the warehouse and its load; **MDX** for the cube queries in Part 2.
 
 ## Where to start
 
-Open [`Assignment 1/`](Assignment%201/) and read its README: it lists every notebook, the order to run the cleaning notebooks, the assumptions we made and the questions that are still open.
+- [`Assignment 1/`](Assignment%201/): read its README. It lists every notebook, the order to run the cleaning notebooks, the assumptions we made and the questions that are still open.
+- [`Assignment 2/`](Assignment%202/): run it after Assignment 1. Its README lists the four notebooks (profile, rules, data mining, classifier), the 14 categories, the hand check and the files that the warehouse takes over (`categories.csv` and `post_categories.csv`).
