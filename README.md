@@ -2,7 +2,7 @@
 
 Module II project for **Decision Support Systems (801AA)** · MSc in Data Science · University of Pisa
 
-**Team:** Selina Hajarat, Diandra Chioze, Leslie Azucena Zamora Huamancha · **Group ID:**21
+**Team:** Selina Hajarat, Diandra Chioze, Leslie Azucena Zamora Huamancha · **Group ID:** 21
 
 ---
 
