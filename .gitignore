@@ -1,0 +1,12 @@
+cleaned/posts_clean.csv
+cleaned/post_text_fields.csv
+cleaned/text_hashtags.csv
+cleaned/text_urls.csv
+cleaned/url_items.csv
+cleaned/media_items.csv
+cleaned/*.csv.bak
+cleaned/post_categories.csv
+cleaned/rule_labels.csv
+cleaned/users_clean.csv
+cleaned/follows_clean.csv
+cleaned/events_clean.csv

@@ -1,0 +1,15 @@
+category_id,code,name,kind,definition,posts,% of all posts
+1,elec,Election and January 6,topic,"The 2020 election and its aftermath, and elections in general: fraud claims, ballots, voting machines, audits, January 6.",28872,3.1
+2,camp,Campaign and candidates,topic,"Candidates and campaigns: Trump, Harris, Vance, rallies, debates, endorsements, primaries, the 2024 election, support for or attacks on a candidate.",69851,7.5
+3,dems,"Biden, Democrats and the left",topic,"Biden, Democrats and the left: the administration, Obama, Clinton, Pelosi, liberals, socialists, woke.",66323,7.1
+4,just,"Justice, FBI and conspiracy theories",topic,"Justice, the FBI and the deep state: raids, trials, indictments, the DOJ, treason; and the conspiracy theories around them: Q, WWG1WGA, the cabal, globalists, the WEF and the great reset, the new world order, child trafficking.",48510,5.2
+5,forn,Foreign affairs and war,topic,"Foreign affairs and war: Ukraine, Russia, China, Israel, Gaza, Iran, NATO, the military.",28599,3.1
+6,econ,"Economy, energy and border",topic,"Economy, energy and the border: inflation, gas prices, taxes, jobs, banks, crypto; immigration, the border, cartels and fentanyl.",23916,2.6
+7,covid,COVID and health,topic,"COVID and health: the virus, vaccines, mandates, Fauci, big pharma, public health.",16612,1.8
+8,faith,"Faith, family and social issues",topic,"Faith, family and social issues: God, the Bible, prayer, church; family, children and schools; abortion, guns and the Second Amendment, LGBT and gender, race and BLM, DEI.",36647,3.9
+9,media,"Media, news links and big tech",topic,"Media, news links and big tech: posts that share a news, commentary or video link without a clearer topic (most posts of this class), or talk about the media, fake news, big tech, censorship and free speech (Twitter, Musk).",130231,14.0
+10,cult,"Culture, sports and entertainment",topic,"Culture, sports and entertainment: sports, music, film and TV, celebrities, games, memes and satire.",38368,4.1
+11,comm,Community and greetings,topic,"Community and greetings: follow trains, chat groups and their hashtags, thanks, greetings, holidays, welcome to the platform.",51897,5.6
+12,react,Reactions,reaction,"Reactions: three words or fewer (without emoji, links and tags) and no topic signal, such as 'lol', 'amen', 'thank you'.",151770,16.3
+13,other,Other (general comment),other,"Other (general comment): usable text of more than three words, no topic signal and no confident prediction.",226231,24.3
+14,notext,No text / media only,no text,No text / media only: the post has no usable text.,11764,1.3
