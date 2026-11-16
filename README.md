@@ -26,7 +26,7 @@ We build a data warehouse on posts, users and events (likes, retruths, replies a
 | Trump Truth Social archive ([stiles](https://github.com/stiles/trump-truth-social-archive)) | Extra posts in `additional_truths.arff` |
 | `subsample_events.xml` | Events (provided with the course) |
 
-**The data files are not in this repository.** They come from the course material, and the cleaned files the notebooks write (the `cleaned` folder) are too large to upload. Each notebook has a path at the top (`DATA` for the course files, `OUT` for the `cleaned` folder) that you set to the folder where you keep them.
+**The data files are not in this repository.** They come from the course material, and the cleaned files the notebooks write (the `cleaned` folder) are too large to upload. Each notebook finds them through one line at the top, `PROJECT = Path("..")`: the project folder is the parent of the assignment folder, and holds `ProjectData/` (the course files) and `cleaned/` (the files the notebooks write). Change that line if your layout differs.
 
 ## Repository structure
 
@@ -43,8 +43,8 @@ Each assignment gets its own folder with its own README. More folders are added 
 
 | # | Assignment | Status |
 |---|---|---|
-| 1 | Data preparation and cleaning | Done (small items open, see the folder README) |
-| 2 | Post profiling (categories) | Done: 14 categories, one per post (the team's re-read of the 200-post hand check is open, see the folder README) |
+| 1 | Data preparation and cleaning | Done; events revised 15 Nov after the team's review (creation times, unusable dates, dominant posts); small items open, see the folder README |
+| 2 | Post profiling (categories) | Done: 14 categories, one per post; revised 15 Nov after the team's review (the human check of 50 posts is open, see the folder README) |
 | 3 | Warehouse schema (`python` and `IS` copies) | Next |
 | 4 | Python: split the data into one CSV per table | Not started |
 | 5 | Python: populate the `python` tables | Not started |
