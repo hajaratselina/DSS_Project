@@ -139,3 +139,7 @@ All of these are **provisional** and can be changed if the instructors say other
 - Shah et al. 2024: https://arxiv.org/html/2411.01330v1
 - 2024 election collection (kashish-s): https://github.com/kashish-s/TruthSocial_2024ElectionInitiative
 - Trump Truth Social archive (stiles): https://github.com/stiles/trump-truth-social-archive
+
+---
+
+### Note (17 Nov 2026): the 63.5% share of the nine dominant posts holds for the provided sample, which contains ARFF events. In the full events table on the course server, which has no ARFF events, the eight retruth rows hold 1.03% of all events. Likes are spread almost evenly over the hours, but post creations follow a daily cycle. See DECISIONS.md and Assignment 3/README.md.
