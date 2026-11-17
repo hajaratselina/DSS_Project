@@ -104,6 +104,8 @@ erDiagram
 
 The diagram shows keys and the main columns; the full column list is below. In SSMS the same picture is under *Group_ID_21_DB → Database Diagrams* (the 11 `_IS` tables).
 
+![Schema drawn in SSMS](schema.png)
+
 **Grain:** one row of `FACT_EVENTS` = one event (creation, like, retruth or reply) on one post. Every measure (events, likes, posts) is a count of fact rows, filtered by event type.
 
 ## Tables
