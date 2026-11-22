@@ -143,7 +143,7 @@ GO
 
 CREATE TABLE [Group_ID_21].DIM_HASHTAG_python (
     hashtag_key  INT NOT NULL,
-    hashtag      NVARCHAR(200) NOT NULL,
+    hashtag      NVARCHAR(500) NOT NULL,  -- widened 22 Nov: one hashtag has 464 characters
     CONSTRAINT PK_DIM_HASHTAG_python PRIMARY KEY (hashtag_key),
     CONSTRAINT UQ_DIM_HASHTAG_python_hashtag UNIQUE (hashtag)
 );
@@ -312,7 +312,7 @@ GO
 
 CREATE TABLE [Group_ID_21].DIM_HASHTAG_IS (
     hashtag_key  INT NOT NULL,
-    hashtag      NVARCHAR(200) NOT NULL,
+    hashtag      NVARCHAR(500) NOT NULL,  -- widened 22 Nov: one hashtag has 464 characters
     CONSTRAINT PK_DIM_HASHTAG_IS PRIMARY KEY (hashtag_key),
     CONSTRAINT UQ_DIM_HASHTAG_IS_hashtag UNIQUE (hashtag)
 );
