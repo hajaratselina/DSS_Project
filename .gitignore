@@ -14,3 +14,6 @@ cleaned/events_clean.csv
 # Assignment 4 output (rebuilt by the script) and notebook checkpoints
 dw_csv/
 .ipynb_checkpoints/
+
+# Assignment 6 download (210 MB, rebuilt by the notebook)
+json_download/
