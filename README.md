@@ -27,7 +27,7 @@ We build a data warehouse on posts, users and events (likes, retruths, replies a
 | `subsample_events.xml` | A sample of events (provided with the course) |
 | `ProjectAdditionalData2627.dbo.events` (course server) | The full events table: 39,457,587 events, read-only |
 
-**The course data files are not in this repository.** They come from the course material. The `cleaned` folder holds the small cleaned files and zips of the larger ones (see `cleaned/README.md`); the rest is rebuilt by running the notebooks. Each notebook has a path at the top that you set to the folder where you keep the data.
+**The course data files are not in this repository** (they come from the course material), nor are the large outputs (`dw_csv`, Assignment 4; `json_download`, Assignment 6), which the notebooks rebuild. The `cleaned` folder holds the small cleaned files and zips of the larger ones (see `cleaned/README.md`); the rest is rebuilt by running the notebooks. Each notebook has a path at the top that you set to the folder where you keep the data.
 
 ## Repository structure
 
@@ -40,6 +40,7 @@ We build a data warehouse on posts, users and events (likes, retruths, replies a
 ├── Assignment 3/          warehouse schema (SQL scripts + README with the schema diagram)
 ├── Assignment 4/          split into one CSV per warehouse table (notebook + script + README)
 ├── Assignment 5/          load of the _python tables with pyodbc (notebook + README)
+├── Assignment 6/          download of 5% of the server events to JSON (notebook + README)
 └── cleaned/               cleaned files (small ones as CSV, large ones zipped) + README
 ```
 
@@ -49,13 +50,13 @@ Each assignment has its own folder with its own README.
 
 | # | Assignment | Status |
 |---|---|---|
-| 1 | Data preparation and cleaning | Done |
-| 2 | Post profiling (categories) | Done: 14 categories, one per post (the human check of 50 labels is open) |
+| 1 | Data preparation and cleaning | Done: 929,591 posts (894,401 truths + 35,190 ARFF), 487,296 users, 716,643 events in the sample |
+| 2 | Post profiling (categories) | Done: 14 categories, one per post; human check of 50 labels by two blind readers: 66% fit, 84% fit or arguable |
 | 3 | Warehouse schema (`python` and `IS` copies) | Done: 22 tables in `Group_ID_21_DB`; server events table checked |
-| 4 | Python: split the data into one CSV per table | Next |
-| 5 | Python: populate the `python` tables | Not started |
-| 6 | Python: download at least 5% of the events to JSON | Not started |
-| 7 | SSIS: load the `IS` tables, with the event preprocessing from Assignment 1 | Not started |
+| 4 | Python: split the data into one CSV per table | Done: 11 CSVs, all checks passed (keys, read-back, uniqueness) |
+| 5 | Python: populate the `python` tables | Done: 4,047,693 rows in 9.8 min with `pyodbc`; database = files |
+| 6 | Python: download at least 5% of the events to JSON | Done: 1,972,879 events (5.000%, `event_id % 20 = 0`), 210 MB, representative of the full table |
+| 7 | SSIS: load the `IS` tables, with the event preprocessing from Assignment 1 | Next |
 | 8 | Night–day score per user | Not started |
 | 9–10 | Likes per category | Not started |
 | 11 | Trending and flopping per user and category | Not started |
@@ -77,15 +78,17 @@ The full list, with reasons, is in [`DECISIONS.md`](DECISIONS.md). In short:
 
 - **Facts:** one row per event (creation, like, retruth, reply); likes are the `LI` events; all times in UTC.
 - **Flag, don't delete:** repeated events, placeholder dates and times, and the eight posts that copy Trump's first post are kept and flagged.
-- **The events sample is not a small copy of the full table:** it contains events of the ARFF posts, which the server table lacks. Hand checks compare truths posts only.
+- **The events sample is not a small copy of the full table:** it contains events of the ARFF posts, which the server table lacks (server: 2022–2024 only). From Assignment 7 on, only the server's events are used.
+- **Surrogate keys** are generated in Python (Assignment 4); every dimension has an unknown member with key −1.
 - **Seasons** are meteorological (winter Dec–Feb, with December counted in the following winter); **night** is 20:00–07:59.
 - **Categories:** 14, one per post, from Assignment 2.
 
 ## Tools
 
 - **Python, cleaning code (Assignment 1):** the standard library only, so it can be reused in Assignments 4–6 (where pandas-like packages are not allowed).
+- **Python, Assignments 4–6:** the standard library, plus `pyodbc` (the database driver, ODBC Driver 18) for Assignments 5 and 6. The database password is never stored in the repository.
 - **Python, post categories (Assignment 2):** pandas, scikit-learn and mlxtend (any package is allowed there, and the code is not reused later).
-- **Jupyter notebooks** for profiling, cleaning and the categories.
+- **Jupyter notebooks** for every Python assignment (1, 2, 4, 5, 6).
 - **SQL Server (SSMS)** for the warehouse; **SSIS** for the load; **SSAS and MDX** for the cube in Part 2.
 
 ## Where to start
@@ -93,4 +96,7 @@ The full list, with reasons, is in [`DECISIONS.md`](DECISIONS.md). In short:
 - [`Assignment 1/`](Assignment%201/): the notebooks, the order to run the cleaning notebooks, and the cleaning rules.
 - [`Assignment 2/`](Assignment%202/): run it after Assignment 1. The four notebooks, the 14 categories and the files the warehouse takes over (`categories.csv`, `post_categories.csv`).
 - [`Assignment 3/`](Assignment%203/): the schema diagram, the table script and the server checks.
+- [`Assignment 4/`](Assignment%204/): the warehouse CSVs (run after Assignments 1 and 2; writes `dw_csv`).
+- [`Assignment 5/`](Assignment%205/): the load of the `_python` tables from `dw_csv`.
+- [`Assignment 6/`](Assignment%206/): the 5% download (standalone).
 - [`DECISIONS.md`](DECISIONS.md): read this before writing any query.
