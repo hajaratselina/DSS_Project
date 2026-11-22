@@ -38,6 +38,7 @@ We build a data warehouse on posts, users and events (likes, retruths, replies a
 ├── Assignment 1/          data preparation and cleaning (12 notebooks + README)
 ├── Assignment 2/          post categories (4 notebooks + README + hand-check files)
 ├── Assignment 3/          warehouse schema (SQL scripts + README with the schema diagram)
+├── Assignment 4/          split into one CSV per warehouse table (Python script + README)
 └── cleaned/               cleaned files (small ones as CSV, large ones zipped) + README
 ```
 

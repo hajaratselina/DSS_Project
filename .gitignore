@@ -10,3 +10,7 @@ cleaned/rule_labels.csv
 cleaned/users_clean.csv
 cleaned/follows_clean.csv
 cleaned/events_clean.csv
+
+# Assignment 4 output (rebuilt by the script) and notebook checkpoints
+dw_csv/
+.ipynb_checkpoints/

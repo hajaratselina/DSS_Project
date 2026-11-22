@@ -19,7 +19,7 @@ Assignment 2 asks for a set of **meaningful, clearly defined and interpretable c
 
 The notebooks are four parts of one analysis. The section numbers continue across them (1.1 to 1.10, 2.1 to 2.11, 3.1 to 3.10, 4.1 to 4.9).
 
-Besides the notebooks the folder holds the hand-check files: `hand_check_sample.csv` (the 200 posts drawn in the first run, with their group, the group's size and the first label), `hand_check_done.csv` (Claude's preliminary reading of them) and `hand_check_human_50.csv` (50 of them for the human check; see section 4).
+Besides the notebooks the folder holds the hand-check files: `hand_check_sample.csv` (the 200 posts drawn in the first run, with their group, the group's size and the first label), `hand_check_done.csv` (Claude's preliminary reading of them) `hand_check_human_50.csv` (50 of them for the human check; see section 4) The three readers' files (`hand_check_human_50_DC.csv`, `_SH.csv`, `_LES.csv`) and the settled result `hand_check_human_50_done.csv` are in `cleaned`.
 
 ---
 
@@ -107,9 +107,16 @@ The groups were drawn equally but are very different in size, so the **weighted*
 
 Now, 87.5% of the labels fit or are arguable. By kind: replies 81%, ordinary posts 71%, retruths 70%. The margin is about ±6 points (plain) to ±8 (weighted). Only 8 of the 200 labels changed with the revision (2 fitted before, 3 now).
 
-**This reading is a preliminary, AI-assisted judgement made by Claude. It is not a human validation, and the report must say so.**
+**Claude's reading is a preliminary, AI-assisted judgement. It is not a human validation, and the report must say so; the human check below is the validation.**
 
-**Human check (to do).** Two teammates read `hand_check_human_50.csv` (10 posts per group, current labels) and fill in `fits` and `better` **without looking at `hand_check_done.csv`**, then save it in `cleaned` as `hand_check_human_50_done.csv` and re-run section 4.8. The report quotes two figures: the human fit rate on the 50 posts (overall only; margin about ±12 points; 10 posts per group are too few for group figures) and how often the humans agree with Claude's reading of the same posts. If the two fit rates differ a lot, the report says so.
+**Human check (done 22 Nov).** Two teammates read `hand_check_human_50.csv` (10 posts per group, current labels) blind: reader A (Diandra) 66% fit, reader B (Selina) 70%; they agree on 35 of 50 (70%, Cohen's kappa 0.32). A third teammate (Leslie) reviewed reader A's file (a review, not a third blind reading). Settled verdicts: A = B → their verdict (35); A yes / B no → the reviewer's verdict (6, all yes); the other 9 → unclear. The result is in `cleaned/hand_check_human_50_done.csv` (with each reader's verdict and the rule used) and in section 4.8.
+
+| | Human check (50) | Claude, the same 50 |
+|---|---|---|
+| Fit | **66%** | 78% |
+| Fit or arguable | 84% | 88% |
+
+Same verdict as Claude on 64% of the posts; most differences are Claude "yes" against human "unclear". Weighted by group size the human figure is 71% (indicative only), close to Claude's 71.5% on the 200. Low-confidence labels (4 of 10) and *Other* (5 of 10) are again the weakest groups. **The report quotes the human fit rate as the validation** and Claude's reading as a larger, preliminary reading that agrees with it.
 
 **Known limits** (to state in the report):
 - A post that is mostly a link gets the media or culture label of its domain, even when the topic is clear: *Media* is mostly "shares a link" (precision 0.22 in Test 2).
@@ -138,7 +145,6 @@ All of these are **provisional** and can be changed if the instructors say other
 ## 6. Open points
 
 - **The 2022 and 2024 posts are labelled in different ways.** 2024 posts were collected from hashtag pages and are labelled mostly through hashtags (91.3% get a topic), 2022 posts mostly through words (52.2%). The classifier narrowed the gap only a little. State this in the report, and do not read a change in a category's share between years (Assignments 17 and 18) as a change of the topic alone.
-- **The human check** of 50 posts (section 4).
 - **Guns, crime and police** is the one plausible extra class (3.8% of all posts contain the words), but 86% of those posts already have another topic or a reaction, so it stays out. Guns are part of *Faith, family and social issues*, crime and police of *Justice*.
 
 ---
@@ -155,5 +161,6 @@ All of these are **provisional** and can be changed if the instructors say other
 | `hand_check_sample.csv` | 200 | The sample of the hand check: `post_id`, `stratum`, `stratum_posts`, `kind`, `scrape_year`, `category_source`, `first_label`, `text` |
 | `hand_check_done.csv` | 208 | Claude's reading: `post_id`, `assigned` (the label read), `fits`, `better`; the 200 first-run labels and the 8 that changed |
 | `hand_check_human_50.csv` | 50 | 10 posts per group with the current label (`assigned`), `fits` and `better` empty, for the human check |
+| `hand_check_human_50_done.csv` | 50 | The settled human check: `fits`, `better`, each reader's verdict (`fits_DC`, `fits_SH`, `fits_LES`, with `better_*`), `LES_reviewed`, `settled_by` |
 
 Posts are always joined by `post_id`, never by `external_id` alone.
