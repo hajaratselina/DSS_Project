@@ -17,3 +17,9 @@ dw_csv/
 
 # Assignment 6 download (210 MB, rebuilt by the notebook)
 json_download/
+
+# Visual Studio / SSIS build output and user settings (Assignment 7)
+**/bin/
+**/obj/
+**/.vs/
+*.dtproj.user

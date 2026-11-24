@@ -41,6 +41,7 @@ We build a data warehouse on posts, users and events (likes, retruths, replies a
 ├── Assignment 4/          split into one CSV per warehouse table (notebook + script + README)
 ├── Assignment 5/          load of the _python tables with pyodbc (notebook + README)
 ├── Assignment 6/          download of 5% of the server events to JSON (notebook + README)
+├── Assignment 7/          SSIS load of the _IS tables (SSIS project, SQL checks, build guides, README)
 └── cleaned/               cleaned files (small ones as CSV, large ones zipped) + README
 ```
 
@@ -56,7 +57,7 @@ Each assignment has its own folder with its own README.
 | 4 | Python: split the data into one CSV per table | Done: 11 CSVs, all checks passed (keys, read-back, uniqueness) |
 | 5 | Python: populate the `python` tables | Done: 4,047,693 rows in 9.8 min with `pyodbc`; database = files |
 | 6 | Python: download at least 5% of the events to JSON | Done: 1,972,879 events (5.000%, `event_id % 20 = 0`), 210 MB, representative of the full table |
-| 7 | SSIS: load the `IS` tables, with the event preprocessing from Assignment 1 | Next |
+| 7 | SSIS: load the `IS` tables, with the event preprocessing from Assignment 1 | Done: dimensions identical to the `python` copy; all 39,457,587 server events loaded and checked against the server |
 | 8 | Night–day score per user | Not started |
 | 9–10 | Likes per category | Not started |
 | 11 | Trending and flopping per user and category | Not started |
@@ -99,4 +100,5 @@ The full list, with reasons, is in [`DECISIONS.md`](DECISIONS.md). In short:
 - [`Assignment 4/`](Assignment%204/): the warehouse CSVs (run after Assignments 1 and 2; writes `dw_csv`).
 - [`Assignment 5/`](Assignment%205/): the load of the `_python` tables from `dw_csv`.
 - [`Assignment 6/`](Assignment%206/): the 5% download (standalone).
+- [`Assignment 7/`](Assignment%207/): the SSIS project (open `Assignment7_SSIS/Assignment7_SSIS.slnx` in Visual Studio with the SSIS extension).
 - [`DECISIONS.md`](DECISIONS.md): read this before writing any query.
