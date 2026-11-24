@@ -112,6 +112,6 @@ The 14 categories: 1 Election and January 6 · 2 Campaign and candidates · 3 Bi
 - **Posts:** `posts_clean.csv` + `posts_arff_clean.csv` (keep a source column; do not mix their counters), with `category_id` from `post_categories.csv`.
 - **Categories:** `categories.csv`.
 - **Users:** `users_clean.csv`; follows from `follows_clean.csv` if needed.
-- **Events:** `events_clean.csv`, with the flags `date_usable`, `time_of_day_usable`, `is_repeat` and `dominant_post`. The likes measures are computed with all events, without repeats, and without the dominant posts.
-- **Hashtags, URLs, media:** the text tables for all posts, or the link tables for the 2022 posts (one source per query).
+- **Events:** `events_clean.csv` (the provided sample, for the `_python` copy), with the flags `date_usable`, `time_of_day_usable`, `is_repeat` and `dominant_post`. Measures use all events as given: repeats are counted and only flagged; the dominant posts are also shown without them for Assignments 10 and 11. Assignments 7–21 use the server's full events table (`DECISIONS.md` D4a, D4b, D6).
+- **Hashtags and media:** not loaded as tables. Assignment 4 turns them into indicators per post (`hashtag_count` from the text hashtags plus the 2022 link table, without duplicates; `media_count`, `media_kb`, `media_kb_first_use` from `post_media.csv` and `media_items.csv`). URLs are not loaded.
 - The intermediate files of Assignment 2 (`rule_labels.csv`, `mined_hashtags.csv`, `open_post_clusters.csv`, `hand_check_*`) are not loaded.

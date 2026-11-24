@@ -106,23 +106,20 @@ All of these are **provisional** and can be changed if the instructors say other
 
 ---
 
-## 5. Open questions
+## 5. Assumptions
 
-### For the instructors
-1. **Events:** How were they generated? What do the date-only, capped and flat-hour timestamps mean? In which time zone are likes, retruths and replies (creation events follow the stored post time, US Eastern for 2022)? Are "likes" the `LI` events or `like_count`? Are repeated events intended (97.7% are on nine copies of Trump's first post, which hold 63.5% of all events)? Is the sample representative?
-2. **Counters:** Is the compression `floor(original ^ 0.8)` of the 2022 counters intended? The 2024 counters cannot be checked.
-3. **2024 posts:** How were the 277,911 posts drawn from the 2024 dataset? Are their like and reply counters meant to be usable?
-4. **Original Zenodo tables:** May we use them to recover the 81,194 dropped entries and the real urls? Without them, 153,338 retruths keep an unresolved original.
-5. **Project text:** Assignments 5 and 7 name "Assignment 5" as the source of the csv files, but that is Assignment 4. What do "cumulative" (Assignment 9), the normalization of the trending factor (Assignment 11) and "season" (Assignment 18) mean?
+The instructors asked each group to decide these points itself and to state them in the report. Each is in [`DECISIONS.md`](../DECISIONS.md) with its reason (rule in brackets).
 
-### For us to decide
-1. **Hashtags and URLs:** the text or the 2022 link tables as the source per post in the warehouse (never both without removing duplicates).
-2. **Repeated events and the dominant posts:** proposed: all events as the main result, plus the same measures without repeats and without the nine dominant posts; to confirm once the instructors answer.
-3. **Four added authors** (97, 1173, 6364, 7838): are they the same account as their twin ids (38288, 24290, 44151, 40049)? Merging would move posts from one id to the other.
-4. **Self-retruths:** 6,133 retruths name themselves as their original. What do they mean?
-5. **Shared ids:** are the 70 pairs of ordinary posts that share an `external_id` across 2022 and 2024 the same post?
+1. **Events:** timestamps are taken as given; placeholders are flagged and left out of time-based queries; creation events take the post-id time; all times are UTC (D1, D2). Likes are the `LI` events (D3). Repeated events are counted as given and only flagged (D4b). The nine copies of Trump's first post are kept and flagged; Assignments 10 and 11 also show results without them (D4a). The provided sample also holds ARFF events; Assignments 7–21 use the server's events, 2022–2024 (D6).
+2. **Counters:** the 2022 counters are `floor(original ^ 0.8)` of the release; the report states it, and counters of different sources are never mixed (W3).
+3. **2024 posts:** how the 277,911 posts were drawn is not documented; their like and reply counters are weak indicators (stated in the report).
+4. **Sources:** only the course files are used, not the original Zenodo tables (D5); 153,338 retruths keep an unresolved original.
+5. **Project text:** Assignment 4 is the source of the csv files (fixed in the November text); "cumulative" (Assignment 9) is a running total (Q9); the trending factor (Assignment 11) is (trending − flopping) / (trending + flopping) (Q11); "season" (Assignment 18) is the meteorological season with a season-year (W10).
+6. **Hashtags and URLs:** hashtags from the text plus the 2022 link table, without duplicates (W7); URLs are not loaded (W9).
+7. **Four added authors** (97, 1173, 6364, 7838) are kept as separate ids, with `same_account_as` pointing to their twin (W5).
+8. **Self-retruths and shared ids:** the 6,133 self-retruths keep no original; the 70 pairs of posts sharing an `external_id` stay separate posts (small items).
 
-### Small items
+### Small items, left as they are
 - 8,145 quotes have no quoted post in either file; 5 quote times and 6 `quoted_user` values do not fit.
 - `utm_*` parameters in URLs are not removed yet.
 - ARFF links are shortened (`links.truthsocial.com`), so the real domain is unknown for those posts.
