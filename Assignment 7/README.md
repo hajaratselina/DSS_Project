@@ -12,12 +12,13 @@ Built with Visual Studio Community and *SQL Server Integration Services Projects
 |---|---|
 | `Assignment7_SSIS/` | the SSIS project: `Load_Dimensions.dtsx`, `Load_Facts.dtsx`, the shared connection `DW.conmgr`, `Assignment7_SSIS.dtproj` / `.slnx` |
 | `Assignment7_precheck.sql` | read-only checks run **before** the build: do the server's events find their dates, posts and users in our dimensions? |
-| `Assignment7_SSIS_guide.md` | click-by-click build of `Load_Dimensions.dtsx` |
+| `Assignment7_SSIS_guide_part1_dimensions.md` | click-by-click build of `Load_Dimensions.dtsx` |
 | `Assignment7_SSIS_guide_part2_facts.md` | click-by-click build of `Load_Facts.dtsx`, including the chunked full load (section 7) |
 | `Assignment7_SSIS_guide_part3_v5.md` | the changes to both packages for schema v5 (25 Nov) |
 | `Assignment7_check_dimensions.sql` | after part 1: the `_IS` dimensions against the `_python` ones |
 | `Assignment7_check_facts.sql` | after part 2: `FACT_EVENTS_IS` against the server |
 | `Assignment7_restart_point.sql` | where to restart the chunked load after a dropped connection |
+| `Assignment7_assumption_checks.sql` | eight read-only checks of our assumptions on the loaded `_IS` tables (25 Nov); results in `DECISIONS.md` |
 
 The connection's password is stored in `DW.conmgr` **encrypted with the Windows user who saved it** (protection level *EncryptSensitiveWithUserKey*): it cannot be read from the file; another user enters the password once when opening the project.
 

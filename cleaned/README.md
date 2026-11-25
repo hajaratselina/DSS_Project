@@ -101,7 +101,7 @@ For 2022 posts the hashtags exist twice: in the text tables and in the link tabl
 | `hand_check_sample.csv` | 200 | Part 4 (first run); kept | The posts of the hand check: group (`stratum`), group size (`stratum_posts`), label of the first run, text |
 | `hand_check_done.csv` | 208 | Claude, by hand | Claude's preliminary reading (not a human validation): `post_id`, `assigned` (the label read), `fits` (yes / unclear / no), `better` |
 | `hand_check_human_50.csv` | 50 | Part 4 | 10 posts per group for the human check; `fits` and `better` empty |
-| `hand_check_human_50_done.csv` | 50 | the team, by hand | The same file filled in by a teammate without looking at Claude's reading (to do) |
+| `hand_check_human_50_done.csv` | 50 | the team, by hand | The settled result of the three readers' blind checks (`hand_check_human_50_DC.csv`, `_SH.csv`, `_LES.csv`) |
 
 The 14 categories: 1 Election and January 6 · 2 Campaign and candidates · 3 Biden, Democrats and the left · 4 Justice, FBI and conspiracy theories · 5 Foreign affairs and war · 6 Economy, energy and border · 7 COVID and health · 8 Faith, family and social issues · 9 Media, news links and big tech · 10 Culture, sports and entertainment · 11 Community and greetings · 12 Reactions · 13 Other (general comment) · 14 No text / media only.
 

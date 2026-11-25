@@ -142,7 +142,7 @@ The full events table `ProjectAdditionalData2627.dbo.events` (columns `event_id`
 
 - `event_id` runs from 1 to 39,457,587 without gaps; 1,034,697 posts, each with exactly one `CR` event; 304,815 users.
 - **`truth_id` is our `post_id`** (the short id of `truths.csv`); merged posts are found through `post_id_map.csv`. There are **no ARFF events** on the server.
-- Each post's `LI` events equal its `like_count`: **the events were generated from the posts' counters**, which is why users repeat.
+- About 95% of posts have exactly as many `LI`, `RET` and `REP` events as their `like_count`, `retruth_count` and `reply_count` (94.6%, 96.3%, 94.6%; `Assignment7_assumption_checks.sql` C2): **the events were generated from the posts' counters**, which is why users repeat.
 - The top 8 posts are the retruth rows copying Trump's first post: 50,661 events each, **1.03%** of all together (63.5% in the sample, which also holds the ARFF original).
 - Placeholder times (`Assignment3_timestamp_peaks.sql`): 27% of creation events sit at exact midnight. Of the 38.4 million other events, 37.4 million have a timestamp of their own; the only piled-up timestamps are exact midnights of 86 days in June–October 2024 (729,405 events, over 500 each): date-only events. The last timestamp, `2024-10-29 00:00` (2,340 events), is the last of these days, not a separate cap. Rule: non-creation events at exact midnight get `time_of_day_usable = 0`, their date stays usable. Creation times are whole minutes.
 - The busiest day is 14 July 2024 (76,902 events), the day after the assassination attempt on Donald Trump (13 July 2024).

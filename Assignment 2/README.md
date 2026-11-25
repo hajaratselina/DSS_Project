@@ -19,7 +19,7 @@ Assignment 2 asks for a set of **meaningful, clearly defined and interpretable c
 
 The notebooks are four parts of one analysis. The section numbers continue across them (1.1 to 1.10, 2.1 to 2.11, 3.1 to 3.10, 4.1 to 4.9).
 
-Besides the notebooks the folder holds the hand-check files: `hand_check_sample.csv` (the 200 posts drawn in the first run, with their group, the group's size and the first label), `hand_check_done.csv` (Claude's preliminary reading of them) `hand_check_human_50.csv` (50 of them for the human check; see section 4) The three readers' files (`hand_check_human_50_DC.csv`, `_SH.csv`, `_LES.csv`) and the settled result `hand_check_human_50_done.csv` are in `cleaned`.
+The hand-check files are in `cleaned`: `hand_check_sample.csv` (the 200 posts drawn in the first run, with their group, the group's size and the first label), `hand_check_done.csv` (Claude's preliminary reading of them), `hand_check_human_50.csv` (50 of them for the human check; see section 4), the three readers' files (`hand_check_human_50_DC.csv`, `_SH.csv`, `_LES.csv`) and the settled result `hand_check_human_50_done.csv`.
 
 ---
 
@@ -27,7 +27,7 @@ Besides the notebooks the folder holds the hand-check files: `hand_check_sample.
 
 1. Run the notebooks of Assignment 1 first. Assignment 2 reads their files from the `cleaned` folder.
 2. Each notebook sets `PROJECT = Path("..")`, the parent of the notebook's folder, and reads and writes `PROJECT / "cleaned"`. Change that one line if your layout differs.
-3. Copy `hand_check_sample.csv` and `hand_check_done.csv` from this folder into `cleaned` before running Part 4. Without the sample Part 4 draws a new one, which Claude's reading does not cover.
+3. Keep `hand_check_sample.csv` and `hand_check_done.csv` in `cleaned` before running Part 4. Without the sample Part 4 draws a new one, which Claude's reading does not cover.
 4. **Run the notebooks in order (Part 1 → 2 → 3 → 4)**, because each reads files written by the earlier ones:
 
 ```
