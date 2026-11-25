@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="Load_Facts"
   DTS:PackageType="5"
-  DTS:VersionBuild="15"
-  DTS:VersionGUID="{447C0878-DD5B-42C5-84F0-EB2B6AE1D5EF}">
+  DTS:VersionBuild="21"
+  DTS:VersionGUID="{D11E47F7-9C3E-495E-9EB9-D92D172C42A2}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -99,7 +99,7 @@
       DTS:Namespace="User"
       DTS:ObjectName="ChunkFrom">
       <DTS:VariableValue
-        DTS:DataType="3">0</DTS:VariableValue>
+        DTS:DataType="20">0</DTS:VariableValue>
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
@@ -119,7 +119,7 @@
       DTS:Namespace="User"
       DTS:ObjectName="ChunkTo">
       <DTS:VariableValue
-        DTS:DataType="3">120000</DTS:VariableValue>
+        DTS:DataType="20">120000</DTS:VariableValue>
     </DTS:Variable>
     <DTS:Variable
       DTS:CreationName=""
@@ -137,7 +137,7 @@
       DTS:Namespace="User"
       DTS:ObjectName="StartFrom">
       <DTS:VariableValue
-        DTS:DataType="3">0</DTS:VariableValue>
+        DTS:DataType="3">600000</DTS:VariableValue>
     </DTS:Variable>
   </DTS:Variables>
   <DTS:Executables>
@@ -160,7 +160,8 @@
               componentClassID="Microsoft.Cache"
               contactInfo="Cache Transform;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
               description="Writes data to a cache (a .caw file) with the Cache Connection Manager. Reuse the cache between multiple Lookup transforms to reduce database load. Share the cache to reduce memory usage. Note: cache data is stored in clear text and not recommended for sensitive data."
-              name="Cache Transform">
+              name="Cache Transform"
+              version="1">
               <properties>
                 <property
                   dataType="System.Boolean"
@@ -457,47 +458,73 @@
               version="1">
               <components>
                 <component
-                  refId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hor&quot;"
+                  refId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hour&quot;"
                   componentClassID="Microsoft.DerivedColumn"
                   contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
                   description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
-                  name="Derived Column &quot;date and hor&quot;"
+                  name="Derived Column &quot;date and hour&quot;"
                   usesDispositions="true">
                   <inputs>
                     <input
-                      refId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hor&quot;.Inputs[Derived Column Input]"
+                      refId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hour&quot;.Inputs[Derived Column Input]"
                       description="Input to the Derived Column Transformation"
                       name="Derived Column Input">
                       <inputColumns>
                         <inputColumn
-                          refId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hor&quot;.Inputs[Derived Column Input].Columns[from_post]"
+                          refId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hour&quot;.Inputs[Derived Column Input].Columns[from_post]"
                           cachedDataType="bool"
                           cachedName="from_post"
                           lineageId="Package\Chunks\FACT_EVENTS\Derived Column &quot;keys and flags&quot;.Outputs[Derived Column Output].Columns[from_post]" />
                         <inputColumn
-                          refId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hor&quot;.Inputs[Derived Column Input].Columns[event_time_f]"
+                          refId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hour&quot;.Inputs[Derived Column Input].Columns[event_time_f]"
                           cachedDataType="dbTimeStamp2"
                           cachedName="event_time_f"
                           cachedScale="3"
                           lineageId="Package\Chunks\FACT_EVENTS\Derived Column &quot;keys and flags&quot;.Outputs[Derived Column Output].Columns[event_time_f]" />
+                        <inputColumn
+                          refId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hour&quot;.Inputs[Derived Column Input].Columns[event_type]"
+                          cachedDataType="wstr"
+                          cachedLength="5"
+                          cachedName="event_type"
+                          lineageId="Package\Chunks\FACT_EVENTS\Union All.Outputs[Union All Output 1].Columns[event_type]" />
+                        <inputColumn
+                          refId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hour&quot;.Inputs[Derived Column Input].Columns[media_count]"
+                          cachedDataType="i4"
+                          cachedName="media_count"
+                          lineageId="Package\Chunks\FACT_EVENTS\Union All.Outputs[Union All Output 1].Columns[media_count]" />
+                        <inputColumn
+                          refId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hour&quot;.Inputs[Derived Column Input].Columns[media_kb]"
+                          cachedDataType="i4"
+                          cachedName="media_kb"
+                          lineageId="Package\Chunks\FACT_EVENTS\Union All.Outputs[Union All Output 1].Columns[media_kb]" />
+                        <inputColumn
+                          refId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hour&quot;.Inputs[Derived Column Input].Columns[media_kb_first_use]"
+                          cachedDataType="i4"
+                          cachedName="media_kb_first_use"
+                          lineageId="Package\Chunks\FACT_EVENTS\Union All.Outputs[Union All Output 1].Columns[media_kb_first_use]" />
+                        <inputColumn
+                          refId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hour&quot;.Inputs[Derived Column Input].Columns[is_repeat_f]"
+                          cachedDataType="bool"
+                          cachedName="is_repeat_f"
+                          lineageId="Package\Chunks\FACT_EVENTS\Derived Column &quot;keys and flags&quot;.Outputs[Derived Column Output].Columns[is_repeat_f]" />
                       </inputColumns>
                       <externalMetadataColumns />
                     </input>
                   </inputs>
                   <outputs>
                     <output
-                      refId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hor&quot;.Outputs[Derived Column Output]"
+                      refId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hour&quot;.Outputs[Derived Column Output]"
                       description="Default Output of the Derived Column Transformation"
                       exclusionGroup="1"
                       name="Derived Column Output"
-                      synchronousInputId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hor&quot;.Inputs[Derived Column Input]">
+                      synchronousInputId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hour&quot;.Inputs[Derived Column Input]">
                       <outputColumns>
                         <outputColumn
-                          refId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hor&quot;.Outputs[Derived Column Output].Columns[date_key]"
+                          refId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hour&quot;.Outputs[Derived Column Output].Columns[date_key]"
                           dataType="i4"
                           errorOrTruncationOperation="Computation"
                           errorRowDisposition="FailComponent"
-                          lineageId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hor&quot;.Outputs[Derived Column Output].Columns[date_key]"
+                          lineageId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hour&quot;.Outputs[Derived Column Output].Columns[date_key]"
                           name="date_key"
                           truncationRowDisposition="FailComponent">
                           <properties>
@@ -515,11 +542,11 @@
                           </properties>
                         </outputColumn>
                         <outputColumn
-                          refId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hor&quot;.Outputs[Derived Column Output].Columns[time_of_day_usable]"
+                          refId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hour&quot;.Outputs[Derived Column Output].Columns[time_of_day_usable]"
                           dataType="bool"
                           errorOrTruncationOperation="Computation"
                           errorRowDisposition="FailComponent"
-                          lineageId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hor&quot;.Outputs[Derived Column Output].Columns[time_of_day_usable]"
+                          lineageId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hour&quot;.Outputs[Derived Column Output].Columns[time_of_day_usable]"
                           name="time_of_day_usable"
                           truncationRowDisposition="FailComponent">
                           <properties>
@@ -537,11 +564,11 @@
                           </properties>
                         </outputColumn>
                         <outputColumn
-                          refId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hor&quot;.Outputs[Derived Column Output].Columns[time_key]"
+                          refId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hour&quot;.Outputs[Derived Column Output].Columns[time_key]"
                           dataType="i4"
                           errorOrTruncationOperation="Computation"
                           errorRowDisposition="FailComponent"
-                          lineageId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hor&quot;.Outputs[Derived Column Output].Columns[time_key]"
+                          lineageId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hour&quot;.Outputs[Derived Column Output].Columns[time_key]"
                           name="time_key"
                           truncationRowDisposition="FailComponent">
                           <properties>
@@ -559,11 +586,11 @@
                           </properties>
                         </outputColumn>
                         <outputColumn
-                          refId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hor&quot;.Outputs[Derived Column Output].Columns[date_usable]"
+                          refId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hour&quot;.Outputs[Derived Column Output].Columns[date_usable]"
                           dataType="bool"
                           errorOrTruncationOperation="Computation"
                           errorRowDisposition="FailComponent"
-                          lineageId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hor&quot;.Outputs[Derived Column Output].Columns[date_usable]"
+                          lineageId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hour&quot;.Outputs[Derived Column Output].Columns[date_usable]"
                           name="date_usable"
                           truncationRowDisposition="FailComponent">
                           <properties>
@@ -580,27 +607,115 @@
                               name="FriendlyExpression">(DT_BOOL)1</property>
                           </properties>
                         </outputColumn>
+                        <outputColumn
+                          refId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hour&quot;.Outputs[Derived Column Output].Columns[post_created]"
+                          dataType="bool"
+                          errorOrTruncationOperation="Computation"
+                          errorRowDisposition="FailComponent"
+                          lineageId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hour&quot;.Outputs[Derived Column Output].Columns[post_created]"
+                          name="post_created"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Expression"
+                              name="Expression">#{Package\Chunks\FACT_EVENTS\Union All.Outputs[Union All Output 1].Columns[event_type]} == "CR" &amp;&amp; !#{Package\Chunks\FACT_EVENTS\Derived Column "keys and flags".Outputs[Derived Column Output].Columns[is_repeat_f]}</property>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Friendly Expression"
+                              expressionType="Notify"
+                              name="FriendlyExpression">event_type == "CR" &amp;&amp; !is_repeat_f</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hour&quot;.Outputs[Derived Column Output].Columns[media_count_f]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Computation"
+                          errorRowDisposition="FailComponent"
+                          lineageId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hour&quot;.Outputs[Derived Column Output].Columns[media_count_f]"
+                          name="media_count_f"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Expression"
+                              name="Expression">(#{Package\Chunks\FACT_EVENTS\Union All.Outputs[Union All Output 1].Columns[event_type]} == "CR" &amp;&amp; !#{Package\Chunks\FACT_EVENTS\Derived Column "keys and flags".Outputs[Derived Column Output].Columns[is_repeat_f]} &amp;&amp; ![ISNULL](#{Package\Chunks\FACT_EVENTS\Union All.Outputs[Union All Output 1].Columns[media_count]})) ? #{Package\Chunks\FACT_EVENTS\Union All.Outputs[Union All Output 1].Columns[media_count]} : 0</property>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Friendly Expression"
+                              expressionType="Notify"
+                              name="FriendlyExpression">(event_type == "CR" &amp;&amp; !is_repeat_f &amp;&amp; !ISNULL(media_count)) ? media_count : 0</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hour&quot;.Outputs[Derived Column Output].Columns[media_kb_f]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Computation"
+                          errorRowDisposition="FailComponent"
+                          lineageId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hour&quot;.Outputs[Derived Column Output].Columns[media_kb_f]"
+                          name="media_kb_f"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Expression"
+                              name="Expression">(#{Package\Chunks\FACT_EVENTS\Union All.Outputs[Union All Output 1].Columns[event_type]} == "CR" &amp;&amp; !#{Package\Chunks\FACT_EVENTS\Derived Column "keys and flags".Outputs[Derived Column Output].Columns[is_repeat_f]} &amp;&amp; ![ISNULL](#{Package\Chunks\FACT_EVENTS\Union All.Outputs[Union All Output 1].Columns[media_kb]})) ? #{Package\Chunks\FACT_EVENTS\Union All.Outputs[Union All Output 1].Columns[media_kb]} : 0</property>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Friendly Expression"
+                              expressionType="Notify"
+                              name="FriendlyExpression">(event_type == "CR" &amp;&amp; !is_repeat_f &amp;&amp; !ISNULL(media_kb)) ? media_kb : 0</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hour&quot;.Outputs[Derived Column Output].Columns[media_kb_first_use_f]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Computation"
+                          errorRowDisposition="FailComponent"
+                          lineageId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hour&quot;.Outputs[Derived Column Output].Columns[media_kb_first_use_f]"
+                          name="media_kb_first_use_f"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Expression"
+                              name="Expression">(#{Package\Chunks\FACT_EVENTS\Union All.Outputs[Union All Output 1].Columns[event_type]} == "CR" &amp;&amp; !#{Package\Chunks\FACT_EVENTS\Derived Column "keys and flags".Outputs[Derived Column Output].Columns[is_repeat_f]} &amp;&amp; ![ISNULL](#{Package\Chunks\FACT_EVENTS\Union All.Outputs[Union All Output 1].Columns[media_kb_first_use]})) ? #{Package\Chunks\FACT_EVENTS\Union All.Outputs[Union All Output 1].Columns[media_kb_first_use]} : 0</property>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Friendly Expression"
+                              expressionType="Notify"
+                              name="FriendlyExpression">(event_type == "CR" &amp;&amp; !is_repeat_f &amp;&amp; !ISNULL(media_kb_first_use)) ? media_kb_first_use : 0</property>
+                          </properties>
+                        </outputColumn>
                       </outputColumns>
                       <externalMetadataColumns />
                     </output>
                     <output
-                      refId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hor&quot;.Outputs[Derived Column Error Output]"
+                      refId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hour&quot;.Outputs[Derived Column Error Output]"
                       description="Error Output of the Derived Column Transformation"
                       exclusionGroup="1"
                       isErrorOut="true"
                       name="Derived Column Error Output"
-                      synchronousInputId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hor&quot;.Inputs[Derived Column Input]">
+                      synchronousInputId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hour&quot;.Inputs[Derived Column Input]">
                       <outputColumns>
                         <outputColumn
-                          refId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hor&quot;.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                          refId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hour&quot;.Outputs[Derived Column Error Output].Columns[ErrorCode]"
                           dataType="i4"
-                          lineageId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hor&quot;.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                          lineageId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hour&quot;.Outputs[Derived Column Error Output].Columns[ErrorCode]"
                           name="ErrorCode"
                           specialFlags="1" />
                         <outputColumn
-                          refId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hor&quot;.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                          refId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hour&quot;.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
                           dataType="i4"
-                          lineageId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hor&quot;.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                          lineageId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hour&quot;.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
                           name="ErrorColumn"
                           specialFlags="2" />
                       </outputColumns>
@@ -673,6 +788,11 @@
                           cachedDataType="i8"
                           cachedName="event_id"
                           lineageId="Package\Chunks\FACT_EVENTS\Union All.Outputs[Union All Output 1].Columns[event_id]" />
+                        <inputColumn
+                          refId="Package\Chunks\FACT_EVENTS\Derived Column &quot;keys and flags&quot;.Inputs[Derived Column Input].Columns[category_key]"
+                          cachedDataType="i4"
+                          cachedName="category_key"
+                          lineageId="Package\Chunks\FACT_EVENTS\Union All.Outputs[Union All Output 1].Columns[category_key]" />
                       </inputColumns>
                       <externalMetadataColumns />
                     </input>
@@ -860,6 +980,28 @@
                               description="Derived Column Friendly Expression"
                               expressionType="Notify"
                               name="FriendlyExpression">event_id</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Chunks\FACT_EVENTS\Derived Column &quot;keys and flags&quot;.Outputs[Derived Column Output].Columns[category_f]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Computation"
+                          errorRowDisposition="FailComponent"
+                          lineageId="Package\Chunks\FACT_EVENTS\Derived Column &quot;keys and flags&quot;.Outputs[Derived Column Output].Columns[category_f]"
+                          name="category_f"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Expression"
+                              name="Expression">[ISNULL](#{Package\Chunks\FACT_EVENTS\Union All.Outputs[Union All Output 1].Columns[category_key]}) ? -1 : #{Package\Chunks\FACT_EVENTS\Union All.Outputs[Union All Output 1].Columns[category_key]}</property>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Friendly Expression"
+                              expressionType="Notify"
+                              name="FriendlyExpression">ISNULL(category_key) ? -1 : category_key</property>
                           </properties>
                         </outputColumn>
                       </outputColumns>
@@ -1367,13 +1509,17 @@ where [refTable].[event_type_code] = ?</property>
                       description="Specifies the SQL statement that generates the lookup table."
                       expressionType="Notify"
                       name="SqlCommand"
-                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT post_id, post_key, author_user_key, created_at, dominant_post FROM Group_ID_21.DIM_POST_IS</property>
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT post_id, post_key, author_user_key, category_key, created_at, dominant_post,
+       media_count, media_kb, media_kb_first_use
+FROM Group_ID_21.DIM_POST_IS</property>
                     <property
                       dataType="System.String"
                       description="Specifies a SQL statement that uses parameters to generate the lookup table."
                       expressionType="Notify"
                       name="SqlCommandParam"
-                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select * from (SELECT post_id, post_key, author_user_key, created_at, dominant_post FROM Group_ID_21.DIM_POST_IS) [refTable]
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select * from (SELECT post_id, post_key, author_user_key, category_key, created_at, dominant_post,
+       media_count, media_kb, media_kb_first_use
+FROM Group_ID_21.DIM_POST_IS) [refTable]
 where [refTable].[post_id] = ?</property>
                     <property
                       dataType="System.Int32"
@@ -1405,7 +1551,7 @@ where [refTable].[post_id] = ?</property>
                     <property
                       dataType="System.String"
                       description="Indicates whether to reference metadata in an XML format."
-                      name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="post_id" dataType="DT_I8" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="post_key" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="author_user_key" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="created_at" dataType="DT_DBTIMESTAMP2" length="0" precision="0" scale="3" codePage="0"/&gt;&lt;referenceColumn name="dominant_post" dataType="DT_BOOL" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                      name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="post_id" dataType="DT_I8" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="post_key" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="author_user_key" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="category_key" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="created_at" dataType="DT_DBTIMESTAMP2" length="0" precision="0" scale="3" codePage="0"/&gt;&lt;referenceColumn name="dominant_post" dataType="DT_BOOL" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="media_count" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="media_kb" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="media_kb_first_use" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
                     <property
                       containsID="true"
                       dataType="System.String"
@@ -1462,6 +1608,62 @@ where [refTable].[post_id] = ?</property>
                       name="Lookup Match Output"
                       synchronousInputId="Package\Chunks\FACT_EVENTS\Lookup &quot;kept post&quot;.Inputs[Lookup Input]">
                       <outputColumns>
+                        <outputColumn
+                          refId="Package\Chunks\FACT_EVENTS\Lookup &quot;kept post&quot;.Outputs[Lookup Match Output].Columns[category_key]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Copy Column"
+                          lineageId="Package\Chunks\FACT_EVENTS\Lookup &quot;kept post&quot;.Outputs[Lookup Match Output].Columns[category_key]"
+                          name="category_key"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.String"
+                              description="Specifies the column in the reference table from which a column is copied."
+                              name="CopyFromReferenceColumn">category_key</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Chunks\FACT_EVENTS\Lookup &quot;kept post&quot;.Outputs[Lookup Match Output].Columns[media_count]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Copy Column"
+                          lineageId="Package\Chunks\FACT_EVENTS\Lookup &quot;kept post&quot;.Outputs[Lookup Match Output].Columns[media_count]"
+                          name="media_count"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.String"
+                              description="Specifies the column in the reference table from which a column is copied."
+                              name="CopyFromReferenceColumn">media_count</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Chunks\FACT_EVENTS\Lookup &quot;kept post&quot;.Outputs[Lookup Match Output].Columns[media_kb]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Copy Column"
+                          lineageId="Package\Chunks\FACT_EVENTS\Lookup &quot;kept post&quot;.Outputs[Lookup Match Output].Columns[media_kb]"
+                          name="media_kb"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.String"
+                              description="Specifies the column in the reference table from which a column is copied."
+                              name="CopyFromReferenceColumn">media_kb</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Chunks\FACT_EVENTS\Lookup &quot;kept post&quot;.Outputs[Lookup Match Output].Columns[media_kb_first_use]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Copy Column"
+                          lineageId="Package\Chunks\FACT_EVENTS\Lookup &quot;kept post&quot;.Outputs[Lookup Match Output].Columns[media_kb_first_use]"
+                          name="media_kb_first_use"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.String"
+                              description="Specifies the column in the reference table from which a column is copied."
+                              name="CopyFromReferenceColumn">media_kb_first_use</property>
+                          </properties>
+                        </outputColumn>
                         <outputColumn
                           refId="Package\Chunks\FACT_EVENTS\Lookup &quot;kept post&quot;.Outputs[Lookup Match Output].Columns[post_key]"
                           dataType="i4"
@@ -1568,13 +1770,17 @@ where [refTable].[post_id] = ?</property>
                       description="Specifies the SQL statement that generates the lookup table."
                       expressionType="Notify"
                       name="SqlCommand"
-                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT post_id, post_key, author_user_key, created_at, dominant_post FROM Group_ID_21.DIM_POST_IS</property>
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT post_id, post_key, author_user_key, category_key, created_at, dominant_post,
+       media_count, media_kb, media_kb_first_use
+FROM Group_ID_21.DIM_POST_IS</property>
                     <property
                       dataType="System.String"
                       description="Specifies a SQL statement that uses parameters to generate the lookup table."
                       expressionType="Notify"
                       name="SqlCommandParam"
-                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select * from (SELECT post_id, post_key, author_user_key, created_at, dominant_post FROM Group_ID_21.DIM_POST_IS) [refTable]
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select * from (SELECT post_id, post_key, author_user_key, category_key, created_at, dominant_post,
+       media_count, media_kb, media_kb_first_use
+FROM Group_ID_21.DIM_POST_IS) [refTable]
 where [refTable].[post_id] = ?</property>
                     <property
                       dataType="System.Int32"
@@ -1606,7 +1812,7 @@ where [refTable].[post_id] = ?</property>
                     <property
                       dataType="System.String"
                       description="Indicates whether to reference metadata in an XML format."
-                      name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="post_id" dataType="DT_I8" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="post_key" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="author_user_key" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="created_at" dataType="DT_DBTIMESTAMP2" length="0" precision="0" scale="3" codePage="0"/&gt;&lt;referenceColumn name="dominant_post" dataType="DT_BOOL" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                      name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="post_id" dataType="DT_I8" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="post_key" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="author_user_key" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="category_key" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="created_at" dataType="DT_DBTIMESTAMP2" length="0" precision="0" scale="3" codePage="0"/&gt;&lt;referenceColumn name="dominant_post" dataType="DT_BOOL" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="media_count" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="media_kb" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="media_kb_first_use" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
                     <property
                       containsID="true"
                       dataType="System.String"
@@ -1662,6 +1868,62 @@ where [refTable].[post_id] = ?</property>
                       name="Lookup Match Output"
                       synchronousInputId="Package\Chunks\FACT_EVENTS\Lookup &quot;post direct&quot;.Inputs[Lookup Input]">
                       <outputColumns>
+                        <outputColumn
+                          refId="Package\Chunks\FACT_EVENTS\Lookup &quot;post direct&quot;.Outputs[Lookup Match Output].Columns[category_key]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Copy Column"
+                          lineageId="Package\Chunks\FACT_EVENTS\Lookup &quot;post direct&quot;.Outputs[Lookup Match Output].Columns[category_key]"
+                          name="category_key"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.String"
+                              description="Specifies the column in the reference table from which a column is copied."
+                              name="CopyFromReferenceColumn">category_key</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Chunks\FACT_EVENTS\Lookup &quot;post direct&quot;.Outputs[Lookup Match Output].Columns[media_count]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Copy Column"
+                          lineageId="Package\Chunks\FACT_EVENTS\Lookup &quot;post direct&quot;.Outputs[Lookup Match Output].Columns[media_count]"
+                          name="media_count"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.String"
+                              description="Specifies the column in the reference table from which a column is copied."
+                              name="CopyFromReferenceColumn">media_count</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Chunks\FACT_EVENTS\Lookup &quot;post direct&quot;.Outputs[Lookup Match Output].Columns[media_kb]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Copy Column"
+                          lineageId="Package\Chunks\FACT_EVENTS\Lookup &quot;post direct&quot;.Outputs[Lookup Match Output].Columns[media_kb]"
+                          name="media_kb"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.String"
+                              description="Specifies the column in the reference table from which a column is copied."
+                              name="CopyFromReferenceColumn">media_kb</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Chunks\FACT_EVENTS\Lookup &quot;post direct&quot;.Outputs[Lookup Match Output].Columns[media_kb_first_use]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Copy Column"
+                          lineageId="Package\Chunks\FACT_EVENTS\Lookup &quot;post direct&quot;.Outputs[Lookup Match Output].Columns[media_kb_first_use]"
+                          name="media_kb_first_use"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.String"
+                              description="Specifies the column in the reference table from which a column is copied."
+                              name="CopyFromReferenceColumn">media_kb_first_use</property>
+                          </properties>
+                        </outputColumn>
                         <outputColumn
                           refId="Package\Chunks\FACT_EVENTS\Lookup &quot;post direct&quot;.Outputs[Lookup Match Output].Columns[post_key]"
                           dataType="i4"
@@ -2007,25 +2269,25 @@ where [refTable].[old_id] = ?</property>
                           cachedDataType="i4"
                           cachedName="date_key"
                           externalMetadataColumnId="Package\Chunks\FACT_EVENTS\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[date_key]"
-                          lineageId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hor&quot;.Outputs[Derived Column Output].Columns[date_key]" />
+                          lineageId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hour&quot;.Outputs[Derived Column Output].Columns[date_key]" />
                         <inputColumn
                           refId="Package\Chunks\FACT_EVENTS\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[time_of_day_usable]"
                           cachedDataType="bool"
                           cachedName="time_of_day_usable"
                           externalMetadataColumnId="Package\Chunks\FACT_EVENTS\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[time_of_day_usable]"
-                          lineageId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hor&quot;.Outputs[Derived Column Output].Columns[time_of_day_usable]" />
+                          lineageId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hour&quot;.Outputs[Derived Column Output].Columns[time_of_day_usable]" />
                         <inputColumn
                           refId="Package\Chunks\FACT_EVENTS\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[time_key]"
                           cachedDataType="i4"
                           cachedName="time_key"
                           externalMetadataColumnId="Package\Chunks\FACT_EVENTS\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[time_key]"
-                          lineageId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hor&quot;.Outputs[Derived Column Output].Columns[time_key]" />
+                          lineageId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hour&quot;.Outputs[Derived Column Output].Columns[time_key]" />
                         <inputColumn
                           refId="Package\Chunks\FACT_EVENTS\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[date_usable]"
                           cachedDataType="bool"
                           cachedName="date_usable"
                           externalMetadataColumnId="Package\Chunks\FACT_EVENTS\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[date_usable]"
-                          lineageId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hor&quot;.Outputs[Derived Column Output].Columns[date_usable]" />
+                          lineageId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hour&quot;.Outputs[Derived Column Output].Columns[date_usable]" />
                         <inputColumn
                           refId="Package\Chunks\FACT_EVENTS\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[post_key_f]"
                           cachedDataType="i4"
@@ -2069,6 +2331,36 @@ where [refTable].[old_id] = ?</property>
                           cachedName="dominant_f"
                           externalMetadataColumnId="Package\Chunks\FACT_EVENTS\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[dominant_post]"
                           lineageId="Package\Chunks\FACT_EVENTS\Derived Column &quot;keys and flags&quot;.Outputs[Derived Column Output].Columns[dominant_f]" />
+                        <inputColumn
+                          refId="Package\Chunks\FACT_EVENTS\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[category_f]"
+                          cachedDataType="i4"
+                          cachedName="category_f"
+                          externalMetadataColumnId="Package\Chunks\FACT_EVENTS\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[category_key]"
+                          lineageId="Package\Chunks\FACT_EVENTS\Derived Column &quot;keys and flags&quot;.Outputs[Derived Column Output].Columns[category_f]" />
+                        <inputColumn
+                          refId="Package\Chunks\FACT_EVENTS\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[post_created]"
+                          cachedDataType="bool"
+                          cachedName="post_created"
+                          externalMetadataColumnId="Package\Chunks\FACT_EVENTS\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[post_created]"
+                          lineageId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hour&quot;.Outputs[Derived Column Output].Columns[post_created]" />
+                        <inputColumn
+                          refId="Package\Chunks\FACT_EVENTS\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[media_count_f]"
+                          cachedDataType="i4"
+                          cachedName="media_count_f"
+                          externalMetadataColumnId="Package\Chunks\FACT_EVENTS\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[media_count]"
+                          lineageId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hour&quot;.Outputs[Derived Column Output].Columns[media_count_f]" />
+                        <inputColumn
+                          refId="Package\Chunks\FACT_EVENTS\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[media_kb_f]"
+                          cachedDataType="i4"
+                          cachedName="media_kb_f"
+                          externalMetadataColumnId="Package\Chunks\FACT_EVENTS\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[media_kb]"
+                          lineageId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hour&quot;.Outputs[Derived Column Output].Columns[media_kb_f]" />
+                        <inputColumn
+                          refId="Package\Chunks\FACT_EVENTS\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[media_kb_first_use_f]"
+                          cachedDataType="i4"
+                          cachedName="media_kb_first_use_f"
+                          externalMetadataColumnId="Package\Chunks\FACT_EVENTS\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[media_kb_first_use]"
+                          lineageId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hour&quot;.Outputs[Derived Column Output].Columns[media_kb_first_use_f]" />
                       </inputColumns>
                       <externalMetadataColumns
                         isUsed="True">
@@ -2129,6 +2421,26 @@ where [refTable].[old_id] = ?</property>
                           refId="Package\Chunks\FACT_EVENTS\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[dominant_post]"
                           dataType="bool"
                           name="dominant_post" />
+                        <externalMetadataColumn
+                          refId="Package\Chunks\FACT_EVENTS\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[category_key]"
+                          dataType="i4"
+                          name="category_key" />
+                        <externalMetadataColumn
+                          refId="Package\Chunks\FACT_EVENTS\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[post_created]"
+                          dataType="bool"
+                          name="post_created" />
+                        <externalMetadataColumn
+                          refId="Package\Chunks\FACT_EVENTS\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[media_count]"
+                          dataType="i4"
+                          name="media_count" />
+                        <externalMetadataColumn
+                          refId="Package\Chunks\FACT_EVENTS\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[media_kb]"
+                          dataType="i4"
+                          name="media_kb" />
+                        <externalMetadataColumn
+                          refId="Package\Chunks\FACT_EVENTS\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[media_kb_first_use]"
+                          dataType="i4"
+                          name="media_kb_first_use" />
                       </externalMetadataColumns>
                     </input>
                   </inputs>
@@ -2536,6 +2848,58 @@ where [refTable].[old_id] = ?</property>
                               name="OutputColumnLineageID">#{Package\Chunks\FACT_EVENTS\Union All.Outputs[Union All Output 1].Columns[mapped]}</property>
                           </properties>
                         </inputColumn>
+                        <inputColumn
+                          refId="Package\Chunks\FACT_EVENTS\Union All.Inputs[Union All Input 1].Columns[category_key]"
+                          cachedDataType="i4"
+                          cachedName="category_key"
+                          lineageId="Package\Chunks\FACT_EVENTS\Lookup &quot;kept post&quot;.Outputs[Lookup Match Output].Columns[category_key]">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Output column lineage ID"
+                              name="OutputColumnLineageID">#{Package\Chunks\FACT_EVENTS\Union All.Outputs[Union All Output 1].Columns[category_key]}</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\Chunks\FACT_EVENTS\Union All.Inputs[Union All Input 1].Columns[media_count]"
+                          cachedDataType="i4"
+                          cachedName="media_count"
+                          lineageId="Package\Chunks\FACT_EVENTS\Lookup &quot;kept post&quot;.Outputs[Lookup Match Output].Columns[media_count]">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Output column lineage ID"
+                              name="OutputColumnLineageID">#{Package\Chunks\FACT_EVENTS\Union All.Outputs[Union All Output 1].Columns[media_count]}</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\Chunks\FACT_EVENTS\Union All.Inputs[Union All Input 1].Columns[media_kb]"
+                          cachedDataType="i4"
+                          cachedName="media_kb"
+                          lineageId="Package\Chunks\FACT_EVENTS\Lookup &quot;kept post&quot;.Outputs[Lookup Match Output].Columns[media_kb]">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Output column lineage ID"
+                              name="OutputColumnLineageID">#{Package\Chunks\FACT_EVENTS\Union All.Outputs[Union All Output 1].Columns[media_kb]}</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\Chunks\FACT_EVENTS\Union All.Inputs[Union All Input 1].Columns[media_kb_first_use]"
+                          cachedDataType="i4"
+                          cachedName="media_kb_first_use"
+                          lineageId="Package\Chunks\FACT_EVENTS\Lookup &quot;kept post&quot;.Outputs[Lookup Match Output].Columns[media_kb_first_use]">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Output column lineage ID"
+                              name="OutputColumnLineageID">#{Package\Chunks\FACT_EVENTS\Union All.Outputs[Union All Output 1].Columns[media_kb_first_use]}</property>
+                          </properties>
+                        </inputColumn>
                       </inputColumns>
                       <externalMetadataColumns />
                     </input>
@@ -2702,6 +3066,58 @@ where [refTable].[old_id] = ?</property>
                               name="OutputColumnLineageID">#{Package\Chunks\FACT_EVENTS\Union All.Outputs[Union All Output 1].Columns[mapped]}</property>
                           </properties>
                         </inputColumn>
+                        <inputColumn
+                          refId="Package\Chunks\FACT_EVENTS\Union All.Inputs[Union All Input 2].Columns[category_key]"
+                          cachedDataType="i4"
+                          cachedName="category_key"
+                          lineageId="Package\Chunks\FACT_EVENTS\Lookup &quot;post direct&quot;.Outputs[Lookup Match Output].Columns[category_key]">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Output column lineage ID"
+                              name="OutputColumnLineageID">#{Package\Chunks\FACT_EVENTS\Union All.Outputs[Union All Output 1].Columns[category_key]}</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\Chunks\FACT_EVENTS\Union All.Inputs[Union All Input 2].Columns[media_count]"
+                          cachedDataType="i4"
+                          cachedName="media_count"
+                          lineageId="Package\Chunks\FACT_EVENTS\Lookup &quot;post direct&quot;.Outputs[Lookup Match Output].Columns[media_count]">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Output column lineage ID"
+                              name="OutputColumnLineageID">#{Package\Chunks\FACT_EVENTS\Union All.Outputs[Union All Output 1].Columns[media_count]}</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\Chunks\FACT_EVENTS\Union All.Inputs[Union All Input 2].Columns[media_kb]"
+                          cachedDataType="i4"
+                          cachedName="media_kb"
+                          lineageId="Package\Chunks\FACT_EVENTS\Lookup &quot;post direct&quot;.Outputs[Lookup Match Output].Columns[media_kb]">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Output column lineage ID"
+                              name="OutputColumnLineageID">#{Package\Chunks\FACT_EVENTS\Union All.Outputs[Union All Output 1].Columns[media_kb]}</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\Chunks\FACT_EVENTS\Union All.Inputs[Union All Input 2].Columns[media_kb_first_use]"
+                          cachedDataType="i4"
+                          cachedName="media_kb_first_use"
+                          lineageId="Package\Chunks\FACT_EVENTS\Lookup &quot;post direct&quot;.Outputs[Lookup Match Output].Columns[media_kb_first_use]">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Output column lineage ID"
+                              name="OutputColumnLineageID">#{Package\Chunks\FACT_EVENTS\Union All.Outputs[Union All Output 1].Columns[media_kb_first_use]}</property>
+                          </properties>
+                        </inputColumn>
                       </inputColumns>
                       <externalMetadataColumns />
                     </input>
@@ -2780,6 +3196,26 @@ where [refTable].[old_id] = ?</property>
                           dataType="bool"
                           lineageId="Package\Chunks\FACT_EVENTS\Union All.Outputs[Union All Output 1].Columns[mapped]"
                           name="mapped" />
+                        <outputColumn
+                          refId="Package\Chunks\FACT_EVENTS\Union All.Outputs[Union All Output 1].Columns[category_key]"
+                          dataType="i4"
+                          lineageId="Package\Chunks\FACT_EVENTS\Union All.Outputs[Union All Output 1].Columns[category_key]"
+                          name="category_key" />
+                        <outputColumn
+                          refId="Package\Chunks\FACT_EVENTS\Union All.Outputs[Union All Output 1].Columns[media_count]"
+                          dataType="i4"
+                          lineageId="Package\Chunks\FACT_EVENTS\Union All.Outputs[Union All Output 1].Columns[media_count]"
+                          name="media_count" />
+                        <outputColumn
+                          refId="Package\Chunks\FACT_EVENTS\Union All.Outputs[Union All Output 1].Columns[media_kb]"
+                          dataType="i4"
+                          lineageId="Package\Chunks\FACT_EVENTS\Union All.Outputs[Union All Output 1].Columns[media_kb]"
+                          name="media_kb" />
+                        <outputColumn
+                          refId="Package\Chunks\FACT_EVENTS\Union All.Outputs[Union All Output 1].Columns[media_kb_first_use]"
+                          dataType="i4"
+                          lineageId="Package\Chunks\FACT_EVENTS\Union All.Outputs[Union All Output 1].Columns[media_kb_first_use]"
+                          name="media_kb_first_use" />
                       </outputColumns>
                       <externalMetadataColumns />
                     </output>
@@ -2799,14 +3235,14 @@ where [refTable].[old_id] = ?</property>
                   startId="Package\Chunks\FACT_EVENTS\Derived Column &quot;matched is false&quot;.Outputs[Derived Column Output]" />
                 <path
                   refId="Package\Chunks\FACT_EVENTS.Paths[Derived Column Output2]"
-                  endId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hor&quot;.Inputs[Derived Column Input]"
+                  endId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hour&quot;.Inputs[Derived Column Input]"
                   name="Derived Column Output"
                   startId="Package\Chunks\FACT_EVENTS\Derived Column &quot;keys and flags&quot;.Outputs[Derived Column Output]" />
                 <path
                   refId="Package\Chunks\FACT_EVENTS.Paths[Derived Column Output3]"
                   endId="Package\Chunks\FACT_EVENTS\OLE DB Destination.Inputs[OLE DB Destination Input]"
                   name="Derived Column Output"
-                  startId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hor&quot;.Outputs[Derived Column Output]" />
+                  startId="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hour&quot;.Outputs[Derived Column Output]" />
                 <path
                   refId="Package\Chunks\FACT_EVENTS.Paths[Lookup Match Output]"
                   endId="Package\Chunks\FACT_EVENTS\Lookup &quot;post direct&quot;.Inputs[Lookup Input]"
@@ -2903,13 +3339,13 @@ where [refTable].[old_id] = ?</property>
           Id="Package\Check foreign keys"
           TopLeft="255.416655248652,667.649117342929" />
         <NodeLayout
-          Size="156,42.6666666666667"
-          Id="Package\Chunks\FACT_EVENTS"
-          TopLeft="42.3035683751639,87.9097723948376" />
-        <NodeLayout
           Size="241.333333333334,42.6666666666667"
           Id="Package\Chunks\Execute SQL Task &quot;Delete chunk&quot;"
           TopLeft="20.2202361993316,12.5889717710512" />
+        <NodeLayout
+          Size="156,42.6666666666667"
+          Id="Package\Chunks\FACT_EVENTS"
+          TopLeft="42.3035683751639,87.9097723948376" />
         <EdgeLayout
           Id="Package\Chunks.PrecedenceConstraints[Constraint]"
           TopLeft="140.886902865998,55.2556384377179">
@@ -3002,7 +3438,7 @@ where [refTable].[old_id] = ?</property>
     design-time-name="Package\Cache post_id_map">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="154.666666666667,42.6666666666667"
           Id="Package\Cache post_id_map\Flat File Source"
@@ -3030,7 +3466,9 @@ where [refTable].[old_id] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -3042,131 +3480,53 @@ where [refTable].[old_id] = ?</property>
       <GraphLayout
         Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="154.666666666667,42.6666666666667"
-          Id="Package\Chunks\FACT_EVENTS\OLE DB Source"
-          TopLeft="124.99999627471,72.9999978244305" />
+          Size="122.666666666667,42.6666666666667"
+          Id="Package\Chunks\FACT_EVENTS\Union All"
+          TopLeft="303.333332081636,543.999993264675" />
+        <NodeLayout
+          Size="238.666666666667,42.6666666666667"
+          Id="Package\Chunks\FACT_EVENTS\Derived Column &quot;matched is true&quot;"
+          TopLeft="413.666661153237,472.999993056059" />
+        <NodeLayout
+          Size="174.666666666667,42.6666666666667"
+          Id="Package\Chunks\FACT_EVENTS\OLE DB Destination"
+          TopLeft="271.999995529652,856.333326389392" />
         <NodeLayout
           Size="174.666666666667,42.6666666666667"
           Id="Package\Chunks\FACT_EVENTS\Lookup &quot;event type&quot;"
           TopLeft="134.999995976687,155.999995350838" />
-        <EdgeLayout
-          Id="Package\Chunks\FACT_EVENTS.Paths[OLE DB Source Output]"
-          TopLeft="202.333329608043,115.666664491097">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="19.9999997019768,40.3333308597406"
-              Start="0,0"
-              End="19.9999997019768,32.8333308597406">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,16.1666654298703" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,16.1666654298703"
-                    Point2="0,20.1666654298703"
-                    Point3="4,20.1666654298703" />
-                  <mssgle:LineSegment
-                    End="15.9999997019768,20.1666654298703" />
-                  <mssgle:CubicBezierSegment
-                    Point1="15.9999997019768,20.1666654298703"
-                    Point2="19.9999997019768,20.1666654298703"
-                    Point3="19.9999997019768,24.1666654298703" />
-                  <mssgle:LineSegment
-                    End="19.9999997019768,32.8333308597406" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="174.666666666667,42.6666666666667"
-          Id="Package\Chunks\FACT_EVENTS\Lookup &quot;post direct&quot;"
-          TopLeft="148.999995559454,231.999993085861" />
-        <EdgeLayout
-          Id="Package\Chunks\FACT_EVENTS.Paths[Lookup Match Output]"
-          TopLeft="222.33332931002,198.666662017504">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="13.9999995827674,33.3333310683568"
-              Start="0,0"
-              End="13.9999995827674,25.8333310683568">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,12.6666655341784" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,12.6666655341784"
-                    Point2="0,16.6666655341784"
-                    Point3="4,16.6666655341784" />
-                  <mssgle:LineSegment
-                    End="9.99999958276743,16.6666655341784" />
-                  <mssgle:CubicBezierSegment
-                    Point1="9.99999958276743,16.6666655341784"
-                    Point2="13.9999995827674,16.6666655341784"
-                    Point3="13.9999995827674,20.6666655341784" />
-                  <mssgle:LineSegment
-                    End="13.9999995827674,25.8333310683568" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-41.1913869273663,21.6666655341784,96.3827734375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
         <NodeLayout
           Size="244,42.6666666666667"
           Id="Package\Chunks\FACT_EVENTS\Derived Column &quot;matched is false&quot;"
           TopLeft="92.9999972283841,311.333325942358" />
-        <EdgeLayout
-          Id="Package\Chunks\FACT_EVENTS.Paths[Lookup Match Output1]"
-          TopLeft="236.333328892787,274.666659752528">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-21.3333316644033,36.6666661898295"
-              Start="0,0"
-              End="-21.3333316644033,29.1666661898295">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,14.3333330949148" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,14.3333330949148"
-                    Point2="0,18.3333330949148"
-                    Point3="-4,18.3333330949148" />
-                  <mssgle:LineSegment
-                    End="-17.3333316644033,18.3333330949148" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-17.3333316644033,18.3333330949148"
-                    Point2="-21.3333316644033,18.3333330949148"
-                    Point3="-21.3333316644033,22.3333330949148" />
-                  <mssgle:LineSegment
-                    End="-21.3333316644033,29.1666661898295" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-58.8580525509516,23.3333330949148,96.3827734375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
+        <NodeLayout
+          Size="234.666666666667,42.6666666666667"
+          Id="Package\Chunks\FACT_EVENTS\Derived Column &quot;keys and flags&quot;"
+          TopLeft="251.666661928097,704.666659752528" />
+        <NodeLayout
+          Size="168,42.6666666666667"
+          Id="Package\Chunks\FACT_EVENTS\Lookup &quot;kept post&quot;"
+          TopLeft="432.666660586993,394.999992877245" />
+        <NodeLayout
+          Size="174.666666666667,42.6666666666667"
+          Id="Package\Chunks\FACT_EVENTS\Lookup &quot;post direct&quot;"
+          TopLeft="148.999995559454,231.999993085861" />
         <NodeLayout
           Size="186.666666666667,42.6666666666667"
           Id="Package\Chunks\FACT_EVENTS\Lookup &quot;post_id_map&quot;"
           TopLeft="430.999989479781,308.333328237136" />
+        <NodeLayout
+          Size="149.333333333334,42.6666666666667"
+          Id="Package\Chunks\FACT_EVENTS\Lookup &quot;Actor&quot;"
+          TopLeft="287.666660855214,627.666659543912" />
+        <NodeLayout
+          Size="154.666666666667,42.6666666666667"
+          Id="Package\Chunks\FACT_EVENTS\OLE DB Source"
+          TopLeft="124.99999627471,72.9999978244305" />
+        <NodeLayout
+          Size="232,42.6666666666667"
+          Id="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hour&quot;"
+          TopLeft="249.333329399427,778.333326508602" />
         <EdgeLayout
           Id="Package\Chunks\FACT_EVENTS.Paths[Lookup No Match Output]"
           TopLeft="264.111106670565,274.666659752528">
@@ -3203,38 +3563,30 @@ where [refTable].[old_id] = ?</property>
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="168,42.6666666666667"
-          Id="Package\Chunks\FACT_EVENTS\Lookup &quot;kept post&quot;"
-          TopLeft="432.666660586993,394.999992877245" />
         <EdgeLayout
-          Id="Package\Chunks\FACT_EVENTS.Paths[Lookup Match Output2]"
-          TopLeft="520.499991700053,350.999994903803">
+          Id="Package\Chunks\FACT_EVENTS.Paths[Lookup Match Output4]"
+          TopLeft="365.666661391656,670.333326210579">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,43.9999979734421"
+              EndConnector="0,34.3333335419496"
               Start="0,0"
-              End="0,36.4999979734421">
+              End="0,26.8333335419496">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,36.4999979734421" />
+                    End="0,26.8333335419496" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-48.19138671875,12.4453114867211,96.3827734375,11.609375"
+              BoundingBox="-48.19138671875,7.6119792709748,96.3827734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="238.666666666667,42.6666666666667"
-          Id="Package\Chunks\FACT_EVENTS\Derived Column &quot;matched is true&quot;"
-          TopLeft="413.666661153237,472.999993056059" />
         <EdgeLayout
           Id="Package\Chunks\FACT_EVENTS.Paths[Lookup Match Output3]"
           TopLeft="516.666660586993,437.666659543912">
@@ -3271,36 +3623,138 @@ where [refTable].[old_id] = ?</property>
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="122.666666666667,42.6666666666667"
-          Id="Package\Chunks\FACT_EVENTS\Union All"
-          TopLeft="303.333332081636,543.999993264675" />
         <EdgeLayout
-          Id="Package\Chunks\FACT_EVENTS.Paths[Derived Column Output]"
-          TopLeft="532.99999448657,515.666659722726">
+          Id="Package\Chunks\FACT_EVENTS.Paths[Lookup Match Output2]"
+          TopLeft="520.499991700053,350.999994903803">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-168.333329071601,28.3333335419496"
+              EndConnector="0,43.9999979734421"
               Start="0,0"
-              End="-168.333329071601,20.8333335419496">
+              End="0,36.4999979734421">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,10.1666667709748" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,10.1666667709748"
-                    Point2="0,14.1666667709748"
-                    Point3="-4,14.1666667709748" />
+                    End="0,36.4999979734421" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,12.4453114867211,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Chunks\FACT_EVENTS.Paths[Lookup Match Output1]"
+          TopLeft="236.333328892787,274.666659752528">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-21.3333316644033,36.6666661898295"
+              Start="0,0"
+              End="-21.3333316644033,29.1666661898295">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
                   <mssgle:LineSegment
-                    End="-164.333329071601,14.1666667709748" />
+                    End="0,14.3333330949148" />
                   <mssgle:CubicBezierSegment
-                    Point1="-164.333329071601,14.1666667709748"
-                    Point2="-168.333329071601,14.1666667709748"
-                    Point3="-168.333329071601,18.1666667709748" />
+                    Point1="0,14.3333330949148"
+                    Point2="0,18.3333330949148"
+                    Point3="-4,18.3333330949148" />
                   <mssgle:LineSegment
-                    End="-168.333329071601,20.8333335419496" />
+                    End="-17.3333316644033,18.3333330949148" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-17.3333316644033,18.3333330949148"
+                    Point2="-21.3333316644033,18.3333330949148"
+                    Point3="-21.3333316644033,22.3333330949148" />
+                  <mssgle:LineSegment
+                    End="-21.3333316644033,29.1666661898295" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-58.8580525509517,23.3333330949148,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Chunks\FACT_EVENTS.Paths[Lookup Match Output]"
+          TopLeft="222.33332931002,198.666662017504">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="13.9999995827674,33.3333310683568"
+              Start="0,0"
+              End="13.9999995827674,25.8333310683568">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,12.6666655341784" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,12.6666655341784"
+                    Point2="0,16.6666655341784"
+                    Point3="4,16.6666655341784" />
+                  <mssgle:LineSegment
+                    End="9.99999958276743,16.6666655341784" />
+                  <mssgle:CubicBezierSegment
+                    Point1="9.99999958276743,16.6666655341784"
+                    Point2="13.9999995827674,16.6666655341784"
+                    Point3="13.9999995827674,20.6666655341784" />
+                  <mssgle:LineSegment
+                    End="13.9999995827674,25.8333310683568" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-41.1913869273663,21.6666655341784,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Chunks\FACT_EVENTS.Paths[Derived Column Output3]"
+          TopLeft="362.333329131206,820.999993175269">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,35.3333332141234"
+              Start="0,0"
+              End="0,27.8333332141234">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,27.8333332141234" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Chunks\FACT_EVENTS.Paths[Derived Column Output2]"
+          TopLeft="367.166662330429,747.333326419195">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,31.0000000894074"
+              Start="0,0"
+              End="0,23.5000000894074">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,23.5000000894074" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -3343,10 +3797,40 @@ where [refTable].[old_id] = ?</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="149.333333333334,42.6666666666667"
-          Id="Package\Chunks\FACT_EVENTS\Lookup &quot;Actor&quot;"
-          TopLeft="287.666660855214,627.666659543912" />
+        <EdgeLayout
+          Id="Package\Chunks\FACT_EVENTS.Paths[Derived Column Output]"
+          TopLeft="532.99999448657,515.666659722726">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-168.333329071601,28.3333335419496"
+              Start="0,0"
+              End="-168.333329071601,20.8333335419496">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,10.1666667709748" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,10.1666667709748"
+                    Point2="0,14.1666667709748"
+                    Point3="-4,14.1666667709748" />
+                  <mssgle:LineSegment
+                    End="-164.333329071601,14.1666667709748" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-164.333329071601,14.1666667709748"
+                    Point2="-168.333329071601,14.1666667709748"
+                    Point3="-168.333329071601,18.1666667709748" />
+                  <mssgle:LineSegment
+                    End="-168.333329071601,20.8333335419496" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
         <EdgeLayout
           Id="Package\Chunks\FACT_EVENTS.Paths[Union All Output 1]"
           TopLeft="363.499996468425,586.666659931342">
@@ -3369,78 +3853,32 @@ where [refTable].[old_id] = ?</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="234.666666666667,42.6666666666667"
-          Id="Package\Chunks\FACT_EVENTS\Derived Column &quot;keys and flags&quot;"
-          TopLeft="251.666661928097,704.666659752528" />
         <EdgeLayout
-          Id="Package\Chunks\FACT_EVENTS.Paths[Lookup Match Output4]"
-          TopLeft="365.666661391656,670.333326210579">
+          Id="Package\Chunks\FACT_EVENTS.Paths[OLE DB Source Output]"
+          TopLeft="202.333329608043,115.666664491097">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,34.3333335419496"
+              EndConnector="19.9999997019768,40.3333308597406"
               Start="0,0"
-              End="0,26.8333335419496">
+              End="19.9999997019768,32.8333308597406">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,26.8333335419496" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-48.19138671875,7.61197927097481,96.3827734375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="226.666666666667,42.6666666666667"
-          Id="Package\Chunks\FACT_EVENTS\Derived Column &quot;date and hor&quot;"
-          TopLeft="249.333329399427,778.333326508602" />
-        <EdgeLayout
-          Id="Package\Chunks\FACT_EVENTS.Paths[Derived Column Output2]"
-          TopLeft="365.833328997095,747.333326419195">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,31.000000089407"
-              Start="0,0"
-              End="0,23.500000089407">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
+                    End="0,16.1666654298703" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,16.1666654298703"
+                    Point2="0,20.1666654298703"
+                    Point3="4,20.1666654298703" />
                   <mssgle:LineSegment
-                    End="0,23.500000089407" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="174.666666666667,42.6666666666667"
-          Id="Package\Chunks\FACT_EVENTS\OLE DB Destination"
-          TopLeft="271.999995529652,856.333326389392" />
-        <EdgeLayout
-          Id="Package\Chunks\FACT_EVENTS.Paths[Derived Column Output3]"
-          TopLeft="360.999995797873,820.999993175268">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,35.333333214124"
-              Start="0,0"
-              End="0,27.833333214124">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
+                    End="15.9999997019768,20.1666654298703" />
+                  <mssgle:CubicBezierSegment
+                    Point1="15.9999997019768,20.1666654298703"
+                    Point2="19.9999997019768,20.1666654298703"
+                    Point3="19.9999997019768,24.1666654298703" />
                   <mssgle:LineSegment
-                    End="0,27.833333214124" />
+                    End="19.9999997019768,32.8333308597406" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -3453,8 +3891,23 @@ where [refTable].[old_id] = ?</property>
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\Chunks\FACT_EVENTS\OLE DB Source">
+    design-time-name="Package\Chunks\FACT_EVENTS\Lookup &quot;Actor&quot;">
     <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
       <Property>
         <Name>DataSourceViewID</Name>
       </Property>
@@ -3466,7 +3919,7 @@ where [refTable].[old_id] = ?</property>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
         <Value
-          type="q2:boolean">false</Value>
+          type="q2:string">false</Value>
       </Property>
       <Property>
         <Name>UsedTableName</Name>
@@ -3476,86 +3929,7 @@ where [refTable].[old_id] = ?</property>
       <Property>
         <Name>TableInfoObjectType</Name>
         <Value
-          type="q4:int">0</Value>
-      </Property>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Chunks\FACT_EVENTS\Lookup &quot;post direct&quot;">
-    <Properties>
-      <Property>
-        <Name>OverwriteParamsSQLProp</Name>
-        <Value
-          type="q2:boolean">false</Value>
-      </Property>
-      <Property>
-        <Name>UsedTableName</Name>
-        <Value
-          type="q3:string"></Value>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q4:int">0</Value>
-      </Property>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Chunks\FACT_EVENTS\Lookup &quot;post_id_map&quot;">
-    <Properties>
-      <Property>
-        <Name>OverwriteParamsSQLProp</Name>
-        <Value
-          type="q2:boolean">false</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Chunks\FACT_EVENTS\Lookup &quot;kept post&quot;">
-    <Properties>
-      <Property>
-        <Name>OverwriteParamsSQLProp</Name>
-        <Value
-          type="q2:boolean">false</Value>
-      </Property>
-      <Property>
-        <Name>UsedTableName</Name>
-        <Value
-          type="q3:string"></Value>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q4:int">0</Value>
-      </Property>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Chunks\FACT_EVENTS\Lookup &quot;Actor&quot;">
-    <Properties>
-      <Property>
-        <Name>OverwriteParamsSQLProp</Name>
-        <Value
-          type="q2:boolean">false</Value>
-      </Property>
-      <Property>
-        <Name>UsedTableName</Name>
-        <Value
-          type="q3:string"></Value>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q4:int">0</Value>
+          type="q4:string">0</Value>
       </Property>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -3572,6 +3946,70 @@ where [refTable].[old_id] = ?</property>
         <Name>TableInfoObjectType</Name>
         <Value
           type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Chunks\FACT_EVENTS\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Chunks\FACT_EVENTS\Lookup &quot;post_id_map&quot;">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Chunks\FACT_EVENTS\Lookup &quot;kept post&quot;">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Chunks\FACT_EVENTS\Lookup &quot;post direct&quot;">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
       </Property>
     </Properties>
   </PipelineComponentMetadata>

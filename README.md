@@ -53,11 +53,11 @@ Each assignment has its own folder with its own README.
 |---|---|---|
 | 1 | Data preparation and cleaning | Done: 929,591 posts (894,401 truths + 35,190 ARFF), 487,296 users, 716,643 events in the sample |
 | 2 | Post profiling (categories) | Done: 14 categories, one per post; human check of 50 labels by two blind readers: 66% fit, 84% fit or arguable |
-| 3 | Warehouse schema (`python` and `IS` copies) | Done: 22 tables in `Group_ID_21_DB`; server events table checked |
-| 4 | Python: split the data into one CSV per table | Done: 11 CSVs, all checks passed (keys, read-back, uniqueness) |
-| 5 | Python: populate the `python` tables | Done: 4,047,693 rows in 9.8 min with `pyodbc`; database = files |
+| 3 | Warehouse schema (`python` and `IS` copies) | Done: schema v5, 14 tables in `Group_ID_21_DB` (no bridges; media and hashtags as indicators, simplified after the project check); server events table checked |
+| 4 | Python: split the data into one CSV per table | Done: 7 CSVs, all checks passed (keys, read-back, uniqueness) |
+| 5 | Python: populate the `python` tables | Done: 2,135,267 rows in 9.2 min with `pyodbc`, restartable after a dropped connection; database = files |
 | 6 | Python: download at least 5% of the events to JSON | Done: 1,972,879 events (5.000%, `event_id % 20 = 0`), 210 MB, representative of the full table |
-| 7 | SSIS: load the `IS` tables, with the event preprocessing from Assignment 1 | Done: dimensions identical to the `python` copy; all 39,457,587 server events loaded and checked against the server |
+| 7 | SSIS: load the `IS` tables, with the event preprocessing from Assignment 1 | Done: dimensions identical to the `python` copy; all 39,457,587 server events loaded in 20 restartable chunks and checked against the server |
 | 8 | Night–day score per user | Not started |
 | 9–10 | Likes per category | Not started |
 | 11 | Trending and flopping per user and category | Not started |

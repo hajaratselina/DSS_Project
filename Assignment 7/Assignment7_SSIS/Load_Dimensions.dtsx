@@ -11,92 +11,11 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="Load_Dimensions"
   DTS:PackageType="5"
-  DTS:VersionBuild="18"
-  DTS:VersionGUID="{987A0262-2C6E-482F-B61B-F7B8F2D67CF9}">
+  DTS:VersionBuild="20"
+  DTS:VersionGUID="{87C9936C-4DBE-449C-8A17-BABC551492A0}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
-    <DTS:ConnectionManager
-      DTS:refId="Package.ConnectionManagers[bridge_post_hashtag]"
-      DTS:CreationName="FLATFILE"
-      DTS:DTSID="{67E52908-2261-4017-839A-CDCE9989CEFF}"
-      DTS:ObjectName="bridge_post_hashtag">
-      <DTS:ObjectData>
-        <DTS:ConnectionManager
-          DTS:Format="Delimited"
-          DTS:LocaleID="1033"
-          DTS:HeaderRowDelimiter="_x000D__x000A_"
-          DTS:ColumnNamesInFirstDataRow="True"
-          DTS:RowDelimiter=""
-          DTS:TextQualifier="_x0022_"
-          DTS:CodePage="65001"
-          DTS:ConnectionString="C:\Users\hajar\GitHub\LDS-repo\dw_csv\bridge_post_hashtag.csv">
-          <DTS:FlatFileColumns>
-            <DTS:FlatFileColumn
-              DTS:ColumnType="Delimited"
-              DTS:ColumnDelimiter="_x002C_"
-              DTS:DataType="3"
-              DTS:TextQualified="True"
-              DTS:ObjectName="post_key"
-              DTS:DTSID="{E9A9648E-A933-460F-86BB-66BBC4544D29}"
-              DTS:CreationName="" />
-            <DTS:FlatFileColumn
-              DTS:ColumnType="Delimited"
-              DTS:ColumnDelimiter="_x002C_"
-              DTS:DataType="3"
-              DTS:TextQualified="True"
-              DTS:ObjectName="hashtag_key"
-              DTS:DTSID="{AC3ECCBF-775A-407A-88AE-06A3814894FF}"
-              DTS:CreationName="" />
-            <DTS:FlatFileColumn
-              DTS:ColumnType="Delimited"
-              DTS:ColumnDelimiter="_x000D__x000A_"
-              DTS:MaximumWidth="10"
-              DTS:DataType="130"
-              DTS:TextQualified="True"
-              DTS:ObjectName="found_in"
-              DTS:DTSID="{25474F45-A29F-450D-A589-39CCE5752B6A}"
-              DTS:CreationName="" />
-          </DTS:FlatFileColumns>
-        </DTS:ConnectionManager>
-      </DTS:ObjectData>
-    </DTS:ConnectionManager>
-    <DTS:ConnectionManager
-      DTS:refId="Package.ConnectionManagers[bridge_post_media]"
-      DTS:CreationName="FLATFILE"
-      DTS:DTSID="{4DB6BF30-127F-4F7A-9BBF-164FA110683A}"
-      DTS:ObjectName="bridge_post_media">
-      <DTS:ObjectData>
-        <DTS:ConnectionManager
-          DTS:Format="Delimited"
-          DTS:LocaleID="1033"
-          DTS:HeaderRowDelimiter="_x000D__x000A_"
-          DTS:ColumnNamesInFirstDataRow="True"
-          DTS:RowDelimiter=""
-          DTS:TextQualifier="_x0022_"
-          DTS:CodePage="65001"
-          DTS:ConnectionString="C:\Users\hajar\GitHub\LDS-repo\dw_csv\bridge_post_media.csv">
-          <DTS:FlatFileColumns>
-            <DTS:FlatFileColumn
-              DTS:ColumnType="Delimited"
-              DTS:ColumnDelimiter="_x002C_"
-              DTS:DataType="3"
-              DTS:TextQualified="True"
-              DTS:ObjectName="post_key"
-              DTS:DTSID="{C98E13D3-8D03-49EC-B749-53305B0349FC}"
-              DTS:CreationName="" />
-            <DTS:FlatFileColumn
-              DTS:ColumnType="Delimited"
-              DTS:ColumnDelimiter="_x000D__x000A_"
-              DTS:DataType="3"
-              DTS:TextQualified="True"
-              DTS:ObjectName="media_key"
-              DTS:DTSID="{CB91566C-9B06-484C-9DA3-4CE81BB6C677}"
-              DTS:CreationName="" />
-          </DTS:FlatFileColumns>
-        </DTS:ConnectionManager>
-      </DTS:ObjectData>
-    </DTS:ConnectionManager>
     <DTS:ConnectionManager
       DTS:refId="Package.ConnectionManagers[dim_category]"
       DTS:CreationName="FLATFILE"
@@ -344,114 +263,6 @@
       </DTS:ObjectData>
     </DTS:ConnectionManager>
     <DTS:ConnectionManager
-      DTS:refId="Package.ConnectionManagers[dim_hashtag]"
-      DTS:CreationName="FLATFILE"
-      DTS:DTSID="{46EB3AC5-76CB-4EFB-B19D-0F993130A773}"
-      DTS:ObjectName="dim_hashtag">
-      <DTS:ObjectData>
-        <DTS:ConnectionManager
-          DTS:Format="Delimited"
-          DTS:LocaleID="1033"
-          DTS:HeaderRowDelimiter="_x000D__x000A_"
-          DTS:ColumnNamesInFirstDataRow="True"
-          DTS:RowDelimiter=""
-          DTS:TextQualifier="_x0022_"
-          DTS:CodePage="65001"
-          DTS:ConnectionString="C:\Users\hajar\GitHub\LDS-repo\dw_csv\dim_hashtag.csv">
-          <DTS:FlatFileColumns>
-            <DTS:FlatFileColumn
-              DTS:ColumnType="Delimited"
-              DTS:ColumnDelimiter="_x002C_"
-              DTS:DataType="3"
-              DTS:TextQualified="True"
-              DTS:ObjectName="hashtag_key"
-              DTS:DTSID="{F4FEAFF0-EC9B-4EDF-A7A3-25FB7156F261}"
-              DTS:CreationName="" />
-            <DTS:FlatFileColumn
-              DTS:ColumnType="Delimited"
-              DTS:ColumnDelimiter="_x000D__x000A_"
-              DTS:MaximumWidth="500"
-              DTS:DataType="130"
-              DTS:TextQualified="True"
-              DTS:ObjectName="hashtag"
-              DTS:DTSID="{75F0CB90-8D0F-4258-A0BF-5EE75FCBC02E}"
-              DTS:CreationName="" />
-          </DTS:FlatFileColumns>
-        </DTS:ConnectionManager>
-      </DTS:ObjectData>
-    </DTS:ConnectionManager>
-    <DTS:ConnectionManager
-      DTS:refId="Package.ConnectionManagers[dim_media]"
-      DTS:CreationName="FLATFILE"
-      DTS:DTSID="{6B0F7535-7031-4B87-A079-1D2BD4D8EACB}"
-      DTS:ObjectName="dim_media">
-      <DTS:ObjectData>
-        <DTS:ConnectionManager
-          DTS:Format="Delimited"
-          DTS:LocaleID="1033"
-          DTS:HeaderRowDelimiter="_x000D__x000A_"
-          DTS:ColumnNamesInFirstDataRow="True"
-          DTS:RowDelimiter=""
-          DTS:TextQualifier="_x0022_"
-          DTS:CodePage="65001"
-          DTS:ConnectionString="C:\Users\hajar\GitHub\LDS-repo\dw_csv\dim_media.csv">
-          <DTS:FlatFileColumns>
-            <DTS:FlatFileColumn
-              DTS:ColumnType="Delimited"
-              DTS:ColumnDelimiter="_x002C_"
-              DTS:DataType="3"
-              DTS:TextQualified="True"
-              DTS:ObjectName="media_key"
-              DTS:DTSID="{EDB0B30B-AADD-4F89-BE39-3BF8AC35B8BE}"
-              DTS:CreationName="" />
-            <DTS:FlatFileColumn
-              DTS:ColumnType="Delimited"
-              DTS:ColumnDelimiter="_x002C_"
-              DTS:DataType="20"
-              DTS:TextQualified="True"
-              DTS:ObjectName="media_id"
-              DTS:DTSID="{97F0EBED-C2AB-4DFF-9D80-63910520764A}"
-              DTS:CreationName="" />
-            <DTS:FlatFileColumn
-              DTS:ColumnType="Delimited"
-              DTS:ColumnDelimiter="_x002C_"
-              DTS:MaximumWidth="10"
-              DTS:DataType="130"
-              DTS:TextQualified="True"
-              DTS:ObjectName="file_extension"
-              DTS:DTSID="{7DCEF8FA-7E5B-4C34-B816-ED5BDE69832E}"
-              DTS:CreationName="" />
-            <DTS:FlatFileColumn
-              DTS:ColumnType="Delimited"
-              DTS:ColumnDelimiter="_x002C_"
-              DTS:MaximumWidth="5"
-              DTS:DataType="130"
-              DTS:TextQualified="True"
-              DTS:ObjectName="file_type"
-              DTS:DTSID="{73AD6ED2-DC86-4DF2-A559-A813A4BF7894}"
-              DTS:CreationName="" />
-            <DTS:FlatFileColumn
-              DTS:ColumnType="Delimited"
-              DTS:ColumnDelimiter="_x002C_"
-              DTS:DataType="3"
-              DTS:TextQualified="True"
-              DTS:ObjectName="est_size_kb"
-              DTS:DTSID="{2FE5C04B-60D2-427F-92BF-E089E8FAA0C4}"
-              DTS:CreationName="" />
-            <DTS:FlatFileColumn
-              DTS:ColumnType="Delimited"
-              DTS:ColumnDelimiter="_x000D__x000A_"
-              DTS:DataType="304"
-              DTS:DataScale="3"
-              DTS:TextQualified="True"
-              DTS:ObjectName="uploaded_at"
-              DTS:DTSID="{4C3000E3-156F-480B-91FD-82499B26DD6E}"
-              DTS:CreationName="" />
-          </DTS:FlatFileColumns>
-        </DTS:ConnectionManager>
-      </DTS:ObjectData>
-    </DTS:ConnectionManager>
-    <DTS:ConnectionManager
       DTS:refId="Package.ConnectionManagers[dim_post]"
       DTS:CreationName="FLATFILE"
       DTS:DTSID="{7EBC3E84-17BB-44FF-9EE1-62C0BA9F83D9}"
@@ -473,7 +284,7 @@
               DTS:DataType="3"
               DTS:TextQualified="True"
               DTS:ObjectName="post_key"
-              DTS:DTSID="{15C6DCC3-45D0-48B8-8C40-71F55814683A}"
+              DTS:DTSID="{4C919B7A-1B4B-409C-8CFE-286487D925C2}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -481,7 +292,7 @@
               DTS:DataType="20"
               DTS:TextQualified="True"
               DTS:ObjectName="post_id"
-              DTS:DTSID="{C73C3F33-50D7-472A-AFD0-9F5029290327}"
+              DTS:DTSID="{51A60FF6-1C56-4189-9653-AEEF6C43E38D}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -490,7 +301,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="external_id"
-              DTS:DTSID="{B7B97A1D-CDAD-4AAC-A52C-E7C600A4B530}"
+              DTS:DTSID="{318A0E7B-A10A-4138-BB53-0912AA314B56}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -499,7 +310,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="post_source"
-              DTS:DTSID="{907C4160-B808-43BC-99E7-AAB372634208}"
+              DTS:DTSID="{F40DF26D-9065-4EDC-88CC-0673FAA8CEE3}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -507,7 +318,7 @@
               DTS:DataType="2"
               DTS:TextQualified="True"
               DTS:ObjectName="scrape_year"
-              DTS:DTSID="{2E5697E0-456C-44FD-86AC-E986DEDFFF91}"
+              DTS:DTSID="{6DF3CFF9-CD8A-4736-925B-F7AD882CFE5B}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -516,7 +327,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="post_kind"
-              DTS:DTSID="{0867EBE8-D9E6-4E6A-813D-4E2D403261E0}"
+              DTS:DTSID="{759CDD91-CC3D-408F-AC66-C393C96C621D}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -524,7 +335,7 @@
               DTS:DataType="3"
               DTS:TextQualified="True"
               DTS:ObjectName="author_user_key"
-              DTS:DTSID="{5DF58B0B-6B0C-4A70-8969-112F8D744A0D}"
+              DTS:DTSID="{DC26721B-CDA8-464D-BC37-286071905295}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -532,7 +343,7 @@
               DTS:DataType="3"
               DTS:TextQualified="True"
               DTS:ObjectName="category_key"
-              DTS:DTSID="{B699EC3A-D544-4F70-8A1B-0CA109F68C68}"
+              DTS:DTSID="{E3C38DB8-26B5-44D6-88F2-BA5DA8A71B72}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -541,7 +352,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="category_source"
-              DTS:DTSID="{2020384A-DC0B-476A-8266-DA2C9707840A}"
+              DTS:DTSID="{CDA93269-6A61-4C8A-A172-0BE00BBEF540}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -550,7 +361,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="category_confidence"
-              DTS:DTSID="{329C8608-0B1E-4E38-BEBB-9EF535FD29DF}"
+              DTS:DTSID="{5AFE0688-8F91-46A6-AECF-F78A12CFB686}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -560,7 +371,7 @@
               DTS:DataScale="3"
               DTS:TextQualified="True"
               DTS:ObjectName="model_probability"
-              DTS:DTSID="{6CCE5F96-08D4-42E9-BBE9-3606DF5965F2}"
+              DTS:DTSID="{D8DE0DCB-2115-4138-BD9E-20D110208BF7}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -569,7 +380,7 @@
               DTS:DataScale="3"
               DTS:TextQualified="True"
               DTS:ObjectName="created_at"
-              DTS:DTSID="{E6F56AAE-FF2E-49D3-B9E0-5B5F136C8283}"
+              DTS:DTSID="{EEC00316-A5C6-422F-BC65-E249693543B3}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -577,7 +388,7 @@
               DTS:DataType="3"
               DTS:TextQualified="True"
               DTS:ObjectName="created_date_key"
-              DTS:DTSID="{7E235DFF-5F24-4D85-A046-2FC04D8F990E}"
+              DTS:DTSID="{20EFAB8E-1A8C-4F7F-97DF-27337566EC44}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -585,7 +396,7 @@
               DTS:DataType="3"
               DTS:TextQualified="True"
               DTS:ObjectName="created_time_key"
-              DTS:DTSID="{8EF2162D-C29E-424A-B11F-ECC606280329}"
+              DTS:DTSID="{0CD1FB25-44A2-4CDF-830C-07E423CE156F}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -593,7 +404,7 @@
               DTS:DataType="20"
               DTS:TextQualified="True"
               DTS:ObjectName="original_post_id"
-              DTS:DTSID="{3F096AC3-4E3D-433D-B5A2-5ECE8DD98AB8}"
+              DTS:DTSID="{C46EB3DF-426D-4069-925D-750ABEE29DBE}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -601,7 +412,7 @@
               DTS:DataType="3"
               DTS:TextQualified="True"
               DTS:ObjectName="original_author_user_key"
-              DTS:DTSID="{F46D35FA-12BC-4660-96FD-27BB48753914}"
+              DTS:DTSID="{826652BB-C85E-4A25-8E3A-614F29EB001A}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -609,7 +420,7 @@
               DTS:DataType="17"
               DTS:TextQualified="True"
               DTS:ObjectName="reposts_trump"
-              DTS:DTSID="{58F9020D-B462-4864-93A6-9146805C4A2C}"
+              DTS:DTSID="{1468DB21-E71B-4B4D-9897-72FF5C809FF6}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -617,15 +428,7 @@
               DTS:DataType="20"
               DTS:TextQualified="True"
               DTS:ObjectName="quoted_post_id"
-              DTS:DTSID="{C556A159-AA86-4651-ADE3-1920009D6831}"
-              DTS:CreationName="" />
-            <DTS:FlatFileColumn
-              DTS:ColumnType="Delimited"
-              DTS:ColumnDelimiter="_x002C_"
-              DTS:DataType="17"
-              DTS:TextQualified="True"
-              DTS:ObjectName="has_media"
-              DTS:DTSID="{519078D6-85BE-4F04-9FC4-2DCB941E4267}"
+              DTS:DTSID="{3A0858D2-A533-435F-BA23-CCA32070CFA7}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -633,7 +436,7 @@
               DTS:DataType="20"
               DTS:TextQualified="True"
               DTS:ObjectName="like_count"
-              DTS:DTSID="{DA615287-249C-4CDD-988A-08689CF85FE5}"
+              DTS:DTSID="{4B82B1C1-3B23-41C0-8FD8-DC5F84E489FA}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -641,7 +444,7 @@
               DTS:DataType="20"
               DTS:TextQualified="True"
               DTS:ObjectName="retruth_count"
-              DTS:DTSID="{FBC3360A-129B-4C9D-A1A2-0951972BEFA6}"
+              DTS:DTSID="{BDC3E82D-344D-45A6-BBE4-D53664FC9174}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -649,7 +452,39 @@
               DTS:DataType="20"
               DTS:TextQualified="True"
               DTS:ObjectName="reply_count"
-              DTS:DTSID="{7C21D9ED-5D3D-4B87-B4DB-D2CD3F7D4739}"
+              DTS:DTSID="{10E82DBA-3EF7-4C36-8AD0-353BB529799A}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="media_count"
+              DTS:DTSID="{D37D492A-299E-40D7-8CFA-13DB39EA2F2D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="media_kb"
+              DTS:DTSID="{72E6B664-DC49-4150-B3B8-67BF2CA50349}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="media_kb_first_use"
+              DTS:DTSID="{D0E999F1-CA36-4FD4-B123-FF7AC8871928}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="hashtag_count"
+              DTS:DTSID="{B6B056EA-47CB-40D6-BAE1-5EC5E0B3A1F7}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -657,7 +492,7 @@
               DTS:DataType="17"
               DTS:TextQualified="True"
               DTS:ObjectName="has_copied_counters"
-              DTS:DTSID="{9D471D2A-0DBF-458F-920B-10FE5747BD8E}"
+              DTS:DTSID="{FAA93928-C77D-4CF3-9B0F-8F03CC4566A4}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -665,7 +500,7 @@
               DTS:DataType="17"
               DTS:TextQualified="True"
               DTS:ObjectName="dominant_post"
-              DTS:DTSID="{950E6755-FB4B-4CED-BF4F-5E4668B7E940}"
+              DTS:DTSID="{096833A5-6B69-47EA-90D3-56EC2640761C}"
               DTS:CreationName="" />
           </DTS:FlatFileColumns>
         </DTS:ConnectionManager>
@@ -838,566 +673,6 @@
   </DTS:ConnectionManagers>
   <DTS:Variables />
   <DTS:Executables>
-    <DTS:Executable
-      DTS:refId="Package\BRIDGE_POST_HASHTAG"
-      DTS:CreationName="Microsoft.Pipeline"
-      DTS:Description="Data Flow Task"
-      DTS:DTSID="{5fcfc4ab-e46d-4cd1-9b6a-d66df9e04ef0}"
-      DTS:ExecutableType="Microsoft.Pipeline"
-      DTS:LocaleID="-1"
-      DTS:ObjectName="BRIDGE_POST_HASHTAG"
-      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
-      <DTS:Variables />
-      <DTS:ObjectData>
-        <pipeline
-          version="1">
-          <components>
-            <component
-              refId="Package\BRIDGE_POST_HASHTAG\Flat File Source"
-              componentClassID="Microsoft.FlatFileSource"
-              contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
-              description="Flat File Source"
-              localeId="1033"
-              name="Flat File Source"
-              usesDispositions="true"
-              version="1">
-              <properties>
-                <property
-                  dataType="System.Boolean"
-                  description="Specifies whether zero-length columns are treated as null."
-                  name="RetainNulls">true</property>
-                <property
-                  dataType="System.String"
-                  description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
-                  name="FileNameColumnName"></property>
-              </properties>
-              <connections>
-                <connection
-                  refId="Package\BRIDGE_POST_HASHTAG\Flat File Source.Connections[FlatFileConnection]"
-                  connectionManagerID="Package.ConnectionManagers[bridge_post_hashtag]"
-                  connectionManagerRefId="Package.ConnectionManagers[bridge_post_hashtag]"
-                  name="FlatFileConnection" />
-              </connections>
-              <outputs>
-                <output
-                  refId="Package\BRIDGE_POST_HASHTAG\Flat File Source.Outputs[Flat File Source Output]"
-                  name="Flat File Source Output">
-                  <outputColumns>
-                    <outputColumn
-                      refId="Package\BRIDGE_POST_HASHTAG\Flat File Source.Outputs[Flat File Source Output].Columns[post_key]"
-                      dataType="i4"
-                      errorOrTruncationOperation="Conversion"
-                      errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\BRIDGE_POST_HASHTAG\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[post_key]"
-                      lineageId="Package\BRIDGE_POST_HASHTAG\Flat File Source.Outputs[Flat File Source Output].Columns[post_key]"
-                      name="post_key"
-                      truncationRowDisposition="FailComponent">
-                      <properties>
-                        <property
-                          dataType="System.Boolean"
-                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
-                          name="FastParse">false</property>
-                        <property
-                          dataType="System.Boolean"
-                          description="Indicates whether the data is in binary format."
-                          name="UseBinaryFormat">false</property>
-                      </properties>
-                    </outputColumn>
-                    <outputColumn
-                      refId="Package\BRIDGE_POST_HASHTAG\Flat File Source.Outputs[Flat File Source Output].Columns[hashtag_key]"
-                      dataType="i4"
-                      errorOrTruncationOperation="Conversion"
-                      errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\BRIDGE_POST_HASHTAG\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[hashtag_key]"
-                      lineageId="Package\BRIDGE_POST_HASHTAG\Flat File Source.Outputs[Flat File Source Output].Columns[hashtag_key]"
-                      name="hashtag_key"
-                      truncationRowDisposition="FailComponent">
-                      <properties>
-                        <property
-                          dataType="System.Boolean"
-                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
-                          name="FastParse">false</property>
-                        <property
-                          dataType="System.Boolean"
-                          description="Indicates whether the data is in binary format."
-                          name="UseBinaryFormat">false</property>
-                      </properties>
-                    </outputColumn>
-                    <outputColumn
-                      refId="Package\BRIDGE_POST_HASHTAG\Flat File Source.Outputs[Flat File Source Output].Columns[found_in]"
-                      dataType="wstr"
-                      errorOrTruncationOperation="Conversion"
-                      errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\BRIDGE_POST_HASHTAG\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[found_in]"
-                      length="10"
-                      lineageId="Package\BRIDGE_POST_HASHTAG\Flat File Source.Outputs[Flat File Source Output].Columns[found_in]"
-                      name="found_in"
-                      truncationRowDisposition="FailComponent">
-                      <properties>
-                        <property
-                          dataType="System.Boolean"
-                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
-                          name="FastParse">false</property>
-                        <property
-                          dataType="System.Boolean"
-                          description="Indicates whether the data is in binary format."
-                          name="UseBinaryFormat">false</property>
-                      </properties>
-                    </outputColumn>
-                  </outputColumns>
-                  <externalMetadataColumns
-                    isUsed="True">
-                    <externalMetadataColumn
-                      refId="Package\BRIDGE_POST_HASHTAG\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[post_key]"
-                      dataType="i4"
-                      name="post_key" />
-                    <externalMetadataColumn
-                      refId="Package\BRIDGE_POST_HASHTAG\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[hashtag_key]"
-                      dataType="i4"
-                      name="hashtag_key" />
-                    <externalMetadataColumn
-                      refId="Package\BRIDGE_POST_HASHTAG\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[found_in]"
-                      dataType="wstr"
-                      length="10"
-                      name="found_in" />
-                  </externalMetadataColumns>
-                </output>
-                <output
-                  refId="Package\BRIDGE_POST_HASHTAG\Flat File Source.Outputs[Flat File Source Error Output]"
-                  isErrorOut="true"
-                  name="Flat File Source Error Output">
-                  <outputColumns>
-                    <outputColumn
-                      refId="Package\BRIDGE_POST_HASHTAG\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
-                      codePage="65001"
-                      dataType="text"
-                      description="Flat File Source Error Output Column"
-                      lineageId="Package\BRIDGE_POST_HASHTAG\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
-                      name="Flat File Source Error Output Column" />
-                    <outputColumn
-                      refId="Package\BRIDGE_POST_HASHTAG\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
-                      dataType="i4"
-                      lineageId="Package\BRIDGE_POST_HASHTAG\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
-                      name="ErrorCode"
-                      specialFlags="1" />
-                    <outputColumn
-                      refId="Package\BRIDGE_POST_HASHTAG\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
-                      dataType="i4"
-                      lineageId="Package\BRIDGE_POST_HASHTAG\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
-                      name="ErrorColumn"
-                      specialFlags="2" />
-                  </outputColumns>
-                  <externalMetadataColumns />
-                </output>
-              </outputs>
-            </component>
-            <component
-              refId="Package\BRIDGE_POST_HASHTAG\OLE DB Destination"
-              componentClassID="Microsoft.OLEDBDestination"
-              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
-              description="OLE DB Destination"
-              name="OLE DB Destination"
-              usesDispositions="true"
-              version="4">
-              <properties>
-                <property
-                  dataType="System.Int32"
-                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
-                  name="CommandTimeout">0</property>
-                <property
-                  dataType="System.String"
-                  description="Specifies the name of the database object used to open a rowset."
-                  name="OpenRowset">[Group_ID_21].[BRIDGE_POST_HASHTAG_IS]</property>
-                <property
-                  dataType="System.String"
-                  description="Specifies the variable that contains the name of the database object used to open a rowset."
-                  name="OpenRowsetVariable"></property>
-                <property
-                  dataType="System.String"
-                  description="The SQL command to be executed."
-                  name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
-                <property
-                  dataType="System.Int32"
-                  description="Specifies the column code page to use when code page information is unavailable from the data source."
-                  name="DefaultCodePage">1252</property>
-                <property
-                  dataType="System.Boolean"
-                  description="Forces the use of the DefaultCodePage property value when describing character data."
-                  name="AlwaysUseDefaultCodePage">false</property>
-                <property
-                  dataType="System.Int32"
-                  description="Specifies the mode used to access the database."
-                  name="AccessMode"
-                  typeConverter="AccessMode">3</property>
-                <property
-                  dataType="System.Boolean"
-                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
-                  name="FastLoadKeepIdentity">false</property>
-                <property
-                  dataType="System.Boolean"
-                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
-                  name="FastLoadKeepNulls">true</property>
-                <property
-                  dataType="System.String"
-                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
-                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS,ROWS_PER_BATCH = 10000</property>
-                <property
-                  dataType="System.Int32"
-                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
-                  name="FastLoadMaxInsertCommitSize">10000</property>
-              </properties>
-              <connections>
-                <connection
-                  refId="Package\BRIDGE_POST_HASHTAG\OLE DB Destination.Connections[OleDbConnection]"
-                  connectionManagerID="{E61BD5DD-3FCE-4C17-BA7F-9B729C571B7E}:external"
-                  connectionManagerRefId="Project.ConnectionManagers[DW]"
-                  description="The OLE DB runtime connection used to access the database."
-                  name="OleDbConnection" />
-              </connections>
-              <inputs>
-                <input
-                  refId="Package\BRIDGE_POST_HASHTAG\OLE DB Destination.Inputs[OLE DB Destination Input]"
-                  errorOrTruncationOperation="Insert"
-                  errorRowDisposition="FailComponent"
-                  hasSideEffects="true"
-                  name="OLE DB Destination Input">
-                  <inputColumns>
-                    <inputColumn
-                      refId="Package\BRIDGE_POST_HASHTAG\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[post_key]"
-                      cachedDataType="i4"
-                      cachedName="post_key"
-                      externalMetadataColumnId="Package\BRIDGE_POST_HASHTAG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[post_key]"
-                      lineageId="Package\BRIDGE_POST_HASHTAG\Flat File Source.Outputs[Flat File Source Output].Columns[post_key]" />
-                    <inputColumn
-                      refId="Package\BRIDGE_POST_HASHTAG\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[hashtag_key]"
-                      cachedDataType="i4"
-                      cachedName="hashtag_key"
-                      externalMetadataColumnId="Package\BRIDGE_POST_HASHTAG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[hashtag_key]"
-                      lineageId="Package\BRIDGE_POST_HASHTAG\Flat File Source.Outputs[Flat File Source Output].Columns[hashtag_key]" />
-                    <inputColumn
-                      refId="Package\BRIDGE_POST_HASHTAG\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[found_in]"
-                      cachedDataType="wstr"
-                      cachedLength="10"
-                      cachedName="found_in"
-                      externalMetadataColumnId="Package\BRIDGE_POST_HASHTAG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[found_in]"
-                      lineageId="Package\BRIDGE_POST_HASHTAG\Flat File Source.Outputs[Flat File Source Output].Columns[found_in]" />
-                  </inputColumns>
-                  <externalMetadataColumns
-                    isUsed="True">
-                    <externalMetadataColumn
-                      refId="Package\BRIDGE_POST_HASHTAG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[post_key]"
-                      dataType="i4"
-                      name="post_key" />
-                    <externalMetadataColumn
-                      refId="Package\BRIDGE_POST_HASHTAG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[hashtag_key]"
-                      dataType="i4"
-                      name="hashtag_key" />
-                    <externalMetadataColumn
-                      refId="Package\BRIDGE_POST_HASHTAG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[found_in]"
-                      dataType="wstr"
-                      length="10"
-                      name="found_in" />
-                  </externalMetadataColumns>
-                </input>
-              </inputs>
-              <outputs>
-                <output
-                  refId="Package\BRIDGE_POST_HASHTAG\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
-                  exclusionGroup="1"
-                  isErrorOut="true"
-                  name="OLE DB Destination Error Output"
-                  synchronousInputId="Package\BRIDGE_POST_HASHTAG\OLE DB Destination.Inputs[OLE DB Destination Input]">
-                  <outputColumns>
-                    <outputColumn
-                      refId="Package\BRIDGE_POST_HASHTAG\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
-                      dataType="i4"
-                      lineageId="Package\BRIDGE_POST_HASHTAG\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
-                      name="ErrorCode"
-                      specialFlags="1" />
-                    <outputColumn
-                      refId="Package\BRIDGE_POST_HASHTAG\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
-                      dataType="i4"
-                      lineageId="Package\BRIDGE_POST_HASHTAG\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
-                      name="ErrorColumn"
-                      specialFlags="2" />
-                  </outputColumns>
-                  <externalMetadataColumns />
-                </output>
-              </outputs>
-            </component>
-          </components>
-          <paths>
-            <path
-              refId="Package\BRIDGE_POST_HASHTAG.Paths[Flat File Source Output]"
-              endId="Package\BRIDGE_POST_HASHTAG\OLE DB Destination.Inputs[OLE DB Destination Input]"
-              name="Flat File Source Output"
-              startId="Package\BRIDGE_POST_HASHTAG\Flat File Source.Outputs[Flat File Source Output]" />
-          </paths>
-        </pipeline>
-      </DTS:ObjectData>
-    </DTS:Executable>
-    <DTS:Executable
-      DTS:refId="Package\BRIDGE_POST_MEDIA"
-      DTS:CreationName="Microsoft.Pipeline"
-      DTS:Description="Data Flow Task"
-      DTS:DTSID="{f190a9aa-cc6a-41bd-8084-47cd3b555062}"
-      DTS:ExecutableType="Microsoft.Pipeline"
-      DTS:LocaleID="-1"
-      DTS:ObjectName="BRIDGE_POST_MEDIA"
-      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
-      <DTS:Variables />
-      <DTS:ObjectData>
-        <pipeline
-          version="1">
-          <components>
-            <component
-              refId="Package\BRIDGE_POST_MEDIA\Flat File Source"
-              componentClassID="Microsoft.FlatFileSource"
-              contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
-              description="Flat File Source"
-              localeId="1033"
-              name="Flat File Source"
-              usesDispositions="true"
-              version="1">
-              <properties>
-                <property
-                  dataType="System.Boolean"
-                  description="Specifies whether zero-length columns are treated as null."
-                  name="RetainNulls">true</property>
-                <property
-                  dataType="System.String"
-                  description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
-                  name="FileNameColumnName"></property>
-              </properties>
-              <connections>
-                <connection
-                  refId="Package\BRIDGE_POST_MEDIA\Flat File Source.Connections[FlatFileConnection]"
-                  connectionManagerID="Package.ConnectionManagers[bridge_post_media]"
-                  connectionManagerRefId="Package.ConnectionManagers[bridge_post_media]"
-                  name="FlatFileConnection" />
-              </connections>
-              <outputs>
-                <output
-                  refId="Package\BRIDGE_POST_MEDIA\Flat File Source.Outputs[Flat File Source Output]"
-                  name="Flat File Source Output">
-                  <outputColumns>
-                    <outputColumn
-                      refId="Package\BRIDGE_POST_MEDIA\Flat File Source.Outputs[Flat File Source Output].Columns[post_key]"
-                      dataType="i4"
-                      errorOrTruncationOperation="Conversion"
-                      errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\BRIDGE_POST_MEDIA\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[post_key]"
-                      lineageId="Package\BRIDGE_POST_MEDIA\Flat File Source.Outputs[Flat File Source Output].Columns[post_key]"
-                      name="post_key"
-                      truncationRowDisposition="FailComponent">
-                      <properties>
-                        <property
-                          dataType="System.Boolean"
-                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
-                          name="FastParse">false</property>
-                        <property
-                          dataType="System.Boolean"
-                          description="Indicates whether the data is in binary format."
-                          name="UseBinaryFormat">false</property>
-                      </properties>
-                    </outputColumn>
-                    <outputColumn
-                      refId="Package\BRIDGE_POST_MEDIA\Flat File Source.Outputs[Flat File Source Output].Columns[media_key]"
-                      dataType="i4"
-                      errorOrTruncationOperation="Conversion"
-                      errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\BRIDGE_POST_MEDIA\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[media_key]"
-                      lineageId="Package\BRIDGE_POST_MEDIA\Flat File Source.Outputs[Flat File Source Output].Columns[media_key]"
-                      name="media_key"
-                      truncationRowDisposition="FailComponent">
-                      <properties>
-                        <property
-                          dataType="System.Boolean"
-                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
-                          name="FastParse">false</property>
-                        <property
-                          dataType="System.Boolean"
-                          description="Indicates whether the data is in binary format."
-                          name="UseBinaryFormat">false</property>
-                      </properties>
-                    </outputColumn>
-                  </outputColumns>
-                  <externalMetadataColumns
-                    isUsed="True">
-                    <externalMetadataColumn
-                      refId="Package\BRIDGE_POST_MEDIA\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[post_key]"
-                      dataType="i4"
-                      name="post_key" />
-                    <externalMetadataColumn
-                      refId="Package\BRIDGE_POST_MEDIA\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[media_key]"
-                      dataType="i4"
-                      name="media_key" />
-                  </externalMetadataColumns>
-                </output>
-                <output
-                  refId="Package\BRIDGE_POST_MEDIA\Flat File Source.Outputs[Flat File Source Error Output]"
-                  isErrorOut="true"
-                  name="Flat File Source Error Output">
-                  <outputColumns>
-                    <outputColumn
-                      refId="Package\BRIDGE_POST_MEDIA\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
-                      codePage="65001"
-                      dataType="text"
-                      description="Flat File Source Error Output Column"
-                      lineageId="Package\BRIDGE_POST_MEDIA\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
-                      name="Flat File Source Error Output Column" />
-                    <outputColumn
-                      refId="Package\BRIDGE_POST_MEDIA\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
-                      dataType="i4"
-                      lineageId="Package\BRIDGE_POST_MEDIA\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
-                      name="ErrorCode"
-                      specialFlags="1" />
-                    <outputColumn
-                      refId="Package\BRIDGE_POST_MEDIA\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
-                      dataType="i4"
-                      lineageId="Package\BRIDGE_POST_MEDIA\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
-                      name="ErrorColumn"
-                      specialFlags="2" />
-                  </outputColumns>
-                  <externalMetadataColumns />
-                </output>
-              </outputs>
-            </component>
-            <component
-              refId="Package\BRIDGE_POST_MEDIA\OLE DB Destination"
-              componentClassID="Microsoft.OLEDBDestination"
-              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
-              description="OLE DB Destination"
-              name="OLE DB Destination"
-              usesDispositions="true"
-              version="4">
-              <properties>
-                <property
-                  dataType="System.Int32"
-                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
-                  name="CommandTimeout">0</property>
-                <property
-                  dataType="System.String"
-                  description="Specifies the name of the database object used to open a rowset."
-                  name="OpenRowset">[Group_ID_21].[BRIDGE_POST_MEDIA_IS]</property>
-                <property
-                  dataType="System.String"
-                  description="Specifies the variable that contains the name of the database object used to open a rowset."
-                  name="OpenRowsetVariable"></property>
-                <property
-                  dataType="System.String"
-                  description="The SQL command to be executed."
-                  name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
-                <property
-                  dataType="System.Int32"
-                  description="Specifies the column code page to use when code page information is unavailable from the data source."
-                  name="DefaultCodePage">1252</property>
-                <property
-                  dataType="System.Boolean"
-                  description="Forces the use of the DefaultCodePage property value when describing character data."
-                  name="AlwaysUseDefaultCodePage">false</property>
-                <property
-                  dataType="System.Int32"
-                  description="Specifies the mode used to access the database."
-                  name="AccessMode"
-                  typeConverter="AccessMode">3</property>
-                <property
-                  dataType="System.Boolean"
-                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
-                  name="FastLoadKeepIdentity">false</property>
-                <property
-                  dataType="System.Boolean"
-                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
-                  name="FastLoadKeepNulls">true</property>
-                <property
-                  dataType="System.String"
-                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
-                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS,ROWS_PER_BATCH = 10000</property>
-                <property
-                  dataType="System.Int32"
-                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
-                  name="FastLoadMaxInsertCommitSize">10000</property>
-              </properties>
-              <connections>
-                <connection
-                  refId="Package\BRIDGE_POST_MEDIA\OLE DB Destination.Connections[OleDbConnection]"
-                  connectionManagerID="{E61BD5DD-3FCE-4C17-BA7F-9B729C571B7E}:external"
-                  connectionManagerRefId="Project.ConnectionManagers[DW]"
-                  description="The OLE DB runtime connection used to access the database."
-                  name="OleDbConnection" />
-              </connections>
-              <inputs>
-                <input
-                  refId="Package\BRIDGE_POST_MEDIA\OLE DB Destination.Inputs[OLE DB Destination Input]"
-                  errorOrTruncationOperation="Insert"
-                  errorRowDisposition="FailComponent"
-                  hasSideEffects="true"
-                  name="OLE DB Destination Input">
-                  <inputColumns>
-                    <inputColumn
-                      refId="Package\BRIDGE_POST_MEDIA\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[post_key]"
-                      cachedDataType="i4"
-                      cachedName="post_key"
-                      externalMetadataColumnId="Package\BRIDGE_POST_MEDIA\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[post_key]"
-                      lineageId="Package\BRIDGE_POST_MEDIA\Flat File Source.Outputs[Flat File Source Output].Columns[post_key]" />
-                    <inputColumn
-                      refId="Package\BRIDGE_POST_MEDIA\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[media_key]"
-                      cachedDataType="i4"
-                      cachedName="media_key"
-                      externalMetadataColumnId="Package\BRIDGE_POST_MEDIA\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[media_key]"
-                      lineageId="Package\BRIDGE_POST_MEDIA\Flat File Source.Outputs[Flat File Source Output].Columns[media_key]" />
-                  </inputColumns>
-                  <externalMetadataColumns
-                    isUsed="True">
-                    <externalMetadataColumn
-                      refId="Package\BRIDGE_POST_MEDIA\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[post_key]"
-                      dataType="i4"
-                      name="post_key" />
-                    <externalMetadataColumn
-                      refId="Package\BRIDGE_POST_MEDIA\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[media_key]"
-                      dataType="i4"
-                      name="media_key" />
-                  </externalMetadataColumns>
-                </input>
-              </inputs>
-              <outputs>
-                <output
-                  refId="Package\BRIDGE_POST_MEDIA\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
-                  exclusionGroup="1"
-                  isErrorOut="true"
-                  name="OLE DB Destination Error Output"
-                  synchronousInputId="Package\BRIDGE_POST_MEDIA\OLE DB Destination.Inputs[OLE DB Destination Input]">
-                  <outputColumns>
-                    <outputColumn
-                      refId="Package\BRIDGE_POST_MEDIA\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
-                      dataType="i4"
-                      lineageId="Package\BRIDGE_POST_MEDIA\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
-                      name="ErrorCode"
-                      specialFlags="1" />
-                    <outputColumn
-                      refId="Package\BRIDGE_POST_MEDIA\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
-                      dataType="i4"
-                      lineageId="Package\BRIDGE_POST_MEDIA\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
-                      name="ErrorColumn"
-                      specialFlags="2" />
-                  </outputColumns>
-                  <externalMetadataColumns />
-                </output>
-              </outputs>
-            </component>
-          </components>
-          <paths>
-            <path
-              refId="Package\BRIDGE_POST_MEDIA.Paths[Flat File Source Output]"
-              endId="Package\BRIDGE_POST_MEDIA\OLE DB Destination.Inputs[OLE DB Destination Input]"
-              name="Flat File Source Output"
-              startId="Package\BRIDGE_POST_MEDIA\Flat File Source.Outputs[Flat File Source Output]" />
-          </paths>
-        </pipeline>
-      </DTS:ObjectData>
-    </DTS:Executable>
     <DTS:Executable
       DTS:refId="Package\DIM_CATEGORY"
       DTS:CreationName="Microsoft.Pipeline"
@@ -2766,680 +2041,6 @@
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
-      DTS:refId="Package\DIM_HASHTAG"
-      DTS:CreationName="Microsoft.Pipeline"
-      DTS:Description="Data Flow Task"
-      DTS:DTSID="{5022168c-0826-4d25-bc22-a0dff9cf09fb}"
-      DTS:ExecutableType="Microsoft.Pipeline"
-      DTS:LocaleID="-1"
-      DTS:ObjectName="DIM_HASHTAG"
-      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
-      <DTS:Variables />
-      <DTS:ObjectData>
-        <pipeline
-          version="1">
-          <components>
-            <component
-              refId="Package\DIM_HASHTAG\Flat File Source"
-              componentClassID="Microsoft.FlatFileSource"
-              contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
-              description="Flat File Source"
-              localeId="1033"
-              name="Flat File Source"
-              usesDispositions="true"
-              version="1">
-              <properties>
-                <property
-                  dataType="System.Boolean"
-                  description="Specifies whether zero-length columns are treated as null."
-                  name="RetainNulls">true</property>
-                <property
-                  dataType="System.String"
-                  description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
-                  name="FileNameColumnName"></property>
-              </properties>
-              <connections>
-                <connection
-                  refId="Package\DIM_HASHTAG\Flat File Source.Connections[FlatFileConnection]"
-                  connectionManagerID="Package.ConnectionManagers[dim_hashtag]"
-                  connectionManagerRefId="Package.ConnectionManagers[dim_hashtag]"
-                  name="FlatFileConnection" />
-              </connections>
-              <outputs>
-                <output
-                  refId="Package\DIM_HASHTAG\Flat File Source.Outputs[Flat File Source Output]"
-                  name="Flat File Source Output">
-                  <outputColumns>
-                    <outputColumn
-                      refId="Package\DIM_HASHTAG\Flat File Source.Outputs[Flat File Source Output].Columns[hashtag_key]"
-                      dataType="i4"
-                      errorOrTruncationOperation="Conversion"
-                      errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\DIM_HASHTAG\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[hashtag_key]"
-                      lineageId="Package\DIM_HASHTAG\Flat File Source.Outputs[Flat File Source Output].Columns[hashtag_key]"
-                      name="hashtag_key"
-                      truncationRowDisposition="FailComponent">
-                      <properties>
-                        <property
-                          dataType="System.Boolean"
-                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
-                          name="FastParse">false</property>
-                        <property
-                          dataType="System.Boolean"
-                          description="Indicates whether the data is in binary format."
-                          name="UseBinaryFormat">false</property>
-                      </properties>
-                    </outputColumn>
-                    <outputColumn
-                      refId="Package\DIM_HASHTAG\Flat File Source.Outputs[Flat File Source Output].Columns[hashtag]"
-                      dataType="wstr"
-                      errorOrTruncationOperation="Conversion"
-                      errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\DIM_HASHTAG\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[hashtag]"
-                      length="500"
-                      lineageId="Package\DIM_HASHTAG\Flat File Source.Outputs[Flat File Source Output].Columns[hashtag]"
-                      name="hashtag"
-                      truncationRowDisposition="FailComponent">
-                      <properties>
-                        <property
-                          dataType="System.Boolean"
-                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
-                          name="FastParse">false</property>
-                        <property
-                          dataType="System.Boolean"
-                          description="Indicates whether the data is in binary format."
-                          name="UseBinaryFormat">false</property>
-                      </properties>
-                    </outputColumn>
-                  </outputColumns>
-                  <externalMetadataColumns
-                    isUsed="True">
-                    <externalMetadataColumn
-                      refId="Package\DIM_HASHTAG\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[hashtag_key]"
-                      dataType="i4"
-                      name="hashtag_key" />
-                    <externalMetadataColumn
-                      refId="Package\DIM_HASHTAG\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[hashtag]"
-                      dataType="wstr"
-                      length="500"
-                      name="hashtag" />
-                  </externalMetadataColumns>
-                </output>
-                <output
-                  refId="Package\DIM_HASHTAG\Flat File Source.Outputs[Flat File Source Error Output]"
-                  isErrorOut="true"
-                  name="Flat File Source Error Output">
-                  <outputColumns>
-                    <outputColumn
-                      refId="Package\DIM_HASHTAG\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
-                      codePage="65001"
-                      dataType="text"
-                      description="Flat File Source Error Output Column"
-                      lineageId="Package\DIM_HASHTAG\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
-                      name="Flat File Source Error Output Column" />
-                    <outputColumn
-                      refId="Package\DIM_HASHTAG\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
-                      dataType="i4"
-                      lineageId="Package\DIM_HASHTAG\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
-                      name="ErrorCode"
-                      specialFlags="1" />
-                    <outputColumn
-                      refId="Package\DIM_HASHTAG\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
-                      dataType="i4"
-                      lineageId="Package\DIM_HASHTAG\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
-                      name="ErrorColumn"
-                      specialFlags="2" />
-                  </outputColumns>
-                  <externalMetadataColumns />
-                </output>
-              </outputs>
-            </component>
-            <component
-              refId="Package\DIM_HASHTAG\OLE DB Destination"
-              componentClassID="Microsoft.OLEDBDestination"
-              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
-              description="OLE DB Destination"
-              name="OLE DB Destination"
-              usesDispositions="true"
-              version="4">
-              <properties>
-                <property
-                  dataType="System.Int32"
-                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
-                  name="CommandTimeout">0</property>
-                <property
-                  dataType="System.String"
-                  description="Specifies the name of the database object used to open a rowset."
-                  name="OpenRowset">[Group_ID_21].[DIM_HASHTAG_IS]</property>
-                <property
-                  dataType="System.String"
-                  description="Specifies the variable that contains the name of the database object used to open a rowset."
-                  name="OpenRowsetVariable"></property>
-                <property
-                  dataType="System.String"
-                  description="The SQL command to be executed."
-                  name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
-                <property
-                  dataType="System.Int32"
-                  description="Specifies the column code page to use when code page information is unavailable from the data source."
-                  name="DefaultCodePage">1252</property>
-                <property
-                  dataType="System.Boolean"
-                  description="Forces the use of the DefaultCodePage property value when describing character data."
-                  name="AlwaysUseDefaultCodePage">false</property>
-                <property
-                  dataType="System.Int32"
-                  description="Specifies the mode used to access the database."
-                  name="AccessMode"
-                  typeConverter="AccessMode">3</property>
-                <property
-                  dataType="System.Boolean"
-                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
-                  name="FastLoadKeepIdentity">false</property>
-                <property
-                  dataType="System.Boolean"
-                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
-                  name="FastLoadKeepNulls">true</property>
-                <property
-                  dataType="System.String"
-                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
-                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS,ROWS_PER_BATCH = 10000</property>
-                <property
-                  dataType="System.Int32"
-                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
-                  name="FastLoadMaxInsertCommitSize">10000</property>
-              </properties>
-              <connections>
-                <connection
-                  refId="Package\DIM_HASHTAG\OLE DB Destination.Connections[OleDbConnection]"
-                  connectionManagerID="{E61BD5DD-3FCE-4C17-BA7F-9B729C571B7E}:external"
-                  connectionManagerRefId="Project.ConnectionManagers[DW]"
-                  description="The OLE DB runtime connection used to access the database."
-                  name="OleDbConnection" />
-              </connections>
-              <inputs>
-                <input
-                  refId="Package\DIM_HASHTAG\OLE DB Destination.Inputs[OLE DB Destination Input]"
-                  errorOrTruncationOperation="Insert"
-                  errorRowDisposition="FailComponent"
-                  hasSideEffects="true"
-                  name="OLE DB Destination Input">
-                  <inputColumns>
-                    <inputColumn
-                      refId="Package\DIM_HASHTAG\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[hashtag_key]"
-                      cachedDataType="i4"
-                      cachedName="hashtag_key"
-                      externalMetadataColumnId="Package\DIM_HASHTAG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[hashtag_key]"
-                      lineageId="Package\DIM_HASHTAG\Flat File Source.Outputs[Flat File Source Output].Columns[hashtag_key]" />
-                    <inputColumn
-                      refId="Package\DIM_HASHTAG\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[hashtag]"
-                      cachedDataType="wstr"
-                      cachedLength="500"
-                      cachedName="hashtag"
-                      externalMetadataColumnId="Package\DIM_HASHTAG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[hashtag]"
-                      lineageId="Package\DIM_HASHTAG\Flat File Source.Outputs[Flat File Source Output].Columns[hashtag]" />
-                  </inputColumns>
-                  <externalMetadataColumns
-                    isUsed="True">
-                    <externalMetadataColumn
-                      refId="Package\DIM_HASHTAG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[hashtag_key]"
-                      dataType="i4"
-                      name="hashtag_key" />
-                    <externalMetadataColumn
-                      refId="Package\DIM_HASHTAG\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[hashtag]"
-                      dataType="wstr"
-                      length="500"
-                      name="hashtag" />
-                  </externalMetadataColumns>
-                </input>
-              </inputs>
-              <outputs>
-                <output
-                  refId="Package\DIM_HASHTAG\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
-                  exclusionGroup="1"
-                  isErrorOut="true"
-                  name="OLE DB Destination Error Output"
-                  synchronousInputId="Package\DIM_HASHTAG\OLE DB Destination.Inputs[OLE DB Destination Input]">
-                  <outputColumns>
-                    <outputColumn
-                      refId="Package\DIM_HASHTAG\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
-                      dataType="i4"
-                      lineageId="Package\DIM_HASHTAG\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
-                      name="ErrorCode"
-                      specialFlags="1" />
-                    <outputColumn
-                      refId="Package\DIM_HASHTAG\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
-                      dataType="i4"
-                      lineageId="Package\DIM_HASHTAG\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
-                      name="ErrorColumn"
-                      specialFlags="2" />
-                  </outputColumns>
-                  <externalMetadataColumns />
-                </output>
-              </outputs>
-            </component>
-          </components>
-          <paths>
-            <path
-              refId="Package\DIM_HASHTAG.Paths[Flat File Source Output]"
-              endId="Package\DIM_HASHTAG\OLE DB Destination.Inputs[OLE DB Destination Input]"
-              name="Flat File Source Output"
-              startId="Package\DIM_HASHTAG\Flat File Source.Outputs[Flat File Source Output]" />
-          </paths>
-        </pipeline>
-      </DTS:ObjectData>
-    </DTS:Executable>
-    <DTS:Executable
-      DTS:refId="Package\DIM_MEDIA"
-      DTS:CreationName="Microsoft.Pipeline"
-      DTS:Description="Data Flow Task"
-      DTS:DTSID="{5d5e82be-2e59-41b4-8b8d-459bc21f0d7a}"
-      DTS:ExecutableType="Microsoft.Pipeline"
-      DTS:LocaleID="-1"
-      DTS:ObjectName="DIM_MEDIA"
-      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
-      <DTS:Variables />
-      <DTS:ObjectData>
-        <pipeline
-          version="1">
-          <components>
-            <component
-              refId="Package\DIM_MEDIA\Flat File Source"
-              componentClassID="Microsoft.FlatFileSource"
-              contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
-              description="Flat File Source"
-              localeId="1033"
-              name="Flat File Source"
-              usesDispositions="true"
-              version="1">
-              <properties>
-                <property
-                  dataType="System.Boolean"
-                  description="Specifies whether zero-length columns are treated as null."
-                  name="RetainNulls">true</property>
-                <property
-                  dataType="System.String"
-                  description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
-                  name="FileNameColumnName"></property>
-              </properties>
-              <connections>
-                <connection
-                  refId="Package\DIM_MEDIA\Flat File Source.Connections[FlatFileConnection]"
-                  connectionManagerID="Package.ConnectionManagers[dim_media]"
-                  connectionManagerRefId="Package.ConnectionManagers[dim_media]"
-                  name="FlatFileConnection" />
-              </connections>
-              <outputs>
-                <output
-                  refId="Package\DIM_MEDIA\Flat File Source.Outputs[Flat File Source Output]"
-                  name="Flat File Source Output">
-                  <outputColumns>
-                    <outputColumn
-                      refId="Package\DIM_MEDIA\Flat File Source.Outputs[Flat File Source Output].Columns[media_key]"
-                      dataType="i4"
-                      errorOrTruncationOperation="Conversion"
-                      errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\DIM_MEDIA\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[media_key]"
-                      lineageId="Package\DIM_MEDIA\Flat File Source.Outputs[Flat File Source Output].Columns[media_key]"
-                      name="media_key"
-                      truncationRowDisposition="FailComponent">
-                      <properties>
-                        <property
-                          dataType="System.Boolean"
-                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
-                          name="FastParse">false</property>
-                        <property
-                          dataType="System.Boolean"
-                          description="Indicates whether the data is in binary format."
-                          name="UseBinaryFormat">false</property>
-                      </properties>
-                    </outputColumn>
-                    <outputColumn
-                      refId="Package\DIM_MEDIA\Flat File Source.Outputs[Flat File Source Output].Columns[media_id]"
-                      dataType="i8"
-                      errorOrTruncationOperation="Conversion"
-                      errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\DIM_MEDIA\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[media_id]"
-                      lineageId="Package\DIM_MEDIA\Flat File Source.Outputs[Flat File Source Output].Columns[media_id]"
-                      name="media_id"
-                      truncationRowDisposition="FailComponent">
-                      <properties>
-                        <property
-                          dataType="System.Boolean"
-                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
-                          name="FastParse">false</property>
-                        <property
-                          dataType="System.Boolean"
-                          description="Indicates whether the data is in binary format."
-                          name="UseBinaryFormat">false</property>
-                      </properties>
-                    </outputColumn>
-                    <outputColumn
-                      refId="Package\DIM_MEDIA\Flat File Source.Outputs[Flat File Source Output].Columns[file_extension]"
-                      dataType="wstr"
-                      errorOrTruncationOperation="Conversion"
-                      errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\DIM_MEDIA\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[file_extension]"
-                      length="10"
-                      lineageId="Package\DIM_MEDIA\Flat File Source.Outputs[Flat File Source Output].Columns[file_extension]"
-                      name="file_extension"
-                      truncationRowDisposition="FailComponent">
-                      <properties>
-                        <property
-                          dataType="System.Boolean"
-                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
-                          name="FastParse">false</property>
-                        <property
-                          dataType="System.Boolean"
-                          description="Indicates whether the data is in binary format."
-                          name="UseBinaryFormat">false</property>
-                      </properties>
-                    </outputColumn>
-                    <outputColumn
-                      refId="Package\DIM_MEDIA\Flat File Source.Outputs[Flat File Source Output].Columns[file_type]"
-                      dataType="wstr"
-                      errorOrTruncationOperation="Conversion"
-                      errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\DIM_MEDIA\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[file_type]"
-                      length="5"
-                      lineageId="Package\DIM_MEDIA\Flat File Source.Outputs[Flat File Source Output].Columns[file_type]"
-                      name="file_type"
-                      truncationRowDisposition="FailComponent">
-                      <properties>
-                        <property
-                          dataType="System.Boolean"
-                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
-                          name="FastParse">false</property>
-                        <property
-                          dataType="System.Boolean"
-                          description="Indicates whether the data is in binary format."
-                          name="UseBinaryFormat">false</property>
-                      </properties>
-                    </outputColumn>
-                    <outputColumn
-                      refId="Package\DIM_MEDIA\Flat File Source.Outputs[Flat File Source Output].Columns[est_size_kb]"
-                      dataType="i4"
-                      errorOrTruncationOperation="Conversion"
-                      errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\DIM_MEDIA\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[est_size_kb]"
-                      lineageId="Package\DIM_MEDIA\Flat File Source.Outputs[Flat File Source Output].Columns[est_size_kb]"
-                      name="est_size_kb"
-                      truncationRowDisposition="FailComponent">
-                      <properties>
-                        <property
-                          dataType="System.Boolean"
-                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
-                          name="FastParse">false</property>
-                        <property
-                          dataType="System.Boolean"
-                          description="Indicates whether the data is in binary format."
-                          name="UseBinaryFormat">false</property>
-                      </properties>
-                    </outputColumn>
-                    <outputColumn
-                      refId="Package\DIM_MEDIA\Flat File Source.Outputs[Flat File Source Output].Columns[uploaded_at]"
-                      dataType="dbTimeStamp2"
-                      errorOrTruncationOperation="Conversion"
-                      errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\DIM_MEDIA\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[uploaded_at]"
-                      lineageId="Package\DIM_MEDIA\Flat File Source.Outputs[Flat File Source Output].Columns[uploaded_at]"
-                      name="uploaded_at"
-                      scale="3"
-                      truncationRowDisposition="FailComponent">
-                      <properties>
-                        <property
-                          dataType="System.Boolean"
-                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
-                          name="FastParse">false</property>
-                        <property
-                          dataType="System.Boolean"
-                          description="Indicates whether the data is in binary format."
-                          name="UseBinaryFormat">false</property>
-                      </properties>
-                    </outputColumn>
-                  </outputColumns>
-                  <externalMetadataColumns
-                    isUsed="True">
-                    <externalMetadataColumn
-                      refId="Package\DIM_MEDIA\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[media_key]"
-                      dataType="i4"
-                      name="media_key" />
-                    <externalMetadataColumn
-                      refId="Package\DIM_MEDIA\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[media_id]"
-                      dataType="i8"
-                      name="media_id" />
-                    <externalMetadataColumn
-                      refId="Package\DIM_MEDIA\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[file_extension]"
-                      dataType="wstr"
-                      length="10"
-                      name="file_extension" />
-                    <externalMetadataColumn
-                      refId="Package\DIM_MEDIA\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[file_type]"
-                      dataType="wstr"
-                      length="5"
-                      name="file_type" />
-                    <externalMetadataColumn
-                      refId="Package\DIM_MEDIA\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[est_size_kb]"
-                      dataType="i4"
-                      name="est_size_kb" />
-                    <externalMetadataColumn
-                      refId="Package\DIM_MEDIA\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[uploaded_at]"
-                      dataType="dbTimeStamp2"
-                      name="uploaded_at"
-                      scale="3" />
-                  </externalMetadataColumns>
-                </output>
-                <output
-                  refId="Package\DIM_MEDIA\Flat File Source.Outputs[Flat File Source Error Output]"
-                  isErrorOut="true"
-                  name="Flat File Source Error Output">
-                  <outputColumns>
-                    <outputColumn
-                      refId="Package\DIM_MEDIA\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
-                      codePage="65001"
-                      dataType="text"
-                      description="Flat File Source Error Output Column"
-                      lineageId="Package\DIM_MEDIA\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
-                      name="Flat File Source Error Output Column" />
-                    <outputColumn
-                      refId="Package\DIM_MEDIA\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
-                      dataType="i4"
-                      lineageId="Package\DIM_MEDIA\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
-                      name="ErrorCode"
-                      specialFlags="1" />
-                    <outputColumn
-                      refId="Package\DIM_MEDIA\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
-                      dataType="i4"
-                      lineageId="Package\DIM_MEDIA\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
-                      name="ErrorColumn"
-                      specialFlags="2" />
-                  </outputColumns>
-                  <externalMetadataColumns />
-                </output>
-              </outputs>
-            </component>
-            <component
-              refId="Package\DIM_MEDIA\OLE DB Destination"
-              componentClassID="Microsoft.OLEDBDestination"
-              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
-              description="OLE DB Destination"
-              name="OLE DB Destination"
-              usesDispositions="true"
-              version="4">
-              <properties>
-                <property
-                  dataType="System.Int32"
-                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
-                  name="CommandTimeout">0</property>
-                <property
-                  dataType="System.String"
-                  description="Specifies the name of the database object used to open a rowset."
-                  name="OpenRowset">[Group_ID_21].[DIM_MEDIA_IS]</property>
-                <property
-                  dataType="System.String"
-                  description="Specifies the variable that contains the name of the database object used to open a rowset."
-                  name="OpenRowsetVariable"></property>
-                <property
-                  dataType="System.String"
-                  description="The SQL command to be executed."
-                  name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91"></property>
-                <property
-                  dataType="System.Int32"
-                  description="Specifies the column code page to use when code page information is unavailable from the data source."
-                  name="DefaultCodePage">1252</property>
-                <property
-                  dataType="System.Boolean"
-                  description="Forces the use of the DefaultCodePage property value when describing character data."
-                  name="AlwaysUseDefaultCodePage">false</property>
-                <property
-                  dataType="System.Int32"
-                  description="Specifies the mode used to access the database."
-                  name="AccessMode"
-                  typeConverter="AccessMode">3</property>
-                <property
-                  dataType="System.Boolean"
-                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
-                  name="FastLoadKeepIdentity">false</property>
-                <property
-                  dataType="System.Boolean"
-                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
-                  name="FastLoadKeepNulls">true</property>
-                <property
-                  dataType="System.String"
-                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
-                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS,ROWS_PER_BATCH = 10000</property>
-                <property
-                  dataType="System.Int32"
-                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
-                  name="FastLoadMaxInsertCommitSize">10000</property>
-              </properties>
-              <connections>
-                <connection
-                  refId="Package\DIM_MEDIA\OLE DB Destination.Connections[OleDbConnection]"
-                  connectionManagerID="{E61BD5DD-3FCE-4C17-BA7F-9B729C571B7E}:external"
-                  connectionManagerRefId="Project.ConnectionManagers[DW]"
-                  description="The OLE DB runtime connection used to access the database."
-                  name="OleDbConnection" />
-              </connections>
-              <inputs>
-                <input
-                  refId="Package\DIM_MEDIA\OLE DB Destination.Inputs[OLE DB Destination Input]"
-                  errorOrTruncationOperation="Insert"
-                  errorRowDisposition="FailComponent"
-                  hasSideEffects="true"
-                  name="OLE DB Destination Input">
-                  <inputColumns>
-                    <inputColumn
-                      refId="Package\DIM_MEDIA\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[media_key]"
-                      cachedDataType="i4"
-                      cachedName="media_key"
-                      externalMetadataColumnId="Package\DIM_MEDIA\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[media_key]"
-                      lineageId="Package\DIM_MEDIA\Flat File Source.Outputs[Flat File Source Output].Columns[media_key]" />
-                    <inputColumn
-                      refId="Package\DIM_MEDIA\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[media_id]"
-                      cachedDataType="i8"
-                      cachedName="media_id"
-                      externalMetadataColumnId="Package\DIM_MEDIA\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[media_id]"
-                      lineageId="Package\DIM_MEDIA\Flat File Source.Outputs[Flat File Source Output].Columns[media_id]" />
-                    <inputColumn
-                      refId="Package\DIM_MEDIA\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[file_extension]"
-                      cachedDataType="wstr"
-                      cachedLength="10"
-                      cachedName="file_extension"
-                      externalMetadataColumnId="Package\DIM_MEDIA\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[file_extension]"
-                      lineageId="Package\DIM_MEDIA\Flat File Source.Outputs[Flat File Source Output].Columns[file_extension]" />
-                    <inputColumn
-                      refId="Package\DIM_MEDIA\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[file_type]"
-                      cachedDataType="wstr"
-                      cachedLength="5"
-                      cachedName="file_type"
-                      externalMetadataColumnId="Package\DIM_MEDIA\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[file_type]"
-                      lineageId="Package\DIM_MEDIA\Flat File Source.Outputs[Flat File Source Output].Columns[file_type]" />
-                    <inputColumn
-                      refId="Package\DIM_MEDIA\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[est_size_kb]"
-                      cachedDataType="i4"
-                      cachedName="est_size_kb"
-                      externalMetadataColumnId="Package\DIM_MEDIA\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[est_size_kb]"
-                      lineageId="Package\DIM_MEDIA\Flat File Source.Outputs[Flat File Source Output].Columns[est_size_kb]" />
-                    <inputColumn
-                      refId="Package\DIM_MEDIA\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[uploaded_at]"
-                      cachedDataType="dbTimeStamp2"
-                      cachedName="uploaded_at"
-                      cachedScale="3"
-                      externalMetadataColumnId="Package\DIM_MEDIA\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[uploaded_at]"
-                      lineageId="Package\DIM_MEDIA\Flat File Source.Outputs[Flat File Source Output].Columns[uploaded_at]" />
-                  </inputColumns>
-                  <externalMetadataColumns
-                    isUsed="True">
-                    <externalMetadataColumn
-                      refId="Package\DIM_MEDIA\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[media_key]"
-                      dataType="i4"
-                      name="media_key" />
-                    <externalMetadataColumn
-                      refId="Package\DIM_MEDIA\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[media_id]"
-                      dataType="i8"
-                      name="media_id" />
-                    <externalMetadataColumn
-                      refId="Package\DIM_MEDIA\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[file_extension]"
-                      dataType="wstr"
-                      length="10"
-                      name="file_extension" />
-                    <externalMetadataColumn
-                      refId="Package\DIM_MEDIA\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[file_type]"
-                      dataType="wstr"
-                      length="5"
-                      name="file_type" />
-                    <externalMetadataColumn
-                      refId="Package\DIM_MEDIA\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[est_size_kb]"
-                      dataType="i4"
-                      name="est_size_kb" />
-                    <externalMetadataColumn
-                      refId="Package\DIM_MEDIA\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[uploaded_at]"
-                      dataType="dbTimeStamp2"
-                      name="uploaded_at"
-                      scale="3" />
-                  </externalMetadataColumns>
-                </input>
-              </inputs>
-              <outputs>
-                <output
-                  refId="Package\DIM_MEDIA\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
-                  exclusionGroup="1"
-                  isErrorOut="true"
-                  name="OLE DB Destination Error Output"
-                  synchronousInputId="Package\DIM_MEDIA\OLE DB Destination.Inputs[OLE DB Destination Input]">
-                  <outputColumns>
-                    <outputColumn
-                      refId="Package\DIM_MEDIA\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
-                      dataType="i4"
-                      lineageId="Package\DIM_MEDIA\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
-                      name="ErrorCode"
-                      specialFlags="1" />
-                    <outputColumn
-                      refId="Package\DIM_MEDIA\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
-                      dataType="i4"
-                      lineageId="Package\DIM_MEDIA\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
-                      name="ErrorColumn"
-                      specialFlags="2" />
-                  </outputColumns>
-                  <externalMetadataColumns />
-                </output>
-              </outputs>
-            </component>
-          </components>
-          <paths>
-            <path
-              refId="Package\DIM_MEDIA.Paths[Flat File Source Output]"
-              endId="Package\DIM_MEDIA\OLE DB Destination.Inputs[OLE DB Destination Input]"
-              name="Flat File Source Output"
-              startId="Package\DIM_MEDIA\Flat File Source.Outputs[Flat File Source Output]" />
-          </paths>
-        </pipeline>
-      </DTS:ObjectData>
-    </DTS:Executable>
-    <DTS:Executable
       DTS:refId="Package\DIM_POST"
       DTS:CreationName="Microsoft.Pipeline"
       DTS:Description="Data Flow Task"
@@ -3471,11 +2072,6 @@
                       cachedName="reposts_trump"
                       lineageId="Package\DIM_POST\Flat File Source.Outputs[Flat File Source Output].Columns[reposts_trump]" />
                     <inputColumn
-                      refId="Package\DIM_POST\Data Conversion.Inputs[Data Conversion Input].Columns[has_media]"
-                      cachedDataType="ui1"
-                      cachedName="has_media"
-                      lineageId="Package\DIM_POST\Flat File Source.Outputs[Flat File Source Output].Columns[has_media]" />
-                    <inputColumn
                       refId="Package\DIM_POST\Data Conversion.Inputs[Data Conversion Input].Columns[has_copied_counters]"
                       cachedDataType="ui1"
                       cachedName="has_copied_counters"
@@ -3496,46 +2092,6 @@
                   name="Data Conversion Output"
                   synchronousInputId="Package\DIM_POST\Data Conversion.Inputs[Data Conversion Input]">
                   <outputColumns>
-                    <outputColumn
-                      refId="Package\DIM_POST\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of reposts_trump]"
-                      dataType="bool"
-                      errorOrTruncationOperation="Conversion"
-                      errorRowDisposition="FailComponent"
-                      lineageId="Package\DIM_POST\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of reposts_trump]"
-                      name="Copy of reposts_trump"
-                      truncationRowDisposition="FailComponent">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Specifies the input column used as the source of data for the conversion."
-                          name="SourceInputColumnLineageID">#{Package\DIM_POST\Flat File Source.Outputs[Flat File Source Output].Columns[reposts_trump]}</property>
-                        <property
-                          dataType="System.Boolean"
-                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
-                          name="FastParse">false</property>
-                      </properties>
-                    </outputColumn>
-                    <outputColumn
-                      refId="Package\DIM_POST\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of has_media]"
-                      dataType="bool"
-                      errorOrTruncationOperation="Conversion"
-                      errorRowDisposition="FailComponent"
-                      lineageId="Package\DIM_POST\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of has_media]"
-                      name="Copy of has_media"
-                      truncationRowDisposition="FailComponent">
-                      <properties>
-                        <property
-                          containsID="true"
-                          dataType="System.Int32"
-                          description="Specifies the input column used as the source of data for the conversion."
-                          name="SourceInputColumnLineageID">#{Package\DIM_POST\Flat File Source.Outputs[Flat File Source Output].Columns[has_media]}</property>
-                        <property
-                          dataType="System.Boolean"
-                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
-                          name="FastParse">false</property>
-                      </properties>
-                    </outputColumn>
                     <outputColumn
                       refId="Package\DIM_POST\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of has_copied_counters]"
                       dataType="bool"
@@ -3570,6 +2126,26 @@
                           dataType="System.Int32"
                           description="Specifies the input column used as the source of data for the conversion."
                           name="SourceInputColumnLineageID">#{Package\DIM_POST\Flat File Source.Outputs[Flat File Source Output].Columns[dominant_post]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DIM_POST\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of reposts_trump]"
+                      dataType="bool"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DIM_POST\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of reposts_trump]"
+                      name="Copy of reposts_trump"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\DIM_POST\Flat File Source.Outputs[Flat File Source Output].Columns[reposts_trump]}</property>
                         <property
                           dataType="System.Boolean"
                           description="Indicates whether the column uses the faster, locale-neutral parsing routines."
@@ -4003,26 +2579,6 @@
                       </properties>
                     </outputColumn>
                     <outputColumn
-                      refId="Package\DIM_POST\Flat File Source.Outputs[Flat File Source Output].Columns[has_media]"
-                      dataType="ui1"
-                      errorOrTruncationOperation="Conversion"
-                      errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\DIM_POST\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[has_media]"
-                      lineageId="Package\DIM_POST\Flat File Source.Outputs[Flat File Source Output].Columns[has_media]"
-                      name="has_media"
-                      truncationRowDisposition="FailComponent">
-                      <properties>
-                        <property
-                          dataType="System.Boolean"
-                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
-                          name="FastParse">false</property>
-                        <property
-                          dataType="System.Boolean"
-                          description="Indicates whether the data is in binary format."
-                          name="UseBinaryFormat">false</property>
-                      </properties>
-                    </outputColumn>
-                    <outputColumn
                       refId="Package\DIM_POST\Flat File Source.Outputs[Flat File Source Output].Columns[like_count]"
                       dataType="i8"
                       errorOrTruncationOperation="Conversion"
@@ -4122,6 +2678,86 @@
                           name="UseBinaryFormat">false</property>
                       </properties>
                     </outputColumn>
+                    <outputColumn
+                      refId="Package\DIM_POST\Flat File Source.Outputs[Flat File Source Output].Columns[media_count]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DIM_POST\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[media_count]"
+                      lineageId="Package\DIM_POST\Flat File Source.Outputs[Flat File Source Output].Columns[media_count]"
+                      name="media_count"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DIM_POST\Flat File Source.Outputs[Flat File Source Output].Columns[media_kb]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DIM_POST\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[media_kb]"
+                      lineageId="Package\DIM_POST\Flat File Source.Outputs[Flat File Source Output].Columns[media_kb]"
+                      name="media_kb"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DIM_POST\Flat File Source.Outputs[Flat File Source Output].Columns[media_kb_first_use]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DIM_POST\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[media_kb_first_use]"
+                      lineageId="Package\DIM_POST\Flat File Source.Outputs[Flat File Source Output].Columns[media_kb_first_use]"
+                      name="media_kb_first_use"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DIM_POST\Flat File Source.Outputs[Flat File Source Output].Columns[hashtag_count]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DIM_POST\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[hashtag_count]"
+                      lineageId="Package\DIM_POST\Flat File Source.Outputs[Flat File Source Output].Columns[hashtag_count]"
+                      name="hashtag_count"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
                   </outputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -4206,10 +2842,6 @@
                       dataType="i8"
                       name="quoted_post_id" />
                     <externalMetadataColumn
-                      refId="Package\DIM_POST\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[has_media]"
-                      dataType="ui1"
-                      name="has_media" />
-                    <externalMetadataColumn
                       refId="Package\DIM_POST\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[like_count]"
                       dataType="i8"
                       name="like_count" />
@@ -4229,6 +2861,22 @@
                       refId="Package\DIM_POST\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[dominant_post]"
                       dataType="ui1"
                       name="dominant_post" />
+                    <externalMetadataColumn
+                      refId="Package\DIM_POST\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[media_count]"
+                      dataType="i4"
+                      name="media_count" />
+                    <externalMetadataColumn
+                      refId="Package\DIM_POST\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[media_kb]"
+                      dataType="i4"
+                      name="media_kb" />
+                    <externalMetadataColumn
+                      refId="Package\DIM_POST\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[media_kb_first_use]"
+                      dataType="i4"
+                      name="media_kb_first_use" />
+                    <externalMetadataColumn
+                      refId="Package\DIM_POST\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[hashtag_count]"
+                      dataType="i4"
+                      name="hashtag_count" />
                   </externalMetadataColumns>
                 </output>
                 <output
@@ -4467,12 +3115,6 @@
                       externalMetadataColumnId="Package\DIM_POST\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[reposts_trump]"
                       lineageId="Package\DIM_POST\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of reposts_trump]" />
                     <inputColumn
-                      refId="Package\DIM_POST\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of has_media]"
-                      cachedDataType="bool"
-                      cachedName="Copy of has_media"
-                      externalMetadataColumnId="Package\DIM_POST\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[has_media]"
-                      lineageId="Package\DIM_POST\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of has_media]" />
-                    <inputColumn
                       refId="Package\DIM_POST\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Copy of has_copied_counters]"
                       cachedDataType="bool"
                       cachedName="Copy of has_copied_counters"
@@ -4484,6 +3126,30 @@
                       cachedName="Copy of dominant_post"
                       externalMetadataColumnId="Package\DIM_POST\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[dominant_post]"
                       lineageId="Package\DIM_POST\Data Conversion.Outputs[Data Conversion Output].Columns[Copy of dominant_post]" />
+                    <inputColumn
+                      refId="Package\DIM_POST\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[media_count]"
+                      cachedDataType="i4"
+                      cachedName="media_count"
+                      externalMetadataColumnId="Package\DIM_POST\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[media_count]"
+                      lineageId="Package\DIM_POST\Flat File Source.Outputs[Flat File Source Output].Columns[media_count]" />
+                    <inputColumn
+                      refId="Package\DIM_POST\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[media_kb]"
+                      cachedDataType="i4"
+                      cachedName="media_kb"
+                      externalMetadataColumnId="Package\DIM_POST\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[media_kb]"
+                      lineageId="Package\DIM_POST\Flat File Source.Outputs[Flat File Source Output].Columns[media_kb]" />
+                    <inputColumn
+                      refId="Package\DIM_POST\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[media_kb_first_use]"
+                      cachedDataType="i4"
+                      cachedName="media_kb_first_use"
+                      externalMetadataColumnId="Package\DIM_POST\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[media_kb_first_use]"
+                      lineageId="Package\DIM_POST\Flat File Source.Outputs[Flat File Source Output].Columns[media_kb_first_use]" />
+                    <inputColumn
+                      refId="Package\DIM_POST\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[hashtag_count]"
+                      cachedDataType="i4"
+                      cachedName="hashtag_count"
+                      externalMetadataColumnId="Package\DIM_POST\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[hashtag_count]"
+                      lineageId="Package\DIM_POST\Flat File Source.Outputs[Flat File Source Output].Columns[hashtag_count]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -4568,10 +3234,6 @@
                       dataType="i8"
                       name="quoted_post_id" />
                     <externalMetadataColumn
-                      refId="Package\DIM_POST\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[has_media]"
-                      dataType="bool"
-                      name="has_media" />
-                    <externalMetadataColumn
                       refId="Package\DIM_POST\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[like_count]"
                       dataType="i8"
                       name="like_count" />
@@ -4591,6 +3253,22 @@
                       refId="Package\DIM_POST\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[dominant_post]"
                       dataType="bool"
                       name="dominant_post" />
+                    <externalMetadataColumn
+                      refId="Package\DIM_POST\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[media_count]"
+                      dataType="i4"
+                      name="media_count" />
+                    <externalMetadataColumn
+                      refId="Package\DIM_POST\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[media_kb]"
+                      dataType="i4"
+                      name="media_kb" />
+                    <externalMetadataColumn
+                      refId="Package\DIM_POST\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[media_kb_first_use]"
+                      dataType="i4"
+                      name="media_kb_first_use" />
+                    <externalMetadataColumn
+                      refId="Package\DIM_POST\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[hashtag_count]"
+                      dataType="i4"
+                      name="hashtag_count" />
                   </externalMetadataColumns>
                 </input>
               </inputs>
@@ -5690,7 +4368,7 @@
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
           SQLTask:Connection="{E61BD5DD-3FCE-4C17-BA7F-9B729C571B7E}"
-          SQLTask:SqlStatementSource="DELETE FROM Group_ID_21.FACT_EVENTS_IS;&#xA;DELETE FROM Group_ID_21.BRIDGE_POST_HASHTAG_IS;&#xA;DELETE FROM Group_ID_21.BRIDGE_POST_MEDIA_IS;&#xA;DELETE FROM Group_ID_21.DIM_POST_IS;&#xA;DELETE FROM Group_ID_21.DIM_HASHTAG_IS;&#xA;DELETE FROM Group_ID_21.DIM_MEDIA_IS;&#xA;DELETE FROM Group_ID_21.DIM_USER_IS;&#xA;DELETE FROM Group_ID_21.DIM_CATEGORY_IS;&#xA;DELETE FROM Group_ID_21.DIM_EVENT_TYPE_IS;&#xA;DELETE FROM Group_ID_21.DIM_TIME_IS;&#xA;DELETE FROM Group_ID_21.DIM_DATE_IS;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          SQLTask:SqlStatementSource="DELETE FROM Group_ID_21.FACT_EVENTS_IS;&#xA;DELETE FROM Group_ID_21.DIM_POST_IS;&#xA;DELETE FROM Group_ID_21.DIM_USER_IS;&#xA;DELETE FROM Group_ID_21.DIM_CATEGORY_IS;&#xA;DELETE FROM Group_ID_21.DIM_EVENT_TYPE_IS;&#xA;DELETE FROM Group_ID_21.DIM_TIME_IS;&#xA;DELETE FROM Group_ID_21.DIM_DATE_IS;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
   </DTS:Executables>
@@ -5738,43 +4416,11 @@
     <DTS:PrecedenceConstraint
       DTS:refId="Package.PrecedenceConstraints[Constraint 5]"
       DTS:CreationName=""
-      DTS:DTSID="{62A0F04C-5844-4266-A4F9-10AC3B97F622}"
+      DTS:DTSID="{351F2337-9DA8-4573-8C8E-60E15676F212}"
       DTS:From="Package\DIM_USER"
       DTS:LogicalAnd="True"
       DTS:ObjectName="Constraint 5"
-      DTS:To="Package\DIM_MEDIA" />
-    <DTS:PrecedenceConstraint
-      DTS:refId="Package.PrecedenceConstraints[Constraint 6]"
-      DTS:CreationName=""
-      DTS:DTSID="{71CD0B81-20FC-4095-A464-50EB1E374C28}"
-      DTS:From="Package\DIM_MEDIA"
-      DTS:LogicalAnd="True"
-      DTS:ObjectName="Constraint 6"
-      DTS:To="Package\DIM_HASHTAG" />
-    <DTS:PrecedenceConstraint
-      DTS:refId="Package.PrecedenceConstraints[Constraint 7]"
-      DTS:CreationName=""
-      DTS:DTSID="{EEB138EE-7071-4DD8-BBD0-092961FFA917}"
-      DTS:From="Package\DIM_HASHTAG"
-      DTS:LogicalAnd="True"
-      DTS:ObjectName="Constraint 7"
       DTS:To="Package\DIM_POST" />
-    <DTS:PrecedenceConstraint
-      DTS:refId="Package.PrecedenceConstraints[Constraint 8]"
-      DTS:CreationName=""
-      DTS:DTSID="{5BEA6119-AE35-43A2-9A2C-2571D94F737B}"
-      DTS:From="Package\DIM_POST"
-      DTS:LogicalAnd="True"
-      DTS:ObjectName="Constraint 8"
-      DTS:To="Package\BRIDGE_POST_MEDIA" />
-    <DTS:PrecedenceConstraint
-      DTS:refId="Package.PrecedenceConstraints[Constraint 9]"
-      DTS:CreationName=""
-      DTS:DTSID="{22B5510E-0BB3-4FE7-BAB1-842AFA538E54}"
-      DTS:From="Package\BRIDGE_POST_MEDIA"
-      DTS:LogicalAnd="True"
-      DTS:ObjectName="Constraint 9"
-      DTS:To="Package\BRIDGE_POST_HASHTAG" />
   </DTS:PrecedenceConstraints>
   <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
 <!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
@@ -5787,65 +4433,49 @@
     design-time-name="Package">
     <LayoutInfo>
       <GraphLayout
-        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="165.333333333334,42.6666666666667"
+          Id="Package\DIM_CATEGORY"
+          TopLeft="163.593742686789,406.561399200355" />
+        <NodeLayout
+          Size="133.333333333334,42.6666666666667"
+          Id="Package\DIM_DATE"
+          TopLeft="182.343741848599,169.513156033516" />
         <NodeLayout
           Size="174.666666666667,42.6666666666667"
           Id="Package\DIM_EVENT_TYPE"
-          TopLeft="159.843742854428,350.999996146089" />
+          TopLeft="161.093742798549,332.5263121384" />
+        <NodeLayout
+          Size="134,42.6666666666667"
+          Id="Package\DIM_POST"
+          TopLeft="182.60416036627,562.22807150515" />
+        <NodeLayout
+          Size="130.666666666667,42.6666666666667"
+          Id="Package\DIM_TIME"
+          TopLeft="181.197910540893,250.978069185667" />
+        <NodeLayout
+          Size="135.333333333334,42.6666666666667"
+          Id="Package\DIM_USER"
+          TopLeft="180.572910568833,481.964910154666" />
         <NodeLayout
           Size="160,42.6666666666667"
           Id="Package\Empty _IS tables"
           TopLeft="171.249992344529,95.789472632461" />
-        <NodeLayout
-          Size="133.333333333334,42.6666666666667"
-          Id="Package\DIM_DATE"
-          TopLeft="181.718741876539,201.671050417271" />
-        <NodeLayout
-          Size="165.333333333334,42.6666666666667"
-          Id="Package\DIM_CATEGORY"
-          TopLeft="164.84374263091,426.403504245651" />
-        <NodeLayout
-          Size="130.666666666667,42.6666666666667"
-          Id="Package\DIM_TIME"
-          TopLeft="185.572910345315,276.293858381389" />
-        <NodeLayout
-          Size="135.333333333334,42.6666666666667"
-          Id="Package\DIM_USER"
-          TopLeft="179.322910624712,497.017541568338" />
-        <NodeLayout
-          Size="139.333333333334,42.6666666666667"
-          Id="Package\DIM_MEDIA"
-          TopLeft="177.604160589787,570.021929815171" />
-        <NodeLayout
-          Size="157.333333333334,42.6666666666667"
-          Id="Package\DIM_HASHTAG"
-          TopLeft="176.041660659636,645.592104652767" />
-        <NodeLayout
-          Size="134,42.6666666666667"
-          Id="Package\DIM_POST"
-          TopLeft="180.729160450089,720.964911867514" />
-        <NodeLayout
-          Size="194.666666666667,42.6666666666667"
-          Id="Package\BRIDGE_POST_MEDIA"
-          TopLeft="141.666662196318,797.65350620829" />
-        <NodeLayout
-          Size="213.333333333334,42.6666666666667"
-          Id="Package\BRIDGE_POST_HASHTAG"
-          TopLeft="129.166662755112,873.399120280941" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
-          TopLeft="249.817700443867,138.456139299128">
+          TopLeft="250.130200429898,138.456139299128">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,63.214911118143"
+              EndConnector="0,31.0570167343886"
               Start="0,0"
-              End="0,55.714911118143">
+              End="0,23.5570167343886">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,55.714911118143" />
+                    End="0,23.5570167343886" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -5856,18 +4486,18 @@
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 1]"
-          TopLeft="249.645826110927,244.337717083937">
+          TopLeft="247.770826194746,212.179822700183">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,31.9561412974517"
+              EndConnector="0,38.7982464854842"
               Start="0,0"
-              End="0,24.4561412974517">
+              End="0,31.2982464854842">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,24.4561412974517" />
+                    End="0,31.2982464854842" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -5878,18 +4508,18 @@
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 2]"
-          TopLeft="249.041659933205,318.960525048056">
+          TopLeft="247.479160003054,293.644735852334">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,32.0394710980336"
+              EndConnector="0,38.8815762860663"
               Start="0,0"
-              End="0,24.5394710980336">
+              End="0,31.3815762860663">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,24.5394710980336" />
+                    End="0,31.3815762860663" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -5900,18 +4530,18 @@
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 3]"
-          TopLeft="247.343742742669,393.666662812756">
+          TopLeft="247.343742742669,375.192978805067">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,32.7368414328948"
+              EndConnector="0,31.3684203952887"
               Start="0,0"
-              End="0,25.2368414328948">
+              End="0,23.8684203952887">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,25.2368414328948" />
+                    End="0,23.8684203952887" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -5922,18 +4552,18 @@
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 4]"
-          TopLeft="247.249993294478,469.070170912318">
+          TopLeft="247.249993294478,449.228065867022">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,27.9473706560203"
+              EndConnector="0,32.7368442876434"
               Start="0,0"
-              End="0,20.4473706560203">
+              End="0,25.2368442876434">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,20.4473706560203" />
+                    End="0,25.2368442876434" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -5944,118 +4574,18 @@
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 5]"
-          TopLeft="247.130202273916,539.684208235004">
+          TopLeft="248.921868800885,524.631576821332">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,30.3377215801662"
+              EndConnector="0,37.5964946838179"
               Start="0,0"
-              End="0,22.8377215801662">
+              End="0,30.0964946838179">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,22.8377215801662" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package.PrecedenceConstraints[Constraint 6]"
-          TopLeft="250.989577291378,612.688596481837">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,32.9035081709302"
-              Start="0,0"
-              End="0,25.4035081709302">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,25.4035081709302" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package.PrecedenceConstraints[Constraint 7]"
-          TopLeft="251.218743888196,688.258771319434">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,32.7061405480803"
-              Start="0,0"
-              End="0,25.2061405480803">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,25.2061405480803" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package.PrecedenceConstraints[Constraint 8]"
-          TopLeft="247.729160450089,763.631578534181">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-8.72916492043686,34.0219276741092"
-              Start="0,0"
-              End="-8.72916492043686,26.5219276741092">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,13.0109638370546" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,13.0109638370546"
-                    Point2="0,17.0109638370546"
-                    Point3="-4,17.0109638370546" />
-                  <mssgle:LineSegment
-                    End="-4.72916492043686,17.0109638370546" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-4.72916492043686,17.0109638370546"
-                    Point2="-8.72916492043686,17.0109638370546"
-                    Point3="-8.72916492043686,21.0109638370546" />
-                  <mssgle:LineSegment
-                    End="-8.72916492043686,26.5219276741092" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package.PrecedenceConstraints[Constraint 9]"
-          TopLeft="237.416662475715,840.320172874957">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,33.0789474059837"
-              Start="0,0"
-              End="0,25.5789474059837">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,25.5789474059837" />
+                    End="0,30.0964946838179" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -6068,20 +4598,20 @@
     </LayoutInfo>
   </Package>
   <TaskHost
-    design-time-name="Package\DIM_EVENT_TYPE">
+    design-time-name="Package\DIM_CATEGORY">
     <LayoutInfo>
       <GraphLayout
         Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="174.666666666667,42.6666666666667"
-          Id="Package\DIM_EVENT_TYPE\OLE DB Destination"
-          TopLeft="248.999992579222,219.999993443489" />
-        <NodeLayout
           Size="154.666666666667,42.6666666666667"
-          Id="Package\DIM_EVENT_TYPE\Flat File Source"
+          Id="Package\DIM_CATEGORY\Flat File Source"
           TopLeft="266.99999204278,96.9999971091748" />
+        <NodeLayout
+          Size="174.666666666667,42.6666666666667"
+          Id="Package\DIM_CATEGORY\OLE DB Destination"
+          TopLeft="248.999992579222,219.999993443489" />
         <EdgeLayout
-          Id="Package\DIM_EVENT_TYPE.Paths[Flat File Source Output]"
+          Id="Package\DIM_CATEGORY.Paths[Flat File Source Output]"
           TopLeft="340.333325644334,139.666663775841">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -6106,7 +4636,7 @@
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\DIM_EVENT_TYPE\OLE DB Destination">
+    design-time-name="Package\DIM_CATEGORY\OLE DB Destination">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -6170,20 +4700,20 @@
     </Properties>
   </PipelineComponentMetadata>
   <TaskHost
-    design-time-name="Package\DIM_CATEGORY">
+    design-time-name="Package\DIM_EVENT_TYPE">
     <LayoutInfo>
       <GraphLayout
         Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="154.666666666667,42.6666666666667"
-          Id="Package\DIM_CATEGORY\Flat File Source"
-          TopLeft="266.99999204278,96.9999971091748" />
-        <NodeLayout
           Size="174.666666666667,42.6666666666667"
-          Id="Package\DIM_CATEGORY\OLE DB Destination"
+          Id="Package\DIM_EVENT_TYPE\OLE DB Destination"
           TopLeft="248.999992579222,219.999993443489" />
+        <NodeLayout
+          Size="154.666666666667,42.6666666666667"
+          Id="Package\DIM_EVENT_TYPE\Flat File Source"
+          TopLeft="266.99999204278,96.9999971091748" />
         <EdgeLayout
-          Id="Package\DIM_CATEGORY.Paths[Flat File Source Output]"
+          Id="Package\DIM_EVENT_TYPE.Paths[Flat File Source Output]"
           TopLeft="340.333325644334,139.666663775841">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -6208,7 +4738,84 @@
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\DIM_CATEGORY\OLE DB Destination">
+    design-time-name="Package\DIM_EVENT_TYPE\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\DIM_POST">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="154.666666666667,42.6666666666667"
+          Id="Package\DIM_POST\Flat File Source"
+          TopLeft="266.99999204278,96.9999971091748" />
+        <NodeLayout
+          Size="158.666666666667,42.6666666666667"
+          Id="Package\DIM_POST\Data Conversion"
+          TopLeft="266.333326210579,183.666661630074" />
+        <NodeLayout
+          Size="174.666666666667,42.6666666666667"
+          Id="Package\DIM_POST\OLE DB Destination"
+          TopLeft="250.999992519617,255.999992370605" />
+        <EdgeLayout
+          Id="Package\DIM_POST.Paths[Flat File Source Output]"
+          TopLeft="344.999992460013,139.666663775841">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,43.9999978542328"
+              Start="0,0"
+              End="0,36.4999978542328">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,36.4999978542328" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DIM_POST.Paths[Data Conversion Output]"
+          TopLeft="341.999992698431,226.333328296741">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,29.6666640738644"
+              Start="0,0"
+              End="0,22.1666640738644">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,22.1666640738644" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DIM_POST\OLE DB Destination">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -6324,287 +4931,6 @@
   </TaskHost>
   <PipelineComponentMetadata
     design-time-name="Package\DIM_USER\OLE DB Destination">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <TaskHost
-    design-time-name="Package\DIM_MEDIA">
-    <LayoutInfo>
-      <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
-        <NodeLayout
-          Size="154.666666666667,42.6666666666667"
-          Id="Package\DIM_MEDIA\Flat File Source"
-          TopLeft="266.99999204278,96.9999971091748" />
-        <NodeLayout
-          Size="174.666666666667,42.6666666666667"
-          Id="Package\DIM_MEDIA\OLE DB Destination"
-          TopLeft="248.999992579222,219.999993443489" />
-        <EdgeLayout
-          Id="Package\DIM_MEDIA.Paths[Flat File Source Output]"
-          TopLeft="340.333325644334,139.666663775841">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,80.3333296676478"
-              Start="0,0"
-              End="0,72.8333296676478">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,72.8333296676478" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-      </GraphLayout>
-    </LayoutInfo>
-  </TaskHost>
-  <PipelineComponentMetadata
-    design-time-name="Package\DIM_MEDIA\OLE DB Destination">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <TaskHost
-    design-time-name="Package\DIM_HASHTAG">
-    <LayoutInfo>
-      <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
-        <NodeLayout
-          Size="154.666666666667,42.6666666666667"
-          Id="Package\DIM_HASHTAG\Flat File Source"
-          TopLeft="266.99999204278,96.9999971091748" />
-        <NodeLayout
-          Size="174.666666666667,42.6666666666667"
-          Id="Package\DIM_HASHTAG\OLE DB Destination"
-          TopLeft="248.999992579222,219.999993443489" />
-        <EdgeLayout
-          Id="Package\DIM_HASHTAG.Paths[Flat File Source Output]"
-          TopLeft="340.333325644334,139.666663775841">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,80.3333296676478"
-              Start="0,0"
-              End="0,72.8333296676478">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,72.8333296676478" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-      </GraphLayout>
-    </LayoutInfo>
-  </TaskHost>
-  <PipelineComponentMetadata
-    design-time-name="Package\DIM_HASHTAG\OLE DB Destination">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <TaskHost
-    design-time-name="Package\DIM_POST">
-    <LayoutInfo>
-      <GraphLayout
-        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
-        <NodeLayout
-          Size="154.666666666667,42.6666666666667"
-          Id="Package\DIM_POST\Flat File Source"
-          TopLeft="266.99999204278,96.9999971091748" />
-        <NodeLayout
-          Size="174.666666666667,42.6666666666667"
-          Id="Package\DIM_POST\OLE DB Destination"
-          TopLeft="250.999992519617,255.999992370605" />
-        <NodeLayout
-          Size="158.666666666667,42.6666666666667"
-          Id="Package\DIM_POST\Data Conversion"
-          TopLeft="266.333326210579,183.666661630074" />
-        <EdgeLayout
-          Id="Package\DIM_POST.Paths[Flat File Source Output]"
-          TopLeft="344.999992460013,139.666663775841">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,43.9999978542328"
-              Start="0,0"
-              End="0,36.4999978542328">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,36.4999978542328" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\DIM_POST.Paths[Data Conversion Output]"
-          TopLeft="341.999992698431,226.333328296741">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,29.6666640738644"
-              Start="0,0"
-              End="0,22.1666640738644">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,22.1666640738644" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-      </GraphLayout>
-    </LayoutInfo>
-  </TaskHost>
-  <PipelineComponentMetadata
-    design-time-name="Package\DIM_POST\OLE DB Destination">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <TaskHost
-    design-time-name="Package\BRIDGE_POST_MEDIA">
-    <LayoutInfo>
-      <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
-        <NodeLayout
-          Size="154.666666666667,42.6666666666667"
-          Id="Package\BRIDGE_POST_MEDIA\Flat File Source"
-          TopLeft="266.99999204278,96.9999971091748" />
-        <NodeLayout
-          Size="174.666666666667,42.6666666666667"
-          Id="Package\BRIDGE_POST_MEDIA\OLE DB Destination"
-          TopLeft="248.999992579222,219.999993443489" />
-        <EdgeLayout
-          Id="Package\BRIDGE_POST_MEDIA.Paths[Flat File Source Output]"
-          TopLeft="340.333325644334,139.666663775841">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,80.3333296676478"
-              Start="0,0"
-              End="0,72.8333296676478">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,72.8333296676478" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-      </GraphLayout>
-    </LayoutInfo>
-  </TaskHost>
-  <PipelineComponentMetadata
-    design-time-name="Package\BRIDGE_POST_MEDIA\OLE DB Destination">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <TaskHost
-    design-time-name="Package\BRIDGE_POST_HASHTAG">
-    <LayoutInfo>
-      <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
-        <NodeLayout
-          Size="154.666666666667,42.6666666666667"
-          Id="Package\BRIDGE_POST_HASHTAG\Flat File Source"
-          TopLeft="266.99999204278,96.9999971091748" />
-        <NodeLayout
-          Size="174.666666666667,42.6666666666667"
-          Id="Package\BRIDGE_POST_HASHTAG\OLE DB Destination"
-          TopLeft="248.999992579222,219.999993443489" />
-        <EdgeLayout
-          Id="Package\BRIDGE_POST_HASHTAG.Paths[Flat File Source Output]"
-          TopLeft="340.333325644334,139.666663775841">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,80.3333296676478"
-              Start="0,0"
-              End="0,72.8333296676478">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,72.8333296676478" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-      </GraphLayout>
-    </LayoutInfo>
-  </TaskHost>
-  <PipelineComponentMetadata
-    design-time-name="Package\BRIDGE_POST_HASHTAG\OLE DB Destination">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>

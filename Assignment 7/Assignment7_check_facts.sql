@@ -1,7 +1,7 @@
 -- =====================================================================
 -- Assignment 7 · check after Load_Facts.dtsx (read-only)
 -- FACT_EVENTS_IS against the server's events table and the decisions
--- of the pre-check (23 Nov). Expected values in the comments.
+-- of the pre-check (23 Nov), schema v5. Expected values in the comments.
 -- =====================================================================
 USE Group_ID_21_DB;
 GO
@@ -58,4 +58,25 @@ GO
 SELECT name, is_disabled, is_not_trusted
 FROM sys.foreign_keys
 WHERE parent_object_id = OBJECT_ID('Group_ID_21.FACT_EVENTS_IS');
+GO
+
+-- F7. Schema v5: the indicators on the fact table
+SELECT SUM(CAST(f.post_created AS INT))                          AS posts_created,          -- 890,277 (= F4 posts_counted)
+       SUM(CASE WHEN f.category_key = -1 THEN 1 ELSE 0 END)      AS category_unknown,       -- 1 (the event on the unknown post)
+       SUM(CASE WHEN f.category_key <> p.category_key THEN 1 ELSE 0 END) AS category_differs_from_post,  -- 0
+       SUM(CAST(f.media_count AS BIGINT))                        AS media_links_on_facts,
+       SUM(CAST(f.media_kb AS BIGINT)) / 1048576.0               AS media_gb_every_use,
+       SUM(CAST(f.media_kb_first_use AS BIGINT)) / 1048576.0     AS media_gb_each_file_once,
+       SUM(CASE WHEN f.post_created = 0 AND f.media_kb <> 0 THEN 1 ELSE 0 END) AS media_off_creation_rows  -- 0
+FROM Group_ID_21.FACT_EVENTS_IS f
+JOIN Group_ID_21.DIM_POST_IS p ON p.post_key = f.post_key;
+GO
+
+-- F8. Media coverage for Assignment 16: posts with media but no counted creation event on the server
+SELECT COUNT_BIG(*)                                   AS posts_with_media,                 -- 137,837
+       SUM(CASE WHEN c.post_key IS NULL THEN 1 ELSE 0 END) AS without_server_creation,     -- their media are missing from A16 (report)
+       SUM(CAST(p.media_kb AS BIGINT)) / 1048576.0    AS media_gb_all_posts                -- 72.5 GB (Assignment 4)
+FROM Group_ID_21.DIM_POST_IS p
+LEFT JOIN (SELECT DISTINCT post_key FROM Group_ID_21.FACT_EVENTS_IS WHERE post_created = 1) c ON c.post_key = p.post_key
+WHERE p.media_count > 0;
 GO

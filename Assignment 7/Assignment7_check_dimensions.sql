@@ -1,5 +1,5 @@
 -- =====================================================================
--- Assignment 7 · check after Load_Dimensions.dtsx (read-only)
+-- Assignment 7 · check after Load_Dimensions.dtsx (read-only), schema v5
 -- The _IS dimensions come from the same CSVs as the _python ones
 -- (Assignment 5), so the two copies must be identical:
 -- rows_python = rows_IS and 0 rows only in one of them.
@@ -36,33 +36,9 @@ SELECT 'DIM_USER' AS table_name,
        (SELECT COUNT_BIG(*) FROM (SELECT * FROM Group_ID_21.DIM_USER_python EXCEPT SELECT * FROM Group_ID_21.DIM_USER_IS) d) AS only_in_python,
        (SELECT COUNT_BIG(*) FROM (SELECT * FROM Group_ID_21.DIM_USER_IS EXCEPT SELECT * FROM Group_ID_21.DIM_USER_python) d) AS only_in_IS
 UNION ALL
-SELECT 'DIM_MEDIA' AS table_name,
-       (SELECT COUNT_BIG(*) FROM Group_ID_21.DIM_MEDIA_python) AS rows_python,
-       (SELECT COUNT_BIG(*) FROM Group_ID_21.DIM_MEDIA_IS)     AS rows_IS,
-       (SELECT COUNT_BIG(*) FROM (SELECT * FROM Group_ID_21.DIM_MEDIA_python EXCEPT SELECT * FROM Group_ID_21.DIM_MEDIA_IS) d) AS only_in_python,
-       (SELECT COUNT_BIG(*) FROM (SELECT * FROM Group_ID_21.DIM_MEDIA_IS EXCEPT SELECT * FROM Group_ID_21.DIM_MEDIA_python) d) AS only_in_IS
-UNION ALL
-SELECT 'DIM_HASHTAG' AS table_name,
-       (SELECT COUNT_BIG(*) FROM Group_ID_21.DIM_HASHTAG_python) AS rows_python,
-       (SELECT COUNT_BIG(*) FROM Group_ID_21.DIM_HASHTAG_IS)     AS rows_IS,
-       (SELECT COUNT_BIG(*) FROM (SELECT * FROM Group_ID_21.DIM_HASHTAG_python EXCEPT SELECT * FROM Group_ID_21.DIM_HASHTAG_IS) d) AS only_in_python,
-       (SELECT COUNT_BIG(*) FROM (SELECT * FROM Group_ID_21.DIM_HASHTAG_IS EXCEPT SELECT * FROM Group_ID_21.DIM_HASHTAG_python) d) AS only_in_IS
-UNION ALL
 SELECT 'DIM_POST' AS table_name,
        (SELECT COUNT_BIG(*) FROM Group_ID_21.DIM_POST_python) AS rows_python,
        (SELECT COUNT_BIG(*) FROM Group_ID_21.DIM_POST_IS)     AS rows_IS,
        (SELECT COUNT_BIG(*) FROM (SELECT * FROM Group_ID_21.DIM_POST_python EXCEPT SELECT * FROM Group_ID_21.DIM_POST_IS) d) AS only_in_python,
-       (SELECT COUNT_BIG(*) FROM (SELECT * FROM Group_ID_21.DIM_POST_IS EXCEPT SELECT * FROM Group_ID_21.DIM_POST_python) d) AS only_in_IS
-UNION ALL
-SELECT 'BRIDGE_POST_MEDIA' AS table_name,
-       (SELECT COUNT_BIG(*) FROM Group_ID_21.BRIDGE_POST_MEDIA_python) AS rows_python,
-       (SELECT COUNT_BIG(*) FROM Group_ID_21.BRIDGE_POST_MEDIA_IS)     AS rows_IS,
-       (SELECT COUNT_BIG(*) FROM (SELECT * FROM Group_ID_21.BRIDGE_POST_MEDIA_python EXCEPT SELECT * FROM Group_ID_21.BRIDGE_POST_MEDIA_IS) d) AS only_in_python,
-       (SELECT COUNT_BIG(*) FROM (SELECT * FROM Group_ID_21.BRIDGE_POST_MEDIA_IS EXCEPT SELECT * FROM Group_ID_21.BRIDGE_POST_MEDIA_python) d) AS only_in_IS
-UNION ALL
-SELECT 'BRIDGE_POST_HASHTAG' AS table_name,
-       (SELECT COUNT_BIG(*) FROM Group_ID_21.BRIDGE_POST_HASHTAG_python) AS rows_python,
-       (SELECT COUNT_BIG(*) FROM Group_ID_21.BRIDGE_POST_HASHTAG_IS)     AS rows_IS,
-       (SELECT COUNT_BIG(*) FROM (SELECT * FROM Group_ID_21.BRIDGE_POST_HASHTAG_python EXCEPT SELECT * FROM Group_ID_21.BRIDGE_POST_HASHTAG_IS) d) AS only_in_python,
-       (SELECT COUNT_BIG(*) FROM (SELECT * FROM Group_ID_21.BRIDGE_POST_HASHTAG_IS EXCEPT SELECT * FROM Group_ID_21.BRIDGE_POST_HASHTAG_python) d) AS only_in_IS;
+       (SELECT COUNT_BIG(*) FROM (SELECT * FROM Group_ID_21.DIM_POST_IS EXCEPT SELECT * FROM Group_ID_21.DIM_POST_python) d) AS only_in_IS;
 GO
