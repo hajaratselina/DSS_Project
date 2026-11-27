@@ -35,10 +35,10 @@ Cache post_id_map → For Loop over 20 chunks of truth_id [Delete chunk → FACT
 ```
 
 The Data Flow `FACT_EVENTS`:
-- **OLE DB Source** on the server: the five columns of the events, typed for the lookups (`event_type` is a `text` column), and `is_repeat` from `ROW_NUMBER() OVER (PARTITION BY event_type, truth_id, user_id ORDER BY event_id)`: the one SQL exception (`DECISIONS.md` L3; in SSIS it would need a blocking Sort over 39.5 million rows).
-- **Lookups** (full cache): event type; post directly; for the 144,420 post ids merged in Assignment 1, `post_id_map.csv` (held in a Cache Transform) and then the kept post; acting user. Not found → the unknown member −1.
+- **OLE DB Source** on the server: the five columns of the events, cast on the server to the types the lookups expect (`event_type` is a `text` column → `NVARCHAR(5)`; the ids → `BIGINT`), the chunk filter on `truth_id`, and `is_repeat` from `ROW_NUMBER() OVER (PARTITION BY event_type, truth_id, user_id ORDER BY event_id)`: the only SQL in the data flow (`DECISIONS.md` L3; in SSIS `is_repeat` would need a blocking Sort over 39.5 million rows).
+- **Lookups** (full cache): event type; post directly; for the 144,420 post ids merged in Assignment 1, `post_id_map.csv` (held in a Cache Transform) and then the kept post; acting user. A post or user not found → the unknown member −1 (counted by `Assignment7_check_facts.sql`); an event type not found fails the package (the pre-check found none; L6).
 - **Union All** of the two post paths, then two **Derived Columns**: creation events take their post's time; date and hour keys; events at exact midnight get the unknown hour (date-only events, D1); the 144,420 creation events of merged ids are flagged `is_repeat = 1` (L2); `event_key` = the server's `event_id`. **Schema v5:** the post's `category_key` on every event; `post_created` = 1 on a creation that is not a repeat; the post's media numbers on that row (W16).
-- **OLE DB Destination** in fast load without row-by-row key checks; the last task re-checks every foreign key (`WITH CHECK CHECK CONSTRAINT ALL`, L4).
+- **OLE DB Destination** in fast load, committing every 100,000 rows. *Check constraints* stayed ticked in the saved package, so keys were also checked during the load; the last task re-checks every foreign key (`WITH CHECK CHECK CONSTRAINT ALL`, L4).
 
 **Pre-check (23 Nov):** every server event date lies inside the date dimension; 2,077,007 events point to the 144,420 merged post ids (exactly the rows of `post_id_map.csv`); every acting user is in the user dimension; 729,844 non-creation events at exact midnight.
 
