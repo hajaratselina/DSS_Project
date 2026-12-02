@@ -10,7 +10,7 @@
       DTS:ConnectionString="Data Source=131.114.50.57;User ID=Group_ID_21;Initial Catalog=Group_ID_21_DB;Provider=MSOLEDBSQL.1;Persist Security Info=True;Auto Translate=False;Packet Size=32767;Application Name=SSIS-Assignment7_SSIS-{E61BD5DD-3FCE-4C17-BA7F-9B729C571B7E}131.114.50.57.Group_ID_21_DB.Group_ID_21;Use Encryption for Data=True;Trust Server Certificate=True;">
       <DTS:Password
         DTS:Name="Password"
-        Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAjJphG4btpkuKudp1Nd2LUwAAAAACAAAAAAAQZgAAAAEAACAAAADk62F/5pi/zhGZ/yycZN3zpgpOLKU81411e+IrWabnagAAAAAOgAAAAAIAACAAAACeVOPc15D5fI3de4TiRH5msrbCsGjdisxSlqHlVJoj8YAAAAAONlWnc2QxwpHW+ySLqlvP0qUaRw8BDu1fSGaRv2UV6MSQ3s+VgZDvuxDch5HHB6bIzbV3r7qRszBOU1rGycRmOkw8MCjcYtwqsDMykaGwlYX6B25/T2Zju9ncSTDSSMd1Kk21IKNV0aFYl6QB8oF19lX9Rwe5t/uYnNEM9HO9QkAAAABsXaJBEAgvQJF1s60UpG7UyBJDuGToOw1jK06FHSO36ZB15EBPzb8eVjFKPxT/89/9a3TFdnbTA+ceDdwfFTha</DTS:Password>
+        Sensitive="1"></DTS:Password>
     </DTS:ConnectionManager>
   </DTS:ObjectData>
 </DTS:ConnectionManager>

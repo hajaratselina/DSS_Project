@@ -27,7 +27,7 @@ We build a data warehouse on posts, users and events (likes, retruths, replies a
 | `subsample_events.xml` | A sample of events (provided with the course) |
 | `ProjectAdditionalData2627.dbo.events` (course server) | The full events table: 39,457,587 events, read-only |
 
-**The data folders are not in this repository** (they are git-ignored): the course files (`ProjectData`), the outside sources used for comparisons (`truth_social`, `trump-truth-social-archive-main`, `TruthSocial_2024ElectionInitiative-main`) and the large outputs (`dw_csv`, Assignment 4; `json_download`, Assignment 6). The team keeps them, with the full `cleaned` folder, on a shared drive. Put them next to the assignment folders: every notebook reads them through `PROJECT = Path("..")`. The `cleaned` folder in the repository holds the small cleaned files and zips of the larger ones (see `cleaned/README.md`); everything can also be rebuilt by running the notebooks.
+**The data folders are not in this repository** (they are git-ignored): the course files (`ProjectData`), the outside sources used for comparisons (`truth_social`, `trump-truth-social-archive-main`, `TruthSocial_2024ElectionInitiative-main`) and the large outputs (`dw_csv`, Assignment 4; `json_download`, Assignment 6). **Shared drive of the team: [DSS group 21 – data](https://drive.google.com/drive/folders/1mXBPjIjr1SQ0orQcebYCW5Oom-sT_P4f?usp=sharing)** (access for the team only). It holds `ProjectData`, the three outside sources, the full `cleaned` folder (the CSVs, without the zips) and `dw_csv`, about 2.7 GB; `json_download` is not on it, since the Assignment 6 notebook rebuilds it. Put the folders next to the assignment folders: every notebook reads them through `PROJECT = Path("..")`. The `cleaned` folder in the repository holds the small cleaned files and zips of the larger ones (see `cleaned/README.md`); everything can also be rebuilt by running the notebooks.
 
 ## Repository structure
 
@@ -43,6 +43,7 @@ We build a data warehouse on posts, users and events (likes, retruths, replies a
 ├── Assignment 5/          load of the _python tables with pyodbc (notebook + README)
 ├── Assignment 6/          download of 5% of the server events to JSON (notebook + README)
 ├── Assignment 7/          SSIS load of the _IS tables (SSIS project, SQL checks, build guides, README)
+├── Assignment 8/          night-day score per user (SSIS project, results CSVs, SQL checks, README)
 └── cleaned/               cleaned files (small ones as CSV, large ones zipped) + README
 ```
 
@@ -59,7 +60,7 @@ Each assignment has its own folder with its own README.
 | 5 | Python: populate the `python` tables | Done (v6; reloaded 1 Dec): 2,135,283 rows in 5.0 min with `pyodbc`, restartable after a dropped connection (needed once on 30 Nov); database = files |
 | 6 | Python: download at least 5% of the events to JSON | Done: 1,972,879 events (5.000%, `event_id % 20 = 0`), 210 MB; a systematic 1-in-20 sample whose event-type shares match the full table within 0.019 points |
 | 7 | SSIS: load the `IS` tables, with the event preprocessing from Assignment 1 | Done (v6; reloaded 2 Dec, identical checks): dimensions identical to the `python` copy; all 39,457,587 server events loaded in 20 restartable chunks and checked against the server; 729,844 placeholder dates set to the unknown date |
-| 8 | Night–day score per user | Not started |
+| 8 | Night–day score per user | Done (2 Dec): SSIS project `Assignment8_SSIS` (first built by Diandra, 1 Dec; rerun identical); 249,421 users; posts night/day 0.564, likes 0.965; checked with plain SQL and 10 users by hand |
 | 9–10 | Likes per category | Not started |
 | 11 | Trending and flopping per user and category | Not started |
 | 12–13 | Free queries in SSIS | Not started |
@@ -91,7 +92,8 @@ The full list, with reasons, is in [`DECISIONS.md`](DECISIONS.md). In short:
 - **Python, Assignments 4–6:** the standard library, plus `pyodbc` (the database driver, ODBC Driver 18) for Assignments 5 and 6. The database password is never stored in the repository.
 - **Python, post categories (Assignment 2):** pandas, scikit-learn and mlxtend (any package is allowed there, and the code is not reused later).
 - **Jupyter notebooks** for every Python assignment (1, 2, 4, 5, 6).
-- **SQL Server (SSMS)** for the warehouse; **SSIS** for the load; **SSAS and MDX** for the cube in Part 2.
+- **SQL Server (SSMS)** for the warehouse and the read-only check scripts; **SSIS** for the load (Assignment 7) and the queries (Assignments 8–13); **SSAS and MDX** for the cube in Part 2.
+- **SSIS projects and the password:** the repository holds none. To run a project, set its protection level to *EncryptSensitiveWithUserKey*, save the password in `DW.conmgr`, and clear it again before committing (Assignment 7 and 8 READMEs).
 
 ## Where to start
 
@@ -102,4 +104,5 @@ The full list, with reasons, is in [`DECISIONS.md`](DECISIONS.md). In short:
 - [`Assignment 5/`](Assignment%205/): the load of the `_python` tables from `dw_csv`.
 - [`Assignment 6/`](Assignment%206/): the 5% download (standalone).
 - [`Assignment 7/`](Assignment%207/): the SSIS project (open `Assignment7_SSIS/Assignment7_SSIS.slnx` in Visual Studio with the SSIS extension).
+- [`Assignment 8/`](Assignment%208/): the night-day score (`Assignment8_SSIS/Assignment8_SSIS.slnx`; results in `results/`).
 - [`DECISIONS.md`](DECISIONS.md): read this before writing any query; [`DECISION_LOG.md`](DECISION_LOG.md) explains each change since 28 Nov and where in the course it comes from.

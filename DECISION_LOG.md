@@ -193,3 +193,28 @@ Two teammates reviewed Assignments 1–7. Every point is tracked in the Docs tra
 - **Empty usernames (19 users):** left empty in the tables. The cube shows them through a named calculation (the username, or "user" plus the id), so no table changes.
 - **A post dimension in the cube:** still left out (W16). Every query the cube answers uses the fact's own keys.
 - **Hours in the cube's date dimension:** date and hour stay separate dimensions. Assignment 20 crosses them.
+
+## 2 Dec 2026 · Assignment 8
+
+### L-11 · How the night-day score is reported
+- **Rule (extends Q8):**
+  - Night is 20:00–07:59 on the US Eastern hour keys, read from `DIM_TIME.day_night`.
+  - Likes also get a score without repeated likes (`like_score_norep`), as D4b asks for results that compare users.
+  - Scores are rounded to 4 decimals, half up (`DT_NUMERIC(18,4)`).
+  - Every user id is kept, also with one post; ids that share a username are not merged.
+  - The report reads the post scores from 10 posts on.
+- **Evidence (2 Dec, `Assignment8_check.sql`):**
+  - Over the 18,672 users who post, the median post score is 0: over half have no night post, mostly because they posted once or twice. From 10 posts on (3,760 users) it is 0.535, from 50 on (1,751) 0.543, close to the overall 0.564.
+  - Only 6 usernames in the result have more than one id (14 rows), none of them with posts.
+  - The first run wrote 17 digits and values such as `4.577E-4`.
+- **Why:**
+  - The question asks for a score per user, so the package keeps every user and the reading threshold sits in the report, where it is stated.
+  - Merging ids (as Q15 does per account) would change nothing measurable here.
+  - Four decimals are enough to compare users and make the CSV readable.
+- **Course source:**
+  - LDS guide, SSIS lessons 9–13 (Derived Column, Aggregate, Lookup; a manual check on the small fact table).
+- **Changes:** Q8; `Assignment 8/` (the packages' Scores column, `Assignment8_check.sql` N5, README).
+
+### Considered and not changed
+- **A filter on the number of posts inside the package:** left out, see L-11.
+- **Saving the SSIS password:** the projects keep no password in the repository. Visual Studio runs a package from its saved files, so each teammate saves the password locally (protection level *EncryptSensitiveWithUserKey*) and clears it before committing (Assignment 7 and 8 READMEs).

@@ -24,7 +24,7 @@ Built with Visual Studio Community and *SQL Server Integration Services Projects
 **The guides build on each other:** parts 1 and 2 build the two packages for schema v4, part 3 adds the changes for v5 and part 4 those for v6. The saved packages are the result of all four.
 
 **Running the project on another computer:**
-- **Password:** the project saves no password (protection level *DontSaveSensitive*). Open `DW.conmgr` (Connection Managers), type the group login's password and click *Test Connection* before running a package; it is kept only while Visual Studio is open.
+- **Password:** the repository holds none. Visual Studio runs a package from the saved files, so a password that is only typed in (protection level *DontSaveSensitive*) never reaches the run (login error 0x80040E4D). To run: set the project's protection level to *EncryptSensitiveWithUserKey* (Properties → Security; let it update the packages), open `DW.conmgr`, type the password, tick *Save my password*, *Test Connection*, save all. The password is then stored encrypted for your Windows account only. **Before committing:** clear the password and untick *Save my password* (or set *DontSaveSensitive* again) and save, so no password goes into the repository. Assignment 8 works the same way.
 - **File paths:** SSIS stores full paths. The seven flat-file connections of `Load_Dimensions.dtsx` point to `…\LDS-repo\dw_csv\dim_*.csv` and the one of `Load_Facts.dtsx` to `…\LDS-repo\cleaned\post_id_map.csv`, in the folder of the computer that built them. On another computer, open each connection manager and pick the same file in your own copy of the repository (*Browse…*), then save.
 
 ## Package 1: `Load_Dimensions.dtsx`
