@@ -4,7 +4,7 @@
 
 Assignment 2 asks for a set of **meaningful, clearly defined and interpretable categories for the posts**, based on their topics and/or other information in the dataset, defined by hand or with data mining. This folder holds the four Jupyter notebooks that build them. They read the cleaned files of Assignment 1 and write the category dimension the data warehouse needs (`categories.csv`) and the category of every post (`post_categories.csv`). Every notebook is saved with its outputs, so the results can be read without re-running anything.
 
-*Revised on 15 November 2026 after the team's review:* word lists checked against their most frequent matches; community tags no longer hide a topic named in the sentence; two categories renamed and all definitions widened to match the lists; a test-based rule for small classes; the classifier scores reported as agreement with the rules, not accuracy; the hand check weighted by group size.
+*Revised on 15 November 2026 after the team's review:* word lists checked against their most frequent matches; community tags no longer hide a topic named in the sentence; two categories renamed and all definitions widened to match the lists; a test-based rule for small classes; the classifier scores reported as agreement with the rules, not accuracy; the hand check weighted by group size. *22 November:* the human check of 50 posts done (section 4). *1 December:* both hand checks described as checks of plausibility, with their limits (team's review of Assignments 1–7).
 
 ---
 
@@ -107,7 +107,7 @@ The groups were drawn equally but are very different in size, so the **weighted*
 
 Now, 87.5% of the labels fit or are arguable. By kind: replies 81%, ordinary posts 71%, retruths 70%. The margin is about ±6 points (plain) to ±8 (weighted). Only 8 of the 200 labels changed with the revision (2 fitted before, 3 now).
 
-**Claude's reading is a preliminary, AI-assisted judgement. It is not a human validation, and the report must say so; the human check below is the validation.**
+**Claude's reading is a preliminary, AI-assisted judgement. It is not a human validation, and the report must say so; the human check below is the main check.** Both measure **plausibility**: whether a reader finds the label a reasonable main category for the post. There is no gold standard of correct labels, so this is agreement with human judgement, not accuracy.
 
 **Human check (done 22 Nov).** Two teammates read `hand_check_human_50.csv` (10 posts per group, current labels) blind: reader A (Diandra) 66% fit, reader B (Selina) 70%; they agree on 35 of 50 (70%, Cohen's kappa 0.32). A third teammate (Leslie) reviewed reader A's file (a review, not a third blind reading). Settled verdicts: A = B → their verdict (35); A yes / B no → the reviewer's verdict (6, all yes); the other 9 → unclear. The result is in `cleaned/hand_check_human_50_done.csv` (with each reader's verdict and the rule used) and in section 4.8.
 
@@ -116,9 +116,10 @@ Now, 87.5% of the labels fit or are arguable. By kind: replies 81%, ordinary pos
 | Fit | **66%** | 78% |
 | Fit or arguable | 84% | 88% |
 
-Same verdict as Claude on 64% of the posts; most differences are Claude "yes" against human "unclear". Weighted by group size the human figure is 71% (indicative only), close to Claude's 71.5% on the 200. Low-confidence labels (4 of 10) and *Other* (5 of 10) are again the weakest groups. **The report quotes the human fit rate as the validation** and Claude's reading as a larger, preliminary reading that agrees with it.
+Same verdict as Claude on 64% of the posts; most differences are Claude "yes" against human "unclear". Weighted by group size the human figure is 71% (indicative only), close to Claude's 71.5% on the 200. Low-confidence labels (4 of 10) and *Other* (5 of 10) are again the weakest groups. **The report quotes the human fit rate as the main check of plausibility** and Claude's reading as a larger, preliminary reading that agrees with it.
 
 **Known limits** (to state in the report):
+- **The human check is small:** 50 posts and two readers, who agreed on 70% (kappa 0.32, only fair agreement), and 9 of the 50 stayed *unclear* after settling. The 66% fit rate has a margin of about ±13 points, and the disagreements sit in the ambiguous posts: several topics in one post, a bare link, or everyday talk that could be *Other* or a topic.
 - A post that is mostly a link gets the media or culture label of its domain, even when the topic is clear: *Media* is mostly "shares a link" (precision 0.22 in Test 2).
 - The model's choice between a rule's two best categories is the weakest label source.
 - About one post in six in *Other* had a better topic: the price of the 0.5 limit.
@@ -128,7 +129,7 @@ Same verdict as Claude on 64% of the posts; most differences are Claude "yes" ag
 
 ## 5. Assumptions we made
 
-All of these are **provisional** and can be changed if the instructors say otherwise.
+The instructors left these choices to each group; the report states them as assumptions (see also [`DECISIONS.md`](../DECISIONS.md)).
 
 - **One main category per post.** The warehouse adds numbers per category (Assignments 9, 10, 11, 17, 18), so one category per post keeps the cube additive. The runner-up and the confidence of the rules stay in `rule_labels.csv`.
 - **Replies and retruths** are labelled by their own text. The kind of post (ordinary, reply, retruth) stays a separate attribute.
@@ -136,13 +137,13 @@ All of these are **provisional** and can be changed if the instructors say other
 - **No new topic from the mining.** The remainder is *Other*, a finding and not a failure: almost a quarter of the posts are everyday talk.
 - **A topic from the classifier only above probability 0.5.** At that limit half of the posts of Test 2 are accepted and 74% of them agree with the rule labels; a higher limit leaves almost every open post as Other, a lower one gives a topic to 50–50 posts.
 - **The rule for small classes.** A topic is merged into its closest neighbour if it holds under 2% of all posts **and** the classifier cannot tell it apart (F1 under 0.5 in Test 2). *Conspiracy theories and Q* (1.3%, F1 0.37) is merged into *Justice*. *COVID and health* (1.8%, F1 0.64) is kept. `MERGE` in section 4.6 of Part 4 applies the rule.
-- **The word, hashtag and domain lists are made by hand** (about 700 hashtags and 170 domains were read) and were checked against their most frequent matches. The classifier's agreement with the rule labels is not accuracy, because the same words made the labels; the hand check is the real test.
+- **The word, hashtag and domain lists are made by hand** (about 700 hashtags and 170 domains were read) and were checked against their most frequent matches. The classifier's agreement with the rule labels is not accuracy, because the same words made the labels; the hand check is the test of how plausible the labels are to a reader.
 - **Copies of a text** (10 or more times) are flagged (`same_text_count`) and left out of the training pool and of the hand-check sample.
 - **202 posts hold page code** ("sensitive content p class text sm …") instead of a text. They are left as they are and fall into *Other*.
 
 ---
 
-## 6. Open points
+## 6. Two points for the report
 
 - **The 2022 and 2024 posts are labelled in different ways.** 2024 posts were collected from hashtag pages and are labelled mostly through hashtags (91.3% get a topic), 2022 posts mostly through words (52.2%). The classifier narrowed the gap only a little. State this in the report, and do not read a change in a category's share between years (Assignments 17 and 18) as a change of the topic alone.
 - **Guns, crime and police** is the one plausible extra class (3.8% of all posts contain the words), but 86% of those posts already have another topic or a reaction, so it stays out. Guns are part of *Faith, family and social issues*, crime and police of *Justice*.
@@ -154,7 +155,7 @@ All of these are **provisional** and can be changed if the instructors say other
 | File | Rows | Use |
 |---|---|---|
 | `categories.csv` | 14 | The category dimension: `category_id`, `code`, `name`, `kind`, `definition`, `posts`, `% of all posts` |
-| `post_categories.csv` | 929,591 | One row per post, the same posts as the post files: `post_id`, `category_id`, `category`, `category_source`, `confidence`, `model_probability`. The posts fact table gets `category_id`; `category_source` and `confidence` can stay in the post table as attributes |
+| `post_categories.csv` | 929,591 | One row per post, the same posts as the post files: `post_id`, `category_id`, `category`, `category_source`, `confidence`, `model_probability`. In the warehouse (schema v6) `categories.csv` becomes `DIM_CATEGORY` (plus the unknown member −1), linked from every post and every event by `category_key`; `category_source`, `category_confidence` and `model_probability` are attributes of `DIM_POST` (`DECISIONS.md` W6) |
 | `rule_labels.csv` | 929,591 | Intermediate file of Part 2: `post_id`, `rule_category`, `rule_score`, `second_category`, `second_score`, `margin`, `rule_confidence`, `community_override` |
 | `mined_hashtags.csv` | 27 | Intermediate file of Part 3: hashtag rules found by association rules (`hashtag`, `category_code`, `labelled_posts`, `confidence`, `lift`, `open_posts`) |
 | `open_post_clusters.csv` | 260,345 | Intermediate file of Part 3: `post_id`, `cluster`, `cluster_hint`, `same_text_count`, `cluster_words` |

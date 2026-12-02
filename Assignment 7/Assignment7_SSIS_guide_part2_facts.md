@@ -2,6 +2,8 @@
 
 Builds the package **`Load_Facts.dtsx`**, which fills `FACT_EVENTS_IS` from the server's full events table `ProjectAdditionalData2627.dbo.events` (39,457,587 events), redoing the event rules of Assignment 1 with SSIS components (`DECISIONS.md` D1, D4b, L2, L3, L4, L6). Part 1 (`Load_Dimensions.dtsx`) must have run first: the lookups read the `_IS` dimensions.
 
+> **Version note (2 Dec):** written for schema v4 (23–24 Nov; section 7, the chunked load, from 24 Nov). The packages as saved now are this guide plus the changes of part 3 (schema v5) and part 4 (schema v6); where they differ, the later part applies.
+
 Same basics as part 1 (section 0 there): Toolbox, double-click to edit, right-click → *Execute Task* to test one box, **Shift+F5** to stop.
 
 **What the package does, in plain words:**
@@ -151,7 +153,7 @@ A second **Derived Column** (it needs `event_time_f` from the first):
 
 **OLE DB Destination** (arrow from "date and hour"):
 - Connection `DW`; **Table or view – fast load**; table `[Group_ID_21].[FACT_EVENTS_IS]`.
-- Tick **Keep nulls** and **Table lock**; **untick Check constraints** (checked at the end, section 2 step 4); *Rows per batch* `100000`; *Maximum insert commit size* `100000`.
+- Tick **Keep nulls** and **Table lock**; **Check constraints** stays ticked, as in the saved package: the keys (and, since v6, the `flags_key` rule) are checked while loading and all again at the end, section 2 step 4 (`DECISIONS.md` L4; this line said *untick* until 28 Nov); *Rows per batch* `100000`; *Maximum insert commit size* `100000`.
 - **Mappings** (Input → Destination):
 
 | Destination column | Input column |

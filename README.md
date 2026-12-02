@@ -27,7 +27,7 @@ We build a data warehouse on posts, users and events (likes, retruths, replies a
 | `subsample_events.xml` | A sample of events (provided with the course) |
 | `ProjectAdditionalData2627.dbo.events` (course server) | The full events table: 39,457,587 events, read-only |
 
-**The course data files are not in this repository** (they come from the course material), nor are the large outputs (`dw_csv`, Assignment 4; `json_download`, Assignment 6), which the notebooks rebuild. The `cleaned` folder holds the small cleaned files and zips of the larger ones (see `cleaned/README.md`); the rest is rebuilt by running the notebooks. Each notebook has a path at the top that you set to the folder where you keep the data.
+**The data folders are not in this repository** (they are git-ignored): the course files (`ProjectData`), the outside sources used for comparisons (`truth_social`, `trump-truth-social-archive-main`, `TruthSocial_2024ElectionInitiative-main`) and the large outputs (`dw_csv`, Assignment 4; `json_download`, Assignment 6). The team keeps them, with the full `cleaned` folder, on a shared drive. Put them next to the assignment folders: every notebook reads them through `PROJECT = Path("..")`. The `cleaned` folder in the repository holds the small cleaned files and zips of the larger ones (see `cleaned/README.md`); everything can also be rebuilt by running the notebooks.
 
 ## Repository structure
 
@@ -35,6 +35,7 @@ We build a data warehouse on posts, users and events (likes, retruths, replies a
 .
 ├── README.md              this file
 ├── DECISIONS.md           every decision and assumption, with its reason
+├── DECISION_LOG.md        dated log of the changes since 28 Nov (schema v6), with the course source of each
 ├── Assignment 1/          data preparation and cleaning (12 notebooks + README)
 ├── Assignment 2/          post categories (4 notebooks + README + hand-check files)
 ├── Assignment 3/          warehouse schema (SQL scripts + README with the schema diagram)
@@ -53,11 +54,11 @@ Each assignment has its own folder with its own README.
 |---|---|---|
 | 1 | Data preparation and cleaning | Done: 929,591 posts (894,401 truths + 35,190 ARFF), 487,296 users, 716,643 events in the sample |
 | 2 | Post profiling (categories) | Done: 14 categories, one per post; human check of 50 labels by two blind readers: 66% fit, 84% fit or arguable |
-| 3 | Warehouse schema (`python` and `IS` copies) | Done: schema v5, 14 tables in `Group_ID_21_DB` (no bridges; media and hashtags as indicators, simplified after the project check); server events table checked |
-| 4 | Python: split the data into one CSV per table | Done: 7 CSVs, all checks passed (keys, read-back, uniqueness) |
-| 5 | Python: populate the `python` tables | Done: 2,135,267 rows in 9.2 min with `pyodbc`, restartable after a dropped connection; database = files |
-| 6 | Python: download at least 5% of the events to JSON | Done: 1,972,879 events (5.000%, `event_id % 20 = 0`), 210 MB, representative of the full table |
-| 7 | SSIS: load the `IS` tables, with the event preprocessing from Assignment 1 | Done: dimensions identical to the `python` copy; all 39,457,587 server events loaded in 20 restartable chunks and checked against the server |
+| 3 | Warehouse schema (`python` and `IS` copies) | Done: schema v6, 16 tables in `Group_ID_21_DB` (8 per copy: no bridges, a junk dimension for the event flags; US Eastern date and hour keys); server events table checked |
+| 4 | Python: split the data into one CSV per table | Done (v6, 30 Nov): 8 CSVs, all checks passed (keys, read-back, uniqueness, flag formula, Eastern creation keys) |
+| 5 | Python: populate the `python` tables | Done (v6; reloaded 1 Dec): 2,135,283 rows in 5.0 min with `pyodbc`, restartable after a dropped connection (needed once on 30 Nov); database = files |
+| 6 | Python: download at least 5% of the events to JSON | Done: 1,972,879 events (5.000%, `event_id % 20 = 0`), 210 MB; a systematic 1-in-20 sample whose event-type shares match the full table within 0.019 points |
+| 7 | SSIS: load the `IS` tables, with the event preprocessing from Assignment 1 | Done (v6; reloaded 2 Dec, identical checks): dimensions identical to the `python` copy; all 39,457,587 server events loaded in 20 restartable chunks and checked against the server; 729,844 placeholder dates set to the unknown date |
 | 8 | Night–day score per user | Not started |
 | 9–10 | Likes per category | Not started |
 | 11 | Trending and flopping per user and category | Not started |
@@ -69,7 +70,7 @@ Each assignment has its own folder with its own README.
 
 | Date | What |
 |---|---|
-| 27 Nov 2026 | Mandatory project check (bring `DECISIONS.md`) |
+| 24 Nov 2026 | Mandatory project check: done; the instructors confirmed that the points in `DECISIONS.md` are ours to decide and advised simplifying the schema (v5) |
 | 11 Dec 2026 | Part 1 (Assignments 1–14); the group database is locked after this date |
 | 18 Dec 2026 | Part 2 (MDX, dashboards, report of at most 10 pages) |
 
@@ -77,8 +78,8 @@ Each assignment has its own folder with its own README.
 
 The full list, with reasons, is in [`DECISIONS.md`](DECISIONS.md). In short:
 
-- **Facts:** one row per event (creation, like, retruth, reply); likes are the `LI` events; all times in UTC.
-- **Flag, don't delete:** repeated events, placeholder dates and times, and the eight posts that copy Trump's first post are kept and flagged.
+- **Facts:** one row per event (creation, like, retruth, reply); likes are the `LI` events; date and hour keys in US Eastern time, the platform's home zone (stored times stay UTC).
+- **Flag, don't delete:** repeated events, placeholder dates (they point to the unknown date) and the eight posts that copy Trump's first post are kept and flagged; user ids that share a username are linked, not merged.
 - **The events sample is not a small copy of the full table:** it contains events of the ARFF posts, which the server table lacks (server: 2022–2024 only). From Assignment 7 on, only the server's events are used.
 - **Surrogate keys** are generated in Python (Assignment 4); every dimension has an unknown member with key −1.
 - **Seasons** are meteorological (winter Dec–Feb, with December counted in the following winter); **night** is 20:00–07:59.
@@ -101,4 +102,4 @@ The full list, with reasons, is in [`DECISIONS.md`](DECISIONS.md). In short:
 - [`Assignment 5/`](Assignment%205/): the load of the `_python` tables from `dw_csv`.
 - [`Assignment 6/`](Assignment%206/): the 5% download (standalone).
 - [`Assignment 7/`](Assignment%207/): the SSIS project (open `Assignment7_SSIS/Assignment7_SSIS.slnx` in Visual Studio with the SSIS extension).
-- [`DECISIONS.md`](DECISIONS.md): read this before writing any query.
+- [`DECISIONS.md`](DECISIONS.md): read this before writing any query; [`DECISION_LOG.md`](DECISION_LOG.md) explains each change since 28 Nov and where in the course it comes from.

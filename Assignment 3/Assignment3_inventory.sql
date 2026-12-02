@@ -1,5 +1,6 @@
 -- Assignment 3 · inventory of Group_ID_21_DB (read-only)
--- Expected after the v3 script: 22 tables in Group_ID_21, 30 foreign keys,
+-- Expected with schema v6 (since 29 Nov): 16 tables in Group_ID_21 (8 _python, 8 _IS),
+-- 26 foreign keys and 4 check constraints (section 2 lists the tables; section 3 the foreign keys),
 -- plus the SSMS diagram objects in dbo (sysdiagrams, fn_diagramobjects, sp_*diagram*).
 USE Group_ID_21_DB;
 GO

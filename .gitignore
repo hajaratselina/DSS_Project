@@ -23,3 +23,9 @@ json_download/
 **/obj/
 **/.vs/
 *.dtproj.user
+
+# Source data (course files and outside archives): kept on the shared drive with cleaned/, never pushed
+ProjectData/
+truth_social/
+trump-truth-social-archive-main/
+TruthSocial_2024ElectionInitiative-main/

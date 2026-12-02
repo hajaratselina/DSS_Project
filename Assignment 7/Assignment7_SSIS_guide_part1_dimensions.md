@@ -2,7 +2,9 @@
 
 This guide builds, click by click, the SSIS package **`Load_Dimensions.dtsx`**. It loads the 10 dimension and bridge CSVs of Assignment 4 (`dw_csv`) into the `_IS` tables. Part 2 (the fact table from the server's 39.5 million events) follows once this works.
 
-**Before you start:** VPN on; Visual Studio with *SQL Server Integration Services Projects 2022+*; the CSVs in `C:\Users\hajar\GitHub\LDS-repo\dw_csv` (written by Assignment 4).
+> **Version note (2 Dec):** written for schema v4 (23 Nov). The packages as saved now are this guide plus the changes of part 3 (schema v5) and part 4 (schema v6); where they differ, the later part applies.
+
+**Before you start:** VPN on; Visual Studio with *SQL Server Integration Services Projects 2022+*; the CSVs in the folder `dw_csv` of your copy of the repository (for example `C:\Users\<you>\GitHub\LDS-repo\dw_csv`), written by Assignment 4.
 
 **Order of work:** sections 1–3 once; section 4 builds and tests the smallest table; section 5 repeats it for the other nine; section 6 joins and runs everything; section 7 checks the result.
 

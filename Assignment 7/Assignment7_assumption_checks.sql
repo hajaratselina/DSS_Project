@@ -1,19 +1,23 @@
 /* =====================================================================
-   Assignment7_assumption_checks.sql   (group 21, schema v5, _IS tables)
+   Assignment7_assumption_checks.sql   (group 21, schema v6, _IS tables)
    ---------------------------------------------------------------------
    Read-only checks to run BEFORE we finalise DECISIONS.md and the
    Assumptions section of the report. Nothing is written or changed.
    Each check says which assumption it tests and what result keeps it.
    Run in SSMS on Group_ID_21_DB; one result grid per check.
    Swap _IS for _python to run the same checks on the Python copy.
+   v6: dates and hours are US Eastern (L-07); placeholder dates are the
+   unknown date -1 (L-01), so the date-based checks (C1, C8-C10)
+   show them apart. First run on v5: 28 Nov 2026.
    ===================================================================== */
 USE Group_ID_21_DB;
 GO
 
 /* ---------------------------------------------------------------------
-   C1  Events per month  (D1, Q17-Q18: year-over-year comparisons)
+   C1  Events per month, US Eastern  (D1, Q17-Q18: year-over-year comparisons)
    Keeps the assumption if: the gaps we expect show up (2023 almost
    empty), so year-over-year results must name the months covered.
+   Events with an unknown date (-1) are left out here; C8 counts them.
    --------------------------------------------------------------------- */
 SELECT d.year, d.month,
        COUNT_BIG(*)                                   AS events,
@@ -63,9 +67,10 @@ WHERE  f.post_key NOT IN (SELECT post_key FROM created)
   AND  f.post_key <> -1;
 
 /* ---------------------------------------------------------------------
-   C4  Twin accounts  (W5: both ids kept, linked by same_account_as)
+   C4  Linked accounts  (W5, L-10: every id kept, linked by same_account_as)
    Keeps the assumption if: their events are a negligible share, so
-   counting them as two users does not move any top-k result.
+   counting them as separate users does not move any top-k result.
+   v6: 126 linked ids (78 usernames under 204 ids), the four twin pairs among them.
    --------------------------------------------------------------------- */
 SELECT u.username, u.user_id, u.same_account_as,
        COUNT_BIG(f.event_key) AS events_as_actor
@@ -119,16 +124,65 @@ GROUP  BY p.category_source, p.category_confidence
 ORDER  BY posts DESC;
 
 /* ---------------------------------------------------------------------
-   C8  Usable dates and hours per year  (D1-D2: midnight = unknown hour)
-   Keeps the assumption if: unusable hours sit in 2024 (the date-only
-   midnight events) and every date is usable.
+   C8  Known and unknown dates per year  (D1, L-01: placeholder = unknown date)
+   Keeps the assumption if: every unknown date sits in the row year = -1
+   (the unknown member), it holds only likes, retruths and replies, and
+   its share is about 17% of the 2024 events (L-01). Every other row has
+   date_unusable = 0 and hour_unusable = 0.
    --------------------------------------------------------------------- */
 SELECT d.year,
        COUNT_BIG(*)                                               AS events,
        SUM(CASE WHEN f.date_usable = 0 THEN 1 ELSE 0 END)        AS date_unusable,
        SUM(CASE WHEN f.time_of_day_usable = 0 THEN 1 ELSE 0 END) AS hour_unusable,
-       SUM(CASE WHEN f.time_from_post = 1 THEN 1 ELSE 0 END)     AS time_from_post_id
+       SUM(CASE WHEN f.time_from_post = 1 THEN 1 ELSE 0 END)     AS time_from_post_id,
+       SUM(CASE WHEN f.post_created = 1 THEN 1 ELSE 0 END)       AS posts_created
 FROM   Group_ID_21.FACT_EVENTS_IS f
 JOIN   Group_ID_21.DIM_DATE_IS   d ON d.date_key = f.date_key
 GROUP  BY d.year
 ORDER  BY d.year;
+
+/* the unknown dates by the year of their post (for the report: which years lose dates) */
+SELECT YEAR(p.created_at)  AS post_year,
+       COUNT_BIG(*)        AS events_with_unknown_date
+FROM   Group_ID_21.FACT_EVENTS_IS f
+JOIN   Group_ID_21.DIM_POST_IS   p ON p.post_key = f.post_key
+WHERE  f.date_key = -1
+GROUP  BY YEAR(p.created_at)
+ORDER  BY post_year;
+
+/* ---------------------------------------------------------------------
+   C9  Busiest days, US Eastern  (L-04, Assignment 20)
+   Replaces the UTC figures of L-04: the 15 busiest days overall and the
+   10 busiest of 2024, events with a known date only.
+   --------------------------------------------------------------------- */
+SELECT TOP 15 d.full_date, d.day_name, COUNT_BIG(*) AS events
+FROM   Group_ID_21.FACT_EVENTS_IS f
+JOIN   Group_ID_21.DIM_DATE_IS   d ON d.date_key = f.date_key
+WHERE  f.date_key <> -1
+GROUP  BY d.full_date, d.day_name
+ORDER  BY events DESC;
+
+SELECT TOP 10 d.full_date, d.day_name, COUNT_BIG(*) AS events
+FROM   Group_ID_21.FACT_EVENTS_IS f
+JOIN   Group_ID_21.DIM_DATE_IS   d ON d.date_key = f.date_key
+WHERE  f.date_key <> -1 AND d.year = 2024
+GROUP  BY d.full_date, d.day_name
+ORDER  BY events DESC;
+
+/* ---------------------------------------------------------------------
+   C10 The week of Assignment 20 (13-19 July 2024), US Eastern, by type
+   Keeps the choice of week if: the shooting (13 Jul) and the RNC
+   (15-18 Jul) days stay the peak of the week.
+   --------------------------------------------------------------------- */
+SELECT d.full_date, d.day_name,
+       COUNT_BIG(*)                                                  AS events,
+       SUM(CASE WHEN t.event_type_code = 'CR'  THEN 1 ELSE 0 END)   AS cr,
+       SUM(CASE WHEN t.event_type_code = 'LI'  THEN 1 ELSE 0 END)   AS li,
+       SUM(CASE WHEN t.event_type_code = 'RET' THEN 1 ELSE 0 END)   AS ret,
+       SUM(CASE WHEN t.event_type_code = 'REP' THEN 1 ELSE 0 END)   AS rep
+FROM   Group_ID_21.FACT_EVENTS_IS    f
+JOIN   Group_ID_21.DIM_DATE_IS       d ON d.date_key = f.date_key
+JOIN   Group_ID_21.DIM_EVENT_TYPE_IS t ON t.event_type_key = f.event_type_key
+WHERE  f.date_key BETWEEN 20240713 AND 20240719
+GROUP  BY d.full_date, d.day_name
+ORDER  BY d.full_date;

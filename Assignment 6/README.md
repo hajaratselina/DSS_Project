@@ -29,11 +29,11 @@ One valid JSON array, written while reading (`fetchmany` in chunks of 50,000, so
 
 `user_id = -1` means an unknown user; `timestamp` is the server's time in ISO format.
 
-## Result of the run (23 Nov 2026)
+## Result of the run (2 Dec 2026; first run 23 Nov, same events)
 
-- 1,972,879 events, 210 MB, written in 89 s
+- 1,972,879 events, 210 MB, written in 52 s (89 s on 23 Nov)
 - **File check passed:** read back as JSON, 1,972,879 objects (= the server's count), five keys each, ids increasing multiples of 20
-- **Representative:** the shares differ from the full table by at most 0.019 points
+- **A systematic 1-in-20 sample:** its shares of event types, years and unknown users differ from the full table by at most 0.019 points. That shows the sample matches the table on these shares; it is not a proof that it is representative for every question
 
 | | Full table | Sample |
 |---|---|---|

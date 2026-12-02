@@ -1,0 +1,195 @@
+# Decision log
+
+A dated record of every decision we take or change, with **why** and **where in the course it comes from**. `DECISIONS.md` holds the rules as they stand now; this file keeps the history behind them, so we can always trace a rule back to the evidence and the course material.
+
+**Course sources cited**
+- **DSS I book:** *Decision Support Databases Essentials* (Module I): section 2.1 (conceptual model: fact types, dimensional attributes, hierarchies), section 3.4 (project quality control: logical design rules), Appendix B.4 (Inventory case study: averages over periods).
+- **LDS guide:** the Laboratory of Data Science study guide (Module II, lessons 1–24): Part 9 (ETL transformations), Part 10 (surrogate keys), Part 11 (SSAS: unknown member, hierarchies, attribute relationships).
+- **Project text:** `lds_project-2627-november.pdf` and the November clarification sheet.
+
+Earlier decisions (17–25 Nov) are dated in the header of `DECISIONS.md`; from 28 Nov every change is logged here.
+
+---
+
+## 28 Nov 2026 · After the team's review of Assignments 1–7
+
+Two teammates reviewed Assignments 1–7. Every point is tracked in the Docs tracker *Teammates' review of A1–A7*. The decisions below change data, so they lead to **schema v6** and a full reload (Assignments 4, 5, 7). L-07 to L-10 come from step 1 of the to-do list: checking Assignments 8–21 against v6 (two passes). They were settled before reloading, so nothing has to be redone twice.
+
+### L-01 · Placeholder dates point to the unknown date (−1), in both copies
+- **Rule (changes D1):**
+  - A like, retruth or reply stamped at exact midnight (`00:00:00.000`), at the end-of-day value (`23:59:59.999`) or at the sample's cap (`2026-09-20 13:59:59.999`) has an unknown date and an unknown hour.
+  - Its `date_key` and `time_key` are −1, and `date_usable = 0`.
+  - The event stays in every count. Creation events are not affected: they take their post's time.
+- **Evidence (checked 28 Nov):**
+  - Sample event 35579087 is `2024-07-07 23:59:59.999` in `subsample_events.xml` and `2024-07-08 00:00:00.000` on the server. SQL Server's `datetime` rounds `.999` up to the next day.
+  - 729,843 of the server's 729,844 midnight events fall on their post's creation day.
+  - In the sample, all 1,462 end-of-day events are dated the day before their post (Assignment 1, events cleaning 1.6).
+  - So the date is a stand-in derived from the post, not the day the event happened.
+  - Server check before the v6 fact load (`Assignment7_precheck.sql` C7, 1 Dec): no like, retruth or reply at the sample's cap (`2026-09-20 14:00:00.000` as stored), so the exact-midnight rule covers every placeholder on the server. 4 events fall in the last 10 ms of a day (`23:59:59.990` or later); the end-of-day value `.999` cannot be stored there (it rounds to the next midnight), and about 4.4 such events are expected by chance among 38.4 million timestamps, so they are real times and keep their date.
+- **Why:**
+  - The facts are transaction facts. Their date dimension is the date the event occurred. Here that date is unknown.
+  - The course rule for an unknown dimension value is the "Not Found" member, not a guessed value.
+  - Before this decision, `_python` kept the placeholder date with `date_usable = 0`, while `_IS` treated the midnight date as usable. Now both copies follow one rule.
+- **Course source:**
+  - DSS I book 2.1, *fact types*: a transaction fact's dimension is the *event date*.
+  - DSS I book 3.4, *logical design*, rule 2: *"when a fact record is missing a dimension data, the foreign key value is the surrogate key of the record 'Not Found'"*.
+  - LDS guide 11.3: the −1 rows are ordinary "Unknown" members in the cube.
+- **Effect:**
+  - About 17% of the 2024 server events leave the date-based results.
+  - Assignments 9, 15, 17, 18 and 20 count only events with a known date. Assignment 15 shows the unknown month separately or leaves it out, and says so.
+  - The busiest day changes (L-04).
+- **Implementation note (found in step 6, 28 Nov):**
+  - Assignment 1's `midnight` test looked only at `00:00:00` and ignored the milliseconds. So it also caught 8 sample likes, retruths and replies with real milliseconds in the first second after midnight (`00:00:00.251`, `00:00:00.073`…).
+  - Since November these had wrongly lost their hour.
+  - The test now requires exactly midnight: no fraction, or only zeros, as on the server (`00:00:00.000`).
+  - In the sample, every exact-midnight event is a creation (426), so `date_usable = 0` stays at 1,742 and 8 more events keep their hour.
+- **Changes:** D1; **Assignment 1 events cleaning** (its rule table and `DATE_NOT_USABLE` also cover a non-creation event at exact midnight, plus one sentence on the server's rounding; re-run, since its rules are the ones Assignment 7 applies); Assignment 4 (date key −1 when `date_usable = 0`); the Derived Column of `Load_Facts.dtsx`; `Assignment7_check_facts.sql`.
+
+### L-02 · Media measures stay 0; a status flag `media_known` tells unknown from none
+- **Rule (changes W8):**
+  - `media_count`, `media_kb` and `media_kb_first_use` on the fact stay NOT NULL, with 0 by default.
+  - A new fact column `media_known` (bit) is 1 when the post has media data: the truths posts of the 2022 scrape.
+  - Assignment 16 averages the yearly storage over the years with media data, and the grand total sums them.
+- **Evidence:** media data exist for 2022 posts only. 2023, 2024 and ARFF posts have NULL media on `DIM_POST` but 0 on the fact rows, so an average over every year would count them as "no media".
+- **Why:**
+  - The course rule is no NULL measures, with 0 as the default.
+  - The difference between unknown and none is a status of the post. That belongs in a status indicator, which is a degenerate dimension on the fact.
+  - The average must divide by the periods it covers.
+- **Course source:**
+  - DSS I book 3.4, *logical design*, rule 2: *"The default value for all the fact measures must be zero in the schema"*.
+  - DSS I book 3.4, rule 3: *degenerate dimensions*, status indicators in the fact table.
+  - DSS I book Appendix B.4: average = sum / number of periods, not the SQL AVG over rows.
+- **Changes:** W8; schema v6 (both fact tables); Assignment 4; Assignment 5 column list; `Load_Facts.dtsx`; the check scripts; the cube (a "Media known" attribute).
+
+### L-03 · `part_of_day` nests inside `day_night`
+- **Rule (changes W10):**
+  - `day_night` stays as it is: night 20:00–07:59, day 08:00–19:59.
+  - `part_of_day` becomes Morning 08–11, Afternoon 12–15, Evening 16–19, Night 20–07.
+  - Hour → part of day → day/night is then one hierarchy.
+- **Evidence:** before this change, `part_of_day` used 6-hour blocks (Night 00–05, Morning 06–11, Afternoon 12–17, Evening 18–23). So 21:00 was "Night" in one attribute and "Evening" in the other (raised by a teammate).
+- **Why:**
+  - Two attributes of one dimension must not give one word two meanings.
+  - Bands that roll up into each other give a natural hierarchy with an attribute relationship, which SSAS uses for aggregations.
+  - Assignment 8 defines night as 20:00–07:59, so that is the band to keep.
+- **Course source:**
+  - DSS I book 2.1, *Step 4*: time periods follow the logic of the event analysed.
+  - DSS I book 2.1, *Step 5*, and DSS I book 3.4, 4(d), on hierarchies and readable attribute values.
+  - LDS guide 11.2, *attribute relationships*.
+- **Changes:** W10; Assignment 4 (`dim_time.csv`); both `DIM_TIME` tables (reloaded with the rest).
+
+### L-04 · The busiest day: correct the claim, frame Assignment 20 on the week of 13–19 July 2024
+- **Rule:** the "busiest day" is measured on events with a known date (L-01). Assignment 20 shows the reaction in the week of 13–19 July 2024: the shooting on 13 July, followed by the Republican National Convention (15–18 July).
+- **Evidence (28 Nov, on the v5 tables, so UTC dates with the placeholders counted):**
+  - On the whole server, the ten busiest days are 5–15 September 2022 (top: 14 Sep 2022, 394,439 events).
+  - In 2024, 15–19 July holds five of the seven busiest days (18 Jul 78,514; 16 Jul 77,944 events with a real date).
+  - 60% of the events dated 14 July 2024 were placeholders.
+- **Confirmed on the v6 warehouse (1 Dec, US Eastern dates, known dates only; `Assignment7_assumption_checks.sql` C9, C10):**
+  - The 15 busiest days are all 1–15 September 2022; the busiest is 14 Sep 2022 with 394,680 events.
+  - In 2024, 15–19 July are five of the six busiest days: 18 Jul 78,224; 16 Jul 74,352; 15 Jul 67,304; 19 Jul 64,625 (22 Jul 60,028 and 17 Jul 59,294 follow).
+  - The week of Assignment 20, day by day: 13 Jul 41,803 · 14 Jul 48,348 · 15 Jul 67,304 · 16 Jul 74,352 · 17 Jul 59,294 · 18 Jul 78,224 · 19 Jul 64,625. Activity rises after the shooting and peaks on 18 July, the last night of the convention, so the choice of week holds.
+- **Why:** the earlier claim ("14 July 2024, 76,902 events, the busiest day on the server") was wrong. The week also covers the convention, which the data cannot separate from the shooting, so the dashboard names both.
+- **Course source:** project text, Assignment 20 (*"behavior in reaction to a specific, relevant event"*).
+- **Changes:** the Assignment 3 README, the `DECISIONS.md` note for Assignment 20, finding F12 of the report draft.
+
+### L-05 · Smaller code changes made in the same reload
+- **Assignment 5:**
+  - Check that every CSV row has as many fields as its table has columns (`zip` silently ignored a difference).
+  - Count `author_user_key = −1` in the final check.
+  - Say "v6" where the notebook still says v4.
+- **Assignments 4 and 5:** print paths relative to the repository, not the full `C:\Users\…` path.
+- **Assignment 6:** not affected by the reload; re-run on 2 Dec only so that it prints a relative path, like Assignments 4 and 5 (same 1,972,879 events and shares).
+- **`Load_Facts.dtsx`:** `StartFrom` back to 0.
+- **Why:** the teammates' points 10, 11, 12, 15 and 16. They are cheap now, because these notebooks run again anyway.
+- **Course source:** LDS guide 6, *checklist before running on the full project data* (row counts, foreign keys, read-back).
+
+### L-06 · Text corrections (no data change)
+- **Changes:**
+  - Assignment 1 README: merge sections 4 and 5, drop "provisional", and state repeats and dominant posts as in D4a/D4b.
+  - Assignment 2 README: the human check measures plausibility (agreement), not accuracy; add one line on its limits.
+  - Assignment 3 README: the right number of foreign keys (24, 12 per copy, under v5; 26, 13 per copy, since v6 added `DIM_FLAGS`).
+  - Assignment 6 README: call it a systematic 1-in-20 sample, not "representative".
+- **Why:** the teammates' points 1–4, 6 and 14.
+- **Already done on 28 Nov:** L3, L4 and L6 now match the saved SSIS packages (the cast in the source query, the "Check constraints" box, commit sizes, lookup behaviour).
+
+### L-07 · The warehouse clock is US Eastern time (date and hour keys)
+- **Rule (changes D2):**
+  - `date_key` and `time_key`, in both copies, are the date and hour in US Eastern time (`America/New_York`, with daylight saving), not UTC.
+  - `event_time` on the fact keeps the UTC time the keys are derived from, for tracing: for a creation, the post-id time; for any other event, the time as stored on the server. This is what both copies already store.
+  - `DIM_POST.created_at` stays in UTC (from the post id). Its `created_date_key` and `created_time_key` are in Eastern time.
+- **Evidence (step 1 of the to-do list, 28 Nov):**
+  - With UTC keys, the night band 20:00–07:59 is 16:00–04:00 in New York in summer (15:00–03:00 in winter). Assignment 8's "night" would count US afternoons and evenings.
+  - Post creations peak at 15–20 UTC, which is 11:00–16:00 in New York.
+  - The 13 July 2024 shooting happened at 18:11 New York time (22:11 UTC), so that evening's reactions were split over two UTC dates.
+  - The 2022 source itself stored creation times in US Eastern time (Assignment 1).
+- **Why:**
+  - Truth Social is a US platform, and the assignments ask about human behaviour: night and day (8), reactions to an event (20), Trump's activity (21). Night must be the users' night.
+  - One clock for every key, as before. Only the zone changes.
+- **Assumption to state in the report:**
+  - US users span several time zones. Eastern is the platform's home zone and the zone of the 2022 source.
+  - For likes, retruths and replies the zone of the server's timestamps cannot be told: we read them as UTC, as before, then convert. Their hours were flat anyway (D1).
+  - Creation times are exact, because they come from the post id.
+- **How:**
+  - **Assignment 4:** `zoneinfo` converts each UTC time to `America/New_York`.
+  - **SSIS, likes, retruths and replies:** the source query converts with `AT TIME ZONE 'UTC' AT TIME ZONE 'Eastern Standard Time'`. SSIS expressions have no time-zone function, so this joins the documented SQL exception (L3).
+  - **SSIS, creation events:** they take `created_date_key` and `created_time_key` from `DIM_POST` with the existing Lookup, so no conversion is needed there.
+  - **Placeholders:** they are recognised on the raw server timestamp, before conversion (L-01).
+- **Course source:**
+  - DSS I book 2.1, *Step 4*: time periods follow the logic of the event analysed.
+  - DSS I book 3.4, 4: dimensions must be defined once and shared (one clock for both copies).
+- **Changes:** D2; Assignment 4 (date and hour keys of facts and posts); the source query and Derived Column of `Load_Facts.dtsx`; the check scripts. The busiest days and the night-day figures are redone after the reload.
+
+### L-08 · Unique keys for quarters and seasons in `DIM_DATE`
+- **Rule (adds to W10):**
+  - `DIM_DATE` gets `quarter_key` (YYYYQ, e.g. 20243) and `season_key` (season year × 10 + season number: winter 1, spring 2, summer 3, autumn 4; e.g. 20243 = summer 2024).
+  - The unknown row (−1) gets −1 for both.
+- **Why:**
+  - The cube's quarter and season levels need a key that is unique across years, and an order. With `quarter` (1–4) or `season` (a name) alone, the cube would merge every year's Q3 or summer into one member.
+  - A single integer key is simpler than a composite key and sorts correctly.
+- **Course source:**
+  - DSS I book 2.2 (surrogate key YYYYMMDD for dates; month as YYYYMM) and Appendix B.4 (*"a value of the attribute Quarter is an integer of the form YYYYQ"*).
+  - LDS guide 11.2, *key column pitfall*.
+- **Changes:** W10; schema v6 (`DIM_DATE` in both copies); Assignment 4.
+
+### L-09 · A junk dimension for the event flags (`DIM_FLAGS`)
+- **Rule (new W17):**
+  - A small dimension `DIM_FLAGS` holds every combination of four status flags of an event: `is_repeat`, `dominant_post`, `post_created` and `media_known`. That makes 16 rows, each with a readable label for each flag (for example "Repeat" / "First time").
+  - The fact gets `flags_key` = `is_repeat` + 2 × `dominant_post` + 4 × `post_created` + 8 × `media_known`, so no Lookup is needed.
+  - The four flag columns stay on the fact for the SSIS queries of Assignments 8–13.
+- **Evidence (second pass of step 1, 28 Nov):**
+  - The cube must slice by these flags: Assignment 16 needs `media_known`; D4b needs user results with and without repeats; D4a needs the dominant posts.
+  - A dimension built straight from the fact table would have one member per event: 39.5 million members.
+- **Why:**
+  - Several small status indicators belong together in one junk dimension with one row per combination. That keeps the cube small.
+  - Readable labels instead of 0/1 codes.
+- **Course source:**
+  - DSS I book 3.4, *logical design*, rule 3 (degenerate dimensions: a junk dimension *"is preferable in the presence of several attributes of state indicators"*).
+  - DSS I book 3.4, 4(d): attribute values that read as words, not 0/1 codes.
+- **Changes:** W17 (new); schema v6 (`DIM_FLAGS` and `FACT_EVENTS.flags_key` in both copies); Assignment 4 (`dim_flags.csv`, `flags_key`); Assignment 5 (one more table); `Load_Dimensions.dtsx` (one more data flow); the Derived Column of `Load_Facts.dtsx`; the check scripts.
+
+### L-10 · Users who share a username are linked as one account
+- **Rule (extends W5):**
+  - When several user ids carry exactly the same username, `same_account_as` on each of them points to the lowest of those ids, as W5 already does for the four twin accounts.
+  - The ids stay separate.
+  - Assignment 15 and the cube can then count per account: `same_account_as` if set, else the user's own id.
+  - Usernames that differ only in letter case stay separate, as before.
+- **Evidence (28 Nov):**
+  - 78 usernames are carried by more than one user id (57 by two, the rest by 3 to 8 ids).
+  - Together they hold 204 ids, so 126 ids get a `same_account_as` (each name keeps its lowest id unlinked).
+  - The cross-file notebook of Assignment 1 (1.12) counts 75 names under 214 ids in the raw `users.xml`. The difference is expected: one of those groups is the placeholder `-1` (18 ids, a missing username, NULL after cleaning), and the four twin names appear only after cleaning, which adds each missing twin author (74 + 4 = 78 names, 196 + 8 = 204 ids; checked on `users_clean.csv`, 29 Nov).
+  - Apart from the 4 known twins, they are unprofiled users with consecutive ids in the 2024 range (for example `TiaLou83` under 8 ids, `alliechi` under 8). That looks like one account given a new id each time the 2024 scrape met it, not different people.
+- **Why:**
+  - Assignment 15 counts events per account, so one account must not be split over several rows.
+  - Linking keeps every id and every event (flag, don't delete).
+- **Course source:**
+  - LDS guide 9.1 (ETL transformations: *resolve inconsistencies, record linkage, merge-purge*).
+  - DSS I book 3.1 (*cleaning: the name of the town can be written in different ways*).
+- **Changes:** W5; Assignment 4 (`dim_user.csv`); the cube (an "account" attribute from a named calculation in the data source view).
+
+### Considered and not changed
+- **Outdated comments in the v5 SQL:** the v3 and v4 lines are a deliberate change log.
+- **Re-running Assignment 4 for verification:** it was already run with every input file and reproduced by a teammate. It runs again anyway in the v6 reload.
+- **Python 3.12 versus the course's "below 3.12":** left as it is (team decision). The code was checked to compile under 3.11.
+- **A follows table for follower-network queries (Assignments 12, 13, 19):** not added. Each user's list is capped at 50 and 992 users have none, so it would be weak evidence. Assignment 12 uses `follower_count` on `DIM_USER`.
+- **Empty usernames (19 users):** left empty in the tables. The cube shows them through a named calculation (the username, or "user" plus the id), so no table changes.
+- **A post dimension in the cube:** still left out (W16). Every query the cube answers uses the fact's own keys.
+- **Hours in the cube's date dimension:** date and hour stay separate dimensions. Assignment 20 crosses them.

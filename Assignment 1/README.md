@@ -68,68 +68,58 @@ The main cleaning steps are:
 
 ---
 
-## 4. Assumptions we made
+## 4. Assumptions
 
-All of these are **provisional** and can be changed if the instructors say otherwise.
+The instructors asked each group to decide these points itself and to state them in the report. Each one is a rule in [`DECISIONS.md`](../DECISIONS.md) (code in brackets); changes since 28 Nov are explained in [`DECISION_LOG.md`](../DECISION_LOG.md). Where a choice changes data, the data is flagged, not deleted, and the originals are never modified (cleaned files go to a separate folder).
 
 **Identity and keys**
-- A post is identified by `(author, external_id)`. We always join on `post_id`, never on `external_id` alone (1,525 ids are shared by two posts).
+- A post is identified by `(author, external_id)`. We always join on `post_id`, never on `external_id` alone (1,525 ids are shared by two posts); the 70 pairs of ordinary posts sharing an `external_id` stay separate posts.
 - If a post was scraped several times, we keep the copy with usable text, then a known time of day, then the latest scrape, then the smallest id.
 - Stub users (all attributes `-1`) are kept, because they appear as authors, follow targets and event users.
+- The four added authors (97, 1173, 6364, 7838) are kept as separate ids, with `same_account_as` pointing to their twin; in the warehouse every group of user ids with exactly the same username is linked this way (204 ids under 78 usernames, 126 of them linked; W5, L-10). Case-only username pairs (5, plus `cpac`) are flagged, not merged.
 
-**Time**
+**Time** (D1, D2)
 - The creation time of a post comes from its id (`id >> 16` gives milliseconds, UTC).
 - The 2022 scrape stores times in US Eastern time (our inference, nobody documents it).
 - The stored time of a retruth row is the time of the *original* post (our inference, true for 92.4% of the checkable cases).
-- Creation events carry the stored time of their post (US Eastern for 2022 posts, 4–5 hours before the id time; the original's time for retruth rows), so their time is taken from the post id (UTC). The other events get **no** time-zone conversion: only 0.11% of them precede their (non-retruth) post, too few to tell the zone. The unusual ones (end of day, midnight, `17:29:00`, `2026-09-20 13:59:59.999`) are kept and labelled in `time_shape`. `17:29:00` is the stored time of Trump's first post; `2026-09-20 13:59:59.999` is one fixed value (the `time_scraped` of the ARFF), not the end of the observation window. End-of-day events are dated the day before their post, so their date is not usable either.
-- Event hours of likes, retruths and replies are flat (every hour within 1.5% of the mean), so the night–day score of Assignment 8 carries little information.
+- Creation events carry the stored time of their post (US Eastern for 2022 posts, 4–5 hours before the id time; the original's time for retruth rows), so their time is taken from the post id (UTC). The other events get **no** time-zone conversion here: only 0.11% of them precede their (non-retruth) post, too few to tell the zone.
+- The unusual timestamps (end of day, midnight, `17:29:00`, `2026-09-20 13:59:59.999`) are kept and labelled in `time_shape`. `17:29:00` is the stored time of Trump's first post; `2026-09-20 13:59:59.999` is one fixed value (the `time_scraped` of the ARFF), not the end of the observation window. End-of-day events are dated the day before their post, so their date is not usable either: **1,742 events get `date_usable = 0`**, stay in every count and are left out of time-based queries. In the warehouse they get the unknown date and hour (−1), as do the server's likes, retruths and replies at exact midnight (L-01).
+- The warehouse's date and hour keys are in US Eastern time, the platform's home zone; the stored times stay UTC (D2, L-07).
+- Event hours of likes, retruths and replies are flat (every hour within 1.5% of the mean), so the night–day score of Assignment 8 carries little information for likes.
 
-**Counters**
-- The 2022 counters in `truths.csv` were compressed as `floor(original ^ 0.8)`, and the events agree with them. We keep the counters as they are and never rebuild them from events.
-- ARFF counters are not compressed, so counters from different sources are never mixed.
+**Events**
+- Likes are the `LI` events; `like_count` stays a post attribute, for comparison only (D3).
+- User `-1` means unknown and becomes NULL.
+- **Repeated events** (same type, post, user) are counted as given and flagged with `is_repeat` (D4b): the events were generated from the posts' counters, so dropping repeats would break the match with `like_count`. Results that rank or compare users (Assignments 8, 11, 15) are also shown **without repeats**. In the sample, 97.7% of the repeats are on the nine dominant posts.
+- **The nine dominant posts** (Trump's first post and its eight retruth rows) are kept and flagged with `dominant_post` (D4a). Main results use all events; **Assignments 10 and 11** are also shown **without the dominant posts**. On the server they hold about 1% of the events.
+- The provided sample also holds ARFF events; Assignments 7–21 use only the server's events, 2022–2024 (D6).
+
+**Counters and sources**
+- The 2022 counters in `truths.csv` were compressed as `floor(original ^ 0.8)`, and the events agree with them. We keep the counters as they are and never rebuild them from events. ARFF counters are not compressed, so counters from different sources are never mixed (W3).
+- How the 277,911 posts of 2024 were drawn is not documented; their like and reply counters are weak indicators (stated in the report).
+- Only the course files are used, not the original Zenodo tables (D5): 153,338 retruths keep an unresolved original, and the 6,133 self-retruths keep no original.
 
 **ARFF**
 - The ARFF is a later copy of the same public archive (our inference). Its posts are new posts with `source = arff`, new `post_id` values from 3,000,000, and scrape year 2026 (our assumption).
 
-**Events**
-- User `-1` means unknown and becomes NULL.
-- Repeated events (same type, post, user) are flagged, not deleted. 97.7% of them are on the nine dominant posts.
-- The nine dominant posts are kept and flagged: the likes measures of Assignments 8–11 are computed with all events (main result), without repeats and without the dominant posts, and the report states the difference.
-
 **Texts**
-- Hashtags, mentions, URLs, emoji and places come from the post text. The 2022 link tables are kept as a second source (hashtags agree for 92% of posts; the link tables also hold preview-card URLs that are not in the text).
+- Hashtags, mentions, URLs, emoji and places come from the post text. The 2022 link tables are kept as a second source (hashtags agree for 92% of posts; the link tables also hold preview-card URLs that are not in the text). The warehouse counts the hashtags of the text plus the link table, without duplicates (W7); URLs are not loaded (W9).
 - The place list is small and made by hand: 48 US states, DC, Puerto Rico, 83 countries and 50 cities. Ambiguous names are left out.
 
-**Other**
-- Case-only username pairs (5, plus `cpac`) are flagged, not merged.
-- Originals are never modified, and cleaned files go to a separate folder.
-
----
-
-## 5. Assumptions
-
-The instructors asked each group to decide these points itself and to state them in the report. Each is in [`DECISIONS.md`](../DECISIONS.md) with its reason (rule in brackets).
-
-1. **Events:** timestamps are taken as given; placeholders are flagged and left out of time-based queries; creation events take the post-id time; all times are UTC (D1, D2). Likes are the `LI` events (D3). Repeated events are counted as given and only flagged (D4b). The nine copies of Trump's first post are kept and flagged; Assignments 10 and 11 also show results without them (D4a). The provided sample also holds ARFF events; Assignments 7–21 use the server's events, 2022–2024 (D6).
-2. **Counters:** the 2022 counters are `floor(original ^ 0.8)` of the release; the report states it, and counters of different sources are never mixed (W3).
-3. **2024 posts:** how the 277,911 posts were drawn is not documented; their like and reply counters are weak indicators (stated in the report).
-4. **Sources:** only the course files are used, not the original Zenodo tables (D5); 153,338 retruths keep an unresolved original.
-5. **Project text:** Assignment 4 is the source of the csv files (fixed in the November text); "cumulative" (Assignment 9) is a running total (Q9); the trending factor (Assignment 11) is (trending − flopping) / (trending + flopping) (Q11); "season" (Assignment 18) is the meteorological season with a season-year (W10).
-6. **Hashtags and URLs:** hashtags from the text plus the 2022 link table, without duplicates (W7); URLs are not loaded (W9).
-7. **Four added authors** (97, 1173, 6364, 7838) are kept as separate ids, with `same_account_as` pointing to their twin (W5).
-8. **Self-retruths and shared ids:** the 6,133 self-retruths keep no original; the 70 pairs of posts sharing an `external_id` stay separate posts (small items).
+**Project text**
+- Assignment 4 is the source of the CSV files (fixed in the November text); "cumulative" (Assignment 9) is a running total (Q9); the trending factor (Assignment 11) is (trending − flopping) / (trending + flopping) (Q11); "season" (Assignment 18) is the meteorological season with a season-year (W10).
 
 ### Small items, left as they are
 - 8,145 quotes have no quoted post in either file; 5 quote times and 6 `quoted_user` values do not fit.
-- `utm_*` parameters in URLs are not removed yet.
+- `utm_*` parameters in URLs are not removed.
 - ARFF links are shortened (`links.truthsocial.com`), so the real domain is unknown for those posts.
-- Language is not derived; no external or spatial data is used yet.
+- Language is not derived; no external or spatial data is used.
 - 992 of 3,424 users flagged as fully scraped have no following list (same in the original release).
 - 82 differing text pairs, and 3 of the `<` texts shared with the ARFF stay unusable.
 
 ---
 
-## 6. Sources
+## 5. Sources
 
 - Gerard et al. 2023, *Truth Social dataset*: https://arxiv.org/pdf/2303.11240
 - Zenodo release, readme and tables: https://zenodo.org/records/7531625

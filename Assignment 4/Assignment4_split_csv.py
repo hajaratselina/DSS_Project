@@ -1,11 +1,15 @@
-"""Assignment 4 · split the cleaned data into one CSV per warehouse table (schema v5).
+"""Assignment 4 · split the cleaned data into one CSV per warehouse table (schema v6).
 
 Truth Social events data warehouse, group 21. Standard library only (no pandas-like packages),
-Python 3.9 or newer. The same code as the notebook Assignment4_split_csv.ipynb, which explains every
+Python 3.9 or newer (run on 3.12.7). The same code as the notebook Assignment4_split_csv.ipynb, which explains every
 step and holds the results of the run. Reads the folder `cleaned` (Assignments 1 and 2) and writes
-the folder `dw_csv` with the 7 CSVs of Assignment3_DataWarehouse_v5.sql:
+the folder `dw_csv` with the 8 CSVs of Assignment3_DataWarehouse_v6.sql:
 
-    dim_event_type  dim_time  dim_category  dim_user  dim_post  fact_events  dim_date
+    dim_event_type  dim_time  dim_category  dim_flags  dim_user  dim_post  fact_events  dim_date
+
+v6 (28 Nov 2026, DECISION_LOG.md L-01 to L-10): date and hour keys in US Eastern time; placeholder
+dates and hours -> -1; media_known and flags_key on the facts, dim_flags; same_account_as for shared
+usernames; part_of_day nested in day_night; quarter_key and season_key.
 
 Usage (from the folder `Assignment 4`):   python Assignment4_split_csv.py
 """
@@ -36,6 +40,8 @@ SIZE_KB = {"JPG": 400, "PNG": 2048, "GIF": 10240}   # size estimates of Assignme
 DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July",
                "August", "September", "October", "November", "December"]
+SEASON_NUMBER = {"Winter": 1, "Spring": 2, "Summer": 3, "Autumn": 4}   # order inside season_key (L-08)
+FLAGS = [(r, d, c, m) for m in (0, 1) for c in (0, 1) for d in (0, 1) for r in (0, 1)]   # 16 flag combinations (L-09)
 
 
 def read_rows(name, folder=CLEANED):
@@ -107,6 +113,17 @@ def fmt_time(t):
     return None if t is None else t.strftime("%Y-%m-%d %H:%M:%S.") + "%03d" % (t.microsecond // 1000)
 
 
+def to_eastern(t):
+    """UTC (naive) -> US Eastern time (naive), with US daylight saving (rule since 2007; L-07):
+    UTC-4 from the second Sunday of March 07:00 UTC to the first Sunday of November 06:00 UTC, else UTC-5.
+    Written out so that no time-zone database is needed (Windows Python has none); checked against zoneinfo."""
+    march = datetime(t.year, 3, 8)               # the second Sunday of March falls on the 8th-14th
+    dst_start = march + timedelta(days=(6 - march.weekday()) % 7, hours=7)
+    november = datetime(t.year, 11, 1)           # the first Sunday of November falls on the 1st-7th
+    dst_end = november + timedelta(days=(6 - november.weekday()) % 7, hours=6)
+    return t - timedelta(hours=4 if dst_start <= t < dst_end else 5)
+
+
 def date_key(d):
     return d.year * 10000 + d.month * 100 + d.day
 
@@ -128,16 +145,20 @@ def day_night(hour):
 
 
 def part_of_day(hour):
-    return ("Night", "Morning", "Afternoon", "Evening")[hour // 6]
+    """Nested in day_night (L-03): Morning 08-11, Afternoon 12-15, Evening 16-19, Night 20-07."""
+    if hour >= 20 or hour < 8:
+        return "Night"
+    return ("Morning", "Afternoon", "Evening")[(hour - 8) // 4]
 
 
 tables = {}          # every table written: name -> Writer (rows, header, path)
 counts = Counter()   # problems met on the way, printed in 4.9
 dates = set()        # every calendar day used by posts and events (for dim_date, 4.8)
 START = time.time()
-print("reading from", CLEANED.resolve(), "| writing to", OUT.resolve())
+print("reading from", CLEANED.name, "| writing to", OUT.name, "(folders next to `Assignment 4`)")
 missing = [n for n in ["categories.csv", "post_categories.csv", "users_clean.csv", "posts_clean.csv",
-                       "posts_arff_clean.csv", "media_items.csv", "post_media.csv", "text_hashtags.csv",
+                       "posts_arff_clean.csv", "post_id_map.csv", "quotes_clean.csv", "media_items.csv",
+                       "post_media.csv", "text_hashtags.csv", "post_hashtags.csv", "hashtag_items.csv",
                        "events_clean.csv"] if not (CLEANED / n).exists()]
 print("missing files:", missing or "none")
 
@@ -167,9 +188,27 @@ print("event types:", event_type_key)
 print("hours: 24 + unknown | night hours:", [h for h in range(24) if day_night(h) == "Night"])
 print("categories:", len(category_key), "+ unknown")
 
+w = Writer("dim_flags", ["flags_key", "is_repeat", "dominant_post", "post_created", "media_known",
+                         "repeat_label", "dominant_label", "created_label", "media_label"])
+for rep_, dom_, cre_, med_ in FLAGS:                 # flags_key = is_repeat + 2*dominant + 4*created + 8*media known
+    w.write([rep_ + 2 * dom_ + 4 * cre_ + 8 * med_, rep_, dom_, cre_, med_, ("First time", "Repeat")[rep_],
+             ("Other post", "Dominant post")[dom_], ("Other event", "Post creation")[cre_],
+             ("Media unknown", "Media known")[med_]])
+w.close()
+print("event flags:", tables["dim_flags"].rows, "combinations (junk dimension, L-09)")
+
 w = Writer("dim_user", ["user_key", "user_id", "username", "follower_count", "following_count",
                         "created_month", "is_profiled", "counts_unreliable", "same_account_as", "is_unknown"])
 w.write([UNKNOWN, None, "Unknown", None, None, None, 0, 0, None, 1])
+ids_of_name = defaultdict(set)                   # exact username -> its user ids
+for r in read_rows("users_clean.csv"):
+    name, uid = (r.get("username") or "").strip(), to_int(r["user_id"])
+    if name and uid is not None:
+        ids_of_name[name].add(uid)
+same_account = {u: min(ids) for ids in ids_of_name.values() if len(ids) > 1 for u in ids if u != min(ids)}   # L-10
+assert all(same_account.get(u) == first for u, first in TWIN_ACCOUNTS.items()), "the twins follow the same rule (W5)"
+shared_names = sum(1 for ids in ids_of_name.values() if len(ids) > 1)
+del ids_of_name
 user_key = {}
 profiled = 0
 for r in read_rows("users_clean.csv"):
@@ -182,7 +221,7 @@ for r in read_rows("users_clean.csv"):
     profiled += to_flag(r.get("is_profiled"))
     w.write([user_key[uid], uid, r.get("username") or None, to_int(r.get("follower_count")),
              to_int(r.get("following_count")), month[:10] or None, to_flag(r.get("is_profiled")),
-             to_flag(r.get("counts_unreliable")), TWIN_ACCOUNTS.get(uid), 0])
+             to_flag(r.get("counts_unreliable")), same_account.get(uid), 0])
 w.close()
 
 
@@ -199,6 +238,7 @@ def ukey(uid, what):
 
 print(f"users: {len(user_key):,} + unknown | profiled {profiled:,}, stubs {len(user_key) - profiled:,}")
 print("twin accounts found:", {u: TWIN_ACCOUNTS[u] for u in TWIN_ACCOUNTS if u in user_key})
+print(f"usernames under several ids: {shared_names:,} | ids linked by same_account_as: {len(same_account):,} (L-10)")
 
 post_category = {}
 for r in read_rows("post_categories.csv"):
@@ -314,7 +354,7 @@ w = Writer("dim_post", [
 w.write([UNKNOWN, UNKNOWN, None, "unknown", None, "unknown", UNKNOWN, UNKNOWN, None, None, None, None,
          UNKNOWN, UNKNOWN, None, None, 0, None, None, None, None, None, None, None, 0, 0, 0])
 post_key = {}
-post_info = {UNKNOWN: (UNKNOWN, UNKNOWN, (0, 0, 0))}   # post_key -> (author key, category key, media) for the facts
+post_info = {UNKNOWN: (UNKNOWN, UNKNOWN, (0, 0, 0), 0)}   # post_key -> (author, category, media, media known) for the facts
 seen_kinds = Counter()
 for name, source in post_files:
     for r in read_rows(name):
@@ -332,7 +372,8 @@ for name, source in post_files:
             counts["posts: no creation time -> date and hour -1"] += 1
             dkey = tkey = UNKNOWN
         else:
-            dates.add(created.date()); dkey, tkey = date_key(created), created.hour
+            et = to_eastern(created)             # keys in US Eastern time; created_at stays UTC (L-07)
+            dates.add(et.date()); dkey, tkey = date_key(et), et.hour
         orig = to_int(r.get("original_post_id")) if retruth else None
         orig_author = author_of.get(orig) if orig is not None else None   # None: original not in our files
         copied = int(retruth == 1 and any(c for c in counters_of[pid]))
@@ -349,7 +390,7 @@ for name, source in post_files:
                  trump, quoted.get(pid),
                  to_int(r.get("like_count")), to_int(r.get("retruth_count")), to_int(r.get("reply_count")),
                  *(media if media else (None, None, None)), hashtag_count.get(pid, 0), copied, int(pid in dominant)])
-        post_info[post_key[pid]] = (akey, ckey, media or (0, 0, 0))
+        post_info[post_key[pid]] = (akey, ckey, media or (0, 0, 0), int(media is not None))
         seen_kinds[(source, kind)] += 1
         counts["posts: retruths of Trump's own posts (reposts_trump)"] += trump
         counts["posts: retruths with copied counters (any counter > 0)"] += copied
@@ -366,8 +407,8 @@ for k in ("posts: retruths of Trump's own posts (reposts_trump)", "posts: retrut
 
 w = Writer("fact_events", [
     "event_key", "event_id", "event_type_key", "post_key", "actor_user_key", "author_user_key", "category_key",
-    "date_key", "time_key", "event_time", "is_repeat", "date_usable", "time_of_day_usable", "time_from_post",
-    "dominant_post", "post_created", "media_count", "media_kb", "media_kb_first_use"])
+    "date_key", "time_key", "flags_key", "event_time", "is_repeat", "date_usable", "time_of_day_usable",
+    "time_from_post", "dominant_post", "post_created", "media_known", "media_count", "media_kb", "media_kb_first_use"])
 by_type, flags = Counter(), Counter()
 for r in read_rows("events_clean.csv"):
     code = r["event_type"].strip()
@@ -378,29 +419,31 @@ for r in read_rows("events_clean.csv"):
     pk = post_key.get(pid, UNKNOWN)
     if pk == UNKNOWN:
         counts["events: post not found -> -1"] += 1
-    akey, ckey, media = post_info[pk]
+    akey, ckey, media, mknown = post_info[pk]
     actor = UNKNOWN if to_flag(r.get("user_unknown")) else ukey(to_int(r.get("user_id")), "events (actor)")
-    t = parse_time(r.get("event_time"))
-    if t is None:
+    t = parse_time(r.get("event_time"))          # UTC: creations from the post id, other events as given
+    date_ok, time_ok = to_flag(r.get("date_usable")), to_flag(r.get("time_of_day_usable"))
+    if t is None or not date_ok:                 # placeholder or missing time: unknown date and hour (L-01)
         dkey, tkey = UNKNOWN, UNKNOWN
-        counts["events: no time -> date and hour -1"] += 1
+        counts["events: no time -> date and hour -1"] += t is None
     else:
-        dates.add(t.date())
-        dkey = date_key(t)                       # placeholder dates are kept and flagged (D1)
-        tkey = t.hour if to_flag(r.get("time_of_day_usable")) else UNKNOWN
-    repeat = to_flag(r.get("is_repeat"))
+        et = to_eastern(t)                       # keys in US Eastern time (L-07)
+        dates.add(et.date())
+        dkey, tkey = date_key(et), (et.hour if time_ok else UNKNOWN)
+    repeat, dom = to_flag(r.get("is_repeat")), to_flag(r.get("dominant_post"))
     created = int(code == "CR" and not repeat)
+    from_post = to_flag(r.get("time_from_post"))
     eid = to_int(r["event_id"])
-    row = [eid, eid, event_type_key[code], pk, actor, akey, ckey, dkey, tkey, fmt_time(t), repeat,
-           to_flag(r.get("date_usable")), to_flag(r.get("time_of_day_usable")), to_flag(r.get("time_from_post")),
-           to_flag(r.get("dominant_post")), created, *(media if created else (0, 0, 0))]
-    w.write(row)
+    w.write([eid, eid, event_type_key[code], pk, actor, akey, ckey, dkey, tkey,
+             repeat + 2 * dom + 4 * created + 8 * mknown,          # flags_key (L-09)
+             fmt_time(t), repeat, date_ok, time_ok, from_post, dom, created, mknown,
+             *(media if created else (0, 0, 0))])
     by_type[code] += 1
-    for name, v in zip(["unknown actor", "is_repeat", "date not usable", "hour unknown", "time from post",
-                        "dominant post", "post_created"],
-                       [actor == UNKNOWN, repeat, 1 - row[11], tkey == UNKNOWN, row[13], row[14], created]):
+    for name, v in [("unknown actor", actor == UNKNOWN), ("is_repeat", repeat), ("date unknown (-1)", dkey == UNKNOWN),
+                    ("hour unknown (-1)", tkey == UNKNOWN), ("time from post", from_post), ("dominant post", dom),
+                    ("post_created", created), ("media known", mknown)]:
         flags[name] += v
-    flags["media_kb on post_created rows"] += row[17]
+    flags["media_kb on post_created rows"] += media[1] if created else 0
 w.close()
 del post_info
 
@@ -410,14 +453,15 @@ print("flags:", {k: f"{v:,} ({v / n:.1%})" for k, v in flags.items() if k != "me
 print(f"media on the post_created rows: {flags['media_kb on post_created rows'] / 1024 ** 2:,.1f} GB (every use)")
 
 w = Writer("dim_date", ["date_key", "full_date", "day", "day_of_week", "day_name", "month", "month_name",
-                        "month_key", "quarter", "year", "season", "season_year"])
-w.write([UNKNOWN, "1900-01-01", 0, 0, "Unknown", 0, "Unknown", UNKNOWN, 0, UNKNOWN, "Unknown", UNKNOWN])
-d, last = min(dates), max(dates)
+                        "month_key", "quarter", "quarter_key", "year", "season", "season_year", "season_key"])
+w.write([UNKNOWN, "1900-01-01", 0, 0, "Unknown", 0, "Unknown", UNKNOWN, 0, UNKNOWN, UNKNOWN, "Unknown", UNKNOWN, UNKNOWN])
+d, last = min(dates), max(dates)                 # US Eastern days (L-07)
 while d <= last:
     season, season_year = season_of(d)
+    quarter = (d.month - 1) // 3 + 1
     w.write([date_key(d), d.isoformat(), d.day, d.isoweekday(), DAY_NAMES[d.weekday()], d.month,
-             MONTH_NAMES[d.month - 1], d.year * 100 + d.month, (d.month - 1) // 3 + 1, d.year, season,
-             season_year])
+             MONTH_NAMES[d.month - 1], d.year * 100 + d.month, quarter, d.year * 10 + quarter, d.year, season,
+             season_year, season_year * 10 + SEASON_NUMBER[season]])   # quarter_key YYYYQ, season_key (L-08)
     d += timedelta(days=1)
 w.close()
 print(f"dates: {min(dates)} to {last}: {tables['dim_date'].rows - 1:,} days + unknown | days used: {len(dates):,}")
@@ -436,9 +480,11 @@ FOREIGN_KEYS = [  # table, column, referenced table, its key
     ("fact_events", "category_key", "dim_category", "category_key"),
     ("fact_events", "date_key", "dim_date", "date_key"),
     ("fact_events", "time_key", "dim_time", "time_key"),
+    ("fact_events", "flags_key", "dim_flags", "flags_key"),
 ]
 UNIQUE = [("dim_post", "post_id"), ("dim_user", "user_id"), ("dim_date", "full_date"),
-          ("dim_event_type", "event_type_code"), ("fact_events", "event_key"), ("fact_events", "event_id")]
+          ("dim_event_type", "event_type_code"), ("dim_flags", "flags_key"), ("fact_events", "event_key"),
+          ("fact_events", "event_id")]
 
 print("Rows written (the first row of each dimension is the unknown member -1, where it has one):")
 for t in tables.values():
@@ -476,5 +522,16 @@ for table, col in UNIQUE:                        # natural keys unique
         dup += v in seen; seen.add(v)
     if dup:
         print("  !! %s.%s: %d repeated values" % (table, col, dup)); ok = False
-print("\nChecks (read-back, fields per row, foreign keys, unique keys):", "all passed" if ok else "SOME FAILED (see above)")
+bad = sum(1 for r in read_rows("fact_events.csv", OUT)    # the rule the schema's check constraint enforces
+          if int(r["flags_key"]) != int(r["is_repeat"]) + 2 * int(r["dominant_post"])
+          + 4 * int(r["post_created"]) + 8 * int(r["media_known"]))
+if bad:
+    print("  !! fact_events.flags_key: %d rows do not match their flags" % bad); ok = False
+post_when = {r["post_key"]: (r["created_date_key"], r["created_time_key"]) for r in read_rows("dim_post.csv", OUT)}
+bad = sum(1 for r in read_rows("fact_events.csv", OUT)  # a creation carries its post's US Eastern date and hour
+          if r["event_type_key"] == str(event_type_key["CR"]) and (r["date_key"], r["time_key"]) != post_when[r["post_key"]])
+if bad:
+    print("  !! fact_events: %d creation events do not carry their post's date and hour" % bad); ok = False
+del post_when
+print("\nChecks (read-back, fields per row, foreign keys, unique keys, flags, creation times):", "all passed" if ok else "SOME FAILED (see above)")
 print("Done in %.0f s." % (time.time() - START))

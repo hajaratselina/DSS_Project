@@ -4,15 +4,15 @@ This folder holds the files that the notebooks of **Assignment 1** (cleaning) an
 
 ## What is in the repository
 
-GitHub accepts files of up to 25 MB through the website, so the repository holds only part of the folder. Every file can be rebuilt by running the notebooks (order below).
+GitHub accepts files of up to 25 MB through the website, so the repository holds only part of the folder. Every file can be rebuilt by running the notebooks (order below). **The whole folder, as of the Assignment 1 re-run of 29 Nov, is also on the team's shared drive**, next to the course data folders (`ProjectData`, `truth_social`, `trump-truth-social-archive-main`, `TruthSocial_2024ElectionInitiative-main`) and `dw_csv`; none of these go to GitHub.
 
 | In the repository | Files |
 |---|---|
 | **As CSV** | `categories.csv`, `mined_hashtags.csv`, `hand_check_sample.csv`, `hand_check_done.csv`, `hand_check_human_50.csv`, `posts_arff_clean.csv`, `posts_arff_overlap.csv`, `post_id_map.csv`, `quotes_clean.csv`, `hashtag_items.csv`, `post_hashtags.csv`, `post_urls.csv`, `post_media.csv`, `post_hashtags_orphans.csv`, `post_urls_orphans.csv`, `post_media_orphans.csv`, `open_post_clusters.csv`, `text_mentions.csv`, `text_places.csv`, `text_emoji.csv` |
-| **Zipped** (unzip into this folder before use) | `post_categories.zip`, `rule_labels.zip`, `users_clean.zip`, `follows_clean.zip`, `events_clean.zip` |
+| **Zipped** (unzip into this folder before use) | `post_categories.zip`, `rule_labels.zip`, `users_clean.zip`, `follows_clean.zip`, `events_clean.zip` (rebuilt 1 Dec from the re-run of 29 Nov, which corrected 8 events) |
 | **Not in the repository** (too large; rebuild with the notebooks) | `posts_clean.csv` (336 MB) and `post_text_fields.csv`, `text_hashtags.csv`, `text_urls.csv`, `url_items.csv`, `media_items.csv` (27–59 MB each) |
 
-**To work on the warehouse without re-running everything:** unzip `post_categories.zip` (the category of every post) and use it with `categories.csv`. `posts_clean.csv` is needed for most queries: run `Assignment1_cleaning_posts.ipynb` to rebuild it, or ask the team for a copy.
+**To work on the warehouse without re-running everything:** unzip `post_categories.zip` (the category of every post) and use it with `categories.csv`. `posts_clean.csv` is needed for most queries: run `Assignment1_cleaning_posts.ipynb` to rebuild it, or take it from the shared drive.
 
 All files are UTF-8 CSV with a header row. An empty cell means NULL. Flags are `0` / `1`. Times are UTC unless a column says otherwise (`stored_timestamp`, `source_event_time`).
 

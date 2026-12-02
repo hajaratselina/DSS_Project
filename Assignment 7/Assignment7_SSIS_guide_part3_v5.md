@@ -2,6 +2,8 @@
 
 Schema v5 (25 Nov) drops the media and hashtag tables and their bridges, adds four indicators to the post, and adds the category, `post_created` and the media indicators to the fact table (`DECISIONS.md` W16). The `_IS` tables were recreated empty by `Assignment3_DataWarehouse_v5.sql`, so both packages need a few changes and one more run each.
 
+> **Version note (2 Dec):** the v5 script mentioned here is no longer in the folder (it is in the Git history); schema v6 replaced it, and part 4 lists the changes made on top of this part.
+
 Basics as in part 1 (section 0): double-click to edit, right-click → *Execute Task* to test one box, **Shift+F5** to stop, **Ctrl+S** to save.
 
 ---
