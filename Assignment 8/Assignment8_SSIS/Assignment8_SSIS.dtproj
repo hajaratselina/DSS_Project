@@ -12,11 +12,11 @@
   <DataSourceViews />
   <DeploymentModelSpecificContent>
     <Manifest>
-      <SSIS:Project SSIS:ProtectionLevel="EncryptSensitiveWithUserKey" xmlns:SSIS="www.microsoft.com/SqlServer/SSIS">
+      <SSIS:Project SSIS:ProtectionLevel="DontSaveSensitive" xmlns:SSIS="www.microsoft.com/SqlServer/SSIS">
         <SSIS:Properties>
           <SSIS:Property SSIS:Name="ID">{f0c766df-43e6-4dea-9963-0ddd569c9636}</SSIS:Property>
           <SSIS:Property SSIS:Name="Name">Assignment8_SSIS</SSIS:Property>
-          <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
+          <SSIS:Property SSIS:Name="VersionMajor">0</SSIS:Property>
           <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
           <SSIS:Property SSIS:Name="VersionBuild">0</SSIS:Property>
           <SSIS:Property SSIS:Name="VersionComments">
@@ -26,7 +26,6 @@
           <SSIS:Property SSIS:Name="CreatorComputerName">SELINALENOVO</SSIS:Property>
           <SSIS:Property SSIS:Name="Description">
           </SSIS:Property>
-          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAjJphG4btpkuKudp1Nd2LUwAAAAACAAAAAAAQZgAAAAEAACAAAAC8uKu5rx9NJimTZbRD9UI60e46dPsxBf3ko1fJTcreiwAAAAAOgAAAAAIAACAAAACnbG1033L3TZc9ciTTSnh3THxIt/838Fq+/pUVekBd0pAAAABeNpv0EcO4yRKDAfEp1vWweR+dQ1VJNXBHbv7kn3WHpY+mZZeau7Lhve9ke4zMcj3MF4oFeznKC3Q4pEXwnietBDh+QoFAMPGlQ4/vl0pVCn9b0RUQ9te5YfgzosiNuU9ueNb5sC+Wk0Gb9XPYPDU7a/FkzF8T1IxOMogUgkO0Ia4a/rzeQOTX4XrojPCRwJlAAAAADSAqAc6LqScANq8dS4e3YI1F4mw85TK3AhXZc5XavwaGPAQp224nYBWSaJtrNaJlm+iWv515ZYtSZKml05JdRA==</SSIS:Property>
           <SSIS:Property SSIS:Name="FormatVersion">1</SSIS:Property>
         </SSIS:Properties>
         <SSIS:Packages>
@@ -64,7 +63,7 @@
                 <SSIS:Property SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
                 <SSIS:Property SSIS:Name="Required">0</SSIS:Property>
                 <SSIS:Property SSIS:Name="Sensitive">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="Value">Data Source=131.114.50.57;User ID=Group_ID_21;Initial Catalog=Group_ID_21_DB;Provider=MSOLEDBSQL.1;Persist Security Info=True;Auto Translate=False;Packet Size=32767;Application Name=SSIS-Assignment8_SSIS-{E61BD5DD-3FCE-4C17-BA7F-9B729C571B7E}131.114.50.57.Group_ID_21_DB.Group_ID_21;Use Encryption for Data=True;Trust Server Certificate=True;</SSIS:Property>
+                <SSIS:Property SSIS:Name="Value">Data Source=131.114.50.57;User ID=Group_ID_21;Initial Catalog=Group_ID_21_DB;Provider=MSOLEDBSQL.1;Auto Translate=False;Packet Size=32767;Application Name=SSIS-Assignment8_SSIS-{E61BD5DD-3FCE-4C17-BA7F-9B729C571B7E}131.114.50.57.Group_ID_21_DB.Group_ID_21;Use Encryption for Data=True;Trust Server Certificate=True;</SSIS:Property>
                 <SSIS:Property SSIS:Name="DataType">18</SSIS:Property>
               </SSIS:Properties>
             </SSIS:Parameter>

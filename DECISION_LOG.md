@@ -212,7 +212,8 @@ Two teammates reviewed Assignments 1–7. Every point is tracked in the Docs tra
   - Merging ids (as Q15 does per account) would change nothing measurable here.
   - Four decimals are enough to compare users and make the CSV readable.
 - **Course source:**
-  - LDS guide, SSIS lessons 9–13 (Derived Column, Aggregate, Lookup; a manual check on the small fact table).
+  - Project text, Assignment 8 (the score per user) and Assignment 7 (*the smaller fact table is suggested for verifying results manually*).
+  - LDS guide Part 9 (ETL transformations in SSIS: Lookup, Derived Column, Aggregate).
 - **Changes:** Q8; `Assignment 8/` (the packages' Scores column, `Assignment8_check.sql` N5, README).
 
 ### Considered and not changed
