@@ -44,6 +44,7 @@ We build a data warehouse on posts, users and events (likes, retruths, replies a
 ├── Assignment 6/          download of 5% of the server events to JSON (notebook + README)
 ├── Assignment 7/          SSIS load of the _IS tables (SSIS project, SQL checks, build guides, README)
 ├── Assignment 8/          night-day score per user (SSIS project, results CSVs, SQL checks, README)
+├── Assignment 9/          cumulative likes per post, per category and month (SSIS project, results, SQL check, README)
 └── cleaned/               cleaned files (small ones as CSV, large ones zipped) + README
 ```
 
@@ -61,7 +62,8 @@ Each assignment has its own folder with its own README.
 | 6 | Python: download at least 5% of the events to JSON | Done: 1,972,879 events (5.000%, `event_id % 20 = 0`), 210 MB; a systematic 1-in-20 sample whose event-type shares match the full table within 0.019 points |
 | 7 | SSIS: load the `IS` tables, with the event preprocessing from Assignment 1 | Done (v6; reloaded 2 Dec, identical checks): dimensions identical to the `python` copy; all 39,457,587 server events loaded in 20 restartable chunks and checked against the server; 729,844 placeholder dates set to the unknown date |
 | 8 | Night–day score per user | Done (2 Dec): SSIS project `Assignment8_SSIS` (first built by Diandra, 1 Dec; rerun identical); 249,421 users; posts night/day 0.564, likes 0.965; checked with plain SQL and 10 users by hand |
-| 9–10 | Likes per category | Not started |
+| 9 | Cumulative likes per category and month | Done (3 Dec): 462 rows (14 categories × 33 months), equal to the SQL check; running total with Merge Join |
+| 10 | Category average likes against the others | Not started |
 | 11 | Trending and flopping per user and category | Not started |
 | 12–13 | Free queries in SSIS | Not started |
 | 14 | Datacube | Not started |
@@ -105,4 +107,5 @@ The full list, with reasons, is in [`DECISIONS.md`](DECISIONS.md). In short:
 - [`Assignment 6/`](Assignment%206/): the 5% download (standalone).
 - [`Assignment 7/`](Assignment%207/): the SSIS project (open `Assignment7_SSIS/Assignment7_SSIS.slnx` in Visual Studio with the SSIS extension).
 - [`Assignment 8/`](Assignment%208/): the night-day score (`Assignment8_SSIS/Assignment8_SSIS.slnx`; results in `results/`).
+- [`Assignment 9/`](Assignment%209/): the cumulative likes per post (`Assignment9_SSIS/Assignment9_SSIS.slnx`; results in `results/`).
 - [`DECISIONS.md`](DECISIONS.md): read this before writing any query; [`DECISION_LOG.md`](DECISION_LOG.md) explains each change since 28 Nov and where in the course it comes from.

@@ -1,0 +1,3019 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/3/2026 12:00:00 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="SELINALENOVO"
+  DTS:CreatorName="SELINALENOVO\hajar"
+  DTS:DTSID="{5CBC1F74-A233-49CD-BD25-ECEA69482DEF}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="CumulativeLikes_IS"
+  DTS:PackageType="5"
+  DTS:VersionBuild="2"
+  DTS:VersionGUID="{D0EE17F9-1A3E-4673-AFF6-1164FB945D56}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Results]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{E5390039-DAED-4EAA-8EA4-835BDD89807F}"
+      DTS:ObjectName="Results">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[$Project::OutputFolder] + "\\cumulative_likes_IS.csv"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1033"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x0022_"
+          DTS:CodePage="65001"
+          DTS:ConnectionString="C:\Users\hajar\GitHub\LDS-repo\Assignment 9\results\cumulative_likes_IS.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="category_key"
+              DTS:DTSID="{621C1CA0-BCD3-4948-B0FC-85FC0691FCA8}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="category_code"
+              DTS:DTSID="{E219EB3C-028B-4505-8A4E-0E6F8C26E426}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="150"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="category_name"
+              DTS:DTSID="{C9F1321A-330E-414B-9028-9981F88D6E1C}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="month_key"
+              DTS:DTSID="{54209F0E-C6B2-431B-B4ED-AD745490EBCA}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="20"
+              DTS:TextQualified="True"
+              DTS:ObjectName="likes_month"
+              DTS:DTSID="{9734B049-2F69-45C5-A7EB-46D728C52CBF}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="20"
+              DTS:TextQualified="True"
+              DTS:ObjectName="posts_month"
+              DTS:DTSID="{70D86144-2A90-46DF-A6A9-EE88A262A791}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="20"
+              DTS:TextQualified="True"
+              DTS:ObjectName="cum_likes"
+              DTS:DTSID="{86197649-2412-4285-A804-1233B801DB29}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="20"
+              DTS:TextQualified="True"
+              DTS:ObjectName="cum_posts"
+              DTS:DTSID="{87808A9B-E73B-435F-A07E-E7C06C205488}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:DataType="131"
+              DTS:DataPrecision="18"
+              DTS:DataScale="4"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ratio"
+              DTS:DTSID="{76B1F5CB-3E10-43D6-8FCD-EAF4B0C26E2E}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Cumulative likes"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{9397C9EA-0E46-4A73-BFB7-3EB39FBA3792}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Cumulative likes"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Cumulative likes\Category"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Category"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT category_key, category_code, category_name FROM Group_ID_21.DIM_CATEGORY_IS</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select * from (SELECT category_key, category_code, category_name FROM Group_ID_21.DIM_CATEGORY_IS) [refTable]
+where [refTable].[category_key] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="category_key" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="category_code" dataType="DT_WSTR" length="50" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="category_name" dataType="DT_WSTR" length="150" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\Cumulative likes\Cumulative.Outputs[Aggregate Output 1].Columns[category_key]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Cumulative likes\Category.Connections[OleDbConnection]"
+                  connectionManagerID="{E61BD5DD-3FCE-4C17-BA7F-9B729C571B7E}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[DW]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Cumulative likes\Category.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Cumulative likes\Category.Inputs[Lookup Input].Columns[category_key]"
+                      cachedDataType="i4"
+                      cachedName="category_key"
+                      lineageId="Package\Cumulative likes\Cumulative.Outputs[Aggregate Output 1].Columns[category_key]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">category_key</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Cumulative likes\Category.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\Cumulative likes\Category.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cumulative likes\Category.Outputs[Lookup Match Output].Columns[category_code]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Copy Column"
+                      length="50"
+                      lineageId="Package\Cumulative likes\Category.Outputs[Lookup Match Output].Columns[category_code]"
+                      name="category_code"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">category_code</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Cumulative likes\Category.Outputs[Lookup Match Output].Columns[category_name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Copy Column"
+                      length="150"
+                      lineageId="Package\Cumulative likes\Category.Outputs[Lookup Match Output].Columns[category_name]"
+                      name="category_name"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">category_name</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Cumulative likes\Category.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\Cumulative likes\Category.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Cumulative likes\Category.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\Cumulative likes\Category.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cumulative likes\Category.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Cumulative likes\Category.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Cumulative likes\Category.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Cumulative likes\Category.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Cumulative likes\Copies"
+              componentClassID="Microsoft.Multicast"
+              contactInfo="Multicast;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Distributes every input row to every row in one or more outputs. For example, branch your data flow to make a copy of data so that some values can be masked before sharing with external partners."
+              name="Copies">
+              <inputs>
+                <input
+                  refId="Package\Cumulative likes\Copies.Inputs[Multicast Input 1]"
+                  name="Multicast Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Cumulative likes\Copies.Outputs[Multicast Output 1]"
+                  deleteOutputOnPathDetached="true"
+                  name="Multicast Output 1"
+                  synchronousInputId="Package\Cumulative likes\Copies.Inputs[Multicast Input 1]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Cumulative likes\Copies.Outputs[Multicast Output 2]"
+                  deleteOutputOnPathDetached="true"
+                  name="Multicast Output 2"
+                  synchronousInputId="Package\Cumulative likes\Copies.Inputs[Multicast Input 1]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Cumulative likes\Copies.Outputs[Multicast Output 3]"
+                  dangling="true"
+                  deleteOutputOnPathDetached="true"
+                  name="Multicast Output 3"
+                  synchronousInputId="Package\Cumulative likes\Copies.Inputs[Multicast Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Cumulative likes\Counters"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Counters"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Cumulative likes\Counters.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Cumulative likes\Counters.Inputs[Derived Column Input].Columns[event_type_code]"
+                      cachedDataType="wstr"
+                      cachedLength="5"
+                      cachedName="event_type_code"
+                      lineageId="Package\Cumulative likes\Event type.Outputs[Lookup Match Output].Columns[event_type_code]" />
+                    <inputColumn
+                      refId="Package\Cumulative likes\Counters.Inputs[Derived Column Input].Columns[post_created]"
+                      cachedDataType="bool"
+                      cachedName="post_created"
+                      lineageId="Package\Cumulative likes\OLE DB Source.Outputs[OLE DB Source Output].Columns[post_created]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Cumulative likes\Counters.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Cumulative likes\Counters.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cumulative likes\Counters.Outputs[Derived Column Output].Columns[likes]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Cumulative likes\Counters.Outputs[Derived Column Output].Columns[likes]"
+                      name="likes"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">#{Package\Cumulative likes\Event type.Outputs[Lookup Match Output].Columns[event_type_code]} == "LI" ? 1 : 0</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">event_type_code == "LI" ? 1 : 0</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Cumulative likes\Counters.Outputs[Derived Column Output].Columns[posts]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Cumulative likes\Counters.Outputs[Derived Column Output].Columns[posts]"
+                      name="posts"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">#{Package\Cumulative likes\OLE DB Source.Outputs[OLE DB Source Output].Columns[post_created]} ? 1 : 0</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">post_created ? 1 : 0</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Cumulative likes\Counters.Outputs[Derived Column Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Cumulative likes\Counters.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cumulative likes\Counters.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Cumulative likes\Counters.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Cumulative likes\Counters.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Cumulative likes\Counters.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Cumulative likes\Cumulative"
+              componentClassID="Microsoft.Aggregate"
+              contactInfo="Aggregate;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;3"
+              description="Aggregates data with functions such as Average, Sum, Count, Max, and Min. For example, group data to compute the sum of sales per product or the average visits per day."
+              name="Cumulative"
+              version="3">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the approximate number of group by keys that the aggregation produces. Low indicates 500,000 key values, Medium indicates 5 million key values, and High indicates more than 25 million key values. Unspecified indicates no KeyScale value is used."
+                  name="KeyScale"
+                  typeConverter="KeyScaleType">0</property>
+                <property
+                  dataType="System.Null"
+                  description="Specifies the exact number of group by keys that the aggregation produces. If a KeyScale value is specified, the value in Keys takes precedence."
+                  name="Keys" />
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the approximate number of distinct values in a column that the aggregation counts distinctly. Low indicates 500,000 key values, Medium indicates 5 million key values, and High indicates more than 25 million key values. Unspecified indicates no CountDistinctScale value is used."
+                  name="CountDistinctScale"
+                  typeConverter="KeyScaleType">0</property>
+                <property
+                  dataType="System.Null"
+                  description="Specifies the exact number of distinct values in a column that the aggregation counts distinctly. If a CountDistinctScale value is specified, the value in CountDistinctKeys takes precedence."
+                  name="CountDistinctKeys" />
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage by which memory can be extended during the aggregation. Valid values are between 1 and 100."
+                  name="AutoExtendFactor">25</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Cumulative likes\Cumulative.Inputs[Aggregate Input 1]"
+                  name="Aggregate Input 1">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Cumulative likes\Cumulative.Inputs[Aggregate Input 1].Columns[category_key]"
+                      cachedDataType="i4"
+                      cachedName="category_key"
+                      lineageId="Package\Cumulative likes\Every month up to this one.Outputs[Merge Join Output].Columns[category_key]" />
+                    <inputColumn
+                      refId="Package\Cumulative likes\Cumulative.Inputs[Aggregate Input 1].Columns[month_key]"
+                      cachedDataType="i4"
+                      cachedName="month_key"
+                      lineageId="Package\Cumulative likes\Every month up to this one.Outputs[Merge Join Output].Columns[month_key]" />
+                    <inputColumn
+                      refId="Package\Cumulative likes\Cumulative.Inputs[Aggregate Input 1].Columns[likes_month]"
+                      cachedDataType="i8"
+                      cachedName="likes_month"
+                      lineageId="Package\Cumulative likes\Every month up to this one.Outputs[Merge Join Output].Columns[likes_month]" />
+                    <inputColumn
+                      refId="Package\Cumulative likes\Cumulative.Inputs[Aggregate Input 1].Columns[posts_month]"
+                      cachedDataType="i8"
+                      cachedName="posts_month"
+                      lineageId="Package\Cumulative likes\Every month up to this one.Outputs[Merge Join Output].Columns[posts_month]" />
+                    <inputColumn
+                      refId="Package\Cumulative likes\Cumulative.Inputs[Aggregate Input 1].Columns[likes_this]"
+                      cachedDataType="i8"
+                      cachedName="likes_this"
+                      lineageId="Package\Cumulative likes\This month.Outputs[Derived Column Output].Columns[likes_this]" />
+                    <inputColumn
+                      refId="Package\Cumulative likes\Cumulative.Inputs[Aggregate Input 1].Columns[posts_this]"
+                      cachedDataType="i8"
+                      cachedName="posts_this"
+                      lineageId="Package\Cumulative likes\This month.Outputs[Derived Column Output].Columns[posts_this]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Cumulative likes\Cumulative.Outputs[Aggregate Output 1]"
+                  name="Aggregate Output 1">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the approximate number of group by keys that the aggregation produces. Low indicates 500,000 key values, Medium indicates 5 million key values, and High indicates more than 25 million key values. Unspecified indicates no KeyScale value is used."
+                      name="KeyScale"
+                      typeConverter="KeyScaleType">0</property>
+                    <property
+                      dataType="System.Null"
+                      description="Specifies the exact number of group by keys that the aggregation produces. If a KeyScale value is specified, the value in Keys takes precedence."
+                      name="Keys" />
+                  </properties>
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cumulative likes\Cumulative.Outputs[Aggregate Output 1].Columns[category_key]"
+                      dataType="i4"
+                      lineageId="Package\Cumulative likes\Cumulative.Outputs[Aggregate Output 1].Columns[category_key]"
+                      name="category_key">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column used in the aggregation."
+                          name="AggregationColumnId">#{Package\Cumulative likes\Every month up to this one.Outputs[Merge Join Output].Columns[category_key]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the type of aggregation."
+                          name="AggregationType"
+                          typeConverter="AggregationType">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Indicates whether the column requires special handling because it may contain oversized data or it requires precision beyond a float data type."
+                          name="IsBig">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the string comparison options."
+                          name="AggregationComparisonFlags">0</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Cumulative likes\Cumulative.Outputs[Aggregate Output 1].Columns[month_key]"
+                      dataType="i4"
+                      lineageId="Package\Cumulative likes\Cumulative.Outputs[Aggregate Output 1].Columns[month_key]"
+                      name="month_key">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column used in the aggregation."
+                          name="AggregationColumnId">#{Package\Cumulative likes\Every month up to this one.Outputs[Merge Join Output].Columns[month_key]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the type of aggregation."
+                          name="AggregationType"
+                          typeConverter="AggregationType">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Indicates whether the column requires special handling because it may contain oversized data or it requires precision beyond a float data type."
+                          name="IsBig">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the string comparison options."
+                          name="AggregationComparisonFlags">0</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Cumulative likes\Cumulative.Outputs[Aggregate Output 1].Columns[likes_month]"
+                      dataType="i8"
+                      lineageId="Package\Cumulative likes\Cumulative.Outputs[Aggregate Output 1].Columns[likes_month]"
+                      name="likes_month">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column used in the aggregation."
+                          name="AggregationColumnId">#{Package\Cumulative likes\This month.Outputs[Derived Column Output].Columns[likes_this]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the type of aggregation."
+                          name="AggregationType"
+                          typeConverter="AggregationType">4</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Indicates whether the column requires special handling because it may contain oversized data or it requires precision beyond a float data type."
+                          name="IsBig">1</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the string comparison options."
+                          name="AggregationComparisonFlags">0</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Cumulative likes\Cumulative.Outputs[Aggregate Output 1].Columns[posts_month]"
+                      dataType="i8"
+                      lineageId="Package\Cumulative likes\Cumulative.Outputs[Aggregate Output 1].Columns[posts_month]"
+                      name="posts_month">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column used in the aggregation."
+                          name="AggregationColumnId">#{Package\Cumulative likes\This month.Outputs[Derived Column Output].Columns[posts_this]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the type of aggregation."
+                          name="AggregationType"
+                          typeConverter="AggregationType">4</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Indicates whether the column requires special handling because it may contain oversized data or it requires precision beyond a float data type."
+                          name="IsBig">1</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the string comparison options."
+                          name="AggregationComparisonFlags">0</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Cumulative likes\Cumulative.Outputs[Aggregate Output 1].Columns[cum_likes]"
+                      dataType="i8"
+                      lineageId="Package\Cumulative likes\Cumulative.Outputs[Aggregate Output 1].Columns[cum_likes]"
+                      name="cum_likes">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column used in the aggregation."
+                          name="AggregationColumnId">#{Package\Cumulative likes\Every month up to this one.Outputs[Merge Join Output].Columns[likes_month]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the type of aggregation."
+                          name="AggregationType"
+                          typeConverter="AggregationType">4</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Indicates whether the column requires special handling because it may contain oversized data or it requires precision beyond a float data type."
+                          name="IsBig">1</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the string comparison options."
+                          name="AggregationComparisonFlags">0</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Cumulative likes\Cumulative.Outputs[Aggregate Output 1].Columns[cum_posts]"
+                      dataType="i8"
+                      lineageId="Package\Cumulative likes\Cumulative.Outputs[Aggregate Output 1].Columns[cum_posts]"
+                      name="cum_posts">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column used in the aggregation."
+                          name="AggregationColumnId">#{Package\Cumulative likes\Every month up to this one.Outputs[Merge Join Output].Columns[posts_month]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the type of aggregation."
+                          name="AggregationType"
+                          typeConverter="AggregationType">4</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Indicates whether the column requires special handling because it may contain oversized data or it requires precision beyond a float data type."
+                          name="IsBig">1</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the string comparison options."
+                          name="AggregationComparisonFlags">0</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Cumulative likes\Event type"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Event type"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT event_type_key, event_type_code FROM Group_ID_21.DIM_EVENT_TYPE_IS</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select * from (SELECT event_type_key, event_type_code FROM Group_ID_21.DIM_EVENT_TYPE_IS) [refTable]
+where [refTable].[event_type_key] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="event_type_key" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="event_type_code" dataType="DT_WSTR" length="5" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\Cumulative likes\OLE DB Source.Outputs[OLE DB Source Output].Columns[event_type_key]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Cumulative likes\Event type.Connections[OleDbConnection]"
+                  connectionManagerID="{E61BD5DD-3FCE-4C17-BA7F-9B729C571B7E}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[DW]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Cumulative likes\Event type.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Cumulative likes\Event type.Inputs[Lookup Input].Columns[event_type_key]"
+                      cachedDataType="i4"
+                      cachedName="event_type_key"
+                      lineageId="Package\Cumulative likes\OLE DB Source.Outputs[OLE DB Source Output].Columns[event_type_key]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">event_type_key</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Cumulative likes\Event type.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\Cumulative likes\Event type.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cumulative likes\Event type.Outputs[Lookup Match Output].Columns[event_type_code]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Copy Column"
+                      length="5"
+                      lineageId="Package\Cumulative likes\Event type.Outputs[Lookup Match Output].Columns[event_type_code]"
+                      name="event_type_code"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">event_type_code</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Cumulative likes\Event type.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\Cumulative likes\Event type.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Cumulative likes\Event type.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\Cumulative likes\Event type.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cumulative likes\Event type.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Cumulative likes\Event type.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Cumulative likes\Event type.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Cumulative likes\Event type.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Cumulative likes\Every month up to this one"
+              componentClassID="Microsoft.MergeJoin"
+              contactInfo="Merge Join;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Combine two sorted data flows into one using the FULL, LEFT, or INNER join. We recommend this transformation when data flows can be sorted by their key columns. For example, join a table of sales data to a table of customer data using customer IDs as the join key."
+              name="Every month up to this one"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of join to perform."
+                  name="JoinType"
+                  typeConverter="JoinType">2</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the number of columns in the ordering key."
+                  name="NumKeyColumns">1</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the null values are treated as equal values."
+                  name="TreatNullsAsEqual">true</property>
+                <property
+                  dataType="System.Int32"
+                  description="Indicates the requested maximum number of buffers that each input can hold"
+                  name="MaxBuffersPerInput">5</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Cumulative likes\Every month up to this one.Inputs[Merge Join Left Input]"
+                  name="Merge Join Left Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Cumulative likes\Every month up to this one.Inputs[Merge Join Left Input].Columns[join_key]"
+                      cachedDataType="i4"
+                      cachedName="join_key"
+                      cachedSortKeyPosition="1"
+                      lineageId="Package\Cumulative likes\Sort months.Outputs[Sort Output].Columns[join_key]" />
+                    <inputColumn
+                      refId="Package\Cumulative likes\Every month up to this one.Inputs[Merge Join Left Input].Columns[month_key]"
+                      cachedDataType="i4"
+                      cachedName="month_key"
+                      lineageId="Package\Cumulative likes\Sort months.Outputs[Sort Output].Columns[month_key]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+                <input
+                  refId="Package\Cumulative likes\Every month up to this one.Inputs[Merge Join Right Input]"
+                  name="Merge Join Right Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Cumulative likes\Every month up to this one.Inputs[Merge Join Right Input].Columns[join_key]"
+                      cachedDataType="i4"
+                      cachedName="join_key"
+                      cachedSortKeyPosition="1"
+                      lineageId="Package\Cumulative likes\Sort rows.Outputs[Sort Output].Columns[join_key]" />
+                    <inputColumn
+                      refId="Package\Cumulative likes\Every month up to this one.Inputs[Merge Join Right Input].Columns[category_key]"
+                      cachedDataType="i4"
+                      cachedName="category_key"
+                      lineageId="Package\Cumulative likes\Sort rows.Outputs[Sort Output].Columns[category_key]" />
+                    <inputColumn
+                      refId="Package\Cumulative likes\Every month up to this one.Inputs[Merge Join Right Input].Columns[month_key]"
+                      cachedDataType="i4"
+                      cachedName="month_key"
+                      lineageId="Package\Cumulative likes\Sort rows.Outputs[Sort Output].Columns[month_key]" />
+                    <inputColumn
+                      refId="Package\Cumulative likes\Every month up to this one.Inputs[Merge Join Right Input].Columns[likes_month]"
+                      cachedDataType="i8"
+                      cachedName="likes_month"
+                      lineageId="Package\Cumulative likes\Sort rows.Outputs[Sort Output].Columns[likes_month]" />
+                    <inputColumn
+                      refId="Package\Cumulative likes\Every month up to this one.Inputs[Merge Join Right Input].Columns[posts_month]"
+                      cachedDataType="i8"
+                      cachedName="posts_month"
+                      lineageId="Package\Cumulative likes\Sort rows.Outputs[Sort Output].Columns[posts_month]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Cumulative likes\Every month up to this one.Outputs[Merge Join Output]"
+                  name="Merge Join Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cumulative likes\Every month up to this one.Outputs[Merge Join Output].Columns[month_key]"
+                      dataType="i4"
+                      lineageId="Package\Cumulative likes\Every month up to this one.Outputs[Merge Join Output].Columns[month_key]"
+                      name="month_key">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column that corresponds to this output column."
+                          name="InputColumnID">#{Package\Cumulative likes\Every month up to this one.Inputs[Merge Join Left Input].Columns[month_key]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Cumulative likes\Every month up to this one.Outputs[Merge Join Output].Columns[category_key]"
+                      dataType="i4"
+                      lineageId="Package\Cumulative likes\Every month up to this one.Outputs[Merge Join Output].Columns[category_key]"
+                      name="category_key">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column that corresponds to this output column."
+                          name="InputColumnID">#{Package\Cumulative likes\Every month up to this one.Inputs[Merge Join Right Input].Columns[category_key]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Cumulative likes\Every month up to this one.Outputs[Merge Join Output].Columns[from_month_key]"
+                      dataType="i4"
+                      lineageId="Package\Cumulative likes\Every month up to this one.Outputs[Merge Join Output].Columns[from_month_key]"
+                      name="from_month_key">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column that corresponds to this output column."
+                          name="InputColumnID">#{Package\Cumulative likes\Every month up to this one.Inputs[Merge Join Right Input].Columns[month_key]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Cumulative likes\Every month up to this one.Outputs[Merge Join Output].Columns[likes_month]"
+                      dataType="i8"
+                      lineageId="Package\Cumulative likes\Every month up to this one.Outputs[Merge Join Output].Columns[likes_month]"
+                      name="likes_month">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column that corresponds to this output column."
+                          name="InputColumnID">#{Package\Cumulative likes\Every month up to this one.Inputs[Merge Join Right Input].Columns[likes_month]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Cumulative likes\Every month up to this one.Outputs[Merge Join Output].Columns[posts_month]"
+                      dataType="i8"
+                      lineageId="Package\Cumulative likes\Every month up to this one.Outputs[Merge Join Output].Columns[posts_month]"
+                      name="posts_month">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column that corresponds to this output column."
+                          name="InputColumnID">#{Package\Cumulative likes\Every month up to this one.Inputs[Merge Join Right Input].Columns[posts_month]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Cumulative likes\Join key months"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Join key months"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Cumulative likes\Join key months.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Cumulative likes\Join key months.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Cumulative likes\Join key months.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cumulative likes\Join key months.Outputs[Derived Column Output].Columns[join_key]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Cumulative likes\Join key months.Outputs[Derived Column Output].Columns[join_key]"
+                      name="join_key"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">1</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">1</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Cumulative likes\Join key months.Outputs[Derived Column Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Cumulative likes\Join key months.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cumulative likes\Join key months.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Cumulative likes\Join key months.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Cumulative likes\Join key months.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Cumulative likes\Join key months.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Cumulative likes\Join key rows"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Join key rows"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Cumulative likes\Join key rows.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Cumulative likes\Join key rows.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Cumulative likes\Join key rows.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cumulative likes\Join key rows.Outputs[Derived Column Output].Columns[join_key]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Cumulative likes\Join key rows.Outputs[Derived Column Output].Columns[join_key]"
+                      name="join_key"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">1</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">1</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Cumulative likes\Join key rows.Outputs[Derived Column Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Cumulative likes\Join key rows.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cumulative likes\Join key rows.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Cumulative likes\Join key rows.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Cumulative likes\Join key rows.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Cumulative likes\Join key rows.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Cumulative likes\Keep"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Routes data rows to different outputs depending on the content of the data. Use conditions (SSIS expressions) to specify which rows are routed. For example, separate records that need to be cleaned from those that are ready to be loaded or route only a subset of records."
+              name="Keep"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Cumulative likes\Keep.Inputs[Conditional Split Input]"
+                  description="Input to the Conditional Split Transformation"
+                  name="Conditional Split Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Cumulative likes\Keep.Inputs[Conditional Split Input].Columns[date_usable]"
+                      cachedDataType="bool"
+                      cachedName="date_usable"
+                      lineageId="Package\Cumulative likes\OLE DB Source.Outputs[OLE DB Source Output].Columns[date_usable]" />
+                    <inputColumn
+                      refId="Package\Cumulative likes\Keep.Inputs[Conditional Split Input].Columns[likes]"
+                      cachedDataType="i4"
+                      cachedName="likes"
+                      lineageId="Package\Cumulative likes\Counters.Outputs[Derived Column Output].Columns[likes]" />
+                    <inputColumn
+                      refId="Package\Cumulative likes\Keep.Inputs[Conditional Split Input].Columns[posts]"
+                      cachedDataType="i4"
+                      cachedName="posts"
+                      lineageId="Package\Cumulative likes\Counters.Outputs[Derived Column Output].Columns[posts]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Cumulative likes\Keep.Outputs[Keep]"
+                  description="Output 1 of the Conditional Split Transformation"
+                  errorOrTruncationOperation="Computation"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Keep"
+                  synchronousInputId="Package\Cumulative likes\Keep.Inputs[Conditional Split Input]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
+                      name="Expression">(#{Package\Cumulative likes\Counters.Outputs[Derived Column Output].Columns[likes]} + #{Package\Cumulative likes\Counters.Outputs[Derived Column Output].Columns[posts]}) &gt; 0 &amp;&amp; #{Package\Cumulative likes\OLE DB Source.Outputs[OLE DB Source Output].Columns[date_usable]}</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the friendly version of the expression. This expression version uses column names."
+                      expressionType="Notify"
+                      name="FriendlyExpression">(likes + posts) &gt; 0 &amp;&amp; date_usable</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the position of the condition in the list of conditions that the transformation evaluates. The evaluation order is from the lowest to the highest value."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Cumulative likes\Keep.Outputs[Conditional Split Default Output]"
+                  description="Default Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  name="Conditional Split Default Output"
+                  synchronousInputId="Package\Cumulative likes\Keep.Inputs[Conditional Split Input]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Cumulative likes\Keep.Outputs[Conditional Split Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Conditional Split Error Output"
+                  synchronousInputId="Package\Cumulative likes\Keep.Inputs[Conditional Split Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cumulative likes\Keep.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Cumulative likes\Keep.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Cumulative likes\Keep.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Cumulative likes\Keep.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Cumulative likes\Month"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Month"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT date_key, month_key FROM Group_ID_21.DIM_DATE_IS</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select * from (SELECT date_key, month_key FROM Group_ID_21.DIM_DATE_IS) [refTable]
+where [refTable].[date_key] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="date_key" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="month_key" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\Cumulative likes\OLE DB Source.Outputs[OLE DB Source Output].Columns[date_key]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Cumulative likes\Month.Connections[OleDbConnection]"
+                  connectionManagerID="{E61BD5DD-3FCE-4C17-BA7F-9B729C571B7E}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[DW]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Cumulative likes\Month.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Cumulative likes\Month.Inputs[Lookup Input].Columns[date_key]"
+                      cachedDataType="i4"
+                      cachedName="date_key"
+                      lineageId="Package\Cumulative likes\OLE DB Source.Outputs[OLE DB Source Output].Columns[date_key]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">date_key</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Cumulative likes\Month.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\Cumulative likes\Month.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cumulative likes\Month.Outputs[Lookup Match Output].Columns[month_key]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\Cumulative likes\Month.Outputs[Lookup Match Output].Columns[month_key]"
+                      name="month_key"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">month_key</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Cumulative likes\Month.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\Cumulative likes\Month.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Cumulative likes\Month.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\Cumulative likes\Month.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cumulative likes\Month.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Cumulative likes\Month.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Cumulative likes\Month.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Cumulative likes\Month.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Cumulative likes\Months"
+              componentClassID="Microsoft.Aggregate"
+              contactInfo="Aggregate;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;3"
+              description="Aggregates data with functions such as Average, Sum, Count, Max, and Min. For example, group data to compute the sum of sales per product or the average visits per day."
+              name="Months"
+              version="3">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the approximate number of group by keys that the aggregation produces. Low indicates 500,000 key values, Medium indicates 5 million key values, and High indicates more than 25 million key values. Unspecified indicates no KeyScale value is used."
+                  name="KeyScale"
+                  typeConverter="KeyScaleType">0</property>
+                <property
+                  dataType="System.Null"
+                  description="Specifies the exact number of group by keys that the aggregation produces. If a KeyScale value is specified, the value in Keys takes precedence."
+                  name="Keys" />
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the approximate number of distinct values in a column that the aggregation counts distinctly. Low indicates 500,000 key values, Medium indicates 5 million key values, and High indicates more than 25 million key values. Unspecified indicates no CountDistinctScale value is used."
+                  name="CountDistinctScale"
+                  typeConverter="KeyScaleType">0</property>
+                <property
+                  dataType="System.Null"
+                  description="Specifies the exact number of distinct values in a column that the aggregation counts distinctly. If a CountDistinctScale value is specified, the value in CountDistinctKeys takes precedence."
+                  name="CountDistinctKeys" />
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage by which memory can be extended during the aggregation. Valid values are between 1 and 100."
+                  name="AutoExtendFactor">25</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Cumulative likes\Months.Inputs[Aggregate Input 1]"
+                  name="Aggregate Input 1">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Cumulative likes\Months.Inputs[Aggregate Input 1].Columns[month_key]"
+                      cachedDataType="i4"
+                      cachedName="month_key"
+                      lineageId="Package\Cumulative likes\Per category and month.Outputs[Aggregate Output 1].Columns[month_key]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Cumulative likes\Months.Outputs[Aggregate Output 1]"
+                  name="Aggregate Output 1">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the approximate number of group by keys that the aggregation produces. Low indicates 500,000 key values, Medium indicates 5 million key values, and High indicates more than 25 million key values. Unspecified indicates no KeyScale value is used."
+                      name="KeyScale"
+                      typeConverter="KeyScaleType">0</property>
+                    <property
+                      dataType="System.Null"
+                      description="Specifies the exact number of group by keys that the aggregation produces. If a KeyScale value is specified, the value in Keys takes precedence."
+                      name="Keys" />
+                  </properties>
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cumulative likes\Months.Outputs[Aggregate Output 1].Columns[month_key]"
+                      dataType="i4"
+                      lineageId="Package\Cumulative likes\Months.Outputs[Aggregate Output 1].Columns[month_key]"
+                      name="month_key">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column used in the aggregation."
+                          name="AggregationColumnId">#{Package\Cumulative likes\Per category and month.Outputs[Aggregate Output 1].Columns[month_key]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the type of aggregation."
+                          name="AggregationType"
+                          typeConverter="AggregationType">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Indicates whether the column requires special handling because it may contain oversized data or it requires precision beyond a float data type."
+                          name="IsBig">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the string comparison options."
+                          name="AggregationComparisonFlags">0</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Cumulative likes\OLE DB Source"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OLE DB Source"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT category_key, date_key, event_type_key, post_created, date_usable
+FROM Group_ID_21.FACT_EVENTS_IS</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Cumulative likes\OLE DB Source.Connections[OleDbConnection]"
+                  connectionManagerID="{E61BD5DD-3FCE-4C17-BA7F-9B729C571B7E}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[DW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Cumulative likes\OLE DB Source.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cumulative likes\OLE DB Source.Outputs[OLE DB Source Output].Columns[category_key]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cumulative likes\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[category_key]"
+                      lineageId="Package\Cumulative likes\OLE DB Source.Outputs[OLE DB Source Output].Columns[category_key]"
+                      name="category_key"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Cumulative likes\OLE DB Source.Outputs[OLE DB Source Output].Columns[date_key]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cumulative likes\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[date_key]"
+                      lineageId="Package\Cumulative likes\OLE DB Source.Outputs[OLE DB Source Output].Columns[date_key]"
+                      name="date_key"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Cumulative likes\OLE DB Source.Outputs[OLE DB Source Output].Columns[event_type_key]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cumulative likes\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[event_type_key]"
+                      lineageId="Package\Cumulative likes\OLE DB Source.Outputs[OLE DB Source Output].Columns[event_type_key]"
+                      name="event_type_key"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Cumulative likes\OLE DB Source.Outputs[OLE DB Source Output].Columns[post_created]"
+                      dataType="bool"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cumulative likes\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[post_created]"
+                      lineageId="Package\Cumulative likes\OLE DB Source.Outputs[OLE DB Source Output].Columns[post_created]"
+                      name="post_created"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Cumulative likes\OLE DB Source.Outputs[OLE DB Source Output].Columns[date_usable]"
+                      dataType="bool"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Cumulative likes\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[date_usable]"
+                      lineageId="Package\Cumulative likes\OLE DB Source.Outputs[OLE DB Source Output].Columns[date_usable]"
+                      name="date_usable"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Cumulative likes\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[category_key]"
+                      dataType="i4"
+                      name="category_key" />
+                    <externalMetadataColumn
+                      refId="Package\Cumulative likes\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[date_key]"
+                      dataType="i4"
+                      name="date_key" />
+                    <externalMetadataColumn
+                      refId="Package\Cumulative likes\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[event_type_key]"
+                      dataType="i4"
+                      name="event_type_key" />
+                    <externalMetadataColumn
+                      refId="Package\Cumulative likes\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[post_created]"
+                      dataType="bool"
+                      name="post_created" />
+                    <externalMetadataColumn
+                      refId="Package\Cumulative likes\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[date_usable]"
+                      dataType="bool"
+                      name="date_usable" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Cumulative likes\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cumulative likes\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[category_key]"
+                      dataType="i4"
+                      lineageId="Package\Cumulative likes\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[category_key]"
+                      name="category_key" />
+                    <outputColumn
+                      refId="Package\Cumulative likes\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[date_key]"
+                      dataType="i4"
+                      lineageId="Package\Cumulative likes\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[date_key]"
+                      name="date_key" />
+                    <outputColumn
+                      refId="Package\Cumulative likes\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[event_type_key]"
+                      dataType="i4"
+                      lineageId="Package\Cumulative likes\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[event_type_key]"
+                      name="event_type_key" />
+                    <outputColumn
+                      refId="Package\Cumulative likes\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[post_created]"
+                      dataType="bool"
+                      lineageId="Package\Cumulative likes\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[post_created]"
+                      name="post_created" />
+                    <outputColumn
+                      refId="Package\Cumulative likes\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[date_usable]"
+                      dataType="bool"
+                      lineageId="Package\Cumulative likes\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[date_usable]"
+                      name="date_usable" />
+                    <outputColumn
+                      refId="Package\Cumulative likes\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Cumulative likes\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Cumulative likes\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Cumulative likes\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Cumulative likes\Order"
+              componentClassID="Microsoft.Sort"
+              contactInfo="Sort;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Sorts input data in ascending or descending order when it cannot be sorted at its source. For example, sort sales data by customer ID before applying a Merge Join transformation. We do not recommend this transformation for large data flows."
+              name="Order"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the Sort transformation removes rows with duplicate sort values."
+                  name="EliminateDuplicates">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the maximum number of threads to use for sorting."
+                  name="MaximumThreads">-1</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Cumulative likes\Order.Inputs[Sort Input]"
+                  name="Sort Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Cumulative likes\Order.Inputs[Sort Input].Columns[category_key]"
+                      cachedDataType="i4"
+                      cachedName="category_key"
+                      lineageId="Package\Cumulative likes\Cumulative.Outputs[Aggregate Output 1].Columns[category_key]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">1</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Cumulative likes\Order.Inputs[Sort Input].Columns[category_code]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="category_code"
+                      lineageId="Package\Cumulative likes\Category.Outputs[Lookup Match Output].Columns[category_code]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Cumulative likes\Order.Inputs[Sort Input].Columns[category_name]"
+                      cachedDataType="wstr"
+                      cachedLength="150"
+                      cachedName="category_name"
+                      lineageId="Package\Cumulative likes\Category.Outputs[Lookup Match Output].Columns[category_name]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Cumulative likes\Order.Inputs[Sort Input].Columns[month_key]"
+                      cachedDataType="i4"
+                      cachedName="month_key"
+                      lineageId="Package\Cumulative likes\Cumulative.Outputs[Aggregate Output 1].Columns[month_key]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">2</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Cumulative likes\Order.Inputs[Sort Input].Columns[likes_month]"
+                      cachedDataType="i8"
+                      cachedName="likes_month"
+                      lineageId="Package\Cumulative likes\Cumulative.Outputs[Aggregate Output 1].Columns[likes_month]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Cumulative likes\Order.Inputs[Sort Input].Columns[posts_month]"
+                      cachedDataType="i8"
+                      cachedName="posts_month"
+                      lineageId="Package\Cumulative likes\Cumulative.Outputs[Aggregate Output 1].Columns[posts_month]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Cumulative likes\Order.Inputs[Sort Input].Columns[cum_likes]"
+                      cachedDataType="i8"
+                      cachedName="cum_likes"
+                      lineageId="Package\Cumulative likes\Cumulative.Outputs[Aggregate Output 1].Columns[cum_likes]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Cumulative likes\Order.Inputs[Sort Input].Columns[cum_posts]"
+                      cachedDataType="i8"
+                      cachedName="cum_posts"
+                      lineageId="Package\Cumulative likes\Cumulative.Outputs[Aggregate Output 1].Columns[cum_posts]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Cumulative likes\Order.Inputs[Sort Input].Columns[ratio]"
+                      cachedDataType="numeric"
+                      cachedName="ratio"
+                      cachedPrecision="18"
+                      cachedScale="4"
+                      lineageId="Package\Cumulative likes\Ratio.Outputs[Derived Column Output].Columns[ratio]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Cumulative likes\Order.Outputs[Sort Output]"
+                  isSorted="true"
+                  name="Sort Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cumulative likes\Order.Outputs[Sort Output].Columns[category_key]"
+                      dataType="i4"
+                      lineageId="Package\Cumulative likes\Order.Outputs[Sort Output].Columns[category_key]"
+                      name="category_key"
+                      sortKeyPosition="1">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage ID of the input column associated with this output column."
+                          name="SortColumnId">#{Package\Cumulative likes\Cumulative.Outputs[Aggregate Output 1].Columns[category_key]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Cumulative likes\Order.Outputs[Sort Output].Columns[category_code]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Cumulative likes\Order.Outputs[Sort Output].Columns[category_code]"
+                      name="category_code">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage ID of the input column associated with this output column."
+                          name="SortColumnId">#{Package\Cumulative likes\Category.Outputs[Lookup Match Output].Columns[category_code]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Cumulative likes\Order.Outputs[Sort Output].Columns[category_name]"
+                      dataType="wstr"
+                      length="150"
+                      lineageId="Package\Cumulative likes\Order.Outputs[Sort Output].Columns[category_name]"
+                      name="category_name">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage ID of the input column associated with this output column."
+                          name="SortColumnId">#{Package\Cumulative likes\Category.Outputs[Lookup Match Output].Columns[category_name]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Cumulative likes\Order.Outputs[Sort Output].Columns[month_key]"
+                      dataType="i4"
+                      lineageId="Package\Cumulative likes\Order.Outputs[Sort Output].Columns[month_key]"
+                      name="month_key"
+                      sortKeyPosition="2">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage ID of the input column associated with this output column."
+                          name="SortColumnId">#{Package\Cumulative likes\Cumulative.Outputs[Aggregate Output 1].Columns[month_key]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Cumulative likes\Order.Outputs[Sort Output].Columns[likes_month]"
+                      dataType="i8"
+                      lineageId="Package\Cumulative likes\Order.Outputs[Sort Output].Columns[likes_month]"
+                      name="likes_month">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage ID of the input column associated with this output column."
+                          name="SortColumnId">#{Package\Cumulative likes\Cumulative.Outputs[Aggregate Output 1].Columns[likes_month]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Cumulative likes\Order.Outputs[Sort Output].Columns[posts_month]"
+                      dataType="i8"
+                      lineageId="Package\Cumulative likes\Order.Outputs[Sort Output].Columns[posts_month]"
+                      name="posts_month">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage ID of the input column associated with this output column."
+                          name="SortColumnId">#{Package\Cumulative likes\Cumulative.Outputs[Aggregate Output 1].Columns[posts_month]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Cumulative likes\Order.Outputs[Sort Output].Columns[cum_likes]"
+                      dataType="i8"
+                      lineageId="Package\Cumulative likes\Order.Outputs[Sort Output].Columns[cum_likes]"
+                      name="cum_likes">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage ID of the input column associated with this output column."
+                          name="SortColumnId">#{Package\Cumulative likes\Cumulative.Outputs[Aggregate Output 1].Columns[cum_likes]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Cumulative likes\Order.Outputs[Sort Output].Columns[cum_posts]"
+                      dataType="i8"
+                      lineageId="Package\Cumulative likes\Order.Outputs[Sort Output].Columns[cum_posts]"
+                      name="cum_posts">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage ID of the input column associated with this output column."
+                          name="SortColumnId">#{Package\Cumulative likes\Cumulative.Outputs[Aggregate Output 1].Columns[cum_posts]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Cumulative likes\Order.Outputs[Sort Output].Columns[ratio]"
+                      dataType="numeric"
+                      lineageId="Package\Cumulative likes\Order.Outputs[Sort Output].Columns[ratio]"
+                      name="ratio"
+                      precision="18"
+                      scale="4">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage ID of the input column associated with this output column."
+                          name="SortColumnId">#{Package\Cumulative likes\Ratio.Outputs[Derived Column Output].Columns[ratio]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Cumulative likes\Per category and month"
+              componentClassID="Microsoft.Aggregate"
+              contactInfo="Aggregate;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;3"
+              description="Aggregates data with functions such as Average, Sum, Count, Max, and Min. For example, group data to compute the sum of sales per product or the average visits per day."
+              name="Per category and month"
+              version="3">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the approximate number of group by keys that the aggregation produces. Low indicates 500,000 key values, Medium indicates 5 million key values, and High indicates more than 25 million key values. Unspecified indicates no KeyScale value is used."
+                  name="KeyScale"
+                  typeConverter="KeyScaleType">0</property>
+                <property
+                  dataType="System.Null"
+                  description="Specifies the exact number of group by keys that the aggregation produces. If a KeyScale value is specified, the value in Keys takes precedence."
+                  name="Keys" />
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the approximate number of distinct values in a column that the aggregation counts distinctly. Low indicates 500,000 key values, Medium indicates 5 million key values, and High indicates more than 25 million key values. Unspecified indicates no CountDistinctScale value is used."
+                  name="CountDistinctScale"
+                  typeConverter="KeyScaleType">0</property>
+                <property
+                  dataType="System.Null"
+                  description="Specifies the exact number of distinct values in a column that the aggregation counts distinctly. If a CountDistinctScale value is specified, the value in CountDistinctKeys takes precedence."
+                  name="CountDistinctKeys" />
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage by which memory can be extended during the aggregation. Valid values are between 1 and 100."
+                  name="AutoExtendFactor">25</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Cumulative likes\Per category and month.Inputs[Aggregate Input 1]"
+                  name="Aggregate Input 1">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Cumulative likes\Per category and month.Inputs[Aggregate Input 1].Columns[category_key]"
+                      cachedDataType="i4"
+                      cachedName="category_key"
+                      lineageId="Package\Cumulative likes\OLE DB Source.Outputs[OLE DB Source Output].Columns[category_key]" />
+                    <inputColumn
+                      refId="Package\Cumulative likes\Per category and month.Inputs[Aggregate Input 1].Columns[month_key]"
+                      cachedDataType="i4"
+                      cachedName="month_key"
+                      lineageId="Package\Cumulative likes\Month.Outputs[Lookup Match Output].Columns[month_key]" />
+                    <inputColumn
+                      refId="Package\Cumulative likes\Per category and month.Inputs[Aggregate Input 1].Columns[likes]"
+                      cachedDataType="i4"
+                      cachedName="likes"
+                      lineageId="Package\Cumulative likes\Counters.Outputs[Derived Column Output].Columns[likes]" />
+                    <inputColumn
+                      refId="Package\Cumulative likes\Per category and month.Inputs[Aggregate Input 1].Columns[posts]"
+                      cachedDataType="i4"
+                      cachedName="posts"
+                      lineageId="Package\Cumulative likes\Counters.Outputs[Derived Column Output].Columns[posts]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Cumulative likes\Per category and month.Outputs[Aggregate Output 1]"
+                  name="Aggregate Output 1">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the approximate number of group by keys that the aggregation produces. Low indicates 500,000 key values, Medium indicates 5 million key values, and High indicates more than 25 million key values. Unspecified indicates no KeyScale value is used."
+                      name="KeyScale"
+                      typeConverter="KeyScaleType">0</property>
+                    <property
+                      dataType="System.Null"
+                      description="Specifies the exact number of group by keys that the aggregation produces. If a KeyScale value is specified, the value in Keys takes precedence."
+                      name="Keys" />
+                  </properties>
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cumulative likes\Per category and month.Outputs[Aggregate Output 1].Columns[category_key]"
+                      dataType="i4"
+                      lineageId="Package\Cumulative likes\Per category and month.Outputs[Aggregate Output 1].Columns[category_key]"
+                      name="category_key">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column used in the aggregation."
+                          name="AggregationColumnId">#{Package\Cumulative likes\OLE DB Source.Outputs[OLE DB Source Output].Columns[category_key]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the type of aggregation."
+                          name="AggregationType"
+                          typeConverter="AggregationType">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Indicates whether the column requires special handling because it may contain oversized data or it requires precision beyond a float data type."
+                          name="IsBig">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the string comparison options."
+                          name="AggregationComparisonFlags">0</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Cumulative likes\Per category and month.Outputs[Aggregate Output 1].Columns[month_key]"
+                      dataType="i4"
+                      lineageId="Package\Cumulative likes\Per category and month.Outputs[Aggregate Output 1].Columns[month_key]"
+                      name="month_key">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column used in the aggregation."
+                          name="AggregationColumnId">#{Package\Cumulative likes\Month.Outputs[Lookup Match Output].Columns[month_key]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the type of aggregation."
+                          name="AggregationType"
+                          typeConverter="AggregationType">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Indicates whether the column requires special handling because it may contain oversized data or it requires precision beyond a float data type."
+                          name="IsBig">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the string comparison options."
+                          name="AggregationComparisonFlags">0</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Cumulative likes\Per category and month.Outputs[Aggregate Output 1].Columns[likes_month]"
+                      dataType="i8"
+                      lineageId="Package\Cumulative likes\Per category and month.Outputs[Aggregate Output 1].Columns[likes_month]"
+                      name="likes_month">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column used in the aggregation."
+                          name="AggregationColumnId">#{Package\Cumulative likes\Counters.Outputs[Derived Column Output].Columns[likes]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the type of aggregation."
+                          name="AggregationType"
+                          typeConverter="AggregationType">4</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Indicates whether the column requires special handling because it may contain oversized data or it requires precision beyond a float data type."
+                          name="IsBig">1</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the string comparison options."
+                          name="AggregationComparisonFlags">0</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Cumulative likes\Per category and month.Outputs[Aggregate Output 1].Columns[posts_month]"
+                      dataType="i8"
+                      lineageId="Package\Cumulative likes\Per category and month.Outputs[Aggregate Output 1].Columns[posts_month]"
+                      name="posts_month">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column used in the aggregation."
+                          name="AggregationColumnId">#{Package\Cumulative likes\Counters.Outputs[Derived Column Output].Columns[posts]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the type of aggregation."
+                          name="AggregationType"
+                          typeConverter="AggregationType">4</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Indicates whether the column requires special handling because it may contain oversized data or it requires precision beyond a float data type."
+                          name="IsBig">1</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the string comparison options."
+                          name="AggregationComparisonFlags">0</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Cumulative likes\Ratio"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Ratio"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Cumulative likes\Ratio.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Cumulative likes\Ratio.Inputs[Derived Column Input].Columns[cum_likes]"
+                      cachedDataType="i8"
+                      cachedName="cum_likes"
+                      lineageId="Package\Cumulative likes\Cumulative.Outputs[Aggregate Output 1].Columns[cum_likes]" />
+                    <inputColumn
+                      refId="Package\Cumulative likes\Ratio.Inputs[Derived Column Input].Columns[cum_posts]"
+                      cachedDataType="i8"
+                      cachedName="cum_posts"
+                      lineageId="Package\Cumulative likes\Cumulative.Outputs[Aggregate Output 1].Columns[cum_posts]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Cumulative likes\Ratio.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Cumulative likes\Ratio.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cumulative likes\Ratio.Outputs[Derived Column Output].Columns[ratio]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Cumulative likes\Ratio.Outputs[Derived Column Output].Columns[ratio]"
+                      name="ratio"
+                      precision="18"
+                      scale="4"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">#{Package\Cumulative likes\Cumulative.Outputs[Aggregate Output 1].Columns[cum_posts]} == 0 ? NULL(DT_NUMERIC,18,4) : (DT_NUMERIC,18,4)ROUND((DT_NUMERIC,18,8)((DT_R8)#{Package\Cumulative likes\Cumulative.Outputs[Aggregate Output 1].Columns[cum_likes]} / (DT_R8)#{Package\Cumulative likes\Cumulative.Outputs[Aggregate Output 1].Columns[cum_posts]}), 4)</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">cum_posts == 0 ? NULL(DT_NUMERIC,18,4) : (DT_NUMERIC,18,4)ROUND((DT_NUMERIC,18,8)((DT_R8)cum_likes / (DT_R8)cum_posts), 4)</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Cumulative likes\Ratio.Outputs[Derived Column Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Cumulative likes\Ratio.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cumulative likes\Ratio.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Cumulative likes\Ratio.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Cumulative likes\Ratio.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Cumulative likes\Ratio.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Cumulative likes\Results"
+              componentClassID="Microsoft.FlatFileDestination"
+              contactInfo="Flat File Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Flat File Destination"
+              localeId="1033"
+              name="Results"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether the data will overwrite or append to the destination file."
+                  name="Overwrite">true</property>
+                <property
+                  dataType="System.Null"
+                  description="Specifies the text to write to the destination file before any data is written."
+                  expressionType="Notify"
+                  name="Header" />
+                <property
+                  dataType="System.Boolean"
+                  description="When text qualifier is enabled, specifies whether the text qualifier in the data written to the destination file will be escaped or not."
+                  name="EscapeQualifier">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Cumulative likes\Results.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Results]"
+                  connectionManagerRefId="Package.ConnectionManagers[Results]"
+                  name="FlatFileConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Cumulative likes\Results.Inputs[Flat File Destination Input]"
+                  hasSideEffects="true"
+                  name="Flat File Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Cumulative likes\Results.Inputs[Flat File Destination Input].Columns[category_key]"
+                      cachedDataType="i4"
+                      cachedName="category_key"
+                      externalMetadataColumnId="Package\Cumulative likes\Results.Inputs[Flat File Destination Input].ExternalColumns[category_key]"
+                      lineageId="Package\Cumulative likes\Order.Outputs[Sort Output].Columns[category_key]" />
+                    <inputColumn
+                      refId="Package\Cumulative likes\Results.Inputs[Flat File Destination Input].Columns[category_code]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="category_code"
+                      externalMetadataColumnId="Package\Cumulative likes\Results.Inputs[Flat File Destination Input].ExternalColumns[category_code]"
+                      lineageId="Package\Cumulative likes\Order.Outputs[Sort Output].Columns[category_code]" />
+                    <inputColumn
+                      refId="Package\Cumulative likes\Results.Inputs[Flat File Destination Input].Columns[category_name]"
+                      cachedDataType="wstr"
+                      cachedLength="150"
+                      cachedName="category_name"
+                      externalMetadataColumnId="Package\Cumulative likes\Results.Inputs[Flat File Destination Input].ExternalColumns[category_name]"
+                      lineageId="Package\Cumulative likes\Order.Outputs[Sort Output].Columns[category_name]" />
+                    <inputColumn
+                      refId="Package\Cumulative likes\Results.Inputs[Flat File Destination Input].Columns[month_key]"
+                      cachedDataType="i4"
+                      cachedName="month_key"
+                      externalMetadataColumnId="Package\Cumulative likes\Results.Inputs[Flat File Destination Input].ExternalColumns[month_key]"
+                      lineageId="Package\Cumulative likes\Order.Outputs[Sort Output].Columns[month_key]" />
+                    <inputColumn
+                      refId="Package\Cumulative likes\Results.Inputs[Flat File Destination Input].Columns[likes_month]"
+                      cachedDataType="i8"
+                      cachedName="likes_month"
+                      externalMetadataColumnId="Package\Cumulative likes\Results.Inputs[Flat File Destination Input].ExternalColumns[likes_month]"
+                      lineageId="Package\Cumulative likes\Order.Outputs[Sort Output].Columns[likes_month]" />
+                    <inputColumn
+                      refId="Package\Cumulative likes\Results.Inputs[Flat File Destination Input].Columns[posts_month]"
+                      cachedDataType="i8"
+                      cachedName="posts_month"
+                      externalMetadataColumnId="Package\Cumulative likes\Results.Inputs[Flat File Destination Input].ExternalColumns[posts_month]"
+                      lineageId="Package\Cumulative likes\Order.Outputs[Sort Output].Columns[posts_month]" />
+                    <inputColumn
+                      refId="Package\Cumulative likes\Results.Inputs[Flat File Destination Input].Columns[cum_likes]"
+                      cachedDataType="i8"
+                      cachedName="cum_likes"
+                      externalMetadataColumnId="Package\Cumulative likes\Results.Inputs[Flat File Destination Input].ExternalColumns[cum_likes]"
+                      lineageId="Package\Cumulative likes\Order.Outputs[Sort Output].Columns[cum_likes]" />
+                    <inputColumn
+                      refId="Package\Cumulative likes\Results.Inputs[Flat File Destination Input].Columns[cum_posts]"
+                      cachedDataType="i8"
+                      cachedName="cum_posts"
+                      externalMetadataColumnId="Package\Cumulative likes\Results.Inputs[Flat File Destination Input].ExternalColumns[cum_posts]"
+                      lineageId="Package\Cumulative likes\Order.Outputs[Sort Output].Columns[cum_posts]" />
+                    <inputColumn
+                      refId="Package\Cumulative likes\Results.Inputs[Flat File Destination Input].Columns[ratio]"
+                      cachedDataType="numeric"
+                      cachedName="ratio"
+                      cachedPrecision="18"
+                      cachedScale="4"
+                      externalMetadataColumnId="Package\Cumulative likes\Results.Inputs[Flat File Destination Input].ExternalColumns[ratio]"
+                      lineageId="Package\Cumulative likes\Order.Outputs[Sort Output].Columns[ratio]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Cumulative likes\Results.Inputs[Flat File Destination Input].ExternalColumns[category_key]"
+                      dataType="i4"
+                      name="category_key" />
+                    <externalMetadataColumn
+                      refId="Package\Cumulative likes\Results.Inputs[Flat File Destination Input].ExternalColumns[category_code]"
+                      dataType="wstr"
+                      length="50"
+                      name="category_code" />
+                    <externalMetadataColumn
+                      refId="Package\Cumulative likes\Results.Inputs[Flat File Destination Input].ExternalColumns[category_name]"
+                      dataType="wstr"
+                      length="150"
+                      name="category_name" />
+                    <externalMetadataColumn
+                      refId="Package\Cumulative likes\Results.Inputs[Flat File Destination Input].ExternalColumns[month_key]"
+                      dataType="i4"
+                      name="month_key" />
+                    <externalMetadataColumn
+                      refId="Package\Cumulative likes\Results.Inputs[Flat File Destination Input].ExternalColumns[likes_month]"
+                      dataType="i8"
+                      name="likes_month" />
+                    <externalMetadataColumn
+                      refId="Package\Cumulative likes\Results.Inputs[Flat File Destination Input].ExternalColumns[posts_month]"
+                      dataType="i8"
+                      name="posts_month" />
+                    <externalMetadataColumn
+                      refId="Package\Cumulative likes\Results.Inputs[Flat File Destination Input].ExternalColumns[cum_likes]"
+                      dataType="i8"
+                      name="cum_likes" />
+                    <externalMetadataColumn
+                      refId="Package\Cumulative likes\Results.Inputs[Flat File Destination Input].ExternalColumns[cum_posts]"
+                      dataType="i8"
+                      name="cum_posts" />
+                    <externalMetadataColumn
+                      refId="Package\Cumulative likes\Results.Inputs[Flat File Destination Input].ExternalColumns[ratio]"
+                      dataType="numeric"
+                      name="ratio"
+                      precision="18"
+                      scale="4" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+            </component>
+            <component
+              refId="Package\Cumulative likes\Sort months"
+              componentClassID="Microsoft.Sort"
+              contactInfo="Sort;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Sorts input data in ascending or descending order when it cannot be sorted at its source. For example, sort sales data by customer ID before applying a Merge Join transformation. We do not recommend this transformation for large data flows."
+              name="Sort months"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the Sort transformation removes rows with duplicate sort values."
+                  name="EliminateDuplicates">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the maximum number of threads to use for sorting."
+                  name="MaximumThreads">-1</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Cumulative likes\Sort months.Inputs[Sort Input]"
+                  name="Sort Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Cumulative likes\Sort months.Inputs[Sort Input].Columns[join_key]"
+                      cachedDataType="i4"
+                      cachedName="join_key"
+                      lineageId="Package\Cumulative likes\Join key months.Outputs[Derived Column Output].Columns[join_key]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">1</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Cumulative likes\Sort months.Inputs[Sort Input].Columns[month_key]"
+                      cachedDataType="i4"
+                      cachedName="month_key"
+                      lineageId="Package\Cumulative likes\Months.Outputs[Aggregate Output 1].Columns[month_key]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Cumulative likes\Sort months.Outputs[Sort Output]"
+                  isSorted="true"
+                  name="Sort Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cumulative likes\Sort months.Outputs[Sort Output].Columns[join_key]"
+                      dataType="i4"
+                      lineageId="Package\Cumulative likes\Sort months.Outputs[Sort Output].Columns[join_key]"
+                      name="join_key"
+                      sortKeyPosition="1">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage ID of the input column associated with this output column."
+                          name="SortColumnId">#{Package\Cumulative likes\Join key months.Outputs[Derived Column Output].Columns[join_key]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Cumulative likes\Sort months.Outputs[Sort Output].Columns[month_key]"
+                      dataType="i4"
+                      lineageId="Package\Cumulative likes\Sort months.Outputs[Sort Output].Columns[month_key]"
+                      name="month_key">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage ID of the input column associated with this output column."
+                          name="SortColumnId">#{Package\Cumulative likes\Months.Outputs[Aggregate Output 1].Columns[month_key]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Cumulative likes\Sort rows"
+              componentClassID="Microsoft.Sort"
+              contactInfo="Sort;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Sorts input data in ascending or descending order when it cannot be sorted at its source. For example, sort sales data by customer ID before applying a Merge Join transformation. We do not recommend this transformation for large data flows."
+              name="Sort rows"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the Sort transformation removes rows with duplicate sort values."
+                  name="EliminateDuplicates">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the maximum number of threads to use for sorting."
+                  name="MaximumThreads">-1</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Cumulative likes\Sort rows.Inputs[Sort Input]"
+                  name="Sort Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Cumulative likes\Sort rows.Inputs[Sort Input].Columns[join_key]"
+                      cachedDataType="i4"
+                      cachedName="join_key"
+                      lineageId="Package\Cumulative likes\Join key rows.Outputs[Derived Column Output].Columns[join_key]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">1</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Cumulative likes\Sort rows.Inputs[Sort Input].Columns[category_key]"
+                      cachedDataType="i4"
+                      cachedName="category_key"
+                      lineageId="Package\Cumulative likes\Per category and month.Outputs[Aggregate Output 1].Columns[category_key]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Cumulative likes\Sort rows.Inputs[Sort Input].Columns[month_key]"
+                      cachedDataType="i4"
+                      cachedName="month_key"
+                      lineageId="Package\Cumulative likes\Per category and month.Outputs[Aggregate Output 1].Columns[month_key]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Cumulative likes\Sort rows.Inputs[Sort Input].Columns[likes_month]"
+                      cachedDataType="i8"
+                      cachedName="likes_month"
+                      lineageId="Package\Cumulative likes\Per category and month.Outputs[Aggregate Output 1].Columns[likes_month]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Cumulative likes\Sort rows.Inputs[Sort Input].Columns[posts_month]"
+                      cachedDataType="i8"
+                      cachedName="posts_month"
+                      lineageId="Package\Cumulative likes\Per category and month.Outputs[Aggregate Output 1].Columns[posts_month]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Cumulative likes\Sort rows.Outputs[Sort Output]"
+                  isSorted="true"
+                  name="Sort Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cumulative likes\Sort rows.Outputs[Sort Output].Columns[join_key]"
+                      dataType="i4"
+                      lineageId="Package\Cumulative likes\Sort rows.Outputs[Sort Output].Columns[join_key]"
+                      name="join_key"
+                      sortKeyPosition="1">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage ID of the input column associated with this output column."
+                          name="SortColumnId">#{Package\Cumulative likes\Join key rows.Outputs[Derived Column Output].Columns[join_key]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Cumulative likes\Sort rows.Outputs[Sort Output].Columns[category_key]"
+                      dataType="i4"
+                      lineageId="Package\Cumulative likes\Sort rows.Outputs[Sort Output].Columns[category_key]"
+                      name="category_key">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage ID of the input column associated with this output column."
+                          name="SortColumnId">#{Package\Cumulative likes\Per category and month.Outputs[Aggregate Output 1].Columns[category_key]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Cumulative likes\Sort rows.Outputs[Sort Output].Columns[month_key]"
+                      dataType="i4"
+                      lineageId="Package\Cumulative likes\Sort rows.Outputs[Sort Output].Columns[month_key]"
+                      name="month_key">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage ID of the input column associated with this output column."
+                          name="SortColumnId">#{Package\Cumulative likes\Per category and month.Outputs[Aggregate Output 1].Columns[month_key]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Cumulative likes\Sort rows.Outputs[Sort Output].Columns[likes_month]"
+                      dataType="i8"
+                      lineageId="Package\Cumulative likes\Sort rows.Outputs[Sort Output].Columns[likes_month]"
+                      name="likes_month">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage ID of the input column associated with this output column."
+                          name="SortColumnId">#{Package\Cumulative likes\Per category and month.Outputs[Aggregate Output 1].Columns[likes_month]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Cumulative likes\Sort rows.Outputs[Sort Output].Columns[posts_month]"
+                      dataType="i8"
+                      lineageId="Package\Cumulative likes\Sort rows.Outputs[Sort Output].Columns[posts_month]"
+                      name="posts_month">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage ID of the input column associated with this output column."
+                          name="SortColumnId">#{Package\Cumulative likes\Per category and month.Outputs[Aggregate Output 1].Columns[posts_month]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Cumulative likes\This month"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="This month"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Cumulative likes\This month.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Cumulative likes\This month.Inputs[Derived Column Input].Columns[month_key]"
+                      cachedDataType="i4"
+                      cachedName="month_key"
+                      lineageId="Package\Cumulative likes\Every month up to this one.Outputs[Merge Join Output].Columns[month_key]" />
+                    <inputColumn
+                      refId="Package\Cumulative likes\This month.Inputs[Derived Column Input].Columns[from_month_key]"
+                      cachedDataType="i4"
+                      cachedName="from_month_key"
+                      lineageId="Package\Cumulative likes\Every month up to this one.Outputs[Merge Join Output].Columns[from_month_key]" />
+                    <inputColumn
+                      refId="Package\Cumulative likes\This month.Inputs[Derived Column Input].Columns[likes_month]"
+                      cachedDataType="i8"
+                      cachedName="likes_month"
+                      lineageId="Package\Cumulative likes\Every month up to this one.Outputs[Merge Join Output].Columns[likes_month]" />
+                    <inputColumn
+                      refId="Package\Cumulative likes\This month.Inputs[Derived Column Input].Columns[posts_month]"
+                      cachedDataType="i8"
+                      cachedName="posts_month"
+                      lineageId="Package\Cumulative likes\Every month up to this one.Outputs[Merge Join Output].Columns[posts_month]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Cumulative likes\This month.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Cumulative likes\This month.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cumulative likes\This month.Outputs[Derived Column Output].Columns[likes_this]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Cumulative likes\This month.Outputs[Derived Column Output].Columns[likes_this]"
+                      name="likes_this"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">#{Package\Cumulative likes\Every month up to this one.Outputs[Merge Join Output].Columns[from_month_key]} == #{Package\Cumulative likes\Every month up to this one.Outputs[Merge Join Output].Columns[month_key]} ? #{Package\Cumulative likes\Every month up to this one.Outputs[Merge Join Output].Columns[likes_month]} : (DT_I8)0</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">from_month_key == month_key ? likes_month : (DT_I8)0</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Cumulative likes\This month.Outputs[Derived Column Output].Columns[posts_this]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Cumulative likes\This month.Outputs[Derived Column Output].Columns[posts_this]"
+                      name="posts_this"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">#{Package\Cumulative likes\Every month up to this one.Outputs[Merge Join Output].Columns[from_month_key]} == #{Package\Cumulative likes\Every month up to this one.Outputs[Merge Join Output].Columns[month_key]} ? #{Package\Cumulative likes\Every month up to this one.Outputs[Merge Join Output].Columns[posts_month]} : (DT_I8)0</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">from_month_key == month_key ? posts_month : (DT_I8)0</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Cumulative likes\This month.Outputs[Derived Column Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Cumulative likes\This month.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cumulative likes\This month.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Cumulative likes\This month.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Cumulative likes\This month.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Cumulative likes\This month.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Cumulative likes\Up to this month"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Routes data rows to different outputs depending on the content of the data. Use conditions (SSIS expressions) to specify which rows are routed. For example, separate records that need to be cleaned from those that are ready to be loaded or route only a subset of records."
+              name="Up to this month"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Cumulative likes\Up to this month.Inputs[Conditional Split Input]"
+                  description="Input to the Conditional Split Transformation"
+                  name="Conditional Split Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Cumulative likes\Up to this month.Inputs[Conditional Split Input].Columns[month_key]"
+                      cachedDataType="i4"
+                      cachedName="month_key"
+                      lineageId="Package\Cumulative likes\Every month up to this one.Outputs[Merge Join Output].Columns[month_key]" />
+                    <inputColumn
+                      refId="Package\Cumulative likes\Up to this month.Inputs[Conditional Split Input].Columns[from_month_key]"
+                      cachedDataType="i4"
+                      cachedName="from_month_key"
+                      lineageId="Package\Cumulative likes\Every month up to this one.Outputs[Merge Join Output].Columns[from_month_key]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Cumulative likes\Up to this month.Outputs[Up to this month]"
+                  description="Output 1 of the Conditional Split Transformation"
+                  errorOrTruncationOperation="Computation"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Up to this month"
+                  synchronousInputId="Package\Cumulative likes\Up to this month.Inputs[Conditional Split Input]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
+                      name="Expression">#{Package\Cumulative likes\Every month up to this one.Outputs[Merge Join Output].Columns[from_month_key]} &lt;= #{Package\Cumulative likes\Every month up to this one.Outputs[Merge Join Output].Columns[month_key]}</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the friendly version of the expression. This expression version uses column names."
+                      expressionType="Notify"
+                      name="FriendlyExpression">from_month_key &lt;= month_key</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the position of the condition in the list of conditions that the transformation evaluates. The evaluation order is from the lowest to the highest value."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Cumulative likes\Up to this month.Outputs[Conditional Split Default Output]"
+                  description="Default Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  name="Conditional Split Default Output"
+                  synchronousInputId="Package\Cumulative likes\Up to this month.Inputs[Conditional Split Input]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Cumulative likes\Up to this month.Outputs[Conditional Split Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Conditional Split Error Output"
+                  synchronousInputId="Package\Cumulative likes\Up to this month.Inputs[Conditional Split Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Cumulative likes\Up to this month.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Cumulative likes\Up to this month.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Cumulative likes\Up to this month.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Cumulative likes\Up to this month.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Cumulative likes.Paths[Category found]"
+              endId="Package\Cumulative likes\Order.Inputs[Sort Input]"
+              name="Category found"
+              startId="Package\Cumulative likes\Category.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Cumulative likes.Paths[Copy 1]"
+              endId="Package\Cumulative likes\Months.Inputs[Aggregate Input 1]"
+              name="Copy 1"
+              startId="Package\Cumulative likes\Copies.Outputs[Multicast Output 1]" />
+            <path
+              refId="Package\Cumulative likes.Paths[Copy 2]"
+              endId="Package\Cumulative likes\Join key rows.Inputs[Derived Column Input]"
+              name="Copy 2"
+              startId="Package\Cumulative likes\Copies.Outputs[Multicast Output 2]" />
+            <path
+              refId="Package\Cumulative likes.Paths[Counters]"
+              endId="Package\Cumulative likes\Keep.Inputs[Conditional Split Input]"
+              name="Counters"
+              startId="Package\Cumulative likes\Counters.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Cumulative likes.Paths[Cumulative rows]"
+              endId="Package\Cumulative likes\Ratio.Inputs[Derived Column Input]"
+              name="Cumulative rows"
+              startId="Package\Cumulative likes\Cumulative.Outputs[Aggregate Output 1]" />
+            <path
+              refId="Package\Cumulative likes.Paths[Event type found]"
+              endId="Package\Cumulative likes\Counters.Inputs[Derived Column Input]"
+              name="Event type found"
+              startId="Package\Cumulative likes\Event type.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Cumulative likes.Paths[Fact rows]"
+              endId="Package\Cumulative likes\Event type.Inputs[Lookup Input]"
+              name="Fact rows"
+              startId="Package\Cumulative likes\OLE DB Source.Outputs[OLE DB Source Output]" />
+            <path
+              refId="Package\Cumulative likes.Paths[Keep]"
+              endId="Package\Cumulative likes\Month.Inputs[Lookup Input]"
+              name="Keep"
+              startId="Package\Cumulative likes\Keep.Outputs[Keep]" />
+            <path
+              refId="Package\Cumulative likes.Paths[Month found]"
+              endId="Package\Cumulative likes\Per category and month.Inputs[Aggregate Input 1]"
+              name="Month found"
+              startId="Package\Cumulative likes\Month.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Cumulative likes.Paths[Month list]"
+              endId="Package\Cumulative likes\Join key months.Inputs[Derived Column Input]"
+              name="Month list"
+              startId="Package\Cumulative likes\Months.Outputs[Aggregate Output 1]" />
+            <path
+              refId="Package\Cumulative likes.Paths[Monthly rows]"
+              endId="Package\Cumulative likes\Copies.Inputs[Multicast Input 1]"
+              name="Monthly rows"
+              startId="Package\Cumulative likes\Per category and month.Outputs[Aggregate Output 1]" />
+            <path
+              refId="Package\Cumulative likes.Paths[Months with key]"
+              endId="Package\Cumulative likes\Sort months.Inputs[Sort Input]"
+              name="Months with key"
+              startId="Package\Cumulative likes\Join key months.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Cumulative likes.Paths[Ordered]"
+              endId="Package\Cumulative likes\Results.Inputs[Flat File Destination Input]"
+              name="Ordered"
+              startId="Package\Cumulative likes\Order.Outputs[Sort Output]" />
+            <path
+              refId="Package\Cumulative likes.Paths[Pairs]"
+              endId="Package\Cumulative likes\Up to this month.Inputs[Conditional Split Input]"
+              name="Pairs"
+              startId="Package\Cumulative likes\Every month up to this one.Outputs[Merge Join Output]" />
+            <path
+              refId="Package\Cumulative likes.Paths[Rows with key]"
+              endId="Package\Cumulative likes\Sort rows.Inputs[Sort Input]"
+              name="Rows with key"
+              startId="Package\Cumulative likes\Join key rows.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Cumulative likes.Paths[Sorted months]"
+              endId="Package\Cumulative likes\Every month up to this one.Inputs[Merge Join Left Input]"
+              name="Sorted months"
+              startId="Package\Cumulative likes\Sort months.Outputs[Sort Output]" />
+            <path
+              refId="Package\Cumulative likes.Paths[Sorted rows]"
+              endId="Package\Cumulative likes\Every month up to this one.Inputs[Merge Join Right Input]"
+              name="Sorted rows"
+              startId="Package\Cumulative likes\Sort rows.Outputs[Sort Output]" />
+            <path
+              refId="Package\Cumulative likes.Paths[Up to this month]"
+              endId="Package\Cumulative likes\This month.Inputs[Derived Column Input]"
+              name="Up to this month"
+              startId="Package\Cumulative likes\Up to this month.Outputs[Up to this month]" />
+            <path
+              refId="Package\Cumulative likes.Paths[With ratio]"
+              endId="Package\Cumulative likes\Category.Inputs[Lookup Input]"
+              name="With ratio"
+              startId="Package\Cumulative likes\Ratio.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Cumulative likes.Paths[With this month]"
+              endId="Package\Cumulative likes\Cumulative.Inputs[Aggregate Input 1]"
+              name="With this month"
+              startId="Package\Cumulative likes\This month.Outputs[Derived Column Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="157.333333333334,42.6666666666667"
+          Id="Package\Cumulative likes"
+          TopLeft="5.5,5.50000000000004" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

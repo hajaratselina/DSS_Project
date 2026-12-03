@@ -1,0 +1,16 @@
+﻿<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="DW"
+  DTS:DTSID="{E61BD5DD-3FCE-4C17-BA7F-9B729C571B7E}"
+  DTS:CreationName="OLEDB">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=131.114.50.57;User ID=Group_ID_21;Initial Catalog=Group_ID_21_DB;Provider=MSOLEDBSQL.1;Persist Security Info=True;Auto Translate=False;Packet Size=32767;Application Name=SSIS-Assignment9_SSIS-{E61BD5DD-3FCE-4C17-BA7F-9B729C571B7E}131.114.50.57.Group_ID_21_DB.Group_ID_21;Use Encryption for Data=True;Trust Server Certificate=True;">
+      <DTS:Password
+        DTS:Name="Password"
+        Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAjJphG4btpkuKudp1Nd2LUwAAAAACAAAAAAAQZgAAAAEAACAAAADZEjITA4AhS9Lq+lXh5uzKTJNMG3mdDTxcYqOXyVZmKgAAAAAOgAAAAAIAACAAAABOt4wD12WNhgVrBxv2uKrt+OuXDV8l1U6NM6OG5FprD4AAAAAIIBBysWpe7aIKcQoUtgXlcxlE5dH6Sfv7rrCoLp9BO4BoIms8c1ib4FfGXXDsslY6JrlApKbI6e0JarrAp5SlCztsT7vJrot3Ahd5Uyyf6b6Xlxi58tWQ2n5ElXAZDVswqFBT8cYNVbCQzHbfn/bIVLOGFNAWp3QcV314wlHg2EAAAAAWKIPG2k81s0YPr+kT0ohEt7m62hvePlHF97v2s1Xa/Pl7kXqrPOSL5n/RSEi1IK3qdnN74MsT7FwKeHgZLwdv</DTS:Password>
+    </DTS:ConnectionManager>
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

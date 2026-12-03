@@ -219,3 +219,51 @@ Two teammates reviewed Assignments 1–7. Every point is tracked in the Docs tra
 ### Considered and not changed
 - **A filter on the number of posts inside the package:** left out, see L-11.
 - **Saving the SSIS password:** the projects keep no password in the repository. Visual Studio runs a package from its saved files, so each teammate saves the password locally (protection level *EncryptSensitiveWithUserKey*) and clears it before committing (Assignment 7 and 8 READMEs).
+
+## 3 Dec 2026 · Assignment 9
+
+### L-12 · How the cumulative likes per post are computed
+- **Rule (extends Q9):**
+  - For category c and month m: likes (`LI` events on c's posts) from the first month up to m, divided by c's posts (`post_created = 1`, retruths included) from the first month up to m.
+  - The month is the event's month on the US Eastern calendar (L-07). Likes with an unknown date are left out and counted (`Assignment9_check.sql` C1).
+  - Months: every month with a like or a post in some category. A category's rows start in its first active month; a later month without activity repeats the cumulative figures with 0 in the month.
+  - Ratio rounded to 4 decimals (as L-11), empty when the category has no post yet.
+  - `RET` events are not posts: "reposted ones" are the retruth posts, which are posts with their own creation.
+- **Evidence (3 Dec, the sample computed from `dw_csv`):**
+  - 783 rows, 14 categories, 56 months; 457,984 likes with a known date (1,039 left out) and 2,418 posts, the same 881 + 1,537 posts as Assignment 8 on this copy.
+  - 5 sample rows have likes before the category's first post, and 6 months have no activity inside a category's range: both cases occur, so the rule for them is needed.
+  - The package's steps and the window-function query of the check script were each compared with a direct running total on 200–300 random cases: identical.
+  - **Run on the full table (3 Dec):** 462 rows (14 categories × 33 months), equal row by row to the window-function query (C2b); the October 2024 figures add up to the 24,920,225 likes with a known date and the 890,277 posts (C1, C2a); the spot check on `date_key` alone (C3) agrees. The sample's file equals the Python result.
+- **Why:**
+  - Likes and posts over the same months give a ratio that reads as "likes per post so far". The other readings of "total number of posts" are computed in C5 for the report.
+  - A row for every month after the start keeps the series continuous, as "each month" asks, without inventing rows before a category exists.
+  - SSIS has no window function and no cross join: a Merge Join on a constant key pairs every month with every earlier monthly row, and an Aggregate sums them. That is the self-join running total, done on the few hundred monthly rows, so the blocking Sorts cost nothing.
+- **Course source:**
+  - Project text, Assignment 9.
+  - DSS I, lesson 16 (running totals with analytic functions, and reports without them); DSS I book 5.4–5.5.
+  - LDS guide 9.3 and exercise 9.4 (Merge Join needs sorted inputs; a customer × month grid built with Merge Join); Part 9 (Lookup, Derived Column, Aggregate, Multicast).
+- **Changes:** Q9; `Assignment 9/` (the SSIS project, `Assignment9_check.sql`, README).
+
+### L-13 · The comparison leaves out every retruth with copied counters, not only the dominant posts
+- **Rule (changes D4a):**
+  - Main results keep every event, as before.
+  - The comparison that D4a gave "without the dominant posts" now leaves out every post with `has_copied_counters = 1`: the retruths that carry their original's counters. The dominant posts are among them.
+  - Assignment 9 shows it at the last month (`Assignment9_check.sql` C6). Assignments 10 and 11 give their second result this way, for all posts and for the posts that repost Trump.
+- **Evidence (3 Dec, A9 check C6 on the full table, and `dw_csv`):**
+  - On the server, 5,756 retruths with copied counters (0.65% of the posts, all from the 2022 scrape) hold 6,632,190 of the 24,920,225 likes with a known date: 26.6%.
+  - Their share differs a lot by category: No text 94.9%, Election 37.8%, Reactions 32.1%, Justice 28.7%, against 8.9–10.0% for Faith, COVID and Culture. Without them, No text falls from 252.9 to 19.0 likes per post and Reactions from 11.09 to 7.56; the other categories keep almost the same order.
+  - The eight dominant retruth rows hold 250,720 of these likes: alone they explain little of the effect (Reactions 9.4 without them).
+  - Only 75 of the 5,963 retruths with copied counters in the warehouse have their original in the data, so the likes are rarely counted twice. What they distort is the likes per post: one repost carries the whole popularity of a post that is otherwise missing.
+- **Why:**
+  - The events are the given data and every later result (cube, MDX, dashboards) counts them, so the main result keeps them: flag, don't delete.
+  - A comparison exists to show how much a doubtful part of the data moves a result. The doubtful part is every copied counter, not the nine largest; the nine hold only 3.8% of the copied likes (250,720 of 6,632,190), so leaving out only them would hide the rest.
+  - One comparison instead of two keeps each result readable: the dominant posts are a subset of the new one.
+- **Course source:**
+  - LDS guide 9.1 (ETL data quality: flag doubtful data, keep it, and handle it in the analysis).
+  - DSS I book 3.4, rule 3 (status indicators on the fact, here `has_copied_counters` and `dominant_post`, used to filter results).
+  - Project text, Assignment 7 (the instructors' events are the data for Assignments 7–21) and the project check of 24 Nov (such choices are ours to state as assumptions).
+- **Changes:** D4a, Q9, Q10, Q11; `Assignment9_check.sql` C4b, C6; the Assignment 9, Assignment 1 and `cleaned` READMEs; the report's Assumptions paragraph.
+
+### Considered and not changed
+- **`has_copied_counters` in `DIM_FLAGS` and on the fact, for the cube:** not added. It would change the schema and need a full reload before the database locks on 11 Dec. The SSIS queries (Assignments 9–11) read the flag from `DIM_POST` with a Lookup, and the MDX queries (15–18) count events and likes per account, year, season and category, not likes per post, so the cube does not need it. Where copied counters can still move an MDX result (Assignment 18 compares the seasons of 2023 with those of 2022, which hold every copied like), the report says so. If a dashboard needs it, the data source view can add it as a named calculation from `DIM_POST`.
+- **The 207 ARFF retruths with copied counters:** they have no events on the server, so they change no result.
