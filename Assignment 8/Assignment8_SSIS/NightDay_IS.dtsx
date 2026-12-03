@@ -11,8 +11,9 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="NightDay_IS"
   DTS:PackageType="5"
-  DTS:VersionBuild="1"
-  DTS:VersionGUID="{73CDEE31-30A3-4194-8E29-BAD4B633E3E9}">
+  DTS:ProtectionLevel="0"
+  DTS:VersionBuild="2"
+  DTS:VersionGUID="{862A4C42-9D01-4335-9590-CD1404E6A2D5}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -32,7 +33,7 @@
           DTS:RowDelimiter=""
           DTS:TextQualifier="_x0022_"
           DTS:CodePage="65001"
-          DTS:ConnectionString="night_day_IS.csv">
+          DTS:ConnectionString="C:\Users\hajar\GitHub\LDS-repo\Assignment 8\results\night_day_IS.csv">
           <DTS:FlatFileColumns>
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -620,17 +621,17 @@ where [refTable].[event_type_key] = ?</property>
                     <inputColumn
                       refId="Package\Night day score\Flat File Destination.Inputs[Flat File Destination Input].Columns[post_score]"
                       cachedDataType="numeric"
+                      cachedName="post_score"
                       cachedPrecision="18"
                       cachedScale="4"
-                      cachedName="post_score"
                       externalMetadataColumnId="Package\Night day score\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[post_score]"
                       lineageId="Package\Night day score\Scores.Outputs[Derived Column Output].Columns[post_score]" />
                     <inputColumn
                       refId="Package\Night day score\Flat File Destination.Inputs[Flat File Destination Input].Columns[like_score]"
                       cachedDataType="numeric"
+                      cachedName="like_score"
                       cachedPrecision="18"
                       cachedScale="4"
-                      cachedName="like_score"
                       externalMetadataColumnId="Package\Night day score\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[like_score]"
                       lineageId="Package\Night day score\Scores.Outputs[Derived Column Output].Columns[like_score]" />
                     <inputColumn
@@ -661,9 +662,9 @@ where [refTable].[event_type_key] = ?</property>
                     <inputColumn
                       refId="Package\Night day score\Flat File Destination.Inputs[Flat File Destination Input].Columns[like_score_norep]"
                       cachedDataType="numeric"
+                      cachedName="like_score_norep"
                       cachedPrecision="18"
                       cachedScale="4"
-                      cachedName="like_score_norep"
                       externalMetadataColumnId="Package\Night day score\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[like_score_norep]"
                       lineageId="Package\Night day score\Scores.Outputs[Derived Column Output].Columns[like_score_norep]" />
                   </inputColumns>
@@ -692,15 +693,15 @@ where [refTable].[event_type_key] = ?</property>
                     <externalMetadataColumn
                       refId="Package\Night day score\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[post_score]"
                       dataType="numeric"
+                      name="post_score"
                       precision="18"
-                      scale="4"
-                      name="post_score" />
+                      scale="4" />
                     <externalMetadataColumn
                       refId="Package\Night day score\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[like_score]"
                       dataType="numeric"
+                      name="like_score"
                       precision="18"
-                      scale="4"
-                      name="like_score" />
+                      scale="4" />
                     <externalMetadataColumn
                       refId="Package\Night day score\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[username]"
                       dataType="wstr"
@@ -721,9 +722,9 @@ where [refTable].[event_type_key] = ?</property>
                     <externalMetadataColumn
                       refId="Package\Night day score\Flat File Destination.Inputs[Flat File Destination Input].ExternalColumns[like_score_norep]"
                       dataType="numeric"
+                      name="like_score_norep"
                       precision="18"
-                      scale="4"
-                      name="like_score_norep" />
+                      scale="4" />
                   </externalMetadataColumns>
                 </input>
               </inputs>
@@ -1376,12 +1377,12 @@ FROM Group_ID_21.FACT_EVENTS_IS</property>
                     <outputColumn
                       refId="Package\Night day score\Scores.Outputs[Derived Column Output].Columns[post_score]"
                       dataType="numeric"
-                      precision="18"
-                      scale="4"
                       errorOrTruncationOperation="Computation"
                       errorRowDisposition="FailComponent"
                       lineageId="Package\Night day score\Scores.Outputs[Derived Column Output].Columns[post_score]"
                       name="post_score"
+                      precision="18"
+                      scale="4"
                       truncationRowDisposition="FailComponent">
                       <properties>
                         <property
@@ -1400,12 +1401,12 @@ FROM Group_ID_21.FACT_EVENTS_IS</property>
                     <outputColumn
                       refId="Package\Night day score\Scores.Outputs[Derived Column Output].Columns[like_score]"
                       dataType="numeric"
-                      precision="18"
-                      scale="4"
                       errorOrTruncationOperation="Computation"
                       errorRowDisposition="FailComponent"
                       lineageId="Package\Night day score\Scores.Outputs[Derived Column Output].Columns[like_score]"
                       name="like_score"
+                      precision="18"
+                      scale="4"
                       truncationRowDisposition="FailComponent">
                       <properties>
                         <property
@@ -1424,12 +1425,12 @@ FROM Group_ID_21.FACT_EVENTS_IS</property>
                     <outputColumn
                       refId="Package\Night day score\Scores.Outputs[Derived Column Output].Columns[like_score_norep]"
                       dataType="numeric"
-                      precision="18"
-                      scale="4"
                       errorOrTruncationOperation="Computation"
                       errorRowDisposition="FailComponent"
                       lineageId="Package\Night day score\Scores.Outputs[Derived Column Output].Columns[like_score_norep]"
                       name="like_score_norep"
+                      precision="18"
+                      scale="4"
                       truncationRowDisposition="FailComponent">
                       <properties>
                         <property
@@ -2141,7 +2142,7 @@ where [refTable].[user_key] = ?</property>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
         <Value
-          type="q2:boolean">false</Value>
+          type="q2:string">false</Value>
       </Property>
       <Property>
         <Name>UsedTableName</Name>
@@ -2151,7 +2152,7 @@ where [refTable].[user_key] = ?</property>
       <Property>
         <Name>TableInfoObjectType</Name>
         <Value
-          type="q4:int">0</Value>
+          type="q4:string">0</Value>
       </Property>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -2164,7 +2165,7 @@ where [refTable].[user_key] = ?</property>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
         <Value
-          type="q2:boolean">false</Value>
+          type="q2:string">false</Value>
       </Property>
       <Property>
         <Name>UsedTableName</Name>
@@ -2174,7 +2175,7 @@ where [refTable].[user_key] = ?</property>
       <Property>
         <Name>TableInfoObjectType</Name>
         <Value
-          type="q4:int">0</Value>
+          type="q4:string">0</Value>
       </Property>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -2195,7 +2196,7 @@ where [refTable].[user_key] = ?</property>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
         <Value
-          type="q2:boolean">false</Value>
+          type="q2:string">false</Value>
       </Property>
       <Property>
         <Name>UsedTableName</Name>
@@ -2205,7 +2206,7 @@ where [refTable].[user_key] = ?</property>
       <Property>
         <Name>TableInfoObjectType</Name>
         <Value
-          type="q4:int">0</Value>
+          type="q4:string">0</Value>
       </Property>
       <Property>
         <Name>DataSourceViewID</Name>
