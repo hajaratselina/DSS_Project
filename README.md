@@ -45,6 +45,7 @@ We build a data warehouse on posts, users and events (likes, retruths, replies a
 ├── Assignment 7/          SSIS load of the _IS tables (SSIS project, SQL checks, build guides, README)
 ├── Assignment 8/          night-day score per user (SSIS project, results CSVs, SQL checks, README)
 ├── Assignment 9/          cumulative likes per post, per category and month (SSIS project, results, SQL check, README)
+├── Assignment 10/         average likes per post of each category against all the others (SSIS project, results, SQL check, README)
 └── cleaned/               cleaned files (small ones as CSV, large ones zipped) + README
 ```
 
@@ -63,7 +64,7 @@ Each assignment has its own folder with its own README.
 | 7 | SSIS: load the `IS` tables, with the event preprocessing from Assignment 1 | Done (v6; reloaded 2 Dec, identical checks): dimensions identical to the `python` copy; all 39,457,587 server events loaded in 20 restartable chunks and checked against the server; 729,844 placeholder dates set to the unknown date |
 | 8 | Night–day score per user | Done (2 Dec): SSIS project `Assignment8_SSIS` (first built by Diandra, 1 Dec; rerun identical); 249,421 users; posts night/day 0.564, likes 0.965; checked with plain SQL and 10 users by hand |
 | 9 | Cumulative likes per category and month | Done (3 Dec): 462 rows (14 categories × 33 months), equal to the SQL check; running total with Merge Join |
-| 10 | Category average likes against the others | Not started |
+| 10 | Category average likes against the others | Done (3 Dec): 14 rows, equal to the SQL check; Election 2.13 … Reactions 0.35 (No text 9.26, 0.93 without the copied counters); others pooled with an Aggregate and a Merge Join |
 | 11 | Trending and flopping per user and category | Not started |
 | 12–13 | Free queries in SSIS | Not started |
 | 14 | Datacube | Not started |
@@ -82,7 +83,7 @@ Each assignment has its own folder with its own README.
 The full list, with reasons, is in [`DECISIONS.md`](DECISIONS.md). In short:
 
 - **Facts:** one row per event (creation, like, retruth, reply); likes are the `LI` events; date and hour keys in US Eastern time, the platform's home zone (stored times stay UTC).
-- **Flag, don't delete:** repeated events, placeholder dates (they point to the unknown date), the eight posts that copy Trump's first post and every retruth with copied counters are kept and flagged; user ids that share a username are linked, not merged. The retruths with copied counters (5,756 posts of 2022 with 26.6% of the likes) get a second result in Assignments 9–11 (L-13).
+- **Flag, don't delete:** repeated events, placeholder dates (they point to the unknown date), the eight posts that copy Trump's first post and every retruth with copied counters are kept and flagged; user ids that share a username are linked, not merged. The retruths with copied counters (5,756 posts of 2022 with 26.6% of the likes with a known date, 26.2% of all likes) get a second result in Assignments 9–11 (L-13).
 - **The events sample is not a small copy of the full table:** it contains events of the ARFF posts, which the server table lacks (server: 2022–2024 only). From Assignment 7 on, only the server's events are used.
 - **Surrogate keys** are generated in Python (Assignment 4); every dimension has an unknown member with key −1.
 - **Seasons** are meteorological (winter Dec–Feb, with December counted in the following winter); **night** is 20:00–07:59.
@@ -95,7 +96,7 @@ The full list, with reasons, is in [`DECISIONS.md`](DECISIONS.md). In short:
 - **Python, post categories (Assignment 2):** pandas, scikit-learn and mlxtend (any package is allowed there, and the code is not reused later).
 - **Jupyter notebooks** for every Python assignment (1, 2, 4, 5, 6).
 - **SQL Server (SSMS)** for the warehouse and the read-only check scripts; **SSIS** for the load (Assignment 7) and the queries (Assignments 8–13); **SSAS and MDX** for the cube in Part 2.
-- **SSIS projects and the password:** the repository holds none; the committed projects and packages are *DontSaveSensitive*. To run one, set the project **and its packages** to *EncryptSensitiveWithUserKey* and save the password in `DW.conmgr`; before committing, set them all back to *DontSaveSensitive* (Assignment 7, 8 and 9 READMEs).
+- **SSIS projects and the password:** the repository holds none; the committed projects and packages are *DontSaveSensitive*. To run one, set the project **and its packages** to *EncryptSensitiveWithUserKey* and save the password in `DW.conmgr`; before committing, set them all back to *DontSaveSensitive* (Assignment 7–10 READMEs).
 
 ## Where to start
 
@@ -108,4 +109,5 @@ The full list, with reasons, is in [`DECISIONS.md`](DECISIONS.md). In short:
 - [`Assignment 7/`](Assignment%207/): the SSIS project (open `Assignment7_SSIS/Assignment7_SSIS.slnx` in Visual Studio with the SSIS extension).
 - [`Assignment 8/`](Assignment%208/): the night-day score (`Assignment8_SSIS/Assignment8_SSIS.slnx`; results in `results/`).
 - [`Assignment 9/`](Assignment%209/): the cumulative likes per post (`Assignment9_SSIS/Assignment9_SSIS.slnx`; results in `results/`).
+- [`Assignment 10/`](Assignment%2010/): each category's average likes per post against all the others (`Assignment10_SSIS/Assignment10_SSIS.slnx`; results in `results/`).
 - [`DECISIONS.md`](DECISIONS.md): read this before writing any query; [`DECISION_LOG.md`](DECISION_LOG.md) explains each change since 28 Nov and where in the course it comes from.

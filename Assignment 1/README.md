@@ -91,7 +91,7 @@ The instructors asked each group to decide these points itself and to state them
 - Likes are the `LI` events; `like_count` stays a post attribute, for comparison only (D3).
 - User `-1` means unknown and becomes NULL.
 - **Repeated events** (same type, post, user) are counted as given and flagged with `is_repeat` (D4b): the events were generated from the posts' counters, so dropping repeats would break the match with `like_count`. Results that rank or compare users (Assignments 8, 11, 15) are also shown **without repeats**. In the sample, 97.7% of the repeats are on the nine dominant posts.
-- **The nine dominant posts** (Trump's first post and its eight retruth rows) are kept and flagged with `dominant_post` (D4a). Main results use all events. On the server they hold about 1% of the events. Since 3 Dec (L-13) the comparison of Assignments 9–11 leaves out **every retruth with copied counters** (`has_copied_counters`, 5,756 posts of 2022 with 26.6% of the likes), the dominant posts among them.
+- **The nine dominant posts** (Trump's first post and its eight retruth rows) are kept and flagged with `dominant_post` (D4a). Main results use all events. On the server they hold about 1% of the events. Since 3 Dec (L-13) the comparison of Assignments 9–11 leaves out **every retruth with copied counters** (`has_copied_counters`, 5,756 posts of 2022 with 26.6% of the likes with a known date), the dominant posts among them.
 - The provided sample also holds ARFF events; Assignments 7–21 use only the server's events, 2022–2024 (D6).
 
 **Counters and sources**

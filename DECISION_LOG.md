@@ -267,3 +267,36 @@ Two teammates reviewed Assignments 1–7. Every point is tracked in the Docs tra
 ### Considered and not changed
 - **`has_copied_counters` in `DIM_FLAGS` and on the fact, for the cube:** not added. It would change the schema and need a full reload before the database locks on 11 Dec. The SSIS queries (Assignments 9–11) read the flag from `DIM_POST` with a Lookup, and the MDX queries (15–18) count events and likes per account, year, season and category, not likes per post, so the cube does not need it. Where copied counters can still move an MDX result (Assignment 18 compares the seasons of 2023 with those of 2022, which hold every copied like), the report says so. If a dashboard needs it, the data source view can add it as a named calculation from `DIM_POST`.
 - **The 207 ARFF retruths with copied counters:** they have no events on the server, so they change no result.
+
+## 3 Dec 2026 · Assignment 10
+
+### L-14 · How each category's average likes are compared with the other categories
+- **Rule (extends Q10):**
+  - avg(c) = likes of c / posts of c. Likes are the `LI` events on c's posts, of every date and repeats included; posts are `post_created = 1`, retruths included (L2). A post with no like counts with 0.
+  - avg(others) = the likes of all the other categories added up / their posts added up (pooled). ratio(c) = avg(c) / avg(others), computed from the counts.
+  - Every date counts: the question has no time, so the 425,001 likes with an unknown date (L-01) are in, unlike Assignment 9's months.
+  - The unknown category (−1) is left out: it has no post and no like.
+  - One file holds both results: the main columns with every event, the `_nc` columns without the posts with `has_copied_counters = 1` (L-13).
+  - Averages and ratio rounded to 4 decimals, half up (L-11); empty if a denominator is 0.
+- **Evidence (3 Dec, the sample computed from `dw_csv`; Assignment 9's results):**
+  - The sample gives 14 rows, 459,023 likes and 2,418 posts; without copied counters 195,371 likes and 2,399 posts. The package's steps (emulated) and the plain SQL of `Assignment10_check.sql` C2 (run in SQLite) both give the Python result exactly.
+  - Pooled and unpooled readings differ a lot when categories differ in size: on the server the posts per category run from 4,421 (No text) to 222,444 (Other). On the sample, Election's ratio is 0.46 pooled and 0.47 as the mean of the other averages, but Reactions' is 4.79 against 2.77 and No text's 6.29 against 10.25.
+  - **Run on the full table (3 Dec):** 14 rows with all 25,345,226 likes and 890,277 posts (C1, C2a), equal row by row to the plain-SQL query (C2b) and to the spot check (C3); the sample's file equals the Python result.
+  - Ratios: Election 2.13, Media 1.69, Justice 1.61 … Culture 0.54, Reactions 0.35; No text 9.26, but 0.93 without the retruths with copied counters, which carry 94.8% of its likes. Without them the other 13 categories change places only between neighbours.
+  - C4: as the mean of the other averages, every ratio falls (Media 0.94, because No text's 253 likes per post weighs as one of 13); known dates only moves No text to 9.41 and the others by less than 0.08; no like falls on a post without a creation on the server.
+  - A side effect of pooling, stated in the README: a large category is compared with the others without itself, so Media (13.5% of the posts) ranks above Justice and Community above Other although their averages are equal.
+- **Why:**
+  - "Average likes in the category" is an average per post: likes / posts. Leaving out the posts with no like would compare the liked posts only and hide how often a category goes unnoticed.
+  - The pooled average of the others is the average likes of a post outside the category. The mean of the 13 other averages would give a category of 4,421 posts the weight of one of 222,444; an average over a group is the sum over the number of units (DSS I, Appendix B.4). C4 gives it for the report.
+  - The question has no time dimension, so no like is left out for lack of a date. C4 shows the known-date reading beside it.
+  - Both results in one file keep the comparison of L-13 side by side, as the report shows it.
+  - In SSIS, "all the other categories" is the total minus the category: an Aggregate without group-by gives the totals, and a Merge Join on a constant key puts them on every category row (the Assignment 9 construct). No subquery and no SQL logic beyond the source's column list.
+- **Course source:**
+  - Project text, Assignment 10.
+  - DSS I book, Appendix B.4 (averages over a group: sum / number of units); DSS I lesson 16 (`SUM(...) OVER ()` for a share of a total, used in the check script).
+  - LDS guide Part 9 (Lookup, Derived Column, Aggregate, Multicast) and 9.3 (Merge Join needs sorted inputs).
+- **Changes:** Q10; `Assignment 10/` (the SSIS project, `Assignment10_check.sql`, README); the root README.
+
+### Considered and not changed
+- **The mean of the other categories' averages as the result:** kept as a reading in `Assignment10_check.sql` C4 (`b_mean_of_others`), see the Why above.
+- **Leaving out repeated likes or the likes on posts whose creation is not on the server:** the main result counts the events as given (D3, D4b), as Assignments 8 and 9. C4 gives both readings, so the report can say how much they move the ratio (without repeats No text falls to 5.71 and Election to 1.74; on the server no like falls on a post without its creation).

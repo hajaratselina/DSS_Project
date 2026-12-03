@@ -9,7 +9,7 @@
 - **Months are the months of the events**, a like by the month it was made and a post by the month it was created, on the US Eastern calendar (L-07). Likes with an unknown date (the placeholder dates, L-01) are left out, and C1 counts them. Every post created has a known date.
 - **Which months:** every month in which some category has a like or a post. A category's rows start in its first month with a like or a post. A later month without activity still gets a row: the cumulative figures carry over, with 0 likes and 0 posts in the month.
 - **No division by zero:** if a category has likes but no post yet, its ratio is empty (only possible in the sample).
-- **Retruths with copied counters are kept** (D4a, L-13). A retruth is not liked itself: likes on it are its original's, copied over, and the server generated like events from them. 5,756 such retruths (0.65% of the posts, the dominant posts among them) hold 26.6% of the likes. The main result counts every event, as every other result does; `Assignment9_check.sql` C6 gives the comparison without them.
+- **Retruths with copied counters are kept** (D4a, L-13). A retruth is not liked itself: likes on it are its original's, copied over, and the server generated like events from them. 5,756 such retruths (0.65% of the posts, the dominant posts among them) hold 26.6% of the likes with a known date. The main result counts every event, as every other result does; `Assignment9_check.sql` C6 gives the comparison without them.
 - **Only the server's events** are used (clarification sheet). The main result is on `FACT_EVENTS_IS`. The same package on `FACT_EVENTS_python` (the sample, which also has ARFF events up to 2026) gives a small result to check by hand.
 
 ## Files
