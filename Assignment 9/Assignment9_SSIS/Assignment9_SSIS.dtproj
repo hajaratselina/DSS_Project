@@ -12,7 +12,7 @@
   <DataSourceViews />
   <DeploymentModelSpecificContent>
     <Manifest>
-      <SSIS:Project SSIS:ProtectionLevel="EncryptSensitiveWithUserKey" xmlns:SSIS="www.microsoft.com/SqlServer/SSIS">
+      <SSIS:Project SSIS:ProtectionLevel="DontSaveSensitive" xmlns:SSIS="www.microsoft.com/SqlServer/SSIS">
         <SSIS:Properties>
           <SSIS:Property SSIS:Name="ID">{73a1fb90-f8ce-490d-874e-1e7704a0f5a2}</SSIS:Property>
           <SSIS:Property SSIS:Name="Name">Assignment9_SSIS</SSIS:Property>
@@ -26,7 +26,6 @@
           <SSIS:Property SSIS:Name="CreatorComputerName">SELINALENOVO</SSIS:Property>
           <SSIS:Property SSIS:Name="Description">
           </SSIS:Property>
-          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAjJphG4btpkuKudp1Nd2LUwAAAAACAAAAAAAQZgAAAAEAACAAAACFIUBscDThIGmLqiHyLRIZ00MqeN75334fGffyigkjkQAAAAAOgAAAAAIAACAAAAArbhnSv1oPgVz072NiO3AJbOTjIWKmJxsrLiIxNgpV+5AAAAB6kzA7sU8mOdRIA1WzHQLKnenLBphmK2D4OIX+JbYmqIGLBnPg25YoD8ew0Nf1aHTtlv8GDsaMoeK/MPvDJz+rejREt/8K0Ba+4MuLlpWqWXIW5EZEPqZfDaE6dUGYiNjKZ7+RiddrYWonhgHcF1MwTB7DC2WJl1YlHDuwclBcodu+ROIMlt0qwx7NP1K4yWBAAAAAeg/o/rZfCVkhyGJQ95v6Ve/zVfuEK76NizcQRo6upx6f1Oy2pa8KSQ9gxBylUDmOEnYYgzvCGjZsELK3RnVPHA==</SSIS:Property>
           <SSIS:Property SSIS:Name="FormatVersion">1</SSIS:Property>
         </SSIS:Properties>
         <SSIS:Packages>
@@ -195,14 +194,14 @@
                 <SSIS:Property SSIS:Name="Name">CumulativeLikes_IS</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionBuild">2</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">3</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{D0EE17F9-1A3E-4673-AFF6-1164FB945D56}</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{C1A03CD6-A4DA-4621-B62B-06FBDC23B649}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>
-                <SSIS:Property SSIS:Name="ProtectionLevel">1</SSIS:Property>
+                <SSIS:Property SSIS:Name="ProtectionLevel">0</SSIS:Property>
               </SSIS:Properties>
               <SSIS:Parameters>
                 <SSIS:Parameter SSIS:Name="CM.Results.AlwaysCheckForRowDelimiters">
@@ -395,14 +394,14 @@
                 <SSIS:Property SSIS:Name="Name">CumulativeLikes_python</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionBuild">2</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">3</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{BFDFC72B-C67E-454F-B690-C2838E76EFE0}</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{D74EF41D-F8A7-4FC1-B341-D8D6B448B938}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>
-                <SSIS:Property SSIS:Name="ProtectionLevel">1</SSIS:Property>
+                <SSIS:Property SSIS:Name="ProtectionLevel">0</SSIS:Property>
               </SSIS:Properties>
               <SSIS:Parameters>
                 <SSIS:Parameter SSIS:Name="CM.Results.AlwaysCheckForRowDelimiters">

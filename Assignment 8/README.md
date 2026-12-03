@@ -52,11 +52,11 @@ OLE DB Source (6 fact columns) → Lookup Time (day_night) → Lookup Event type
 
 ## Running it
 1. Open `Assignment8_SSIS/Assignment8_SSIS.slnx` in Visual Studio. You need *SQL Server Integration Services Projects 2022+*, as for Assignment 7.
-2. **Password:** the repository holds none. The project's protection level is *EncryptSensitiveWithUserKey*: a password you save is stored encrypted for your Windows account only. Open `DW.conmgr`, type the group login's password, tick *Save my password*, click *Test Connection*, then *OK* and save all (Ctrl+Shift+S). Visual Studio runs a package from the saved files, so a password that isn't saved doesn't reach the run (login error 0x80040E4D).
+2. **Password:** the repository holds none; the committed project and packages are *DontSaveSensitive*. To run, set the project and both packages to *EncryptSensitiveWithUserKey* (a saved password is then stored encrypted for your Windows account only), open `DW.conmgr`, type the group login's password, tick *Save my password*, click *Test Connection*, then *OK* and save all (Ctrl+Shift+S). Visual Studio runs a package from the saved files, so a password that isn't saved doesn't reach the run (login error 0x80040E4D).
 3. **Output folder:** open `Project.params` and set `OutputFolder` to the `Assignment 8\results` folder of your copy of the repository. It's the only path in the project.
 4. Run `NightDay_python.dtsx` (seconds), then `NightDay_IS.dtsx`. The second reads the 39.5 million fact rows over the VPN.
 5. In SSMS, run `Assignment8_check.sql` and `Assignment8_spot_check.sql` and compare them with the CSVs.
-6. **Before committing:** open `DW.conmgr`, clear the password and untick *Save my password*, then save all, so no password (not even encrypted) goes into the repository.
+6. **Before committing:** set the project **and every package** back to *DontSaveSensitive* and save all. That removes the saved password; the project and its packages must always have the same protection level, or the build fails.
 
 ## Results
 

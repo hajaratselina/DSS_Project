@@ -11,8 +11,9 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="CumulativeLikes_IS"
   DTS:PackageType="5"
-  DTS:VersionBuild="2"
-  DTS:VersionGUID="{D0EE17F9-1A3E-4673-AFF6-1164FB945D56}">
+  DTS:ProtectionLevel="0"
+  DTS:VersionBuild="3"
+  DTS:VersionGUID="{C1A03CD6-A4DA-4621-B62B-06FBDC23B649}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>

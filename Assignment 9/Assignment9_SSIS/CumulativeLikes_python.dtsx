@@ -11,8 +11,9 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="CumulativeLikes_python"
   DTS:PackageType="5"
-  DTS:VersionBuild="2"
-  DTS:VersionGUID="{BFDFC72B-C67E-454F-B690-C2838E76EFE0}">
+  DTS:ProtectionLevel="0"
+  DTS:VersionBuild="3"
+  DTS:VersionGUID="{D74EF41D-F8A7-4FC1-B341-D8D6B448B938}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>

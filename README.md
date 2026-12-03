@@ -82,7 +82,7 @@ Each assignment has its own folder with its own README.
 The full list, with reasons, is in [`DECISIONS.md`](DECISIONS.md). In short:
 
 - **Facts:** one row per event (creation, like, retruth, reply); likes are the `LI` events; date and hour keys in US Eastern time, the platform's home zone (stored times stay UTC).
-- **Flag, don't delete:** repeated events, placeholder dates (they point to the unknown date) and the eight posts that copy Trump's first post are kept and flagged; user ids that share a username are linked, not merged.
+- **Flag, don't delete:** repeated events, placeholder dates (they point to the unknown date), the eight posts that copy Trump's first post and every retruth with copied counters are kept and flagged; user ids that share a username are linked, not merged. The retruths with copied counters (5,756 posts of 2022 with 26.6% of the likes) get a second result in Assignments 9–11 (L-13).
 - **The events sample is not a small copy of the full table:** it contains events of the ARFF posts, which the server table lacks (server: 2022–2024 only). From Assignment 7 on, only the server's events are used.
 - **Surrogate keys** are generated in Python (Assignment 4); every dimension has an unknown member with key −1.
 - **Seasons** are meteorological (winter Dec–Feb, with December counted in the following winter); **night** is 20:00–07:59.
@@ -95,7 +95,7 @@ The full list, with reasons, is in [`DECISIONS.md`](DECISIONS.md). In short:
 - **Python, post categories (Assignment 2):** pandas, scikit-learn and mlxtend (any package is allowed there, and the code is not reused later).
 - **Jupyter notebooks** for every Python assignment (1, 2, 4, 5, 6).
 - **SQL Server (SSMS)** for the warehouse and the read-only check scripts; **SSIS** for the load (Assignment 7) and the queries (Assignments 8–13); **SSAS and MDX** for the cube in Part 2.
-- **SSIS projects and the password:** the repository holds none. To run a project, set its protection level to *EncryptSensitiveWithUserKey*, save the password in `DW.conmgr`, and clear it again before committing (Assignment 7 and 8 READMEs).
+- **SSIS projects and the password:** the repository holds none; the committed projects and packages are *DontSaveSensitive*. To run one, set the project **and its packages** to *EncryptSensitiveWithUserKey* and save the password in `DW.conmgr`; before committing, set them all back to *DontSaveSensitive* (Assignment 7, 8 and 9 READMEs).
 
 ## Where to start
 
