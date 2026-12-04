@@ -1,0 +1,1775 @@
+author_user_key,username,follower_count,category_key,category_code,category_name,author_posts,author_mean,author_sd,posts,trending,flopping,trending_pct,trending_factor
+27,mariabartiromo,937567,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+65,tednugent,666189,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+79,EricTrump,1727967,12,react,Reactions,1,3.0000,0.0000,1,0,0,0.0000,0.0000
+83,marklevinshow,732654,9,media,"Media, news links and big tech",1,1.0000,0.0000,1,0,0,0.0000,0.0000
+85,aron,1902,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+86,dbongino,1955706,9,media,"Media, news links and big tech",1,1.0000,0.0000,1,0,0,0.0000,0.0000
+119,JackPosobiec,835510,13,other,Other (general comment),1,5.0000,0.0000,1,0,0,0.0000,0.0000
+121,RepMattGaetz,142397,9,media,"Media, news links and big tech",3,0.0000,0.0000,1,0,0,0.0000,0.0000
+121,RepMattGaetz,142397,12,react,Reactions,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+121,RepMattGaetz,142397,13,other,Other (general comment),3,0.0000,0.0000,1,0,0,0.0000,0.0000
+126,JimJordan,190250,12,react,Reactions,2,1.0000,1.0000,1,0,1,0.0000,-1.0000
+126,JimJordan,190250,13,other,Other (general comment),2,1.0000,1.0000,1,1,0,100.0000,1.0000
+143,angie,2499,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+146,LeeSmith,55672,3,dems,"Biden, Democrats and the left",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+146,LeeSmith,55672,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+149,billy,25017,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+155,CuteAnimals,258238,13,other,Other (general comment),2,0.0000,0.0000,2,0,0,0.0000,0.0000
+158,stevencrowder,490124,4,just,"Justice, FBI and conspiracy theories",1,1.0000,0.0000,1,0,0,0.0000,0.0000
+161,kevin,34714,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+165,repandybiggsaz,37543,1,elec,Election and January 6,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+165,repandybiggsaz,37543,6,econ,"Economy, energy and border",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+178,DanScavino,1083739,12,react,Reactions,3,1.0000,0.8165,1,0,1,0.0000,-1.0000
+178,DanScavino,1083739,13,other,Other (general comment),3,1.0000,0.8165,2,1,0,50.0000,1.0000
+180,william,10153,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+181,thomascpendelton,4089,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+189,laralogan,259041,6,econ,"Economy, energy and border",2,0.5000,0.5000,1,0,1,0.0000,-1.0000
+189,laralogan,259041,13,other,Other (general comment),2,0.5000,0.5000,1,1,0,100.0000,1.0000
+190,SebGorka,486538,3,dems,"Biden, Democrats and the left",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+190,SebGorka,486538,9,media,"Media, news links and big tech",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+209,Shannon,7685,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+214,mikewilliams,881,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+222,JackStout,20164,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+225,stives,4990,4,just,"Justice, FBI and conspiracy theories",4,0.0000,0.0000,1,0,0,0.0000,0.0000
+225,stives,4990,9,media,"Media, news links and big tech",4,0.0000,0.0000,1,0,0,0.0000,0.0000
+225,stives,4990,12,react,Reactions,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+225,stives,4990,13,other,Other (general comment),4,0.0000,0.0000,1,0,0,0.0000,0.0000
+244,steve,8728,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+254,chris,47156,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+279,captaindeplorable45,161382,12,react,Reactions,3,0.3333,0.4714,1,0,0,0.0000,0.0000
+279,captaindeplorable45,161382,13,other,Other (general comment),3,0.3333,0.4714,2,1,0,50.0000,1.0000
+285,NewsMax,1511293,9,media,"Media, news links and big tech",3,0.0000,0.0000,1,0,0,0.0000,0.0000
+285,NewsMax,1511293,12,react,Reactions,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+285,NewsMax,1511293,13,other,Other (general comment),3,0.0000,0.0000,1,0,0,0.0000,0.0000
+289,DineshDSouza,1491112,9,media,"Media, news links and big tech",4,0.5000,0.8660,3,1,0,33.3333,1.0000
+289,DineshDSouza,1491112,13,other,Other (general comment),4,0.5000,0.8660,1,0,0,0.0000,0.0000
+291,alx,53126,9,media,"Media, news links and big tech",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+291,alx,53126,13,other,Other (general comment),2,0.0000,0.0000,1,0,0,0.0000,0.0000
+315,PepeLivesMatter,148748,3,dems,"Biden, Democrats and the left",1,1.0000,0.0000,1,0,0,0.0000,0.0000
+319,breitbartnews,973262,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+321,ProfMJCleveland,28902,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+323,RepMTG,104957,13,other,Other (general comment),2,1.0000,1.0000,2,1,1,50.0000,0.0000
+347,vlad,12107,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+350,Q,222597,12,react,Reactions,2,0.5000,0.5000,2,1,1,50.0000,0.0000
+353,alex,9274,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+357,BizarreNews,226569,9,media,"Media, news links and big tech",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+358,Ana,13132,5,forn,Foreign affairs and war,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+358,Ana,13132,12,react,Reactions,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+358,Ana,13132,13,other,Other (general comment),4,0.0000,0.0000,2,0,0,0.0000,0.0000
+360,sharylattkisson,24154,9,media,"Media, news links and big tech",4,0.0000,0.0000,2,0,0,0.0000,0.0000
+360,sharylattkisson,24154,13,other,Other (general comment),4,0.0000,0.0000,2,0,0,0.0000,0.0000
+376,BriTeresi,132290,12,react,Reactions,2,0.0000,0.0000,2,0,0,0.0000,0.0000
+393,CNBC,3104,6,econ,"Economy, energy and border",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+411,KevinMcCarthy,50156,3,dems,"Biden, Democrats and the left",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+412,savsays,242618,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+417,johnhaley,1696,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+419,mattwhitaker46,66986,9,media,"Media, news links and big tech",3,0.0000,0.0000,1,0,0,0.0000,0.0000
+419,mattwhitaker46,66986,12,react,Reactions,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+419,mattwhitaker46,66986,13,other,Other (general comment),3,0.0000,0.0000,1,0,0,0.0000,0.0000
+420,davidharrisjr,146493,3,dems,"Biden, Democrats and the left",3,0.0000,0.0000,1,0,0,0.0000,0.0000
+420,davidharrisjr,146493,9,media,"Media, news links and big tech",3,0.0000,0.0000,1,0,0,0.0000,0.0000
+420,davidharrisjr,146493,12,react,Reactions,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+423,EdgyMama,1962,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+426,Military,342485,5,forn,Foreign affairs and war,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+426,Military,342485,9,media,"Media, news links and big tech",3,0.0000,0.0000,2,0,0,0.0000,0.0000
+431,swig,91036,9,media,"Media, news links and big tech",5,0.2000,0.4000,2,1,0,50.0000,1.0000
+431,swig,91036,12,react,Reactions,5,0.2000,0.4000,1,0,0,0.0000,0.0000
+431,swig,91036,13,other,Other (general comment),5,0.2000,0.4000,2,0,0,0.0000,0.0000
+451,IdiotsInCars,91465,13,other,Other (general comment),2,0.5000,0.5000,2,1,1,50.0000,0.0000
+453,lolee_truths,18327,11,comm,Community and greetings,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+458,michaelscott,130,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+469,oldrowofficial,311874,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+477,J,19923,8,faith,"Faith, family and social issues",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+477,J,19923,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+501,NASA,150972,10,cult,"Culture, sports and entertainment",4,0.0000,0.0000,4,0,0,0.0000,0.0000
+507,GodWnz,419,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+520,joshuafontanilla,11774,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+521,WallStreetApes,70273,2,camp,Campaign and candidates,6,0.0000,0.0000,1,0,0,0.0000,0.0000
+521,WallStreetApes,70273,3,dems,"Biden, Democrats and the left",6,0.0000,0.0000,1,0,0,0.0000,0.0000
+521,WallStreetApes,70273,4,just,"Justice, FBI and conspiracy theories",6,0.0000,0.0000,1,0,0,0.0000,0.0000
+521,WallStreetApes,70273,9,media,"Media, news links and big tech",6,0.0000,0.0000,1,0,0,0.0000,0.0000
+521,WallStreetApes,70273,13,other,Other (general comment),6,0.0000,0.0000,2,0,0,0.0000,0.0000
+533,ResisttheMainstream,210784,2,camp,Campaign and candidates,3,0.3333,0.4714,2,1,0,50.0000,1.0000
+533,ResisttheMainstream,210784,4,just,"Justice, FBI and conspiracy theories",3,0.3333,0.4714,1,0,0,0.0000,0.0000
+536,GeorgeBalloutine,43859,10,cult,"Culture, sports and entertainment",5,0.0000,0.0000,1,0,0,0.0000,0.0000
+536,GeorgeBalloutine,43859,13,other,Other (general comment),5,0.0000,0.0000,4,0,0,0.0000,0.0000
+540,larryeldersage,9086,8,faith,"Faith, family and social issues",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+548,noahmckilligan,800,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+561,flex1115,178,9,media,"Media, news links and big tech",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+565,DonaldJTrumpJr,2524434,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+600,jess,8857,11,comm,Community and greetings,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+600,jess,8857,13,other,Other (general comment),2,0.0000,0.0000,1,0,0,0.0000,0.0000
+602,kara,5942,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+617,GodsDaughter17,12708,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+628,johngauger,2612,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+635,FrFrankPavone,15489,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+636,Ealexander,321,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+659,ThomasSowell,30024,13,other,Other (general comment),2,0.5000,0.5000,2,1,1,50.0000,0.0000
+710,grenell,182375,4,just,"Justice, FBI and conspiracy theories",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+710,grenell,182375,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+714,justin_hart,7024,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+717,jennpellegrino,3636,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+758,thepatrickorlando,11861,1,elec,Election and January 6,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+758,thepatrickorlando,11861,9,media,"Media, news links and big tech",4,0.0000,0.0000,1,0,0,0.0000,0.0000
+758,thepatrickorlando,11861,12,react,Reactions,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+758,thepatrickorlando,11861,13,other,Other (general comment),4,0.0000,0.0000,1,0,0,0.0000,0.0000
+764,rdl,11238,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+767,phillipjuhan,2834,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+771,AmericanAF,268645,3,dems,"Biden, Democrats and the left",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+771,AmericanAF,268645,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+772,libsoftiktok,877550,8,faith,"Faith, family and social issues",2,1.5000,0.5000,1,0,1,0.0000,-1.0000
+772,libsoftiktok,877550,13,other,Other (general comment),2,1.5000,0.5000,1,1,0,100.0000,1.0000
+774,MercedesSchlapp,41044,6,econ,"Economy, energy and border",2,15670.0000,15670.0000,1,0,1,0.0000,-1.0000
+774,MercedesSchlapp,41044,12,react,Reactions,2,15670.0000,15670.0000,1,1,0,100.0000,1.0000
+816,ScottAdamsTruth,431311,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+823,BonginoReport,711967,9,media,"Media, news links and big tech",1,1.0000,0.0000,1,0,0,0.0000,0.0000
+826,ilpresidento,163469,2,camp,Campaign and candidates,1,1.0000,0.0000,1,0,0,0.0000,0.0000
+860,justin,12952,9,media,"Media, news links and big tech",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+864,seanhannity,1288592,4,just,"Justice, FBI and conspiracy theories",3,0.6667,0.4714,1,0,1,0.0000,-1.0000
+864,seanhannity,1288592,8,faith,"Faith, family and social issues",3,0.6667,0.4714,1,0,0,0.0000,0.0000
+864,seanhannity,1288592,9,media,"Media, news links and big tech",3,0.6667,0.4714,1,0,0,0.0000,0.0000
+879,vjenkinssss,2075,12,react,Reactions,2,0.0000,0.0000,2,0,0,0.0000,0.0000
+889,kevinsmith,5799,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+904,northwall,36387,6,econ,"Economy, energy and border",4,0.0000,0.0000,1,0,0,0.0000,0.0000
+904,northwall,36387,12,react,Reactions,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+904,northwall,36387,13,other,Other (general comment),4,0.0000,0.0000,2,0,0,0.0000,0.0000
+907,NFL,117974,10,cult,"Culture, sports and entertainment",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+908,jolynn,1848,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+911,FilmMagic,205311,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+912,RealDirty,90876,3,dems,"Biden, Democrats and the left",5,0.0000,0.0000,1,0,0,0.0000,0.0000
+912,RealDirty,90876,7,covid,COVID and health,5,0.0000,0.0000,1,0,0,0.0000,0.0000
+912,RealDirty,90876,9,media,"Media, news links and big tech",5,0.0000,0.0000,2,0,0,0.0000,0.0000
+912,RealDirty,90876,13,other,Other (general comment),5,0.0000,0.0000,1,0,0,0.0000,0.0000
+920,amyburli,5690,8,faith,"Faith, family and social issues",4,0.0000,0.0000,1,0,0,0.0000,0.0000
+920,amyburli,5690,12,react,Reactions,4,0.0000,0.0000,2,0,0,0.0000,0.0000
+920,amyburli,5690,13,other,Other (general comment),4,0.0000,0.0000,1,0,0,0.0000,0.0000
+923,HipHopDX,8187,10,cult,"Culture, sports and entertainment",10,0.0000,0.0000,10,0,0,0.0000,0.0000
+928,thechrislewis,5326,9,media,"Media, news links and big tech",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+928,thechrislewis,5326,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+962,JustinQueen,5230,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+985,ShifuSnake,885,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+1012,CSMMaster,5490,6,econ,"Economy, energy and border",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+1024,Angela73,50645,11,comm,Community and greetings,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+1045,XBonez,216,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+1066,vicriv,1135,5,forn,Foreign affairs and war,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+1066,vicriv,1135,6,econ,"Economy, energy and border",4,0.0000,0.0000,1,0,0,0.0000,0.0000
+1066,vicriv,1135,12,react,Reactions,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+1066,vicriv,1135,13,other,Other (general comment),4,0.0000,0.0000,1,0,0,0.0000,0.0000
+1073,Rick,836,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+1085,KateAwakening,74833,9,media,"Media, news links and big tech",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+1085,KateAwakening,74833,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+1117,NatashaKalpakoff,390,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+1164,KathnChaz,3638,12,react,Reactions,3,0.0000,0.0000,2,0,0,0.0000,0.0000
+1164,KathnChaz,3638,13,other,Other (general comment),3,0.0000,0.0000,1,0,0,0.0000,0.0000
+1181,carolmswain,1956,3,dems,"Biden, Democrats and the left",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+1189,poldersoldworldmarket,3640,4,just,"Justice, FBI and conspiracy theories",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+1189,poldersoldworldmarket,3640,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+1233,ClayAndBuck,144852,3,dems,"Biden, Democrats and the left",1,1.0000,0.0000,1,0,0,0.0000,0.0000
+1236,NHRunsOnRepublicans,422,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+1241,TrumpJew2,58910,1,elec,Election and January 6,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+1241,TrumpJew2,58910,7,covid,COVID and health,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+1241,TrumpJew2,58910,12,react,Reactions,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+1241,TrumpJew2,58910,13,other,Other (general comment),4,0.0000,0.0000,1,0,0,0.0000,0.0000
+1242,tmap,16687,4,just,"Justice, FBI and conspiracy theories",3,0.0000,0.0000,1,0,0,0.0000,0.0000
+1242,tmap,16687,9,media,"Media, news links and big tech",3,0.0000,0.0000,1,0,0,0.0000,0.0000
+1242,tmap,16687,12,react,Reactions,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+1255,KarliBonne,87845,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+1304,marissa,682,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+1330,TheRightToBearMemes,711380,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+1344,MacRumors,140,10,cult,"Culture, sports and entertainment",4,0.0000,0.0000,4,0,0,0.0000,0.0000
+1345,GameSpot,7043,10,cult,"Culture, sports and entertainment",10,0.0000,0.0000,10,0,0,0.0000,0.0000
+1348,fazcak,5562,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+1368,sjp,439,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+1377,Andrew8,936,4,just,"Justice, FBI and conspiracy theories",4,0.0000,0.0000,1,0,0,0.0000,0.0000
+1377,Andrew8,936,13,other,Other (general comment),4,0.0000,0.0000,3,0,0,0.0000,0.0000
+1409,mkunk70,2458,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+1428,chrisbuskirk,13944,11,comm,Community and greetings,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+1439,ladylarry,5063,8,faith,"Faith, family and social issues",4,7835.5000,13570.3294,1,0,0,0.0000,0.0000
+1439,ladylarry,5063,9,media,"Media, news links and big tech",4,7835.5000,13570.3294,1,0,0,0.0000,0.0000
+1439,ladylarry,5063,12,react,Reactions,4,7835.5000,13570.3294,1,1,0,100.0000,1.0000
+1439,ladylarry,5063,14,notext,No text / media only,4,7835.5000,13570.3294,1,0,0,0.0000,0.0000
+1441,Braxton,7295,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+1448,adam,721,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+1450,angela17,721,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+1457,martin,5907,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+1601,BeccaS,4159,12,react,Reactions,2,0.0000,0.0000,2,0,0,0.0000,0.0000
+1635,topcat,5090,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+1671,eternalape9,6976,12,react,Reactions,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+1671,eternalape9,6976,13,other,Other (general comment),3,0.0000,0.0000,2,0,0,0.0000,0.0000
+1747,jamesrawlins63,7437,12,react,Reactions,2,0.0000,0.0000,2,0,0,0.0000,0.0000
+1785,dany,1033,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+1789,danielledsouzagill,116437,4,just,"Justice, FBI and conspiracy theories",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+1798,BoHines,11777,5,forn,Foreign affairs and war,2,0.5000,0.5000,1,0,1,0.0000,-1.0000
+1798,BoHines,11777,13,other,Other (general comment),2,0.5000,0.5000,1,1,0,100.0000,1.0000
+1802,mzhemingway,73468,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+1855,twiganne,6724,11,comm,Community and greetings,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+1888,CombatVet1,7288,3,dems,"Biden, Democrats and the left",10,0.0000,0.0000,1,0,0,0.0000,0.0000
+1888,CombatVet1,7288,9,media,"Media, news links and big tech",10,0.0000,0.0000,6,0,0,0.0000,0.0000
+1888,CombatVet1,7288,12,react,Reactions,10,0.0000,0.0000,2,0,0,0.0000,0.0000
+1888,CombatVet1,7288,13,other,Other (general comment),10,0.0000,0.0000,1,0,0,0.0000,0.0000
+1889,cwfarrell,5455,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+1898,CRRJA5,59300,2,camp,Campaign and candidates,3,0.0000,0.0000,3,0,0,0.0000,0.0000
+1930,tshkurtaj,2412,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+1936,digitalchad,2502,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+1958,billbair,4625,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+2030,OAN,925956,9,media,"Media, news links and big tech",4,0.0000,0.0000,3,0,0,0.0000,0.0000
+2030,OAN,925956,12,react,Reactions,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+2101,CarBuzz,42430,6,econ,"Economy, energy and border",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+2131,DCEnquirer,46091,9,media,"Media, news links and big tech",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+2148,butler,10248,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+2149,msieber,8531,1,elec,Election and January 6,2,0.0000,0.0000,2,0,0,0.0000,0.0000
+2326,JereMemez,7746,8,faith,"Faith, family and social issues",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+2407,larrygatlin,15526,8,faith,"Faith, family and social issues",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+2407,larrygatlin,15526,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+2410,josh78,11624,9,media,"Media, news links and big tech",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+2410,josh78,11624,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+2445,realSteveL,7028,6,econ,"Economy, energy and border",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+2445,realSteveL,7028,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+2449,jhen1,2552,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+2622,HankReardon44,20427,8,faith,"Faith, family and social issues",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+2681,Bkb69,1394,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+2722,saltlightsun,3418,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+2724,Flapjack,5560,9,media,"Media, news links and big tech",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+2724,Flapjack,5560,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+2740,Havy64,7980,3,dems,"Biden, Democrats and the left",5,0.0000,0.0000,1,0,0,0.0000,0.0000
+2740,Havy64,7980,11,comm,Community and greetings,5,0.0000,0.0000,1,0,0,0.0000,0.0000
+2740,Havy64,7980,12,react,Reactions,5,0.0000,0.0000,3,0,0,0.0000,0.0000
+2750,sjg2244,5783,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+2756,jdgrimball,5360,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+2763,juleskingjack,6954,5,forn,Foreign affairs and war,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+2763,juleskingjack,6954,11,comm,Community and greetings,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+2765,ckpeaches,4135,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+2777,garvey31,3369,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+2791,RageAgainstTheIlluminati,3104,11,comm,Community and greetings,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+2793,GoldStuart,7550,2,camp,Campaign and candidates,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+2793,GoldStuart,7550,3,dems,"Biden, Democrats and the left",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+2811,rich1017,4173,11,comm,Community and greetings,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+2840,juanitab,103050,5,forn,Foreign affairs and war,5,0.2000,0.4000,1,1,0,100.0000,1.0000
+2840,juanitab,103050,9,media,"Media, news links and big tech",5,0.2000,0.4000,1,0,0,0.0000,0.0000
+2840,juanitab,103050,10,cult,"Culture, sports and entertainment",5,0.2000,0.4000,1,0,0,0.0000,0.0000
+2840,juanitab,103050,12,react,Reactions,5,0.2000,0.4000,1,0,0,0.0000,0.0000
+2840,juanitab,103050,13,other,Other (general comment),5,0.2000,0.4000,1,0,0,0.0000,0.0000
+2864,MichaelTheGreatPrince,1641,7,covid,COVID and health,5,0.0000,0.0000,1,0,0,0.0000,0.0000
+2864,MichaelTheGreatPrince,1641,9,media,"Media, news links and big tech",5,0.0000,0.0000,1,0,0,0.0000,0.0000
+2864,MichaelTheGreatPrince,1641,12,react,Reactions,5,0.0000,0.0000,2,0,0,0.0000,0.0000
+2864,MichaelTheGreatPrince,1641,13,other,Other (general comment),5,0.0000,0.0000,1,0,0,0.0000,0.0000
+2874,Ahearttostand,3553,2,camp,Campaign and candidates,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+2874,Ahearttostand,3553,8,faith,"Faith, family and social issues",4,0.0000,0.0000,1,0,0,0.0000,0.0000
+2874,Ahearttostand,3553,12,react,Reactions,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+2874,Ahearttostand,3553,13,other,Other (general comment),4,0.0000,0.0000,1,0,0,0.0000,0.0000
+2882,jsolomonreports,575248,9,media,"Media, news links and big tech",4,0.7500,0.4330,4,0,1,0.0000,-1.0000
+2907,Rockycain,6429,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+2936,isitthetruth,6136,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+3011,MikeOxmaul,23601,2,camp,Campaign and candidates,4,0.2500,0.4330,2,0,0,0.0000,0.0000
+3011,MikeOxmaul,23601,8,faith,"Faith, family and social issues",4,0.2500,0.4330,1,1,0,100.0000,1.0000
+3011,MikeOxmaul,23601,10,cult,"Culture, sports and entertainment",4,0.2500,0.4330,1,0,0,0.0000,0.0000
+3038,HollyHunterStull,2742,4,just,"Justice, FBI and conspiracy theories",4,0.0000,0.0000,1,0,0,0.0000,0.0000
+3038,HollyHunterStull,2742,9,media,"Media, news links and big tech",4,0.0000,0.0000,3,0,0,0.0000,0.0000
+3142,DisgustedDem4Q,4102,12,react,Reactions,4,0.0000,0.0000,3,0,0,0.0000,0.0000
+3142,DisgustedDem4Q,4102,13,other,Other (general comment),4,0.0000,0.0000,1,0,0,0.0000,0.0000
+3145,GMichaelRowe,2318,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+3171,KentuckyColonel,2776,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+3199,TxSheryl,53,5,forn,Foreign affairs and war,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+3209,MAGAhockeygal,5503,13,other,Other (general comment),2,0.0000,0.0000,2,0,0,0.0000,0.0000
+3274,thelastboyscout,4596,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+3318,hendrickson,6285,6,econ,"Economy, energy and border",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+3471,tori96,4836,5,forn,Foreign affairs and war,8,3917.5000,10364.7308,1,0,0,0.0000,0.0000
+3471,tori96,4836,9,media,"Media, news links and big tech",8,3917.5000,10364.7308,1,0,0,0.0000,0.0000
+3471,tori96,4836,12,react,Reactions,8,3917.5000,10364.7308,4,1,0,25.0000,1.0000
+3471,tori96,4836,13,other,Other (general comment),8,3917.5000,10364.7308,2,0,0,0.0000,0.0000
+3553,1244,6132,9,media,"Media, news links and big tech",7,0.0000,0.0000,2,0,0,0.0000,0.0000
+3553,1244,6132,10,cult,"Culture, sports and entertainment",7,0.0000,0.0000,5,0,0,0.0000,0.0000
+3583,Yogileo,8260,1,elec,Election and January 6,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+3583,Yogileo,8260,3,dems,"Biden, Democrats and the left",4,0.0000,0.0000,1,0,0,0.0000,0.0000
+3583,Yogileo,8260,9,media,"Media, news links and big tech",4,0.0000,0.0000,1,0,0,0.0000,0.0000
+3583,Yogileo,8260,12,react,Reactions,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+3639,Vigilantpatriot,3446,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+3685,FreedomBurnsRubber,8308,9,media,"Media, news links and big tech",10,0.0000,0.0000,2,0,0,0.0000,0.0000
+3685,FreedomBurnsRubber,8308,12,react,Reactions,10,0.0000,0.0000,4,0,0,0.0000,0.0000
+3685,FreedomBurnsRubber,8308,13,other,Other (general comment),10,0.0000,0.0000,4,0,0,0.0000,0.0000
+3695,Docbar,6187,1,elec,Election and January 6,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+3695,Docbar,6187,9,media,"Media, news links and big tech",3,0.0000,0.0000,1,0,0,0.0000,0.0000
+3695,Docbar,6187,12,react,Reactions,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+3696,mikehamilton,1432,12,react,Reactions,1,31340.0000,0.0000,1,0,0,0.0000,0.0000
+3847,silentmajority,29679,1,elec,Election and January 6,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+3847,silentmajority,29679,3,dems,"Biden, Democrats and the left",3,0.0000,0.0000,1,0,0,0.0000,0.0000
+3847,silentmajority,29679,13,other,Other (general comment),3,0.0000,0.0000,1,0,0,0.0000,0.0000
+3858,brentyvan,3581,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+3860,gwise09,5585,10,cult,"Culture, sports and entertainment",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+3860,gwise09,5585,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+3914,roosteralamo,3466,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+3921,angelseven,6229,9,media,"Media, news links and big tech",3,0.0000,0.0000,2,0,0,0.0000,0.0000
+3921,angelseven,6229,12,react,Reactions,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+3935,BTinsman,7096,8,faith,"Faith, family and social issues",3,0.0000,0.0000,1,0,0,0.0000,0.0000
+3935,BTinsman,7096,13,other,Other (general comment),3,0.0000,0.0000,2,0,0,0.0000,0.0000
+3945,efudd,6975,12,react,Reactions,2,0.0000,0.0000,2,0,0,0.0000,0.0000
+3946,imjustjack,7930,1,elec,Election and January 6,6,0.0000,0.0000,1,0,0,0.0000,0.0000
+3946,imjustjack,7930,3,dems,"Biden, Democrats and the left",6,0.0000,0.0000,1,0,0,0.0000,0.0000
+3946,imjustjack,7930,9,media,"Media, news links and big tech",6,0.0000,0.0000,2,0,0,0.0000,0.0000
+3946,imjustjack,7930,12,react,Reactions,6,0.0000,0.0000,1,0,0,0.0000,0.0000
+3946,imjustjack,7930,13,other,Other (general comment),6,0.0000,0.0000,1,0,0,0.0000,0.0000
+3954,Travel_By_Ship,6397,12,react,Reactions,2,0.0000,0.0000,2,0,0,0.0000,0.0000
+3955,ksuschke,1527,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+3996,vikesfan59,6318,1,elec,Election and January 6,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+4005,DebbieNorsworthy,1875,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+4006,grandmommabear,6035,3,dems,"Biden, Democrats and the left",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+4120,beercan45,20316,1,elec,Election and January 6,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+4120,beercan45,20316,12,react,Reactions,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+4120,beercan45,20316,13,other,Other (general comment),4,0.0000,0.0000,2,0,0,0.0000,0.0000
+4134,Snarkish_Danno,5669,10,cult,"Culture, sports and entertainment",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+4134,Snarkish_Danno,5669,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+4143,SaltedPopcorn,6491,9,media,"Media, news links and big tech",3,0.0000,0.0000,3,0,0,0.0000,0.0000
+4152,justo85,7506,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+4166,cbentley,5740,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+4197,davenaples,4916,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+4239,geniusk,702,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+4246,BamaRN,5782,12,react,Reactions,2,0.0000,0.0000,2,0,0,0.0000,0.0000
+4250,startork,2877,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+4253,Faithfulgrace1006,6214,4,just,"Justice, FBI and conspiracy theories",4,0.0000,0.0000,1,0,0,0.0000,0.0000
+4253,Faithfulgrace1006,6214,6,econ,"Economy, energy and border",4,0.0000,0.0000,1,0,0,0.0000,0.0000
+4253,Faithfulgrace1006,6214,7,covid,COVID and health,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+4253,Faithfulgrace1006,6214,11,comm,Community and greetings,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+4254,Tmac70,5327,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+4256,Calling4Truth,2030,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+4261,dorye,8611,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+4273,denise26105,4980,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+4295,Su8lime,5454,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+4296,RedstripeRodrigues,4143,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+4303,AmyJenn,7556,11,comm,Community and greetings,3,0.0000,0.0000,2,0,0,0.0000,0.0000
+4303,AmyJenn,7556,12,react,Reactions,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+4313,jonnaturek,6003,2,camp,Campaign and candidates,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+4313,jonnaturek,6003,5,forn,Foreign affairs and war,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+4313,jonnaturek,6003,7,covid,COVID and health,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+4313,jonnaturek,6003,9,media,"Media, news links and big tech",4,0.0000,0.0000,1,0,0,0.0000,0.0000
+4333,rockreader,8011,2,camp,Campaign and candidates,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+4333,rockreader,8011,9,media,"Media, news links and big tech",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+4337,StewVet,6058,9,media,"Media, news links and big tech",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+4337,StewVet,6058,11,comm,Community and greetings,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+4340,Gatordog4,5711,4,just,"Justice, FBI and conspiracy theories",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+4340,Gatordog4,5711,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+4348,ckohl,5907,2,camp,Campaign and candidates,5,0.0000,0.0000,1,0,0,0.0000,0.0000
+4348,ckohl,5907,3,dems,"Biden, Democrats and the left",5,0.0000,0.0000,1,0,0,0.0000,0.0000
+4348,ckohl,5907,9,media,"Media, news links and big tech",5,0.0000,0.0000,1,0,0,0.0000,0.0000
+4348,ckohl,5907,13,other,Other (general comment),5,0.0000,0.0000,2,0,0,0.0000,0.0000
+4356,jburgio,3234,6,econ,"Economy, energy and border",3,0.0000,0.0000,1,0,0,0.0000,0.0000
+4356,jburgio,3234,12,react,Reactions,3,0.0000,0.0000,2,0,0,0.0000,0.0000
+4360,d2gbeard,11085,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+4377,BobbyTee,5222,7,covid,COVID and health,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+4377,BobbyTee,5222,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+4384,LouiseBruner,7751,1,elec,Election and January 6,6,0.0000,0.0000,1,0,0,0.0000,0.0000
+4384,LouiseBruner,7751,5,forn,Foreign affairs and war,6,0.0000,0.0000,1,0,0,0.0000,0.0000
+4384,LouiseBruner,7751,8,faith,"Faith, family and social issues",6,0.0000,0.0000,1,0,0,0.0000,0.0000
+4384,LouiseBruner,7751,12,react,Reactions,6,0.0000,0.0000,1,0,0,0.0000,0.0000
+4384,LouiseBruner,7751,13,other,Other (general comment),6,0.0000,0.0000,2,0,0,0.0000,0.0000
+4391,MaryZahasky,7310,1,elec,Election and January 6,5,0.0000,0.0000,1,0,0,0.0000,0.0000
+4391,MaryZahasky,7310,3,dems,"Biden, Democrats and the left",5,0.0000,0.0000,1,0,0,0.0000,0.0000
+4391,MaryZahasky,7310,11,comm,Community and greetings,5,0.0000,0.0000,1,0,0,0.0000,0.0000
+4391,MaryZahasky,7310,12,react,Reactions,5,0.0000,0.0000,1,0,0,0.0000,0.0000
+4391,MaryZahasky,7310,13,other,Other (general comment),5,0.0000,0.0000,1,0,0,0.0000,0.0000
+4400,Jason611,8422,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+4418,ClevelandOhio,5920,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+4418,ClevelandOhio,5920,13,other,Other (general comment),2,0.0000,0.0000,1,0,0,0.0000,0.0000
+4429,PatriotMarie70,6924,5,forn,Foreign affairs and war,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+4429,PatriotMarie70,6924,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+4430,Simpleeme,6061,12,react,Reactions,2,0.0000,0.0000,2,0,0,0.0000,0.0000
+4431,stargirl62,7997,2,camp,Campaign and candidates,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+4431,stargirl62,7997,8,faith,"Faith, family and social issues",3,0.0000,0.0000,1,0,0,0.0000,0.0000
+4431,stargirl62,7997,12,react,Reactions,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+4432,BeanMas0450,3952,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+4466,icytruth,5919,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+4470,BKGearlds,5372,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+4475,DanaA,6346,12,react,Reactions,2,0.0000,0.0000,2,0,0,0.0000,0.0000
+4476,DebbieHaulman,4779,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+4477,MaryHarmony,4596,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+4479,Rfwaves,2002,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+4480,Hulk4Trump,7105,1,elec,Election and January 6,5,0.0000,0.0000,2,0,0,0.0000,0.0000
+4480,Hulk4Trump,7105,9,media,"Media, news links and big tech",5,0.0000,0.0000,1,0,0,0.0000,0.0000
+4480,Hulk4Trump,7105,12,react,Reactions,5,0.0000,0.0000,1,0,0,0.0000,0.0000
+4480,Hulk4Trump,7105,13,other,Other (general comment),5,0.0000,0.0000,1,0,0,0.0000,0.0000
+4491,drrobertson,5639,5,forn,Foreign affairs and war,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+4491,drrobertson,5639,10,cult,"Culture, sports and entertainment",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+4500,michael4,20665,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+4505,TexasGlamo,57003,6,econ,"Economy, energy and border",1,2.0000,0.0000,1,0,0,0.0000,0.0000
+4509,JrMintAddict,8225,4,just,"Justice, FBI and conspiracy theories",12,0.0000,0.0000,1,0,0,0.0000,0.0000
+4509,JrMintAddict,8225,9,media,"Media, news links and big tech",12,0.0000,0.0000,2,0,0,0.0000,0.0000
+4509,JrMintAddict,8225,12,react,Reactions,12,0.0000,0.0000,1,0,0,0.0000,0.0000
+4509,JrMintAddict,8225,13,other,Other (general comment),12,0.0000,0.0000,8,0,0,0.0000,0.0000
+4526,bambinodeer,6292,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+4529,lyndiladyfl,11231,1,elec,Election and January 6,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+4529,lyndiladyfl,11231,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+4534,MaysPatriot1,44060,3,dems,"Biden, Democrats and the left",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+4534,MaysPatriot1,44060,9,media,"Media, news links and big tech",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+4538,sassyconservative,9385,3,dems,"Biden, Democrats and the left",14,0.0000,0.0000,1,0,0,0.0000,0.0000
+4538,sassyconservative,9385,6,econ,"Economy, energy and border",14,0.0000,0.0000,2,0,0,0.0000,0.0000
+4538,sassyconservative,9385,7,covid,COVID and health,14,0.0000,0.0000,1,0,0,0.0000,0.0000
+4538,sassyconservative,9385,12,react,Reactions,14,0.0000,0.0000,3,0,0,0.0000,0.0000
+4538,sassyconservative,9385,13,other,Other (general comment),14,0.0000,0.0000,7,0,0,0.0000,0.0000
+4550,MarjoRanch3,4249,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+4551,PamLindenau,5763,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+4553,Rzrbac,8742,5,forn,Foreign affairs and war,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+4553,Rzrbac,8742,9,media,"Media, news links and big tech",4,0.0000,0.0000,1,0,0,0.0000,0.0000
+4553,Rzrbac,8742,12,react,Reactions,4,0.0000,0.0000,2,0,0,0.0000,0.0000
+4557,DMurar,6098,10,cult,"Culture, sports and entertainment",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+4557,DMurar,6098,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+4596,justapatriot22,3109,12,react,Reactions,4,0.0000,0.0000,4,0,0,0.0000,0.0000
+4608,TinaMarie85,6429,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+4613,TonyGui3,6858,3,dems,"Biden, Democrats and the left",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+4616,WWG1WGA_MI,8376,10,cult,"Culture, sports and entertainment",6,0.0000,0.0000,1,0,0,0.0000,0.0000
+4616,WWG1WGA_MI,8376,12,react,Reactions,6,0.0000,0.0000,3,0,0,0.0000,0.0000
+4616,WWG1WGA_MI,8376,13,other,Other (general comment),6,0.0000,0.0000,2,0,0,0.0000,0.0000
+4637,likeneverbefore,7751,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+4675,JerryJeff,4892,11,comm,Community and greetings,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+4679,woveninsecret,9190,12,react,Reactions,2,0.0000,0.0000,2,0,0,0.0000,0.0000
+4692,DSterk,4899,1,elec,Election and January 6,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+4692,DSterk,4899,2,camp,Campaign and candidates,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+4705,chuuckschultheis,5609,8,faith,"Faith, family and social issues",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+4722,cdaviswall,5091,12,react,Reactions,2,0.0000,0.0000,2,0,0,0.0000,0.0000
+4760,Philly_Deplorable,6652,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+4851,AdjunctProfessor,7068,2,camp,Campaign and candidates,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+4851,AdjunctProfessor,7068,9,media,"Media, news links and big tech",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+4882,RottieMommaRocky,7444,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+4882,RottieMommaRocky,7444,13,other,Other (general comment),2,0.0000,0.0000,1,0,0,0.0000,0.0000
+4913,cyacovacci,7892,5,forn,Foreign affairs and war,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+4913,cyacovacci,7892,12,react,Reactions,3,0.0000,0.0000,2,0,0,0.0000,0.0000
+4915,RagingLouie,6891,1,elec,Election and January 6,6,0.0000,0.0000,2,0,0,0.0000,0.0000
+4915,RagingLouie,6891,9,media,"Media, news links and big tech",6,0.0000,0.0000,1,0,0,0.0000,0.0000
+4915,RagingLouie,6891,12,react,Reactions,6,0.0000,0.0000,2,0,0,0.0000,0.0000
+4915,RagingLouie,6891,13,other,Other (general comment),6,0.0000,0.0000,1,0,0,0.0000,0.0000
+4989,thebeast,930,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+5006,britin56,8342,9,media,"Media, news links and big tech",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+5007,AmericaProud17,5124,4,just,"Justice, FBI and conspiracy theories",3,0.0000,0.0000,2,0,0,0.0000,0.0000
+5007,AmericaProud17,5124,12,react,Reactions,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+5047,Constitutionalist,696,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+5048,madron300,11376,1,elec,Election and January 6,8,0.0000,0.0000,1,0,0,0.0000,0.0000
+5048,madron300,11376,4,just,"Justice, FBI and conspiracy theories",8,0.0000,0.0000,1,0,0,0.0000,0.0000
+5048,madron300,11376,8,faith,"Faith, family and social issues",8,0.0000,0.0000,1,0,0,0.0000,0.0000
+5048,madron300,11376,12,react,Reactions,8,0.0000,0.0000,2,0,0,0.0000,0.0000
+5048,madron300,11376,13,other,Other (general comment),8,0.0000,0.0000,3,0,0,0.0000,0.0000
+5093,christenj70,33742,2,camp,Campaign and candidates,7,0.1429,0.3499,2,1,0,50.0000,1.0000
+5093,christenj70,33742,3,dems,"Biden, Democrats and the left",7,0.1429,0.3499,2,0,0,0.0000,0.0000
+5093,christenj70,33742,4,just,"Justice, FBI and conspiracy theories",7,0.1429,0.3499,1,0,0,0.0000,0.0000
+5093,christenj70,33742,5,forn,Foreign affairs and war,7,0.1429,0.3499,2,0,0,0.0000,0.0000
+5181,Jacinta,14249,1,elec,Election and January 6,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+5181,Jacinta,14249,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+5301,LadyForTrump,4240,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+5303,raymmule,5511,7,covid,COVID and health,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+5303,raymmule,5511,12,react,Reactions,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+5303,raymmule,5511,13,other,Other (general comment),3,0.0000,0.0000,1,0,0,0.0000,0.0000
+5368,LetsGoBrandonToken,58345,2,camp,Campaign and candidates,7,0.0000,0.0000,2,0,0,0.0000,0.0000
+5368,LetsGoBrandonToken,58345,6,econ,"Economy, energy and border",7,0.0000,0.0000,1,0,0,0.0000,0.0000
+5368,LetsGoBrandonToken,58345,8,faith,"Faith, family and social issues",7,0.0000,0.0000,1,0,0,0.0000,0.0000
+5368,LetsGoBrandonToken,58345,12,react,Reactions,7,0.0000,0.0000,3,0,0,0.0000,0.0000
+5394,LisaDragony,6253,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+5400,DUB,12475,5,forn,Foreign affairs and war,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+5400,DUB,12475,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+5411,Chcknmom,5623,4,just,"Justice, FBI and conspiracy theories",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+5411,Chcknmom,5623,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+5447,mmusch,5411,12,react,Reactions,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+5447,mmusch,5411,13,other,Other (general comment),3,0.0000,0.0000,2,0,0,0.0000,0.0000
+5473,Texas_Mawmaw45,1201,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+5482,Patriotlwbm,1425,1,elec,Election and January 6,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+5482,Patriotlwbm,1425,13,other,Other (general comment),2,0.0000,0.0000,1,0,0,0.0000,0.0000
+5487,Hfj999,4942,9,media,"Media, news links and big tech",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+5514,michelleknight,2348,1,elec,Election and January 6,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+5514,michelleknight,2348,11,comm,Community and greetings,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+5514,michelleknight,2348,12,react,Reactions,4,0.0000,0.0000,2,0,0,0.0000,0.0000
+5528,mamadawn,5699,12,react,Reactions,2,0.0000,0.0000,2,0,0,0.0000,0.0000
+5529,JulieEnke,10296,12,react,Reactions,4,0.0000,0.0000,4,0,0,0.0000,0.0000
+5530,mattwilson,5212,3,dems,"Biden, Democrats and the left",5,0.0000,0.0000,2,0,0,0.0000,0.0000
+5530,mattwilson,5212,9,media,"Media, news links and big tech",5,0.0000,0.0000,1,0,0,0.0000,0.0000
+5530,mattwilson,5212,13,other,Other (general comment),5,0.0000,0.0000,2,0,0,0.0000,0.0000
+5570,kristi66,4267,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+5573,january111,1813,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+5576,micahherring,4153,4,just,"Justice, FBI and conspiracy theories",3,0.0000,0.0000,1,0,0,0.0000,0.0000
+5576,micahherring,4153,9,media,"Media, news links and big tech",3,0.0000,0.0000,1,0,0,0.0000,0.0000
+5576,micahherring,4153,12,react,Reactions,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+5577,ru4gvn,8163,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+5586,patriot24,2782,11,comm,Community and greetings,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+5586,patriot24,2782,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+5590,darreno7,2399,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+5607,psychedelicfarm,6008,12,react,Reactions,5,0.0000,0.0000,2,0,0,0.0000,0.0000
+5607,psychedelicfarm,6008,13,other,Other (general comment),5,0.0000,0.0000,3,0,0,0.0000,0.0000
+5678,Josiahq532,3968,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+5683,TerriLowe,4003,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+5872,anmo306,6803,5,forn,Foreign affairs and war,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+5877,BluStrpJenni_17,3110,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+5902,SocialismKills,10229,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+5910,joshuahooser,5243,12,react,Reactions,3,0.0000,0.0000,2,0,0,0.0000,0.0000
+5910,joshuahooser,5243,13,other,Other (general comment),3,0.0000,0.0000,1,0,0,0.0000,0.0000
+5912,joeyc8703,6779,9,media,"Media, news links and big tech",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+5912,joeyc8703,6779,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+5938,devolution,64560,2,camp,Campaign and candidates,2,0.0000,0.0000,2,0,0,0.0000,0.0000
+5965,Brian_W0418,1032,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+6027,MannyObregon,2526,11,comm,Community and greetings,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+6041,4Giving,3879,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+6042,RobLives,9949,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+6085,Adam_Ranada_Ranville,11751,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+6101,SoonerNation_76,8390,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+6104,Suzi313,6781,8,faith,"Faith, family and social issues",4,0.0000,0.0000,1,0,0,0.0000,0.0000
+6104,Suzi313,6781,12,react,Reactions,4,0.0000,0.0000,2,0,0,0.0000,0.0000
+6104,Suzi313,6781,13,other,Other (general comment),4,0.0000,0.0000,1,0,0,0.0000,0.0000
+6112,1967,6527,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+6120,NikkiWest,6012,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+6182,krisottman,4448,8,faith,"Faith, family and social issues",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+6182,krisottman,4448,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+6235,Starduster,18067,3,dems,"Biden, Democrats and the left",5,0.0000,0.0000,1,0,0,0.0000,0.0000
+6235,Starduster,18067,6,econ,"Economy, energy and border",5,0.0000,0.0000,1,0,0,0.0000,0.0000
+6235,Starduster,18067,12,react,Reactions,5,0.0000,0.0000,3,0,0,0.0000,0.0000
+6263,amybeth5,3445,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+6470,bugsfbunny,6559,4,just,"Justice, FBI and conspiracy theories",3,0.0000,0.0000,1,0,0,0.0000,0.0000
+6470,bugsfbunny,6559,9,media,"Media, news links and big tech",3,0.0000,0.0000,2,0,0,0.0000,0.0000
+6510,minus273,11790,9,media,"Media, news links and big tech",4,0.0000,0.0000,1,0,0,0.0000,0.0000
+6510,minus273,11790,12,react,Reactions,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+6510,minus273,11790,13,other,Other (general comment),4,0.0000,0.0000,2,0,0,0.0000,0.0000
+6542,meritakripa,4140,12,react,Reactions,2,0.0000,0.0000,2,0,0,0.0000,0.0000
+6579,Flaco_44,916,9,media,"Media, news links and big tech",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+6648,TaraEpley,2460,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+6648,TaraEpley,2460,13,other,Other (general comment),2,0.0000,0.0000,1,0,0,0.0000,0.0000
+6667,Aco175Rngr,6018,6,econ,"Economy, energy and border",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+6711,MagaAngelo,6532,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+6714,CaSecrecy,3039,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+6715,MAGAgal63,6139,11,comm,Community and greetings,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+6715,MAGAgal63,6139,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+6719,LeanneMRickords,877,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+6720,AJTinfoilHat,4551,8,faith,"Faith, family and social issues",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+6723,rboysel138,2268,13,other,Other (general comment),2,0.0000,0.0000,2,0,0,0.0000,0.0000
+6725,JbMphoto,1776,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+6727,Ninaelle,5061,12,react,Reactions,2,0.0000,0.0000,2,0,0,0.0000,0.0000
+6730,terrywinters1957,3373,5,forn,Foreign affairs and war,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+6730,terrywinters1957,3373,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+6731,1_twinkles,5425,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+6751,3macs1dmc,14460,3,dems,"Biden, Democrats and the left",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+6752,hbsurfcity,4567,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+6763,Jess5763,16655,12,react,Reactions,2,0.0000,0.0000,2,0,0,0.0000,0.0000
+7022,MaryNC,5261,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+7212,WillJones,8810,1,elec,Election and January 6,10,0.0000,0.0000,1,0,0,0.0000,0.0000
+7212,WillJones,8810,2,camp,Campaign and candidates,10,0.0000,0.0000,1,0,0,0.0000,0.0000
+7212,WillJones,8810,3,dems,"Biden, Democrats and the left",10,0.0000,0.0000,1,0,0,0.0000,0.0000
+7212,WillJones,8810,5,forn,Foreign affairs and war,10,0.0000,0.0000,1,0,0,0.0000,0.0000
+7212,WillJones,8810,11,comm,Community and greetings,10,0.0000,0.0000,1,0,0,0.0000,0.0000
+7212,WillJones,8810,12,react,Reactions,10,0.0000,0.0000,1,0,0,0.0000,0.0000
+7212,WillJones,8810,13,other,Other (general comment),10,0.0000,0.0000,4,0,0,0.0000,0.0000
+7220,TheChosen1,4606,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+7222,SATraveler,9719,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+7227,WIWEWOIII,2430,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+7228,TLT54,5687,5,forn,Foreign affairs and war,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+7228,TLT54,5687,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+7229,gtrim,7037,2,camp,Campaign and candidates,10,0.0000,0.0000,1,0,0,0.0000,0.0000
+7229,gtrim,7037,3,dems,"Biden, Democrats and the left",10,0.0000,0.0000,1,0,0,0.0000,0.0000
+7229,gtrim,7037,6,econ,"Economy, energy and border",10,0.0000,0.0000,1,0,0,0.0000,0.0000
+7229,gtrim,7037,8,faith,"Faith, family and social issues",10,0.0000,0.0000,2,0,0,0.0000,0.0000
+7229,gtrim,7037,9,media,"Media, news links and big tech",10,0.0000,0.0000,3,0,0,0.0000,0.0000
+7229,gtrim,7037,12,react,Reactions,10,0.0000,0.0000,1,0,0,0.0000,0.0000
+7229,gtrim,7037,13,other,Other (general comment),10,0.0000,0.0000,1,0,0,0.0000,0.0000
+7230,arod01,2493,3,dems,"Biden, Democrats and the left",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+7230,arod01,2493,5,forn,Foreign affairs and war,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+7233,Mustango,6733,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+7241,feeneysr,4046,1,elec,Election and January 6,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+7241,feeneysr,4046,6,econ,"Economy, energy and border",3,0.0000,0.0000,1,0,0,0.0000,0.0000
+7241,feeneysr,4046,13,other,Other (general comment),3,0.0000,0.0000,1,0,0,0.0000,0.0000
+7245,FireGirl,1094,11,comm,Community and greetings,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+7245,FireGirl,1094,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+7246,Mamacarol,4455,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+7257,clayklewis,9123,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+7277,hottamales,7698,4,just,"Justice, FBI and conspiracy theories",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+7277,hottamales,7698,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+7279,Carlea41,235,12,react,Reactions,2,0.0000,0.0000,2,0,0,0.0000,0.0000
+7283,patriotpetrillo,6227,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+7287,BurtPerez,2867,9,media,"Media, news links and big tech",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+7290,TammiThompson,4970,9,media,"Media, news links and big tech",3,0.0000,0.0000,1,0,0,0.0000,0.0000
+7290,TammiThompson,4970,12,react,Reactions,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+7290,TammiThompson,4970,13,other,Other (general comment),3,0.0000,0.0000,1,0,0,0.0000,0.0000
+7292,drdolittle13,3702,8,faith,"Faith, family and social issues",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+7308,joemarkhamsr,3854,2,camp,Campaign and candidates,6,0.0000,0.0000,1,0,0,0.0000,0.0000
+7308,joemarkhamsr,3854,5,forn,Foreign affairs and war,6,0.0000,0.0000,1,0,0,0.0000,0.0000
+7308,joemarkhamsr,3854,9,media,"Media, news links and big tech",6,0.0000,0.0000,1,0,0,0.0000,0.0000
+7308,joemarkhamsr,3854,11,comm,Community and greetings,6,0.0000,0.0000,1,0,0,0.0000,0.0000
+7308,joemarkhamsr,3854,12,react,Reactions,6,0.0000,0.0000,2,0,0,0.0000,0.0000
+7404,kthornton,22569,2,camp,Campaign and candidates,8,0.1250,0.3307,1,0,0,0.0000,0.0000
+7404,kthornton,22569,3,dems,"Biden, Democrats and the left",8,0.1250,0.3307,1,0,0,0.0000,0.0000
+7404,kthornton,22569,4,just,"Justice, FBI and conspiracy theories",8,0.1250,0.3307,1,0,0,0.0000,0.0000
+7404,kthornton,22569,6,econ,"Economy, energy and border",8,0.1250,0.3307,1,0,0,0.0000,0.0000
+7404,kthornton,22569,7,covid,COVID and health,8,0.1250,0.3307,1,1,0,100.0000,1.0000
+7404,kthornton,22569,9,media,"Media, news links and big tech",8,0.1250,0.3307,2,0,0,0.0000,0.0000
+7404,kthornton,22569,13,other,Other (general comment),8,0.1250,0.3307,1,0,0,0.0000,0.0000
+7408,melodibelle,5245,9,media,"Media, news links and big tech",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+7410,KamVTV,11567,8,faith,"Faith, family and social issues",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+7410,KamVTV,11567,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+7411,shannonh,3050,8,faith,"Faith, family and social issues",3,0.0000,0.0000,1,0,0,0.0000,0.0000
+7411,shannonh,3050,12,react,Reactions,3,0.0000,0.0000,2,0,0,0.0000,0.0000
+7412,IBelieve57,9064,7,covid,COVID and health,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+7412,IBelieve57,9064,11,comm,Community and greetings,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+7412,IBelieve57,9064,12,react,Reactions,4,0.0000,0.0000,2,0,0,0.0000,0.0000
+7418,SMHay,5977,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+7425,PatriotsMom,2246,9,media,"Media, news links and big tech",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+7425,PatriotsMom,2246,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+7626,ChristyD,5973,11,comm,Community and greetings,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+7714,PadingtonRose,4859,2,camp,Campaign and candidates,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+7714,PadingtonRose,4859,8,faith,"Faith, family and social issues",3,0.0000,0.0000,1,0,0,0.0000,0.0000
+7714,PadingtonRose,4859,12,react,Reactions,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+7718,Sprok,5269,3,dems,"Biden, Democrats and the left",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+7782,moosesfortrump,807,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+7802,ELeon,1703,11,comm,Community and greetings,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+7802,ELeon,1703,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+7895,AngelaQPatriot,19035,11,comm,Community and greetings,6,0.0000,0.0000,6,0,0,0.0000,0.0000
+8034,JohnRatcliffe,96259,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+8039,FOOL_NELSON,14832,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+8046,TrumpNews,5160,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+8057,NavyChickJenn,2412,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+8058,bfunk,47526,3,dems,"Biden, Democrats and the left",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+8058,bfunk,47526,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+8071,MrNukemCocaine,25732,9,media,"Media, news links and big tech",5,0.0000,0.0000,1,0,0,0.0000,0.0000
+8071,MrNukemCocaine,25732,12,react,Reactions,5,0.0000,0.0000,2,0,0,0.0000,0.0000
+8071,MrNukemCocaine,25732,13,other,Other (general comment),5,0.0000,0.0000,2,0,0,0.0000,0.0000
+8076,hager,1210,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+8082,alg_texasgirl,2602,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+8098,Krashai,4179,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+8107,DaveRoberts,5815,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+8112,brettshavers,8332,6,econ,"Economy, energy and border",3,0.0000,0.0000,1,0,0,0.0000,0.0000
+8112,brettshavers,8332,9,media,"Media, news links and big tech",3,0.0000,0.0000,1,0,0,0.0000,0.0000
+8112,brettshavers,8332,12,react,Reactions,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+8168,BraverHund11,141,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+8195,SamJage,548,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+8217,Mike,6708,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+8225,Pwaitsaz,246,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+8227,FeliciaMia,517,9,media,"Media, news links and big tech",3,0.0000,0.0000,2,0,0,0.0000,0.0000
+8227,FeliciaMia,517,12,react,Reactions,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+8228,17Qtips45,4607,4,just,"Justice, FBI and conspiracy theories",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+8238,blondereba,414,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+8252,wgrice84,61,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+8253,catherineleal,151,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+8300,GODandPatriotsClothing,2195,1,elec,Election and January 6,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+8301,Pr0lifeCatholicRepublican,6730,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+8301,Pr0lifeCatholicRepublican,6730,13,other,Other (general comment),2,0.0000,0.0000,1,0,0,0.0000,0.0000
+8306,JdubsTruth,33,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+8307,rosstafari14,96,12,react,Reactions,2,0.0000,0.0000,2,0,0,0.0000,0.0000
+8312,Priyank,30,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+8323,scottishcajun1,360,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+8326,TexasPatriot1965,1177,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+8332,ginaluvscovfefe,975,8,faith,"Faith, family and social issues",6,0.0000,0.0000,1,0,0,0.0000,0.0000
+8332,ginaluvscovfefe,975,12,react,Reactions,6,0.0000,0.0000,3,0,0,0.0000,0.0000
+8332,ginaluvscovfefe,975,13,other,Other (general comment),6,0.0000,0.0000,2,0,0,0.0000,0.0000
+8337,cdubs,56,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+8339,GMac25,587,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+8339,GMac25,587,13,other,Other (general comment),2,0.0000,0.0000,1,0,0,0.0000,0.0000
+8348,dmweeks49,3761,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+8357,Jart670,3528,3,dems,"Biden, Democrats and the left",4,0.0000,0.0000,1,0,0,0.0000,0.0000
+8357,Jart670,3528,9,media,"Media, news links and big tech",4,0.0000,0.0000,1,0,0,0.0000,0.0000
+8357,Jart670,3528,11,comm,Community and greetings,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+8357,Jart670,3528,12,react,Reactions,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+8364,schivelbeinalan,5303,2,camp,Campaign and candidates,7,0.0000,0.0000,1,0,0,0.0000,0.0000
+8364,schivelbeinalan,5303,3,dems,"Biden, Democrats and the left",7,0.0000,0.0000,2,0,0,0.0000,0.0000
+8364,schivelbeinalan,5303,12,react,Reactions,7,0.0000,0.0000,1,0,0,0.0000,0.0000
+8364,schivelbeinalan,5303,13,other,Other (general comment),7,0.0000,0.0000,3,0,0,0.0000,0.0000
+8377,slovakjoey,200,12,react,Reactions,1,31340.0000,0.0000,1,0,0,0.0000,0.0000
+8382,Freedom44,2341,3,dems,"Biden, Democrats and the left",7,0.0000,0.0000,1,0,0,0.0000,0.0000
+8382,Freedom44,2341,5,forn,Foreign affairs and war,7,0.0000,0.0000,1,0,0,0.0000,0.0000
+8382,Freedom44,2341,7,covid,COVID and health,7,0.0000,0.0000,2,0,0,0.0000,0.0000
+8382,Freedom44,2341,9,media,"Media, news links and big tech",7,0.0000,0.0000,2,0,0,0.0000,0.0000
+8382,Freedom44,2341,12,react,Reactions,7,0.0000,0.0000,1,0,0,0.0000,0.0000
+8383,ChrisHayes,27,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+8404,JenVetter,3332,12,react,Reactions,5,0.0000,0.0000,1,0,0,0.0000,0.0000
+8404,JenVetter,3332,13,other,Other (general comment),5,0.0000,0.0000,4,0,0,0.0000,0.0000
+8421,ThePhillyPI,559,11,comm,Community and greetings,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+8421,ThePhillyPI,559,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+8425,papacasey,8804,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+8438,ProudAmerican09,2191,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+8447,SirOsis,292,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+8456,nodak,2600,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+8461,johnfundy,3520,4,just,"Justice, FBI and conspiracy theories",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+8461,johnfundy,3520,11,comm,Community and greetings,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+8466,bryanfarrar,223,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+8467,gracey,168,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+8478,DChampion,112,9,media,"Media, news links and big tech",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+8478,DChampion,112,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+8479,micheleE,1153,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+8483,cens,31,3,dems,"Biden, Democrats and the left",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+8494,Elizabeth1978,944,13,other,Other (general comment),2,0.0000,0.0000,2,0,0,0.0000,0.0000
+8496,alabamakatt,258,6,econ,"Economy, energy and border",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+8496,alabamakatt,258,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+8513,JoeD05,2944,9,media,"Media, news links and big tech",4,0.0000,0.0000,2,0,0,0.0000,0.0000
+8513,JoeD05,2944,12,react,Reactions,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+8513,JoeD05,2944,13,other,Other (general comment),4,0.0000,0.0000,1,0,0,0.0000,0.0000
+8515,JohnDiFazio,946,8,faith,"Faith, family and social issues",9,0.0000,0.0000,3,0,0,0.0000,0.0000
+8515,JohnDiFazio,946,12,react,Reactions,9,0.0000,0.0000,4,0,0,0.0000,0.0000
+8515,JohnDiFazio,946,13,other,Other (general comment),9,0.0000,0.0000,2,0,0,0.0000,0.0000
+8524,Nemisis,396,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+8531,wotaz2,4902,2,camp,Campaign and candidates,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+8531,wotaz2,4902,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+8532,patriotfighter57,4569,1,elec,Election and January 6,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+8532,patriotfighter57,4569,9,media,"Media, news links and big tech",3,0.0000,0.0000,1,0,0,0.0000,0.0000
+8532,patriotfighter57,4569,12,react,Reactions,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+8536,rkblues,3423,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+8556,dbloom451,10209,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+8558,robertbmcneily,11890,13,other,Other (general comment),2,0.0000,0.0000,2,0,0,0.0000,0.0000
+8559,iamcrzymom,441,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+8565,dwstarnes1,2563,9,media,"Media, news links and big tech",4,0.0000,0.0000,1,0,0,0.0000,0.0000
+8565,dwstarnes1,2563,11,comm,Community and greetings,4,0.0000,0.0000,2,0,0,0.0000,0.0000
+8565,dwstarnes1,2563,13,other,Other (general comment),4,0.0000,0.0000,1,0,0,0.0000,0.0000
+8568,tymout09,1411,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+8578,JZanfardino,2874,1,elec,Election and January 6,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+8578,JZanfardino,2874,13,other,Other (general comment),2,0.0000,0.0000,1,0,0,0.0000,0.0000
+8582,Sanctified,1250,9,media,"Media, news links and big tech",5,0.0000,0.0000,2,0,0,0.0000,0.0000
+8582,Sanctified,1250,12,react,Reactions,5,0.0000,0.0000,3,0,0,0.0000,0.0000
+8584,monikasattley,389,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+8589,planegirl17,1323,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+8594,HSB3000,3341,9,media,"Media, news links and big tech",4,0.0000,0.0000,1,0,0,0.0000,0.0000
+8594,HSB3000,3341,12,react,Reactions,4,0.0000,0.0000,2,0,0,0.0000,0.0000
+8594,HSB3000,3341,13,other,Other (general comment),4,0.0000,0.0000,1,0,0,0.0000,0.0000
+8602,jscotk,5868,1,elec,Election and January 6,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+8602,jscotk,5868,3,dems,"Biden, Democrats and the left",4,0.0000,0.0000,1,0,0,0.0000,0.0000
+8602,jscotk,5868,9,media,"Media, news links and big tech",4,0.0000,0.0000,1,0,0,0.0000,0.0000
+8602,jscotk,5868,13,other,Other (general comment),4,0.0000,0.0000,1,0,0,0.0000,0.0000
+8608,Lemonhead5434,149,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+8618,Fasttalker333,4038,9,media,"Media, news links and big tech",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+8620,Mrs_Calabash,3644,9,media,"Media, news links and big tech",4,0.0000,0.0000,1,0,0,0.0000,0.0000
+8620,Mrs_Calabash,3644,10,cult,"Culture, sports and entertainment",4,0.0000,0.0000,1,0,0,0.0000,0.0000
+8620,Mrs_Calabash,3644,12,react,Reactions,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+8620,Mrs_Calabash,3644,13,other,Other (general comment),4,0.0000,0.0000,1,0,0,0.0000,0.0000
+8624,NationSecurity,5012,5,forn,Foreign affairs and war,5,0.0000,0.0000,1,0,0,0.0000,0.0000
+8624,NationSecurity,5012,9,media,"Media, news links and big tech",5,0.0000,0.0000,1,0,0,0.0000,0.0000
+8624,NationSecurity,5012,10,cult,"Culture, sports and entertainment",5,0.0000,0.0000,1,0,0,0.0000,0.0000
+8624,NationSecurity,5012,12,react,Reactions,5,0.0000,0.0000,1,0,0,0.0000,0.0000
+8624,NationSecurity,5012,13,other,Other (general comment),5,0.0000,0.0000,1,0,0,0.0000,0.0000
+8640,Socialreal,5996,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+8669,DapperDave,1662,4,just,"Justice, FBI and conspiracy theories",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+8669,DapperDave,1662,8,faith,"Faith, family and social issues",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+8674,TheTruthIsOutThere7,397,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+8676,scottyfilms,35452,9,media,"Media, news links and big tech",3,0.3333,0.4714,1,1,0,100.0000,1.0000
+8676,scottyfilms,35452,12,react,Reactions,3,0.3333,0.4714,1,0,0,0.0000,0.0000
+8676,scottyfilms,35452,13,other,Other (general comment),3,0.3333,0.4714,1,0,0,0.0000,0.0000
+8679,Jeffreypoolman,2187,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+8683,IbrahimReyes,924,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+8713,doodahkid,1920,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+8732,PowellIndustries,689,13,other,Other (general comment),2,0.0000,0.0000,2,0,0,0.0000,0.0000
+8748,barbieschu,1088,2,camp,Campaign and candidates,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+8748,barbieschu,1088,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+8789,deplorable200465,2006,3,dems,"Biden, Democrats and the left",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+8802,Loudog4599,5897,8,faith,"Faith, family and social issues",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+8812,doubletrouble,1385,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+8814,Suyin,5324,4,just,"Justice, FBI and conspiracy theories",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+8816,RightBen,2338,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+8821,Mdawg,222,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+8822,wega58,1716,5,forn,Foreign affairs and war,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+8822,wega58,1716,12,react,Reactions,4,0.0000,0.0000,2,0,0,0.0000,0.0000
+8822,wega58,1716,13,other,Other (general comment),4,0.0000,0.0000,1,0,0,0.0000,0.0000
+8858,EricaDickerson,1607,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+8861,MAGAHAT,6093,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+8861,MAGAHAT,6093,13,other,Other (general comment),2,0.0000,0.0000,1,0,0,0.0000,0.0000
+9000,meg_peraza,4483,8,faith,"Faith, family and social issues",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+9041,JasonElder,350,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+9045,bultaco,258,3,dems,"Biden, Democrats and the left",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+9046,Omazonn,2596,5,forn,Foreign affairs and war,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+9046,Omazonn,2596,9,media,"Media, news links and big tech",4,0.0000,0.0000,1,0,0,0.0000,0.0000
+9046,Omazonn,2596,13,other,Other (general comment),4,0.0000,0.0000,2,0,0,0.0000,0.0000
+9051,The_Ghost,8953,11,comm,Community and greetings,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+9051,The_Ghost,8953,12,react,Reactions,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+9051,The_Ghost,8953,13,other,Other (general comment),4,0.0000,0.0000,2,0,0,0.0000,0.0000
+9056,buffalocreekcustom,2818,12,react,Reactions,2,0.0000,0.0000,2,0,0,0.0000,0.0000
+9073,AliceLinda,2322,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+9083,mytwocents,841,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+9109,marilynbrickel,261,9,media,"Media, news links and big tech",3,0.0000,0.0000,2,0,0,0.0000,0.0000
+9109,marilynbrickel,261,12,react,Reactions,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+9131,robertjustjones,34,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+9134,SeaAngel,2161,2,camp,Campaign and candidates,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+9134,SeaAngel,2161,12,react,Reactions,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+9134,SeaAngel,2161,13,other,Other (general comment),3,0.0000,0.0000,1,0,0,0.0000,0.0000
+9147,proffitt_judy,1815,6,econ,"Economy, energy and border",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+9147,proffitt_judy,1815,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+9149,bbarron49,9606,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+9160,vunyagane,382,9,media,"Media, news links and big tech",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+9160,vunyagane,382,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+9168,3McCall,1879,12,react,Reactions,4,0.0000,0.0000,2,0,0,0.0000,0.0000
+9168,3McCall,1879,13,other,Other (general comment),4,0.0000,0.0000,2,0,0,0.0000,0.0000
+9197,MassholePatriot,7521,1,elec,Election and January 6,6,0.0000,0.0000,1,0,0,0.0000,0.0000
+9197,MassholePatriot,7521,3,dems,"Biden, Democrats and the left",6,0.0000,0.0000,1,0,0,0.0000,0.0000
+9197,MassholePatriot,7521,12,react,Reactions,6,0.0000,0.0000,2,0,0,0.0000,0.0000
+9197,MassholePatriot,7521,13,other,Other (general comment),6,0.0000,0.0000,2,0,0,0.0000,0.0000
+9223,LaineyC,1647,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+9240,StandForGloryFreedomApparel,23904,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+9247,1stamend1776,4857,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+9255,presidentCaleb,4324,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+9260,iamDittoHead,381,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+9268,nmpatriot22,3636,9,media,"Media, news links and big tech",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+9268,nmpatriot22,3636,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+9280,CSH,1442,2,camp,Campaign and candidates,6,0.0000,0.0000,1,0,0,0.0000,0.0000
+9280,CSH,1442,4,just,"Justice, FBI and conspiracy theories",6,0.0000,0.0000,1,0,0,0.0000,0.0000
+9280,CSH,1442,9,media,"Media, news links and big tech",6,0.0000,0.0000,2,0,0,0.0000,0.0000
+9280,CSH,1442,11,comm,Community and greetings,6,0.0000,0.0000,1,0,0,0.0000,0.0000
+9280,CSH,1442,12,react,Reactions,6,0.0000,0.0000,1,0,0,0.0000,0.0000
+9282,dsmith402,184,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+9294,GannCro,3564,12,react,Reactions,1,31340.0000,0.0000,1,0,0,0.0000,0.0000
+9311,burgrking,4775,12,react,Reactions,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+9311,burgrking,4775,13,other,Other (general comment),3,0.0000,0.0000,2,0,0,0.0000,0.0000
+9315,murphytodd,4560,3,dems,"Biden, Democrats and the left",4,0.0000,0.0000,1,0,0,0.0000,0.0000
+9315,murphytodd,4560,8,faith,"Faith, family and social issues",4,0.0000,0.0000,1,0,0,0.0000,0.0000
+9315,murphytodd,4560,12,react,Reactions,4,0.0000,0.0000,2,0,0,0.0000,0.0000
+9316,peaceful_heart,1797,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+9319,thePostal,2676,11,comm,Community and greetings,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+9322,Mazzach,6090,8,faith,"Faith, family and social issues",6,0.0000,0.0000,1,0,0,0.0000,0.0000
+9322,Mazzach,6090,9,media,"Media, news links and big tech",6,0.0000,0.0000,2,0,0,0.0000,0.0000
+9322,Mazzach,6090,12,react,Reactions,6,0.0000,0.0000,1,0,0,0.0000,0.0000
+9322,Mazzach,6090,13,other,Other (general comment),6,0.0000,0.0000,2,0,0,0.0000,0.0000
+9342,carol228,4016,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+9343,jiffypop,2689,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+9343,jiffypop,2689,13,other,Other (general comment),2,0.0000,0.0000,1,0,0,0.0000,0.0000
+9350,MiaCarlaNY,144,3,dems,"Biden, Democrats and the left",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+9350,MiaCarlaNY,144,4,just,"Justice, FBI and conspiracy theories",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+9351,uscgamecock,13278,10,cult,"Culture, sports and entertainment",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+9351,uscgamecock,13278,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+9352,Dargerdan,889,8,faith,"Faith, family and social issues",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+9352,Dargerdan,889,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+9417,hamiltonian,4494,12,react,Reactions,2,0.0000,0.0000,2,0,0,0.0000,0.0000
+9419,RonChavers,2677,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+9426,Chesapeakemark,10845,11,comm,Community and greetings,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+9428,ihearttrump22,6011,9,media,"Media, news links and big tech",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+9461,walrusgumboot,1007,7,covid,COVID and health,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+9461,walrusgumboot,1007,9,media,"Media, news links and big tech",3,0.0000,0.0000,1,0,0,0.0000,0.0000
+9461,walrusgumboot,1007,13,other,Other (general comment),3,0.0000,0.0000,1,0,0,0.0000,0.0000
+9470,Stan199,3781,9,media,"Media, news links and big tech",6,0.0000,0.0000,2,0,0,0.0000,0.0000
+9470,Stan199,3781,12,react,Reactions,6,0.0000,0.0000,1,0,0,0.0000,0.0000
+9470,Stan199,3781,13,other,Other (general comment),6,0.0000,0.0000,3,0,0,0.0000,0.0000
+9497,2Easy4U,1563,2,camp,Campaign and candidates,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+9497,2Easy4U,1563,4,just,"Justice, FBI and conspiracy theories",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+9518,indianajones81,3818,12,react,Reactions,2,0.0000,0.0000,2,0,0,0.0000,0.0000
+9519,kylestulldc,136,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+9531,reza2022,1049,3,dems,"Biden, Democrats and the left",3,0.0000,0.0000,1,0,0,0.0000,0.0000
+9531,reza2022,1049,9,media,"Media, news links and big tech",3,0.0000,0.0000,1,0,0,0.0000,0.0000
+9531,reza2022,1049,12,react,Reactions,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+9536,AmericanIdeas,204,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+9540,wildtech_69,380,1,elec,Election and January 6,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+9540,wildtech_69,380,4,just,"Justice, FBI and conspiracy theories",3,0.0000,0.0000,1,0,0,0.0000,0.0000
+9540,wildtech_69,380,12,react,Reactions,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+9544,DavidKeltz,313,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+9553,badguppy,481,12,react,Reactions,2,0.0000,0.0000,2,0,0,0.0000,0.0000
+9556,LegendaryLenny,6197,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+9556,LegendaryLenny,6197,13,other,Other (general comment),2,0.0000,0.0000,1,0,0,0.0000,0.0000
+9583,BLESST777,3907,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+9584,justntime,2231,9,media,"Media, news links and big tech",3,0.0000,0.0000,1,0,0,0.0000,0.0000
+9584,justntime,2231,12,react,Reactions,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+9584,justntime,2231,13,other,Other (general comment),3,0.0000,0.0000,1,0,0,0.0000,0.0000
+9590,trumper4Life88,1685,2,camp,Campaign and candidates,8,0.0000,0.0000,1,0,0,0.0000,0.0000
+9590,trumper4Life88,1685,5,forn,Foreign affairs and war,8,0.0000,0.0000,1,0,0,0.0000,0.0000
+9590,trumper4Life88,1685,6,econ,"Economy, energy and border",8,0.0000,0.0000,1,0,0,0.0000,0.0000
+9590,trumper4Life88,1685,7,covid,COVID and health,8,0.0000,0.0000,1,0,0,0.0000,0.0000
+9590,trumper4Life88,1685,9,media,"Media, news links and big tech",8,0.0000,0.0000,3,0,0,0.0000,0.0000
+9590,trumper4Life88,1685,12,react,Reactions,8,0.0000,0.0000,1,0,0,0.0000,0.0000
+9594,imglover,13881,4,just,"Justice, FBI and conspiracy theories",2,0.5000,0.5000,1,1,0,100.0000,1.0000
+9594,imglover,13881,12,react,Reactions,2,0.5000,0.5000,1,0,1,0.0000,-1.0000
+9614,USA2A,2701,4,just,"Justice, FBI and conspiracy theories",5,0.0000,0.0000,1,0,0,0.0000,0.0000
+9614,USA2A,2701,12,react,Reactions,5,0.0000,0.0000,2,0,0,0.0000,0.0000
+9614,USA2A,2701,13,other,Other (general comment),5,0.0000,0.0000,2,0,0,0.0000,0.0000
+9852,HollyMae,4003,12,react,Reactions,1,31340.0000,0.0000,1,0,0,0.0000,0.0000
+9896,Patriots4Light,1319,9,media,"Media, news links and big tech",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+9896,Patriots4Light,1319,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+9906,Shemane,9706,9,media,"Media, news links and big tech",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+10129,lalec122,18338,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+10210,vlf0715,3585,1,elec,Election and January 6,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+10210,vlf0715,3585,9,media,"Media, news links and big tech",4,0.0000,0.0000,1,0,0,0.0000,0.0000
+10210,vlf0715,3585,12,react,Reactions,4,0.0000,0.0000,2,0,0,0.0000,0.0000
+10234,Mammothgirl,2965,1,elec,Election and January 6,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+10234,Mammothgirl,2965,2,camp,Campaign and candidates,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+10234,Mammothgirl,2965,12,react,Reactions,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+10234,Mammothgirl,2965,13,other,Other (general comment),4,0.0000,0.0000,1,0,0,0.0000,0.0000
+10290,SonOfThunder,1140,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+10310,sarahmcabee,13055,1,elec,Election and January 6,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+10385,tishastone,6236,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+10406,jodijanell,685,1,elec,Election and January 6,2,15670.0000,15670.0000,1,0,1,0.0000,-1.0000
+10406,jodijanell,685,12,react,Reactions,2,15670.0000,15670.0000,1,1,0,100.0000,1.0000
+10447,mcorigliano,2646,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+10447,mcorigliano,2646,13,other,Other (general comment),2,0.0000,0.0000,1,0,0,0.0000,0.0000
+10471,lindsay,2164,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+10477,SailorGirl,677,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+10483,ddupont,5656,11,comm,Community and greetings,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+10483,ddupont,5656,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+10484,reneev23,5875,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+10489,Terrym59,4261,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+10490,LisaShaver65,5513,3,dems,"Biden, Democrats and the left",3,0.0000,0.0000,1,0,0,0.0000,0.0000
+10490,LisaShaver65,5513,12,react,Reactions,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+10490,LisaShaver65,5513,13,other,Other (general comment),3,0.0000,0.0000,1,0,0,0.0000,0.0000
+10500,TruthseekerMark,2932,9,media,"Media, news links and big tech",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+10500,TruthseekerMark,2932,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+10502,ells500,5496,3,dems,"Biden, Democrats and the left",3,0.0000,0.0000,1,0,0,0.0000,0.0000
+10502,ells500,5496,12,react,Reactions,3,0.0000,0.0000,2,0,0,0.0000,0.0000
+10509,bigbadbunny,1923,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+10623,karaleigh729,17246,12,react,Reactions,13,0.0000,0.0000,8,0,0,0.0000,0.0000
+10623,karaleigh729,17246,13,other,Other (general comment),13,0.0000,0.0000,5,0,0,0.0000,0.0000
+10624,Sunnyc45,5209,3,dems,"Biden, Democrats and the left",7,0.0000,0.0000,2,0,0,0.0000,0.0000
+10624,Sunnyc45,5209,6,econ,"Economy, energy and border",7,0.0000,0.0000,1,0,0,0.0000,0.0000
+10624,Sunnyc45,5209,9,media,"Media, news links and big tech",7,0.0000,0.0000,1,0,0,0.0000,0.0000
+10624,Sunnyc45,5209,12,react,Reactions,7,0.0000,0.0000,1,0,0,0.0000,0.0000
+10624,Sunnyc45,5209,13,other,Other (general comment),7,0.0000,0.0000,2,0,0,0.0000,0.0000
+10625,TerraLin0113,514,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+10631,Richard_,4309,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+10631,Richard_,4309,13,other,Other (general comment),2,0.0000,0.0000,1,0,0,0.0000,0.0000
+10632,rcsu,125,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+10636,blg613,1039,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+10636,blg613,1039,13,other,Other (general comment),2,0.0000,0.0000,1,0,0,0.0000,0.0000
+10639,marissapaige,266,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+10640,Real_Name_Hidden,991,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+10643,TessaFoote78,476,11,comm,Community and greetings,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+10644,dpritsky,8830,3,dems,"Biden, Democrats and the left",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+10647,sdebra,7296,3,dems,"Biden, Democrats and the left",5,0.0000,0.0000,1,0,0,0.0000,0.0000
+10647,sdebra,7296,9,media,"Media, news links and big tech",5,0.0000,0.0000,1,0,0,0.0000,0.0000
+10647,sdebra,7296,12,react,Reactions,5,0.0000,0.0000,1,0,0,0.0000,0.0000
+10647,sdebra,7296,13,other,Other (general comment),5,0.0000,0.0000,2,0,0,0.0000,0.0000
+10649,MGordon22,5065,7,covid,COVID and health,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+10649,MGordon22,5065,13,other,Other (general comment),2,0.0000,0.0000,1,0,0,0.0000,0.0000
+10674,magadiesel,1829,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+10695,LavenderLives,763,3,dems,"Biden, Democrats and the left",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+10707,withIt,274,11,comm,Community and greetings,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+10730,spro370,372,5,forn,Foreign affairs and war,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+10731,kevinrcurtis,3966,2,camp,Campaign and candidates,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+10731,kevinrcurtis,3966,9,media,"Media, news links and big tech",3,0.0000,0.0000,1,0,0,0.0000,0.0000
+10731,kevinrcurtis,3966,12,react,Reactions,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+10734,Santino_1964,442,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+10745,littlek,5144,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+10746,WarriorNurse,8113,3,dems,"Biden, Democrats and the left",12,0.0000,0.0000,2,0,0,0.0000,0.0000
+10746,WarriorNurse,8113,4,just,"Justice, FBI and conspiracy theories",12,0.0000,0.0000,1,0,0,0.0000,0.0000
+10746,WarriorNurse,8113,6,econ,"Economy, energy and border",12,0.0000,0.0000,1,0,0,0.0000,0.0000
+10746,WarriorNurse,8113,9,media,"Media, news links and big tech",12,0.0000,0.0000,1,0,0,0.0000,0.0000
+10746,WarriorNurse,8113,12,react,Reactions,12,0.0000,0.0000,4,0,0,0.0000,0.0000
+10746,WarriorNurse,8113,13,other,Other (general comment),12,0.0000,0.0000,3,0,0,0.0000,0.0000
+10759,TherealRyanT,3947,12,react,Reactions,2,0.0000,0.0000,2,0,0,0.0000,0.0000
+10760,BigBill,5603,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+10790,SoCalPatriot619,5285,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+10795,oldbubba,1096,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+10808,LanceSabin,3412,4,just,"Justice, FBI and conspiracy theories",3,0.0000,0.0000,1,0,0,0.0000,0.0000
+10808,LanceSabin,3412,11,comm,Community and greetings,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+10808,LanceSabin,3412,13,other,Other (general comment),3,0.0000,0.0000,1,0,0,0.0000,0.0000
+10831,GeroLou,4750,3,dems,"Biden, Democrats and the left",3,0.0000,0.0000,1,0,0,0.0000,0.0000
+10831,GeroLou,4750,12,react,Reactions,3,0.0000,0.0000,2,0,0,0.0000,0.0000
+10847,Kristallize,9918,9,media,"Media, news links and big tech",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+10847,Kristallize,9918,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+10851,MsDemeanor,2897,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+10856,PatriotsWillWin17,216,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+10857,Lloyd,8755,9,media,"Media, news links and big tech",5,0.0000,0.0000,1,0,0,0.0000,0.0000
+10857,Lloyd,8755,11,comm,Community and greetings,5,0.0000,0.0000,2,0,0,0.0000,0.0000
+10857,Lloyd,8755,12,react,Reactions,5,0.0000,0.0000,1,0,0,0.0000,0.0000
+10857,Lloyd,8755,13,other,Other (general comment),5,0.0000,0.0000,1,0,0,0.0000,0.0000
+10858,Jill27,3620,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+10858,Jill27,3620,13,other,Other (general comment),2,0.0000,0.0000,1,0,0,0.0000,0.0000
+10859,Mossyck11,605,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+10866,OliverHunt1776,1808,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+10868,sherry68,3780,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+10871,NurseLeigh,171,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+10872,KMA,2740,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+10872,KMA,2740,13,other,Other (general comment),2,0.0000,0.0000,1,0,0,0.0000,0.0000
+10882,dennismannion,16018,13,other,Other (general comment),2,0.0000,0.0000,2,0,0,0.0000,0.0000
+10885,matthewcucui,132,3,dems,"Biden, Democrats and the left",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+10902,Russmcc0917,740,12,react,Reactions,2,0.0000,0.0000,2,0,0,0.0000,0.0000
+10906,honeycombe,2077,3,dems,"Biden, Democrats and the left",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+10928,BackwoodsBandit,1549,9,media,"Media, news links and big tech",3,0.0000,0.0000,1,0,0,0.0000,0.0000
+10928,BackwoodsBandit,1549,12,react,Reactions,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+10928,BackwoodsBandit,1549,13,other,Other (general comment),3,0.0000,0.0000,1,0,0,0.0000,0.0000
+10929,Pepestan,4011,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+10948,ChrissyB,845,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+10980,Cherylmcg67,2400,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+10989,nhbeas91,100,1,elec,Election and January 6,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+10989,nhbeas91,100,7,covid,COVID and health,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+10989,nhbeas91,100,13,other,Other (general comment),4,0.0000,0.0000,2,0,0,0.0000,0.0000
+10994,Mrschef319,8158,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+10997,BitchSlap,5133,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+11108,beammike,1717,13,other,Other (general comment),2,0.0000,0.0000,2,0,0,0.0000,0.0000
+11116,RosanneLott,3613,11,comm,Community and greetings,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+11116,RosanneLott,3613,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+11212,itraver42,4457,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+11238,chrshammer,2269,9,media,"Media, news links and big tech",3,0.0000,0.0000,1,0,0,0.0000,0.0000
+11238,chrshammer,2269,12,react,Reactions,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+11238,chrshammer,2269,13,other,Other (general comment),3,0.0000,0.0000,1,0,0,0.0000,0.0000
+11240,kefirm,1651,1,elec,Election and January 6,9,0.2222,0.6285,1,1,0,100.0000,1.0000
+11240,kefirm,1651,9,media,"Media, news links and big tech",9,0.2222,0.6285,2,0,0,0.0000,0.0000
+11240,kefirm,1651,12,react,Reactions,9,0.2222,0.6285,4,0,0,0.0000,0.0000
+11240,kefirm,1651,13,other,Other (general comment),9,0.2222,0.6285,2,0,0,0.0000,0.0000
+11684,truthseekerpatriot,10681,1,elec,Election and January 6,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+11684,truthseekerpatriot,10681,7,covid,COVID and health,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+11684,truthseekerpatriot,10681,12,react,Reactions,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+11684,truthseekerpatriot,10681,13,other,Other (general comment),4,0.0000,0.0000,1,0,0,0.0000,0.0000
+11708,UltraMAGA2020,3255,8,faith,"Faith, family and social issues",16,0.0000,0.0000,1,0,0,0.0000,0.0000
+11708,UltraMAGA2020,3255,9,media,"Media, news links and big tech",16,0.0000,0.0000,1,0,0,0.0000,0.0000
+11708,UltraMAGA2020,3255,11,comm,Community and greetings,16,0.0000,0.0000,1,0,0,0.0000,0.0000
+11708,UltraMAGA2020,3255,12,react,Reactions,16,0.0000,0.0000,6,0,0,0.0000,0.0000
+11708,UltraMAGA2020,3255,13,other,Other (general comment),16,0.0000,0.0000,7,0,0,0.0000,0.0000
+11731,JoeMAGA45,540,8,faith,"Faith, family and social issues",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+11827,WorldTvlr,5558,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+11927,BoPhillips,2154,3,dems,"Biden, Democrats and the left",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+11927,BoPhillips,2154,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+12060,Hawkdawg62,2484,8,faith,"Faith, family and social issues",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+12237,twnkltoz,1052,8,faith,"Faith, family and social issues",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+12240,ronfox,6369,4,just,"Justice, FBI and conspiracy theories",3,0.0000,0.0000,2,0,0,0.0000,0.0000
+12240,ronfox,6369,13,other,Other (general comment),3,0.0000,0.0000,1,0,0,0.0000,0.0000
+12245,Georgiamireles,4782,3,dems,"Biden, Democrats and the left",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+12254,TexasMAGAStorm,7044,8,faith,"Faith, family and social issues",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+12257,macnug,1076,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+12261,RayQ17,6409,12,react,Reactions,5,0.0000,0.0000,5,0,0,0.0000,0.0000
+12273,nightlove30,4890,2,camp,Campaign and candidates,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+12273,nightlove30,4890,9,media,"Media, news links and big tech",3,0.0000,0.0000,1,0,0,0.0000,0.0000
+12273,nightlove30,4890,11,comm,Community and greetings,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+12449,Ycart,382,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+12458,1stAmericanPatriot,2037,8,faith,"Faith, family and social issues",4,0.0000,0.0000,1,0,0,0.0000,0.0000
+12458,1stAmericanPatriot,2037,13,other,Other (general comment),4,0.0000,0.0000,3,0,0,0.0000,0.0000
+12463,KweerConservative,2873,3,dems,"Biden, Democrats and the left",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+12491,SweetAngelDove,4768,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+12526,TruePatriotUSA1,3677,1,elec,Election and January 6,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+12526,TruePatriotUSA1,3677,2,camp,Campaign and candidates,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+12575,Look4Yourself,1929,4,just,"Justice, FBI and conspiracy theories",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+12581,swaite11,7799,6,econ,"Economy, energy and border",4,0.0000,0.0000,2,0,0,0.0000,0.0000
+12581,swaite11,7799,12,react,Reactions,4,0.0000,0.0000,2,0,0,0.0000,0.0000
+12586,TrumpStorm45,5925,9,media,"Media, news links and big tech",2,0.0000,0.0000,2,0,0,0.0000,0.0000
+12597,Lindalovey17,2748,5,forn,Foreign affairs and war,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+12597,Lindalovey17,2748,13,other,Other (general comment),2,0.0000,0.0000,1,0,0,0.0000,0.0000
+12603,MichaelDC519,961,1,elec,Election and January 6,14,0.0000,0.0000,1,0,0,0.0000,0.0000
+12603,MichaelDC519,961,4,just,"Justice, FBI and conspiracy theories",14,0.0000,0.0000,2,0,0,0.0000,0.0000
+12603,MichaelDC519,961,9,media,"Media, news links and big tech",14,0.0000,0.0000,1,0,0,0.0000,0.0000
+12603,MichaelDC519,961,11,comm,Community and greetings,14,0.0000,0.0000,1,0,0,0.0000,0.0000
+12603,MichaelDC519,961,12,react,Reactions,14,0.0000,0.0000,2,0,0,0.0000,0.0000
+12603,MichaelDC519,961,13,other,Other (general comment),14,0.0000,0.0000,7,0,0,0.0000,0.0000
+12665,josflu,5739,12,react,Reactions,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+12665,josflu,5739,13,other,Other (general comment),4,0.0000,0.0000,3,0,0,0.0000,0.0000
+12682,StellaMaris0513,3725,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+12783,2022GODofTRUTH,9864,4,just,"Justice, FBI and conspiracy theories",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+12822,mouthpiece1,946,3,dems,"Biden, Democrats and the left",4,0.0000,0.0000,2,0,0,0.0000,0.0000
+12822,mouthpiece1,946,6,econ,"Economy, energy and border",4,0.0000,0.0000,1,0,0,0.0000,0.0000
+12822,mouthpiece1,946,9,media,"Media, news links and big tech",4,0.0000,0.0000,1,0,0,0.0000,0.0000
+12826,Grace_717,3833,11,comm,Community and greetings,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+12837,prophecy35,730,3,dems,"Biden, Democrats and the left",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+12837,prophecy35,730,13,other,Other (general comment),2,0.0000,0.0000,1,0,0,0.0000,0.0000
+13045,Nette1986,5359,2,camp,Campaign and candidates,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+13045,Nette1986,5359,11,comm,Community and greetings,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+13130,SnowhiteUS,5491,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+13130,SnowhiteUS,5491,13,other,Other (general comment),2,0.0000,0.0000,1,0,0,0.0000,0.0000
+13159,Panther61,2748,11,comm,Community and greetings,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+13210,NavyCMC,4915,1,elec,Election and January 6,12,0.0000,0.0000,1,0,0,0.0000,0.0000
+13210,NavyCMC,4915,2,camp,Campaign and candidates,12,0.0000,0.0000,2,0,0,0.0000,0.0000
+13210,NavyCMC,4915,3,dems,"Biden, Democrats and the left",12,0.0000,0.0000,1,0,0,0.0000,0.0000
+13210,NavyCMC,4915,4,just,"Justice, FBI and conspiracy theories",12,0.0000,0.0000,1,0,0,0.0000,0.0000
+13210,NavyCMC,4915,7,covid,COVID and health,12,0.0000,0.0000,1,0,0,0.0000,0.0000
+13210,NavyCMC,4915,9,media,"Media, news links and big tech",12,0.0000,0.0000,3,0,0,0.0000,0.0000
+13210,NavyCMC,4915,12,react,Reactions,12,0.0000,0.0000,3,0,0,0.0000,0.0000
+13372,Muve2Go,9878,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+13441,Kbee60,2053,8,faith,"Faith, family and social issues",3,0.0000,0.0000,1,0,0,0.0000,0.0000
+13441,Kbee60,2053,12,react,Reactions,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+13441,Kbee60,2053,13,other,Other (general comment),3,0.0000,0.0000,1,0,0,0.0000,0.0000
+13536,WRWatkins,1175,12,react,Reactions,4,0.0000,0.0000,2,0,0,0.0000,0.0000
+13536,WRWatkins,1175,13,other,Other (general comment),4,0.0000,0.0000,2,0,0,0.0000,0.0000
+13656,peanut45,4326,4,just,"Justice, FBI and conspiracy theories",10,0.0000,0.0000,1,0,0,0.0000,0.0000
+13656,peanut45,4326,9,media,"Media, news links and big tech",10,0.0000,0.0000,1,0,0,0.0000,0.0000
+13656,peanut45,4326,12,react,Reactions,10,0.0000,0.0000,6,0,0,0.0000,0.0000
+13656,peanut45,4326,13,other,Other (general comment),10,0.0000,0.0000,2,0,0,0.0000,0.0000
+13787,cfreedom,844,5,forn,Foreign affairs and war,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+13836,fatlova,13622,11,comm,Community and greetings,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+13840,catlady59,911,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+13869,jchev502,7921,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+13869,jchev502,7921,13,other,Other (general comment),2,0.0000,0.0000,1,0,0,0.0000,0.0000
+13915,aol4Arny,1888,9,media,"Media, news links and big tech",3,0.0000,0.0000,1,0,0,0.0000,0.0000
+13915,aol4Arny,1888,12,react,Reactions,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+13915,aol4Arny,1888,13,other,Other (general comment),3,0.0000,0.0000,1,0,0,0.0000,0.0000
+13968,USAIreland,2292,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+13986,Leesburg43575,3939,9,media,"Media, news links and big tech",3,0.0000,0.0000,2,0,0,0.0000,0.0000
+13986,Leesburg43575,3939,12,react,Reactions,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+14029,truth2btold,10237,1,elec,Election and January 6,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+14029,truth2btold,10237,9,media,"Media, news links and big tech",4,0.0000,0.0000,1,0,0,0.0000,0.0000
+14029,truth2btold,10237,12,react,Reactions,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+14029,truth2btold,10237,13,other,Other (general comment),4,0.0000,0.0000,1,0,0,0.0000,0.0000
+14034,jilldi,2359,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+14037,huskyhauler,876,2,camp,Campaign and candidates,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+14037,huskyhauler,876,13,other,Other (general comment),3,0.0000,0.0000,2,0,0,0.0000,0.0000
+14040,KBause,8186,2,camp,Campaign and candidates,5,0.0000,0.0000,1,0,0,0.0000,0.0000
+14040,KBause,8186,8,faith,"Faith, family and social issues",5,0.0000,0.0000,2,0,0,0.0000,0.0000
+14040,KBause,8186,12,react,Reactions,5,0.0000,0.0000,1,0,0,0.0000,0.0000
+14040,KBause,8186,13,other,Other (general comment),5,0.0000,0.0000,1,0,0,0.0000,0.0000
+14049,mvp1776,719,12,react,Reactions,2,0.0000,0.0000,2,0,0,0.0000,0.0000
+14051,AtayTN,2905,3,dems,"Biden, Democrats and the left",3,0.0000,0.0000,1,0,0,0.0000,0.0000
+14051,AtayTN,2905,4,just,"Justice, FBI and conspiracy theories",3,0.0000,0.0000,1,0,0,0.0000,0.0000
+14051,AtayTN,2905,13,other,Other (general comment),3,0.0000,0.0000,1,0,0,0.0000,0.0000
+14055,DesignsByZar,2216,3,dems,"Biden, Democrats and the left",5,0.0000,0.0000,2,0,0,0.0000,0.0000
+14055,DesignsByZar,2216,9,media,"Media, news links and big tech",5,0.0000,0.0000,1,0,0,0.0000,0.0000
+14055,DesignsByZar,2216,13,other,Other (general comment),5,0.0000,0.0000,2,0,0,0.0000,0.0000
+14058,ribboy,1823,9,media,"Media, news links and big tech",5,0.0000,0.0000,1,0,0,0.0000,0.0000
+14058,ribboy,1823,10,cult,"Culture, sports and entertainment",5,0.0000,0.0000,1,0,0,0.0000,0.0000
+14058,ribboy,1823,12,react,Reactions,5,0.0000,0.0000,2,0,0,0.0000,0.0000
+14058,ribboy,1823,13,other,Other (general comment),5,0.0000,0.0000,1,0,0,0.0000,0.0000
+14059,TUBA1956,3906,2,camp,Campaign and candidates,17,0.0000,0.0000,1,0,0,0.0000,0.0000
+14059,TUBA1956,3906,3,dems,"Biden, Democrats and the left",17,0.0000,0.0000,2,0,0,0.0000,0.0000
+14059,TUBA1956,3906,9,media,"Media, news links and big tech",17,0.0000,0.0000,1,0,0,0.0000,0.0000
+14059,TUBA1956,3906,12,react,Reactions,17,0.0000,0.0000,10,0,0,0.0000,0.0000
+14059,TUBA1956,3906,13,other,Other (general comment),17,0.0000,0.0000,3,0,0,0.0000,0.0000
+14068,asava247,966,1,elec,Election and January 6,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+14068,asava247,966,12,react,Reactions,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+14068,asava247,966,13,other,Other (general comment),3,0.0000,0.0000,1,0,0,0.0000,0.0000
+14074,jdapolupi,2403,3,dems,"Biden, Democrats and the left",12,0.0000,0.0000,1,0,0,0.0000,0.0000
+14074,jdapolupi,2403,4,just,"Justice, FBI and conspiracy theories",12,0.0000,0.0000,2,0,0,0.0000,0.0000
+14074,jdapolupi,2403,12,react,Reactions,12,0.0000,0.0000,3,0,0,0.0000,0.0000
+14074,jdapolupi,2403,13,other,Other (general comment),12,0.0000,0.0000,6,0,0,0.0000,0.0000
+14111,JustUseInk,237,8,faith,"Faith, family and social issues",2,0.0000,0.0000,2,0,0,0.0000,0.0000
+14171,GatorWrestler,1513,4,just,"Justice, FBI and conspiracy theories",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+14173,stormyrose,4544,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+14202,keithlocklear,1215,6,econ,"Economy, energy and border",3,0.0000,0.0000,1,0,0,0.0000,0.0000
+14202,keithlocklear,1215,12,react,Reactions,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+14202,keithlocklear,1215,13,other,Other (general comment),3,0.0000,0.0000,1,0,0,0.0000,0.0000
+14210,Ginaalbers,145,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+14222,michaelblima,4037,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+14222,michaelblima,4037,13,other,Other (general comment),2,0.0000,0.0000,1,0,0,0.0000,0.0000
+14228,halleluha,705,8,faith,"Faith, family and social issues",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+14232,Badministrator,955,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+14235,trumpismypresident22,24024,9,media,"Media, news links and big tech",5,0.0000,0.0000,5,0,0,0.0000,0.0000
+14244,puckdrop,473,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+14249,mogeter,2306,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+14390,CharlieSalt,2439,12,react,Reactions,2,0.0000,0.0000,2,0,0,0.0000,0.0000
+14409,QueenOfDeplorables,1947,11,comm,Community and greetings,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+14409,QueenOfDeplorables,1947,12,react,Reactions,4,0.0000,0.0000,2,0,0,0.0000,0.0000
+14409,QueenOfDeplorables,1947,13,other,Other (general comment),4,0.0000,0.0000,1,0,0,0.0000,0.0000
+14413,tjohnh,3146,11,comm,Community and greetings,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+14416,zmin0216,3631,9,media,"Media, news links and big tech",4,0.0000,0.0000,3,0,0,0.0000,0.0000
+14416,zmin0216,3631,12,react,Reactions,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+14418,Ragman67,2411,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+14425,Beastie22,4767,11,comm,Community and greetings,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+14425,Beastie22,4767,13,other,Other (general comment),2,0.0000,0.0000,1,0,0,0.0000,0.0000
+14426,OLookLibs,6279,10,cult,"Culture, sports and entertainment",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+14426,OLookLibs,6279,13,other,Other (general comment),2,0.0000,0.0000,1,0,0,0.0000,0.0000
+14456,tanl25,1740,3,dems,"Biden, Democrats and the left",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+14496,GLKNSPL,1193,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+14605,johnnygromax,943,12,react,Reactions,2,0.0000,0.0000,2,0,0,0.0000,0.0000
+14653,mtorrescop,2256,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+14674,ScottFromWestSeattle,1218,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+14707,Cmac67,13270,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+14731,NikkiKnight104,1265,2,camp,Campaign and candidates,1,1.0000,0.0000,1,0,0,0.0000,0.0000
+15095,stephenwest,3906,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+15096,iVfly,9303,11,comm,Community and greetings,3,0.0000,0.0000,3,0,0,0.0000,0.0000
+15211,Benu,4210,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+15484,phersom,8282,13,other,Other (general comment),2,0.0000,0.0000,2,0,0,0.0000,0.0000
+15620,floydsw,118,5,forn,Foreign affairs and war,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+15620,floydsw,118,13,other,Other (general comment),2,0.0000,0.0000,1,0,0,0.0000,0.0000
+15629,PissedTxVet,35064,9,media,"Media, news links and big tech",3,0.0000,0.0000,1,0,0,0.0000,0.0000
+15629,PissedTxVet,35064,11,comm,Community and greetings,3,0.0000,0.0000,2,0,0,0.0000,0.0000
+15703,JTChenaille,3858,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+15705,MarieYarger,6997,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+15707,GAP83,374,9,media,"Media, news links and big tech",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+15707,GAP83,374,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+15726,CocoLee,6115,8,faith,"Faith, family and social issues",3,0.0000,0.0000,1,0,0,0.0000,0.0000
+15726,CocoLee,6115,13,other,Other (general comment),3,0.0000,0.0000,2,0,0,0.0000,0.0000
+15859,KRNC,1067,3,dems,"Biden, Democrats and the left",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+16031,Fordman2021,1147,2,camp,Campaign and candidates,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+16031,Fordman2021,1147,10,cult,"Culture, sports and entertainment",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+16812,Twitterquitter,3608,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+16812,Twitterquitter,3608,13,other,Other (general comment),2,0.0000,0.0000,1,0,0,0.0000,0.0000
+16926,RICHNFAITH,3768,7,covid,COVID and health,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+16926,RICHNFAITH,3768,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+17212,loveyouall,384,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+17216,Salsa2go,691,12,react,Reactions,3,0.0000,0.0000,2,0,0,0.0000,0.0000
+17216,Salsa2go,691,13,other,Other (general comment),3,0.0000,0.0000,1,0,0,0.0000,0.0000
+17217,stephen523,2154,12,react,Reactions,2,0.0000,0.0000,2,0,0,0.0000,0.0000
+17231,EdgeOfFreedom,137,11,comm,Community and greetings,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+17232,mikeNbecky,2793,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+17240,Butteredpopcorn45,458,7,covid,COVID and health,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+17240,Butteredpopcorn45,458,9,media,"Media, news links and big tech",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+17241,aellis1224,7053,8,faith,"Faith, family and social issues",5,0.0000,0.0000,1,0,0,0.0000,0.0000
+17241,aellis1224,7053,11,comm,Community and greetings,5,0.0000,0.0000,1,0,0,0.0000,0.0000
+17241,aellis1224,7053,13,other,Other (general comment),5,0.0000,0.0000,3,0,0,0.0000,0.0000
+17343,J6_Insurrectionist,3362,2,camp,Campaign and candidates,4,0.0000,0.0000,2,0,0,0.0000,0.0000
+17343,J6_Insurrectionist,3362,6,econ,"Economy, energy and border",4,0.0000,0.0000,1,0,0,0.0000,0.0000
+17343,J6_Insurrectionist,3362,13,other,Other (general comment),4,0.0000,0.0000,1,0,0,0.0000,0.0000
+17369,Nojabbob,427,13,other,Other (general comment),2,0.0000,0.0000,2,0,0,0.0000,0.0000
+17403,Watchful17eagle,1609,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+17843,tdilley,3889,11,comm,Community and greetings,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+17920,andypowlas,7278,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+17985,SarahF,21230,9,media,"Media, news links and big tech",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+17985,SarahF,21230,11,comm,Community and greetings,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+18250,PatriotAR,5317,6,econ,"Economy, energy and border",5,0.0000,0.0000,1,0,0,0.0000,0.0000
+18250,PatriotAR,5317,9,media,"Media, news links and big tech",5,0.0000,0.0000,2,0,0,0.0000,0.0000
+18250,PatriotAR,5317,12,react,Reactions,5,0.0000,0.0000,2,0,0,0.0000,0.0000
+18834,sdolenic,1117,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+18853,bounder2008,6034,2,camp,Campaign and candidates,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+18853,bounder2008,6034,4,just,"Justice, FBI and conspiracy theories",4,0.0000,0.0000,1,0,0,0.0000,0.0000
+18853,bounder2008,6034,11,comm,Community and greetings,4,0.0000,0.0000,2,0,0,0.0000,0.0000
+18878,MargMay,157,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+18888,FaithMan,6837,2,camp,Campaign and candidates,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+18888,FaithMan,6837,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+18942,Sanny88,1374,13,other,Other (general comment),2,0.0000,0.0000,2,0,0,0.0000,0.0000
+18963,Patriot73_Official,3557,4,just,"Justice, FBI and conspiracy theories",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+18963,Patriot73_Official,3557,13,other,Other (general comment),2,0.0000,0.0000,1,0,0,0.0000,0.0000
+18981,plantrjr,516,4,just,"Justice, FBI and conspiracy theories",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+19020,CarpeDonktum,153535,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+19021,wendyrogersaz,69230,2,camp,Campaign and candidates,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+19021,wendyrogersaz,69230,11,comm,Community and greetings,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+19021,wendyrogersaz,69230,12,react,Reactions,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+19022,KariLake,301867,1,elec,Election and January 6,4,1.2500,0.8292,2,0,0,0.0000,0.0000
+19022,KariLake,301867,2,camp,Campaign and candidates,4,1.2500,0.8292,1,0,0,0.0000,0.0000
+19022,KariLake,301867,13,other,Other (general comment),4,1.2500,0.8292,1,0,1,0.0000,-1.0000
+19036,reclaimthenet,85862,9,media,"Media, news links and big tech",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+19060,RyanAFournier,101122,13,other,Other (general comment),3,0.3333,0.4714,3,1,0,33.3333,1.0000
+19069,TickleTexts,44806,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+19104,liz,33047,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+19119,realDonaldTrump,4027829,1,elec,Election and January 6,75,416.8800,3551.6133,2,0,0,0.0000,0.0000
+19119,realDonaldTrump,4027829,2,camp,Campaign and candidates,75,416.8800,3551.6133,10,0,0,0.0000,0.0000
+19119,realDonaldTrump,4027829,3,dems,"Biden, Democrats and the left",75,416.8800,3551.6133,5,0,0,0.0000,0.0000
+19119,realDonaldTrump,4027829,4,just,"Justice, FBI and conspiracy theories",75,416.8800,3551.6133,7,0,0,0.0000,0.0000
+19119,realDonaldTrump,4027829,5,forn,Foreign affairs and war,75,416.8800,3551.6133,1,0,0,0.0000,0.0000
+19119,realDonaldTrump,4027829,6,econ,"Economy, energy and border",75,416.8800,3551.6133,1,0,0,0.0000,0.0000
+19119,realDonaldTrump,4027829,9,media,"Media, news links and big tech",75,416.8800,3551.6133,13,0,0,0.0000,0.0000
+19119,realDonaldTrump,4027829,10,cult,"Culture, sports and entertainment",75,416.8800,3551.6133,1,0,0,0.0000,0.0000
+19119,realDonaldTrump,4027829,12,react,Reactions,75,416.8800,3551.6133,6,1,0,16.6667,1.0000
+19119,realDonaldTrump,4027829,13,other,Other (general comment),75,416.8800,3551.6133,9,0,0,0.0000,0.0000
+19119,realDonaldTrump,4027829,14,notext,No text / media only,75,416.8800,3551.6133,20,0,0,0.0000,0.0000
+19161,marissa2pointoh,873,9,media,"Media, news links and big tech",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+19177,angibaumel,1927,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+19178,RSBN,506491,4,just,"Justice, FBI and conspiracy theories",3,0.3333,0.4714,1,0,0,0.0000,0.0000
+19178,RSBN,506491,9,media,"Media, news links and big tech",3,0.3333,0.4714,2,1,0,50.0000,1.0000
+19179,PeopleParty,5847,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+19188,Faithoverfear17AP,3692,8,faith,"Faith, family and social issues",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+19188,Faithoverfear17AP,3692,13,other,Other (general comment),2,0.0000,0.0000,1,0,0,0.0000,0.0000
+19225,alitnvegas,1755,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+19243,cubanita356,2235,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+19245,Adel,1616,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+19248,slotspayme,1000,2,camp,Campaign and candidates,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+19248,slotspayme,1000,13,other,Other (general comment),2,0.0000,0.0000,1,0,0,0.0000,0.0000
+19250,WashingtonExaminer,179004,9,media,"Media, news links and big tech",2,0.0000,0.0000,2,0,0,0.0000,0.0000
+19253,chadgilmartin,1494,6,econ,"Economy, energy and border",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+19262,LeoTerrell,18633,3,dems,"Biden, Democrats and the left",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+19262,LeoTerrell,18633,11,comm,Community and greetings,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+19272,GmD,76,9,media,"Media, news links and big tech",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+19303,PPlouch,4257,8,faith,"Faith, family and social issues",3,0.0000,0.0000,1,0,0,0.0000,0.0000
+19303,PPlouch,4257,11,comm,Community and greetings,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+19303,PPlouch,4257,13,other,Other (general comment),3,0.0000,0.0000,1,0,0,0.0000,0.0000
+19322,realushi,1713,1,elec,Election and January 6,5,0.0000,0.0000,1,0,0,0.0000,0.0000
+19322,realushi,1713,9,media,"Media, news links and big tech",5,0.0000,0.0000,2,0,0,0.0000,0.0000
+19322,realushi,1713,12,react,Reactions,5,0.0000,0.0000,1,0,0,0.0000,0.0000
+19322,realushi,1713,13,other,Other (general comment),5,0.0000,0.0000,1,0,0,0.0000,0.0000
+19328,timmy1776,229,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+19340,mnunez617,5401,1,elec,Election and January 6,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+19340,mnunez617,5401,12,react,Reactions,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+19340,mnunez617,5401,13,other,Other (general comment),4,0.0000,0.0000,2,0,0,0.0000,0.0000
+19341,saveusrepublic,614,9,media,"Media, news links and big tech",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+19341,saveusrepublic,614,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+19342,violinsoldier,19158,4,just,"Justice, FBI and conspiracy theories",2,0.5000,0.5000,2,1,1,50.0000,0.0000
+19343,adk9788,1028,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+19370,cameronschoettle,2814,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+19371,greenhillfarms,331,3,dems,"Biden, Democrats and the left",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+19374,pd,1571,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+19416,joann1776,1089,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+19449,burkejack3675,3108,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+19461,KnockKnock,3530,10,cult,"Culture, sports and entertainment",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+19476,CherylDulan,1350,5,forn,Foreign affairs and war,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+19476,CherylDulan,1350,13,other,Other (general comment),2,0.0000,0.0000,1,0,0,0.0000,0.0000
+19496,nayday98,447,3,dems,"Biden, Democrats and the left",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+19502,LacResident,4516,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+19505,GregoryCerullo,3513,9,media,"Media, news links and big tech",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+19505,GregoryCerullo,3513,13,other,Other (general comment),2,0.0000,0.0000,1,0,0,0.0000,0.0000
+19558,glgs,36,9,media,"Media, news links and big tech",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+19560,Armybrat1776,5115,13,other,Other (general comment),3,0.0000,0.0000,3,0,0,0.0000,0.0000
+19564,IowaTrump,1980,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+19565,Wolverine19,194,1,elec,Election and January 6,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+19573,norseman111,422,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+19589,BECTruth,264,3,dems,"Biden, Democrats and the left",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+19596,BCAPEL,798,9,media,"Media, news links and big tech",3,0.0000,0.0000,2,0,0,0.0000,0.0000
+19596,BCAPEL,798,12,react,Reactions,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+19597,azcris,254,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+19598,UltraMAGATigerfan,373,9,media,"Media, news links and big tech",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+19598,UltraMAGATigerfan,373,13,other,Other (general comment),2,0.0000,0.0000,1,0,0,0.0000,0.0000
+19599,PatrioticBec,2144,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+19600,pegsue,5940,3,dems,"Biden, Democrats and the left",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+19611,TheEdgeofRight,4026,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+19613,mikeberger,423,1,elec,Election and January 6,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+19613,mikeberger,423,9,media,"Media, news links and big tech",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+19627,KC4TVZ,204,1,elec,Election and January 6,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+19634,elisestefanik,98757,1,elec,Election and January 6,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+19634,elisestefanik,98757,11,comm,Community and greetings,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+19637,Toddc326,4185,9,media,"Media, news links and big tech",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+19639,ciremulb,3200,11,comm,Community and greetings,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+19676,JaimeS56,4197,13,other,Other (general comment),2,0.0000,0.0000,2,0,0,0.0000,0.0000
+19677,marknicholson,4385,6,econ,"Economy, energy and border",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+19677,marknicholson,4385,14,notext,No text / media only,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+19682,kagdrogo,33580,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+19682,kagdrogo,33580,13,other,Other (general comment),2,0.0000,0.0000,1,0,0,0.0000,0.0000
+19685,musillover,5138,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+19688,patriotbaybay,5639,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+19697,CuongdoUSA,3831,1,elec,Election and January 6,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+19697,CuongdoUSA,3831,9,media,"Media, news links and big tech",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+19704,jessrweeks,781,4,just,"Justice, FBI and conspiracy theories",3,0.0000,0.0000,1,0,0,0.0000,0.0000
+19704,jessrweeks,781,6,econ,"Economy, energy and border",3,0.0000,0.0000,1,0,0,0.0000,0.0000
+19704,jessrweeks,781,12,react,Reactions,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+19716,FloridaBliss,4717,1,elec,Election and January 6,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+19716,FloridaBliss,4717,9,media,"Media, news links and big tech",3,0.0000,0.0000,1,0,0,0.0000,0.0000
+19716,FloridaBliss,4717,12,react,Reactions,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+19720,_1776_Patriot,4707,9,media,"Media, news links and big tech",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+19732,reals_trump_feels,3698,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+19742,babyanimal,4337,11,comm,Community and greetings,1,1.0000,0.0000,1,0,0,0.0000,0.0000
+19750,elitetravelandevents,51829,7,covid,COVID and health,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+19750,elitetravelandevents,51829,11,comm,Community and greetings,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+19750,elitetravelandevents,51829,12,react,Reactions,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+19761,birdiejane,970,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+19781,AHolmes,310,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+19920,StopTheCoup,1407,10,cult,"Culture, sports and entertainment",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+19920,StopTheCoup,1407,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+20010,Dogsoftruth,301473,11,comm,Community and greetings,3,0.0000,0.0000,2,0,0,0.0000,0.0000
+20010,Dogsoftruth,301473,13,other,Other (general comment),3,0.0000,0.0000,1,0,0,0.0000,0.0000
+20021,ozarkja,577,9,media,"Media, news links and big tech",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+20044,AmericanPride73,4061,3,dems,"Biden, Democrats and the left",5,0.0000,0.0000,3,0,0,0.0000,0.0000
+20044,AmericanPride73,4061,8,faith,"Faith, family and social issues",5,0.0000,0.0000,1,0,0,0.0000,0.0000
+20044,AmericanPride73,4061,9,media,"Media, news links and big tech",5,0.0000,0.0000,1,0,0,0.0000,0.0000
+20047,bbdycus,1676,9,media,"Media, news links and big tech",3,0.0000,0.0000,2,0,0,0.0000,0.0000
+20047,bbdycus,1676,13,other,Other (general comment),3,0.0000,0.0000,1,0,0,0.0000,0.0000
+20048,jcs888,1067,9,media,"Media, news links and big tech",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+20058,LindaOsborn,793,9,media,"Media, news links and big tech",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+20125,USpatriot1956,105,3,dems,"Biden, Democrats and the left",2,0.0000,0.0000,2,0,0,0.0000,0.0000
+20135,GeeR,2253,1,elec,Election and January 6,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+20138,mymightygod,1057,8,faith,"Faith, family and social issues",2,0.0000,0.0000,2,0,0,0.0000,0.0000
+20149,KarenAlabama,122,9,media,"Media, news links and big tech",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+20157,MosheBoy,577,11,comm,Community and greetings,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+20164,CoolConservative,514,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+20190,Lenono910,2445,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+20192,MAGAgalNTX,440,3,dems,"Biden, Democrats and the left",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+20240,ThePositivePatriot,64218,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+20282,OutlawJaseyWales,9013,6,econ,"Economy, energy and border",5,0.0000,0.0000,1,0,0,0.0000,0.0000
+20282,OutlawJaseyWales,9013,12,react,Reactions,5,0.0000,0.0000,1,0,0,0.0000,0.0000
+20282,OutlawJaseyWales,9013,13,other,Other (general comment),5,0.0000,0.0000,3,0,0,0.0000,0.0000
+20297,BigRagu,3308,2,camp,Campaign and candidates,9,0.0000,0.0000,2,0,0,0.0000,0.0000
+20297,BigRagu,3308,4,just,"Justice, FBI and conspiracy theories",9,0.0000,0.0000,1,0,0,0.0000,0.0000
+20297,BigRagu,3308,6,econ,"Economy, energy and border",9,0.0000,0.0000,1,0,0,0.0000,0.0000
+20297,BigRagu,3308,9,media,"Media, news links and big tech",9,0.0000,0.0000,1,0,0,0.0000,0.0000
+20297,BigRagu,3308,13,other,Other (general comment),9,0.0000,0.0000,4,0,0,0.0000,0.0000
+20315,possumjockey,1641,5,forn,Foreign affairs and war,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+20373,klw2112,201,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+20391,SpawnOfSatan,1146,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+20398,Electionwiz,314822,4,just,"Justice, FBI and conspiracy theories",1,1.0000,0.0000,1,0,0,0.0000,0.0000
+20414,CowCreekRanch,2920,4,just,"Justice, FBI and conspiracy theories",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+20415,jerryh47,3050,12,react,Reactions,2,0.0000,0.0000,2,0,0,0.0000,0.0000
+20433,clh59,1045,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+20434,swordfighter,1814,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+20463,NanookoftheNorthwest,2010,4,just,"Justice, FBI and conspiracy theories",4,0.0000,0.0000,1,0,0,0.0000,0.0000
+20463,NanookoftheNorthwest,2010,9,media,"Media, news links and big tech",4,0.0000,0.0000,1,0,0,0.0000,0.0000
+20463,NanookoftheNorthwest,2010,10,cult,"Culture, sports and entertainment",4,0.0000,0.0000,1,0,0,0.0000,0.0000
+20463,NanookoftheNorthwest,2010,13,other,Other (general comment),4,0.0000,0.0000,1,0,0,0.0000,0.0000
+20465,JenKripps,3183,6,econ,"Economy, energy and border",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+20526,KevinsClipsAndQuips,1879,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+20528,JulieKelly2,68824,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+20528,JulieKelly2,68824,13,other,Other (general comment),2,0.0000,0.0000,1,0,0,0.0000,0.0000
+20539,Ssusann,891,2,camp,Campaign and candidates,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+20539,Ssusann,891,4,just,"Justice, FBI and conspiracy theories",4,0.0000,0.0000,1,0,0,0.0000,0.0000
+20539,Ssusann,891,12,react,Reactions,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+20539,Ssusann,891,13,other,Other (general comment),4,0.0000,0.0000,1,0,0,0.0000,0.0000
+20553,ladyjaye,333,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+20567,fact,333135,7,covid,COVID and health,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+20579,naomismalls,3487,5,forn,Foreign affairs and war,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+20579,naomismalls,3487,13,other,Other (general comment),2,0.0000,0.0000,1,0,0,0.0000,0.0000
+20628,ericbyre,5414,11,comm,Community and greetings,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+20690,PatriotTruthSeeker,4542,5,forn,Foreign affairs and war,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+20697,Montanarocks,3930,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+20747,jason1876,5469,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+20867,Anniebiebs5,9207,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+20867,Anniebiebs5,9207,13,other,Other (general comment),2,0.0000,0.0000,1,0,0,0.0000,0.0000
+20875,grammasmurf,2525,1,elec,Election and January 6,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+20875,grammasmurf,2525,5,forn,Foreign affairs and war,4,0.0000,0.0000,2,0,0,0.0000,0.0000
+20875,grammasmurf,2525,13,other,Other (general comment),4,0.0000,0.0000,1,0,0,0.0000,0.0000
+20882,rsquirrel,2669,4,just,"Justice, FBI and conspiracy theories",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+20891,Rocky,737,9,media,"Media, news links and big tech",3,0.0000,0.0000,2,0,0,0.0000,0.0000
+20891,Rocky,737,12,react,Reactions,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+20933,OutlierinLA,1529,11,comm,Community and greetings,5,0.0000,0.0000,1,0,0,0.0000,0.0000
+20933,OutlierinLA,1529,12,react,Reactions,5,0.0000,0.0000,1,0,0,0.0000,0.0000
+20933,OutlierinLA,1529,13,other,Other (general comment),5,0.0000,0.0000,3,0,0,0.0000,0.0000
+20951,justuseapen,45147,11,comm,Community and greetings,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+20951,justuseapen,45147,13,other,Other (general comment),2,0.0000,0.0000,1,0,0,0.0000,0.0000
+20966,christianwalk1r,148663,1,elec,Election and January 6,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+21009,JohnRich,108240,8,faith,"Faith, family and social issues",2,1.0000,1.0000,1,1,0,100.0000,1.0000
+21009,JohnRich,108240,13,other,Other (general comment),2,1.0000,1.0000,1,0,1,0.0000,-1.0000
+21037,ericmmatheny,14541,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+21056,ScottPresler,124287,1,elec,Election and January 6,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+21058,theunitedspot,43084,12,react,Reactions,4,0.0000,0.0000,3,0,0,0.0000,0.0000
+21058,theunitedspot,43084,13,other,Other (general comment),4,0.0000,0.0000,1,0,0,0.0000,0.0000
+21068,gatewaypundit,116835,10,cult,"Culture, sports and entertainment",1,1.0000,0.0000,1,0,0,0.0000,0.0000
+21083,ChatByCC,23918,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+21117,MadamPresident,9858,9,media,"Media, news links and big tech",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+21121,realDrGina,48157,7,covid,COVID and health,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+21143,sethdillon,41926,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+21152,SaraCarterOfficial,94350,5,forn,Foreign affairs and war,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+21152,SaraCarterOfficial,94350,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+21156,realamericasvoice,83966,2,camp,Campaign and candidates,4,0.2500,0.4330,1,1,0,100.0000,1.0000
+21156,realamericasvoice,83966,4,just,"Justice, FBI and conspiracy theories",4,0.2500,0.4330,1,0,0,0.0000,0.0000
+21156,realamericasvoice,83966,9,media,"Media, news links and big tech",4,0.2500,0.4330,2,0,0,0.0000,0.0000
+21157,MarkDice,68049,9,media,"Media, news links and big tech",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+21157,MarkDice,68049,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+21158,seanmdav,49611,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+21159,daniel,13544,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+21241,judylash,2109,1,elec,Election and January 6,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+21241,judylash,2109,6,econ,"Economy, energy and border",4,0.0000,0.0000,1,0,0,0.0000,0.0000
+21241,judylash,2109,12,react,Reactions,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+21241,judylash,2109,13,other,Other (general comment),4,0.0000,0.0000,1,0,0,0.0000,0.0000
+21248,John2535,2612,9,media,"Media, news links and big tech",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+21263,clo130,5423,9,media,"Media, news links and big tech",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+21302,LanceMigliaccio,34581,7,covid,COVID and health,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+21302,LanceMigliaccio,34581,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+21303,angelajwood,7954,2,camp,Campaign and candidates,17,0.0000,0.0000,1,0,0,0.0000,0.0000
+21303,angelajwood,7954,8,faith,"Faith, family and social issues",17,0.0000,0.0000,1,0,0,0.0000,0.0000
+21303,angelajwood,7954,11,comm,Community and greetings,17,0.0000,0.0000,1,0,0,0.0000,0.0000
+21303,angelajwood,7954,12,react,Reactions,17,0.0000,0.0000,6,0,0,0.0000,0.0000
+21303,angelajwood,7954,13,other,Other (general comment),17,0.0000,0.0000,8,0,0,0.0000,0.0000
+21343,Travel,360962,13,other,Other (general comment),2,0.0000,0.0000,2,0,0,0.0000,0.0000
+21354,Godwins,11101,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+21359,ScienceVids,246909,5,forn,Foreign affairs and war,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+21359,ScienceVids,246909,13,other,Other (general comment),2,0.0000,0.0000,1,0,0,0.0000,0.0000
+21388,wallstreetbets,109074,9,media,"Media, news links and big tech",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+21393,respectfullywilson,11131,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+21405,joe76,1866,4,just,"Justice, FBI and conspiracy theories",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+21413,TeriGile,4309,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+21467,DiamondandSilk,156248,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+21471,MachiavelliMemez,12796,4,just,"Justice, FBI and conspiracy theories",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+21486,Dilley,41792,2,camp,Campaign and candidates,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+21486,Dilley,41792,13,other,Other (general comment),3,0.0000,0.0000,2,0,0,0.0000,0.0000
+21491,WayneDupreeShow,49046,5,forn,Foreign affairs and war,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+21491,WayneDupreeShow,49046,9,media,"Media, news links and big tech",4,0.0000,0.0000,2,0,0,0.0000,0.0000
+21491,WayneDupreeShow,49046,12,react,Reactions,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+21501,FOXSports,126337,9,media,"Media, news links and big tech",12,0.0000,0.0000,1,0,0,0.0000,0.0000
+21501,FOXSports,126337,10,cult,"Culture, sports and entertainment",12,0.0000,0.0000,11,0,0,0.0000,0.0000
+21519,TMZ,112324,10,cult,"Culture, sports and entertainment",3,0.0000,0.0000,3,0,0,0.0000,0.0000
+21577,Mell0_45,5502,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+21579,ashleygunns,1477,4,just,"Justice, FBI and conspiracy theories",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+21603,NikiSam,285,4,just,"Justice, FBI and conspiracy theories",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+21628,bluerock,1880,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+21648,Gomezyumyum33,27,14,notext,No text / media only,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+21662,bootheelmo82,74,4,just,"Justice, FBI and conspiracy theories",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+21707,Greenmtnvill,105,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+21717,OldFlordiaSportsman,1057,12,react,Reactions,3,0.0000,0.0000,3,0,0,0.0000,0.0000
+21719,0143Jesus,1023,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+21724,Godfirstamen,2522,2,camp,Campaign and candidates,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+21724,Godfirstamen,2522,5,forn,Foreign affairs and war,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+21724,Godfirstamen,2522,13,other,Other (general comment),4,0.0000,0.0000,2,0,0,0.0000,0.0000
+21728,DaisyLiberty,1079,2,camp,Campaign and candidates,6,0.0000,0.0000,1,0,0,0.0000,0.0000
+21728,DaisyLiberty,1079,3,dems,"Biden, Democrats and the left",6,0.0000,0.0000,2,0,0,0.0000,0.0000
+21728,DaisyLiberty,1079,4,just,"Justice, FBI and conspiracy theories",6,0.0000,0.0000,1,0,0,0.0000,0.0000
+21728,DaisyLiberty,1079,8,faith,"Faith, family and social issues",6,0.0000,0.0000,1,0,0,0.0000,0.0000
+21728,DaisyLiberty,1079,13,other,Other (general comment),6,0.0000,0.0000,1,0,0,0.0000,0.0000
+21729,amanda143,22787,13,other,Other (general comment),2,0.0000,0.0000,2,0,0,0.0000,0.0000
+21759,KJennings66,7112,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+21802,deano1,146,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+21815,ROSEOFSHARON29,112,3,dems,"Biden, Democrats and the left",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+21820,justbabshere,2238,3,dems,"Biden, Democrats and the left",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+21825,Bartmans,400,1,elec,Election and January 6,5,0.0000,0.0000,1,0,0,0.0000,0.0000
+21825,Bartmans,400,3,dems,"Biden, Democrats and the left",5,0.0000,0.0000,1,0,0,0.0000,0.0000
+21825,Bartmans,400,4,just,"Justice, FBI and conspiracy theories",5,0.0000,0.0000,1,0,0,0.0000,0.0000
+21825,Bartmans,400,12,react,Reactions,5,0.0000,0.0000,1,0,0,0.0000,0.0000
+21825,Bartmans,400,13,other,Other (general comment),5,0.0000,0.0000,1,0,0,0.0000,0.0000
+21827,TracyRarick,2626,13,other,Other (general comment),2,0.0000,0.0000,2,0,0,0.0000,0.0000
+21829,Yeagerm,912,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+21829,Yeagerm,912,13,other,Other (general comment),2,0.0000,0.0000,1,0,0,0.0000,0.0000
+21862,gonz12,38,9,media,"Media, news links and big tech",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+21893,FatBikeExplorer,3709,13,other,Other (general comment),2,0.0000,0.0000,2,0,0,0.0000,0.0000
+21900,FWEETHINKER,64,4,just,"Justice, FBI and conspiracy theories",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+21905,dianebucher,1835,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+21916,pega36,168,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+21921,KansasDoll22,972,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+21931,debber,528,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+23581,OnlyTruthReign,,9,media,"Media, news links and big tech",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+23698,CRTMASTERCLASS,,2,camp,Campaign and candidates,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+23698,CRTMASTERCLASS,,13,other,Other (general comment),2,0.0000,0.0000,1,0,0,0.0000,0.0000
+26087,RRGreene,,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+27730,Godloving,,1,elec,Election and January 6,1,1.0000,0.0000,1,0,0,0.0000,0.0000
+27783,RowdyHouse,,14,notext,No text / media only,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+28720,Junifyd,,8,faith,"Faith, family and social issues",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+30446,ricray,,3,dems,"Biden, Democrats and the left",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+31772,cathyspartanj,,2,camp,Campaign and candidates,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+31772,cathyspartanj,,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+31914,Renee7200,,4,just,"Justice, FBI and conspiracy theories",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+32150,1776WeThePeople1776,,8,faith,"Faith, family and social issues",3,1.6667,2.3570,3,1,0,33.3333,1.0000
+33197,UltraMAGAGirl1775,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+33787,11phenomenon,,5,forn,Foreign affairs and war,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+35141,Prezzy91,,9,media,"Media, news links and big tech",2,0.0000,0.0000,2,0,0,0.0000,0.0000
+35248,SharonMarie61,,9,media,"Media, news links and big tech",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+37772,TheUncensoredTruth,,4,just,"Justice, FBI and conspiracy theories",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+39772,GodWins4EVA,,2,camp,Campaign and candidates,1,2.0000,0.0000,1,0,0,0.0000,0.0000
+40608,BardsofPeace,,11,comm,Community and greetings,2,0.0000,0.0000,2,0,0,0.0000,0.0000
+50753,ridewithme,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+50982,epochtimescanada,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+51033,dbc,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+56139,LisaFrampton,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+56387,KellyRockett25,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+58749,DeplorableDeb1,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+58771,NaturalNews,,2,camp,Campaign and candidates,2,0.0000,0.0000,2,0,0,0.0000,0.0000
+59500,Jeanette159,,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+61230,radiotalkermike,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+61432,RickBFMF,,1,elec,Election and January 6,4,0.2500,0.4330,1,0,0,0.0000,0.0000
+61432,RickBFMF,,4,just,"Justice, FBI and conspiracy theories",4,0.2500,0.4330,1,0,0,0.0000,0.0000
+61432,RickBFMF,,6,econ,"Economy, energy and border",4,0.2500,0.4330,2,1,0,50.0000,1.0000
+63649,drcharlieward,,7,covid,COVID and health,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+63729,DanUSCG,,11,comm,Community and greetings,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+71850,a1java,,1,elec,Election and January 6,37,0.0000,0.0000,13,0,0,0.0000,0.0000
+71850,a1java,,2,camp,Campaign and candidates,37,0.0000,0.0000,10,0,0,0.0000,0.0000
+71850,a1java,,3,dems,"Biden, Democrats and the left",37,0.0000,0.0000,13,0,0,0.0000,0.0000
+71850,a1java,,5,forn,Foreign affairs and war,37,0.0000,0.0000,1,0,0,0.0000,0.0000
+72310,KekMeister45,,11,comm,Community and greetings,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+72375,Andred,,10,cult,"Culture, sports and entertainment",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+73133,RoosterCogburnsNotDead,,4,just,"Justice, FBI and conspiracy theories",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+73644,AwkwardMama,,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+76049,FreeSociety101,,2,camp,Campaign and candidates,1,1.0000,0.0000,1,0,0,0.0000,0.0000
+76424,spchallenger340,,2,camp,Campaign and candidates,5,0.0000,0.0000,2,0,0,0.0000,0.0000
+76424,spchallenger340,,3,dems,"Biden, Democrats and the left",5,0.0000,0.0000,1,0,0,0.0000,0.0000
+76424,spchallenger340,,5,forn,Foreign affairs and war,5,0.0000,0.0000,1,0,0,0.0000,0.0000
+76424,spchallenger340,,8,faith,"Faith, family and social issues",5,0.0000,0.0000,1,0,0,0.0000,0.0000
+84501,tophertownmusic,,2,camp,Campaign and candidates,2,0.0000,0.0000,2,0,0,0.0000,0.0000
+92085,PatriotEric66,,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+95089,Mrgunsngear,,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+95646,aubreysamerica,,3,dems,"Biden, Democrats and the left",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+95764,DonMashak,,3,dems,"Biden, Democrats and the left",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+95978,llijh,,4,just,"Justice, FBI and conspiracy theories",9,0.0000,0.0000,1,0,0,0.0000,0.0000
+95978,llijh,,5,forn,Foreign affairs and war,9,0.0000,0.0000,1,0,0,0.0000,0.0000
+95978,llijh,,6,econ,"Economy, energy and border",9,0.0000,0.0000,4,0,0,0.0000,0.0000
+95978,llijh,,8,faith,"Faith, family and social issues",9,0.0000,0.0000,3,0,0,0.0000,0.0000
+96402,colleen67,,4,just,"Justice, FBI and conspiracy theories",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+98257,FreeAmerican_Forever,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+114744,FLBeachBlonde,,8,faith,"Faith, family and social issues",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+121111,SaveHumanityPlease,,9,media,"Media, news links and big tech",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+129002,StewardshipAmer,,7,covid,COVID and health,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+134790,theamericanmessenger,,5,forn,Foreign affairs and war,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+135240,VIVIANFUNG,,3,dems,"Biden, Democrats and the left",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+135240,VIVIANFUNG,,11,comm,Community and greetings,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+138239,tinilovesfamily,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+138736,LizWood,,2,camp,Campaign and candidates,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+138736,LizWood,,3,dems,"Biden, Democrats and the left",4,0.0000,0.0000,1,0,0,0.0000,0.0000
+138736,LizWood,,4,just,"Justice, FBI and conspiracy theories",4,0.0000,0.0000,2,0,0,0.0000,0.0000
+141644,theodorewinters,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+149241,TruthSayz,,9,media,"Media, news links and big tech",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+150917,BeeJaanu,,6,econ,"Economy, energy and border",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+152090,PatriotGracie,,11,comm,Community and greetings,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+152725,sdskydiver71,,4,just,"Justice, FBI and conspiracy theories",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+153135,TereMatthews,,3,dems,"Biden, Democrats and the left",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+153583,Ret_USMC,,2,camp,Campaign and candidates,4,0.0000,0.0000,2,0,0,0.0000,0.0000
+153583,Ret_USMC,,8,faith,"Faith, family and social issues",4,0.0000,0.0000,1,0,0,0.0000,0.0000
+153583,Ret_USMC,,11,comm,Community and greetings,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+153848,jessicamariebaumgartner,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+158539,jackieb1432,,11,comm,Community and greetings,2,0.0000,0.0000,2,0,0,0.0000,0.0000
+161453,proudpatriot2022,,3,dems,"Biden, Democrats and the left",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+161473,FreedomFighter1861,,4,just,"Justice, FBI and conspiracy theories",3,0.0000,0.0000,2,0,0,0.0000,0.0000
+161473,FreedomFighter1861,,8,faith,"Faith, family and social issues",3,0.0000,0.0000,1,0,0,0.0000,0.0000
+166210,zaharias,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+170544,iloveusa22,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+178574,SadLup69,,11,comm,Community and greetings,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+179527,chicabonita2145,,3,dems,"Biden, Democrats and the left",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+179527,chicabonita2145,,11,comm,Community and greetings,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+180097,VanessaBurst,,1,elec,Election and January 6,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+186705,waterford45,,3,dems,"Biden, Democrats and the left",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+186705,waterford45,,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+186749,JJoosseepphs,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+187678,BigDog79,,3,dems,"Biden, Democrats and the left",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+195271,AnitaDidomenic1,,2,camp,Campaign and candidates,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+195271,AnitaDidomenic1,,12,react,Reactions,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+198824,maxjett12,,1,elec,Election and January 6,13,0.0769,0.2665,1,1,0,100.0000,1.0000
+198824,maxjett12,,2,camp,Campaign and candidates,13,0.0769,0.2665,1,0,0,0.0000,0.0000
+198824,maxjett12,,11,comm,Community and greetings,13,0.0769,0.2665,11,0,0,0.0000,0.0000
+201685,wyn2kster,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+210056,No1ILoveLucyFan,,8,faith,"Faith, family and social issues",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+211331,mon0121,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+218194,Justice_Is_Here,,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+223293,BrianMusick,,4,just,"Justice, FBI and conspiracy theories",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+225552,kristen77,,8,faith,"Faith, family and social issues",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+227269,reeseysnotsorry,,6,econ,"Economy, energy and border",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+230398,LdyGreenEyes,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+230542,bobv777,,7,covid,COVID and health,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+230678,Alan0354,,2,camp,Campaign and candidates,29,0.0000,0.0000,3,0,0,0.0000,0.0000
+230678,Alan0354,,3,dems,"Biden, Democrats and the left",29,0.0000,0.0000,25,0,0,0.0000,0.0000
+230678,Alan0354,,4,just,"Justice, FBI and conspiracy theories",29,0.0000,0.0000,1,0,0,0.0000,0.0000
+230739,BovineXActual,,4,just,"Justice, FBI and conspiracy theories",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+231484,GrandMastaC,,11,comm,Community and greetings,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+246358,MarkKaufman,,11,comm,Community and greetings,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+246652,votifynow,,1,elec,Election and January 6,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+246661,CherokeeGal,,3,dems,"Biden, Democrats and the left",4,0.0000,0.0000,1,0,0,0.0000,0.0000
+246661,CherokeeGal,,8,faith,"Faith, family and social issues",4,0.0000,0.0000,1,0,0,0.0000,0.0000
+246661,CherokeeGal,,11,comm,Community and greetings,4,0.0000,0.0000,2,0,0,0.0000,0.0000
+248841,SaintMaybe,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+275268,BudMeyers,,2,camp,Campaign and candidates,2,0.5000,0.5000,1,1,0,100.0000,1.0000
+275268,BudMeyers,,6,econ,"Economy, energy and border",2,0.5000,0.5000,1,0,1,0.0000,-1.0000
+284545,DLDL,,6,econ,"Economy, energy and border",1,1.0000,0.0000,1,0,0,0.0000,0.0000
+284857,EdTheTruckerNJ,,8,faith,"Faith, family and social issues",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+286327,Registeryouraccount,,8,faith,"Faith, family and social issues",2,0.0000,0.0000,2,0,0,0.0000,0.0000
+287771,TheOldCurmudgeon,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+298176,Docsab,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+306860,Vitaminc_is_life_Mark,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+312024,RussoSimon,,8,faith,"Faith, family and social issues",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+335017,Coriencio,,8,faith,"Faith, family and social issues",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+347178,Ussanews,,9,media,"Media, news links and big tech",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+362778,DX189,,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+362967,Conservativecryer,,3,dems,"Biden, Democrats and the left",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+362983,NiRENiRE,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+363187,angrywebmaster,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+371598,LCutunilli,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+379347,killzone4138,,7,covid,COVID and health,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+391363,TRUMPWONLANDSLIDE2020,,3,dems,"Biden, Democrats and the left",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+417491,windmillcancer,,2,camp,Campaign and candidates,5,0.0000,0.0000,1,0,0,0.0000,0.0000
+417491,windmillcancer,,12,react,Reactions,5,0.0000,0.0000,1,0,0,0.0000,0.0000
+417491,windmillcancer,,13,other,Other (general comment),5,0.0000,0.0000,3,0,0,0.0000,0.0000
+420041,Northern_Patriot,,6,econ,"Economy, energy and border",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+420614,NJRedman,,3,dems,"Biden, Democrats and the left",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+424271,JeffersonCheney,,3,dems,"Biden, Democrats and the left",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+446943,LarrySchalk,,9,media,"Media, news links and big tech",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+449352,MNAceman,,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+449973,ParisAngel,,11,comm,Community and greetings,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+450487,AlexLonblade,,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+451647,fightbacknow,,3,dems,"Biden, Democrats and the left",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+452962,democracyisgreaterthanoneman,,4,just,"Justice, FBI and conspiracy theories",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+454466,tracifortrump2024,,2,camp,Campaign and candidates,2,0.0000,0.0000,2,0,0,0.0000,0.0000
+454474,wutevuh,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+454490,NoOneIsAboveOurLaws,,3,dems,"Biden, Democrats and the left",13,0.0000,0.0000,8,0,0,0.0000,0.0000
+454490,NoOneIsAboveOurLaws,,4,just,"Justice, FBI and conspiracy theories",13,0.0000,0.0000,3,0,0,0.0000,0.0000
+454490,NoOneIsAboveOurLaws,,9,media,"Media, news links and big tech",13,0.0000,0.0000,2,0,0,0.0000,0.0000
+454491,truthpuke,,2,camp,Campaign and candidates,7,0.0000,0.0000,3,0,0,0.0000,0.0000
+454491,truthpuke,,3,dems,"Biden, Democrats and the left",7,0.0000,0.0000,3,0,0,0.0000,0.0000
+454491,truthpuke,,9,media,"Media, news links and big tech",7,0.0000,0.0000,1,0,0,0.0000,0.0000
+454497,0rangegal,,3,dems,"Biden, Democrats and the left",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+454515,1stEMendment,,3,dems,"Biden, Democrats and the left",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+454520,EmilyHellerQ,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+454529,russianjewishkukla,,5,forn,Foreign affairs and war,10,0.1000,0.3000,9,1,0,11.1111,1.0000
+454529,russianjewishkukla,,13,other,Other (general comment),10,0.1000,0.3000,1,0,0,0.0000,0.0000
+454533,FranceForTrump,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+454546,Pamela1105,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+454570,WishIWasFishing,,1,elec,Election and January 6,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+454601,thealarm77,,1,elec,Election and January 6,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+454601,thealarm77,,9,media,"Media, news links and big tech",3,0.0000,0.0000,1,0,0,0.0000,0.0000
+454601,thealarm77,,11,comm,Community and greetings,3,0.0000,0.0000,1,0,0,0.0000,0.0000
+454616,SpartacusReturns,,2,camp,Campaign and candidates,2,0.0000,0.0000,2,0,0,0.0000,0.0000
+454634,IStandWithTrump47,,2,camp,Campaign and candidates,4,0.0000,0.0000,3,0,0,0.0000,0.0000
+454634,IStandWithTrump47,,8,faith,"Faith, family and social issues",4,0.0000,0.0000,1,0,0,0.0000,0.0000
+454642,AliceR318,,3,dems,"Biden, Democrats and the left",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+454664,philipadams,,1,elec,Election and January 6,8,0.1250,0.3307,1,0,0,0.0000,0.0000
+454664,philipadams,,10,cult,"Culture, sports and entertainment",8,0.1250,0.3307,1,1,0,100.0000,1.0000
+454664,philipadams,,11,comm,Community and greetings,8,0.1250,0.3307,5,0,0,0.0000,0.0000
+454664,philipadams,,14,notext,No text / media only,8,0.1250,0.3307,1,0,0,0.0000,0.0000
+454667,Tampa_Retrograde,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+454681,MilanaVayntrub777JeremiahBalik,,3,dems,"Biden, Democrats and the left",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+454681,MilanaVayntrub777JeremiahBalik,,4,just,"Justice, FBI and conspiracy theories",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+454698,CDR_NC,,3,dems,"Biden, Democrats and the left",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+454698,CDR_NC,,13,other,Other (general comment),2,0.0000,0.0000,1,0,0,0.0000,0.0000
+454745,Seekingtruths1,,2,camp,Campaign and candidates,2,0.0000,0.0000,2,0,0,0.0000,0.0000
+454748,moshmoe,,5,forn,Foreign affairs and war,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+454760,Starman67,,11,comm,Community and greetings,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+454762,Debbiddy,,5,forn,Foreign affairs and war,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+454773,pirate87,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+454781,cautious_citizen,,9,media,"Media, news links and big tech",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+454792,SLEEPYJOEPEDO,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+454818,usaimarco87,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+454948,Hirstified,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+454986,Clarkman23,,3,dems,"Biden, Democrats and the left",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+455001,3truthseeker,,2,camp,Campaign and candidates,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+455001,3truthseeker,,13,other,Other (general comment),2,0.0000,0.0000,1,0,0,0.0000,0.0000
+455031,80schick,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+455073,ma1510,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+455105,MichaelDBrosnan,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+455340,PatriotBillyBob,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+455357,prgaston,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+455369,17QWorld,,2,camp,Campaign and candidates,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+455369,17QWorld,,4,just,"Justice, FBI and conspiracy theories",4,0.0000,0.0000,3,0,0,0.0000,0.0000
+455383,nomadlineman78,,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+455402,SB64,,14,notext,No text / media only,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+455424,TheTerribleGamer,,8,faith,"Faith, family and social issues",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+455475,Indigenius1,,8,faith,"Faith, family and social issues",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+455477,The_Assman,,3,dems,"Biden, Democrats and the left",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+455484,RockBottom007,,3,dems,"Biden, Democrats and the left",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+455619,Robjacobs59,,3,dems,"Biden, Democrats and the left",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+455619,Robjacobs59,,4,just,"Justice, FBI and conspiracy theories",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+455703,memefactory,,4,just,"Justice, FBI and conspiracy theories",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+455758,NoMoreOrangeManInTheWhiteHouse,,1,elec,Election and January 6,3,0.0000,0.0000,3,0,0,0.0000,0.0000
+455772,AngryAmericansUnited,,2,camp,Campaign and candidates,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+455772,AngryAmericansUnited,,4,just,"Justice, FBI and conspiracy theories",4,0.0000,0.0000,1,0,0,0.0000,0.0000
+455772,AngryAmericansUnited,,7,covid,COVID and health,4,0.0000,0.0000,1,0,0,0.0000,0.0000
+455772,AngryAmericansUnited,,9,media,"Media, news links and big tech",4,0.0000,0.0000,1,0,0,0.0000,0.0000
+455792,DualTechBand,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+455883,TrumpReallySux,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+455907,GatorsCorner,,3,dems,"Biden, Democrats and the left",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+455954,HopalongGinsberg,,3,dems,"Biden, Democrats and the left",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+456066,OldBlue313,,2,camp,Campaign and candidates,7,0.0000,0.0000,7,0,0,0.0000,0.0000
+456072,AngelGuzmanGoethe1,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+456129,grannyshrek,,3,dems,"Biden, Democrats and the left",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+456139,Seven_Bacon,,1,elec,Election and January 6,2,0.0000,0.0000,2,0,0,0.0000,0.0000
+456231,RealCoachMel,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+456343,klingonra,,5,forn,Foreign affairs and war,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+456345,Superdavebeastula,,3,dems,"Biden, Democrats and the left",2,0.0000,0.0000,2,0,0,0.0000,0.0000
+456398,amanojuku,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+456468,Zathrastheone,,2,camp,Campaign and candidates,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+456468,Zathrastheone,,5,forn,Foreign affairs and war,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+456469,DCTheMan,,3,dems,"Biden, Democrats and the left",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+456593,Cyrus_The_Christian,,7,covid,COVID and health,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+456949,SarcasticIconoclast,,3,dems,"Biden, Democrats and the left",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+456957,secretdocuments,,2,camp,Campaign and candidates,4,0.0000,0.0000,4,0,0,0.0000,0.0000
+457097,RealUSABen,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+457105,jfeaster84,,6,econ,"Economy, energy and border",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+457395,Rican2022,,8,faith,"Faith, family and social issues",2,0.0000,0.0000,2,0,0,0.0000,0.0000
+457412,TheRealSuzeeQReturns,,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+457435,wintermoon84,,2,camp,Campaign and candidates,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+457435,wintermoon84,,3,dems,"Biden, Democrats and the left",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+457455,Trump_Rebel,,2,camp,Campaign and candidates,3,0.6667,0.9428,1,0,0,0.0000,0.0000
+457455,Trump_Rebel,,5,forn,Foreign affairs and war,3,0.6667,0.9428,1,0,0,0.0000,0.0000
+457455,Trump_Rebel,,12,react,Reactions,3,0.6667,0.9428,1,1,0,100.0000,1.0000
+457581,OregonTeaParty,,3,dems,"Biden, Democrats and the left",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+457798,Texas2StepGirl,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+457887,LibertyLetsgoBrandon,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+458052,ButterflyLife68,,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+458138,GothicChessKing,,4,just,"Justice, FBI and conspiracy theories",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+458138,GothicChessKing,,11,comm,Community and greetings,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+458185,fecalbeak,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+458433,ThomasHU2023,,3,dems,"Biden, Democrats and the left",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+458446,johnnygitmore,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+458513,Stevie4MAGA,,2,camp,Campaign and candidates,2,0.0000,0.0000,2,0,0,0.0000,0.0000
+458923,Mush_Romdyk,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+459201,P4pandora,,6,econ,"Economy, energy and border",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+459248,vuthehung,,7,covid,COVID and health,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+459250,PrincessTeamBTC,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+459263,Dw1952,,8,faith,"Faith, family and social issues",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+459316,EricMSnyder,,6,econ,"Economy, energy and border",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+459639,alex2905,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+459835,MaxKolonko_PresidentofPoland,,5,forn,Foreign affairs and war,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+459980,Xandolf,,5,forn,Foreign affairs and war,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+460161,roughneckroasts,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+460302,devinspolitics,,2,camp,Campaign and candidates,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+460302,devinspolitics,,4,just,"Justice, FBI and conspiracy theories",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+460332,mirage77,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+460396,Wehr_wolF,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+461143,Mister_Kaos,,3,dems,"Biden, Democrats and the left",2,0.0000,0.0000,1,0,0,0.0000,0.0000
+461143,Mister_Kaos,,11,comm,Community and greetings,2,0.0000,0.0000,1,0,0,0.0000,0.0000
+461226,GodsUnity,,8,faith,"Faith, family and social issues",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+461319,Anthonysjp,,3,dems,"Biden, Democrats and the left",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+461541,PayneSteward,,8,faith,"Faith, family and social issues",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+461941,morganhson,,6,econ,"Economy, energy and border",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+462619,WanderingAtom,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+462651,DuppyConqueror17,,3,dems,"Biden, Democrats and the left",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+462695,JamesDesch,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+463042,KrakenBacon,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+463404,FixTheBorder2024,,3,dems,"Biden, Democrats and the left",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+463444,themadhatter1,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+463449,truthinred,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+464267,trumpbuttplug,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+464422,AZBobsky,,2,camp,Campaign and candidates,3,0.0000,0.0000,2,0,0,0.0000,0.0000
+464422,AZBobsky,,3,dems,"Biden, Democrats and the left",3,0.0000,0.0000,1,0,0,0.0000,0.0000
+464513,BradysGallery,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+464672,Leugenaar1,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+465485,StormShelter_COS,,4,just,"Justice, FBI and conspiracy theories",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+465553,OrcaPatriot,,11,comm,Community and greetings,2,0.0000,0.0000,2,0,0,0.0000,0.0000
+466510,1492Patriots,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+466571,afowles98,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+466768,kingdoidoialexanderking,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+468268,LightWarrior369,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+468752,coconutconservativeclub,,3,dems,"Biden, Democrats and the left",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+469240,Jennifer_Wike,,2,camp,Campaign and candidates,1,1.0000,0.0000,1,0,0,0.0000,0.0000
+470598,RogueAwakening,,5,forn,Foreign affairs and war,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+471134,petesimeon,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+472763,taxslaves,,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000
+473150,Gargoylegroyp,,2,camp,Campaign and candidates,3,0.0000,0.0000,3,0,0,0.0000,0.0000
+473154,MarbleGroyper,,5,forn,Foreign affairs and war,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+473165,ThomasHall14,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+473184,Rocky79Sword,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+473449,Jonah_of_GenX,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+474063,AzuGroyper,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+476716,italianbeefenjoyer,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+477653,Joker2Bozo,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+477795,AdamSchitt,,3,dems,"Biden, Democrats and the left",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+478457,Stop_Daddy_Stop,,9,media,"Media, news links and big tech",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+478618,cjdevid235,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+478726,mcfor3,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+479355,thegoldstig,,6,econ,"Economy, energy and border",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+479737,KamalaPullock,,8,faith,"Faith, family and social issues",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+481834,conservativeclothing,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+482215,Enforcer007,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+482795,Franky_Layne,,9,media,"Media, news links and big tech",1,0.0000,0.0000,1,0,0,0.0000,0.0000
+483039,sugar57,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+484619,Hylian_Wolf22,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+485488,MuricanPatriot22202,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+485853,MagicKenMurray,,12,react,Reactions,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+486123,jragmusic,,2,camp,Campaign and candidates,1,0.0000,0.0000,1,0,0,0.0000,0.0000
+486641,ussie,,13,other,Other (general comment),1,0.0000,0.0000,1,0,0,0.0000,0.0000

@@ -46,6 +46,7 @@ We build a data warehouse on posts, users and events (likes, retruths, replies a
 ├── Assignment 8/          night-day score per user (SSIS project, results CSVs, SQL checks, README)
 ├── Assignment 9/          cumulative likes per post, per category and month (SSIS project, results, SQL check, README)
 ├── Assignment 10/         average likes per post of each category against all the others (SSIS project, results, SQL check, README)
+├── Assignment 11/         trending and flopping posts per user and category, and for the reposts of Trump (SSIS project, results, SQL check, README)
 └── cleaned/               cleaned files (small ones as CSV, large ones zipped) + README
 ```
 
@@ -65,7 +66,7 @@ Each assignment has its own folder with its own README.
 | 8 | Night–day score per user | Done (2 Dec): SSIS project `Assignment8_SSIS` (first built by Diandra, 1 Dec; rerun identical); 249,421 users; posts night/day 0.564, likes 0.965; checked with plain SQL and 10 users by hand |
 | 9 | Cumulative likes per category and month | Done (3 Dec): 462 rows (14 categories × 33 months), equal to the SQL check; running total with Merge Join |
 | 10 | Category average likes against the others | Done (3 Dec): 14 rows, equal to the SQL check; Election 2.13 … Reactions 0.35 (No text 9.26, 0.93 without the copied counters); others pooled with an Aggregate and a Merge Join |
-| 11 | Trending and flopping per user and category | Not started |
+| 11 | Trending and flopping per user and category | Done (4 Dec): Diandra's version of 3 Dec checked and rebuilt on the same design (L-15); 4 files equal to the SQL check; 6.5% of posts trending, 1.0% flopping; Trump file with quotes: 45 trending (44 quotes), 260 flopping (all retruths) |
 | 12–13 | Free queries in SSIS | Not started |
 | 14 | Datacube | Not started |
 | 15–21 | MDX queries and dashboards | Not started |
@@ -110,4 +111,5 @@ The full list, with reasons, is in [`DECISIONS.md`](DECISIONS.md). In short:
 - [`Assignment 8/`](Assignment%208/): the night-day score (`Assignment8_SSIS/Assignment8_SSIS.slnx`; results in `results/`).
 - [`Assignment 9/`](Assignment%209/): the cumulative likes per post (`Assignment9_SSIS/Assignment9_SSIS.slnx`; results in `results/`).
 - [`Assignment 10/`](Assignment%2010/): each category's average likes per post against all the others (`Assignment10_SSIS/Assignment10_SSIS.slnx`; results in `results/`).
+- [`Assignment 11/`](Assignment%2011/): trending and flopping posts per user and category (`Assignment11_SSIS/Assignment11_SSIS.slnx`; results in `results/`).
 - [`DECISIONS.md`](DECISIONS.md): read this before writing any query; [`DECISION_LOG.md`](DECISION_LOG.md) explains each change since 28 Nov and where in the course it comes from.

@@ -300,3 +300,52 @@ Two teammates reviewed Assignments 1–7. Every point is tracked in the Docs tra
 ### Considered and not changed
 - **The mean of the other categories' averages as the result:** kept as a reading in `Assignment10_check.sql` C4 (`b_mean_of_others`), see the Why above.
 - **Leaving out repeated likes or the likes on posts whose creation is not on the server:** the main result counts the events as given (D3, D4b), as Assignments 8 and 9. C4 gives both readings, so the report can say how much they move the ratio (without repeats No text falls to 5.71 and Election to 1.74; on the server no like falls on a post without its creation).
+
+## 4 Dec 2026 · Assignment 11
+
+### L-15 · Trending and flopping: the reposts of Trump include quotes; four files
+- **Rule (extends Q11):**
+  - Per author: mean and population sd of likes over all their posts (`post_created = 1`, likes = `LI` events, 0 included). Trending: likes ≥ mean + sd; flopping: likes ≤ mean − sd; neither when sd = 0. Per author and category: `trending_pct` = 100 × trending / posts, `trending_factor` = (T − F) / (T + F), 0 when T + F = 0.
+  - **A repost of Trump** is a post by another user that retruths one of his own posts (`reposts_trump`) or quotes one of his own posts (not one of his retruths). Trump is `user_id` 27, as in Assignment 4. In the Trump file each post is measured against its author's normal over all their posts.
+  - Four files per copy: every post, the reposts of Trump, and both without the retruths with copied counters (L-13). Without them, they count neither as posts nor in the author's normal.
+  - Mean and sd rounded to 4 decimals (L-11); the trending and flopping tests are done exactly in whole numbers (d = n·x − S ≥ 0 and d² ≥ n·Q − S²).
+- **Evidence (4 Dec):**
+  - Diandra's package of 3 Dec gives, on the sample, exactly the result of an independent Python computation from `dw_csv` (1,774 rows: posts, trending, flopping, mean and sd). On the full table it gave 54,061 rows, 18,672 authors, 890,277 posts, 57,990 trending and 9,257 flopping posts.
+  - Its Trump file (retruths only) gave 32,813 posts with 1 trending and 260 flopping. A retruth is not liked itself (L-13): only 1 of the 32,923 retruths of Trump in the warehouse has any like. So the file measured only that retruths get no likes.
+  - The warehouse holds 685 posts by other users that quote one of Trump's own posts (716 quotes of him in all, 31 by Trump himself). Quotes are the user's own posts: 72% of the quotes of Trump have likes, 184 on average (`like_count`), and none is also a retruth of him.
+  - The whole-number test agrees with the floating-point test on 260,000 random cases; the check script's `AVG`/`STDEVP` reading, run in SQLite on the sample, gives the same four files as Python.
+  - **Run on the full table (4 Dec):** all eight files equal the plain-SQL recomputation (C2b) row by row, apart from one mean of exactly 1.35875 that SQL's floating-point `ROUND` gives as 1.3587; the sample's files equal the Python result. Every post: 54,061 rows, 57,990 trending, 9,257 flopping, as Diandra's run. Trump file: 33,498 posts (32,813 retruths, 685 quotes), 45 trending (44 quotes), 260 flopping (all retruths); the retruths of Trump have 0 likes but one (C4), the quotes 36.2 on average against 29.6 for other posts.
+  - Without copied counters, trending rises from 57,990 to 71,677: a retruth with copied counters inflates its author's sd (the user with the most posts: 44.5 with them, 1.3 without), so 281 users get a different normal.
+- **Why:**
+  - "Posts that reposted content from Donald Trump": a quote reposts his content with the user's comment, as a retruth does without one. Retruths alone cannot answer a question about likes, because they carry none of their own.
+  - Measuring against the author's normal over all their posts is what "the user's average" says; the Trump file restricts the posts counted, not the normal.
+  - The four files keep the comparison of L-13 beside the main result, as Assignments 9 and 10 do.
+- **Course source:**
+  - Project text, Assignment 11 (the definitions, "document the edge cases in the report", the separate file).
+  - DSS I book, Appendix B.4 (averages over the units); LDS guide Part 9 (Lookup with ignore failure, Aggregate, Derived Column) and 9.3 (Merge Join on sorted inputs).
+- **Changes:** Q11; `Assignment 11/` (rebuilt SSIS project, `Assignment11_check.sql` with Diandra's checks N1–N5 and her spot check folded into C1–C5, README, expected sample files); the root README.
+
+### Considered and not changed
+- **Trump's own posts in the Trump file:** left out, as `reposts_trump` leaves out his own retruths: the file is about other users reposting him.
+- **A sample sd (n − 1):** kept the population sd that Q11 set on 17 Nov: the posts are all of the user's posts, not a sample of them.
+- **Trending only for posts above a minimum of likes:** not added; the definition is relative to each user, and the report gives the share of users for whom flopping is impossible (C3).
+
+## 5 Dec 2026 · The per-category results on confident labels
+
+### L-16 · Assignments 9-11 are also computed without the low-confidence labels
+- **Rule (carries out the C7 rule of Assignment 7):**
+  - Every per-category result of Assignments 9, 10 and 11 is recomputed without the posts whose category label has `category_confidence = 'low'`, beside the result on all posts, with each category's rank in both readings (`Assignment 11/Assignment11_confident_labels.sql`, C1-C4).
+  - Kept: labels of high or medium confidence, and the labels with no confidence at all (Reactions, Other, No text), which are definitions rather than guesses (Assignment 2).
+  - The main results stay on all posts; the report gives one line on whether the leading categories hold.
+- **Evidence (5 Dec, `dw_csv`):**
+  - Low-confidence labels: 40,387 of the 929,591 posts in the warehouse (4.3%), all in topics 1-11, from 0.9% of Community to 15.9% of Foreign affairs.
+  - High alone (145,138 posts, 15.6%) would drop most of each topic and every post of Reactions, Other and No text, so it could not compare the 14 categories (the C7 note: high alone is too small).
+  - The script's all-posts columns, run in SQLite on the sample, give exactly Assignment 10's and Assignment 11's sample results.
+  - **Run on the full table (5 Dec):** 39,036 of the 890,277 posts on the server have a low-confidence label (4.4%; Foreign affairs 16.1%, Justice 13.9%, Election 13.0% ... Community 0.9%). The all-posts columns equal the published results (Assignment 9's October 2024 ratios, Assignment 10's `ratio`, Assignment 11's per-category shares).
+  - **The leading categories hold.** Assignment 9 and Assignment 10: the same rank for all 14 categories; no value moves by more than 1.0 like per post (Economy 38.6 to 39.6) or 0.06 in the ratio (Economy 1.38 to 1.43, Media 1.69 to 1.75), apart from No text, 9.26 to 9.44: its own posts are all kept, but the other categories lose their low-confidence posts. Assignment 11: three pairs of neighbours swap places (Justice and Community, Economy and Culture, Foreign affairs and Other); no share moves by more than 0.3 points. Without the copied counters as well, the order matches Assignment 10's but for one swap of neighbours (No text and Foreign affairs).
+- **Why:**
+  - The categories are model and rule labels (Assignment 2: 66% fit in the human check), so a per-category result should show it does not rest on the doubtful labels.
+  - Leaving out only the low-confidence labels removes the doubtful posts without changing what a category is.
+  - In Assignment 11 each author's normal stays over all their posts: a label changes the category a post counts in, not its likes.
+- **Course source:** Assignment 7 assumption check C7 and its rule in `DECISIONS.md` (notes for the report); LDS guide 9.1 (flag doubtful data, keep it, and show its effect).
+- **Changes:** `Assignment 11/Assignment11_confident_labels.sql` and README; the report draft.
