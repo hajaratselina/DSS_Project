@@ -1,0 +1,16 @@
+﻿<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="131.114.50.57.Group_ID_21_DB.Group_ID_21"
+  DTS:DTSID="{EEB84878-6C55-4BBD-B3EC-79F860ACA688}"
+  DTS:CreationName="OLEDB">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=131.114.50.57;User ID=Group_ID_21;Initial Catalog=Group_ID_21_DB;Provider=MSOLEDBSQL.1;Auto Translate=False;Application Name=SSIS-Assignment11_SSIS-{EEB84878-6C55-4BBD-B3EC-79F860ACA688}131.114.50.57.Group_ID_21_DB.Group_ID_21;">
+      <DTS:Password
+        DTS:Name="Password"
+        Sensitive="1"></DTS:Password>
+    </DTS:ConnectionManager>
+  </DTS:ObjectData>
+</DTS:ConnectionManager>
