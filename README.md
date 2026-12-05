@@ -47,6 +47,8 @@ We build a data warehouse on posts, users and events (likes, retruths, replies a
 ├── Assignment 9/          cumulative likes per post, per category and month (SSIS project, results, SQL check, README)
 ├── Assignment 10/         average likes per post of each category against all the others (SSIS project, results, SQL check, README)
 ├── Assignment 11/         trending and flopping posts per user and category, and for the reposts of Trump (SSIS project, results, SQL check, README)
+├── Assignment 12/         the accounts with a million followers: reach and audience concentration (SSIS project, results, SQL check, README)
+├── Assignment 13/         how concentrated engagement is over the posts (SSIS project, results, SQL check, README)
 └── cleaned/               cleaned files (small ones as CSV, large ones zipped) + README
 ```
 
@@ -67,7 +69,8 @@ Each assignment has its own folder with its own README.
 | 9 | Cumulative likes per category and month | Done (3 Dec): 462 rows (14 categories × 33 months), equal to the SQL check; running total with Merge Join |
 | 10 | Category average likes against the others | Done (3 Dec): 14 rows, equal to the SQL check; Election 2.13 … Reactions 0.35 (No text 9.26, 0.93 without the copied counters); others pooled with an Aggregate and a Merge Join |
 | 11 | Trending and flopping per user and category | Done (4 Dec): Diandra's version of 3 Dec checked and rebuilt on the same design (L-15); 4 files equal to the SQL check; 6.5% of posts trending, 1.0% flopping; Trump file with quotes: 45 trending (44 quotes), 260 flopping (all retruths) |
-| 12–13 | Free queries in SSIS | Not started |
+| 12 | Accounts with a million followers: reach and who likes them | Done (5 Dec): 12 accounts, both files equal to the SQL check (L-17); people 0.63–1.07 likes per post per 1,000 followers, media brands 0.15–0.34; the same 10 heavy likers give 36–44% of every account's likes, almost all through repeats |
+| 13 | Is engagement concentrated in a few posts? | Done (5 Dec): Leslie's question, rebuilt on the server's events (L-19); 120 rows, both files equal their checks. The top 1% of the 890,277 posts hold 58.6% of the engagement, the top 5% 86.4%; 41.6% of posts have none (mostly 2022 retruths). Without copied counters 51.2 / 83.3%, without repeats 44.4 / 78.3%, 2024 scrape 31.7 / 54.9% |
 | 14 | Datacube | Not started |
 | 15–21 | MDX queries and dashboards | Not started |
 
@@ -96,8 +99,9 @@ The full list, with reasons, is in [`DECISIONS.md`](DECISIONS.md). In short:
 - **Python, Assignments 4–6:** the standard library, plus `pyodbc` (the database driver, ODBC Driver 18) for Assignments 5 and 6. The database password is never stored in the repository.
 - **Python, post categories (Assignment 2):** pandas, scikit-learn and mlxtend (any package is allowed there, and the code is not reused later).
 - **Jupyter notebooks** for every Python assignment (1, 2, 4, 5, 6).
-- **SQL Server (SSMS)** for the warehouse and the read-only check scripts; **SSIS** for the load (Assignment 7) and the queries (Assignments 8–13); **SSAS and MDX** for the cube in Part 2.
-- **SSIS projects and the password:** the repository holds none; the committed projects and packages are *DontSaveSensitive*. To run one, set the project **and its packages** to *EncryptSensitiveWithUserKey* and save the password in `DW.conmgr`; before committing, set them all back to *DontSaveSensitive* (Assignment 7–10 READMEs).
+- **SQL Server (SSMS)** for the warehouse and the read-only check scripts; **SSIS** for the load (Assignment 7) and the queries (Assignments 8–13); **SSAS** for the cube (Assignment 14, Part 1); **MDX** and the dashboards in Part 2.
+- **SSIS projects and the password:** the repository holds none; the committed projects and packages are *DontSaveSensitive*. To run one, set the project **and its packages** to *EncryptSensitiveWithUserKey* and save the password in `DW.conmgr`; before committing, set them all back to *DontSaveSensitive* (Assignment 7–13 READMEs).
+- **SSIS output files (Assignments 8–13):** each package writes to `@[$Project::OutputFolder]`, a parameter in `Project.params` that each of us sets to the `results` folder of our own copy. Visual Studio also saves the last value of that expression (the default, `C:\Users\hajar\GitHub\LDS-repo\…`) inside each file connection; that saved value is never used, because the expression is evaluated again at every run.
 
 ## Where to start
 
@@ -112,4 +116,6 @@ The full list, with reasons, is in [`DECISIONS.md`](DECISIONS.md). In short:
 - [`Assignment 9/`](Assignment%209/): the cumulative likes per post (`Assignment9_SSIS/Assignment9_SSIS.slnx`; results in `results/`).
 - [`Assignment 10/`](Assignment%2010/): each category's average likes per post against all the others (`Assignment10_SSIS/Assignment10_SSIS.slnx`; results in `results/`).
 - [`Assignment 11/`](Assignment%2011/): trending and flopping posts per user and category (`Assignment11_SSIS/Assignment11_SSIS.slnx`; results in `results/`).
+- [`Assignment 12/`](Assignment%2012/): the accounts with a million followers (`Assignment12_SSIS/Assignment12_SSIS.slnx`; results in `results/`).
+- [`Assignment 13/`](Assignment%2013/): how concentrated engagement is over the posts (`Assignment13_SSIS/Assignment13_SSIS.slnx`; results in `results/`).
 - [`DECISIONS.md`](DECISIONS.md): read this before writing any query; [`DECISION_LOG.md`](DECISION_LOG.md) explains each change since 28 Nov and where in the course it comes from.

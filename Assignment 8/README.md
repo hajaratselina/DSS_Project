@@ -75,13 +75,13 @@ OLE DB Source (6 fact columns) → Lookup Time (day_night) → Lookup Event type
 - **Overall:** posts 0.564 (posting follows the daily cycle, with about 1 night post for every 1.8 day posts). Likes 0.965, and 0.947 without repeats, so liking is almost flat over the 24 hours.
 - **By number of posts (N5):**
 
-  | posts | users | only at night (no score) | median post score | more at night than by day |
+  | posts | users | only at night (no score) | median post score (users with a score) | score above 1 (users with a score) |
   |---|---|---|---|---|
   | 1 or more | 18,672 | 4,181 | 0 | 11.3% |
   | 10 or more | 3,760 | 19 | 0.535 | 23.0% |
   | 50 or more | 1,751 | 4 | 0.543 | 20.4% |
 
-  With 1 post or more the median is 0: over half of the users who post have no night post, mostly because they posted once or twice. From 10 posts on the median settles at about 0.54, close to the overall 0.564, and about one user in five posts more at night than by day.
+  With 1 post or more the median is 0: over half of the users who post have no night post, mostly because they posted once or twice. From 10 posts on the median settles at about 0.54, close to the overall 0.564, and about one user in five with a score posts more at night than by day (the users who post only at night have no score and are counted apart).
 - **Cases worth naming:**
   - MichaelDC519: 3 night posts against 6,554 by day (0.0005), which looks like scheduled posting.
   - TheExecutioner: 89 posts, all at night (no score).

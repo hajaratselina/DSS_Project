@@ -282,9 +282,9 @@ Two teammates reviewed Assignments 1–7. Every point is tracked in the Docs tra
   - The sample gives 14 rows, 459,023 likes and 2,418 posts; without copied counters 195,371 likes and 2,399 posts. The package's steps (emulated) and the plain SQL of `Assignment10_check.sql` C2 (run in SQLite) both give the Python result exactly.
   - Pooled and unpooled readings differ a lot when categories differ in size: on the server the posts per category run from 4,421 (No text) to 222,444 (Other). On the sample, Election's ratio is 0.46 pooled and 0.47 as the mean of the other averages, but Reactions' is 4.79 against 2.77 and No text's 6.29 against 10.25.
   - **Run on the full table (3 Dec):** 14 rows with all 25,345,226 likes and 890,277 posts (C1, C2a), equal row by row to the plain-SQL query (C2b) and to the spot check (C3); the sample's file equals the Python result.
-  - Ratios: Election 2.13, Media 1.69, Justice 1.61 … Culture 0.54, Reactions 0.35; No text 9.26, but 0.93 without the retruths with copied counters, which carry 94.8% of its likes. Without them the other 13 categories change places only between neighbours.
+  - Ratios: Election 2.13, Media 1.69, Justice 1.60 … Culture 0.53, Reactions 0.35; No text 9.26, but 0.93 without the retruths with copied counters, which carry 94.8% of its likes. Without them the other 13 categories change places only between neighbours.
   - C4: as the mean of the other averages, every ratio falls (Media 0.94, because No text's 253 likes per post weighs as one of 13); known dates only moves No text to 9.41 and the others by less than 0.08; no like falls on a post without a creation on the server.
-  - A side effect of pooling, stated in the README: a large category is compared with the others without itself, so Media (13.5% of the posts) ranks above Justice and Community above Other although their averages are equal.
+  - A side effect of pooling, stated in the README: a large category is compared with the others without itself, so Media (13.5% of the posts) ranks above Justice and Community above Other although their averages are nearly equal.
 - **Why:**
   - "Average likes in the category" is an average per post: likes / posts. Leaving out the posts with no like would compare the liked posts only and hide how often a category goes unnoticed.
   - The pooled average of the others is the average likes of a post outside the category. The mean of the 13 other averages would give a category of 4,421 posts the weight of one of 222,444; an average over a group is the sum over the number of units (DSS I, Appendix B.4). C4 gives it for the report.
@@ -350,3 +350,76 @@ Two teammates reviewed Assignments 1–7. Every point is tracked in the Docs tra
   - In Assignment 11 each author's normal stays over all their posts: a label changes the category a post counts in, not its likes.
 - **Course source:** Assignment 7 assumption check C7 and its rule in `DECISIONS.md` (notes for the report); LDS guide 9.1 (flag doubtful data, keep it, and show its effect).
 - **Changes:** `Assignment 11/Assignment11_confident_labels.sql` and README; the report draft.
+
+## 5 Dec 2026 · Assignment 12
+
+### L-17 · Assignment 12: the accounts with a million followers, their reach and how concentrated their audience is
+- **Rule (Q12):**
+  - The query: for every account with `follower_count` ≥ 1,000,000, its reach (posts, likes, likes per post, likes per post per 1,000 followers, also without the retruths with copied counters) and the concentration of its audience (distinct likers, likes per liker, the share of the top 10 likers, the share of repeated likes, the top-10 share without repeats). A second file names each account's top 10 likers.
+  - Posts and likes as in Assignments 9–11 (`post_created = 1`; `LI` events, every date, repeats counted). The audience columns use only likes by a known user. Every account above the cut is listed, also without posts (dimension rows without facts, clarification sheet).
+  - The top 10 is found with native components: per account, a histogram of the likers by number of likes, a Merge Join of the histogram with itself, and an Aggregate of the likers above each value. A liker's rank is 1 + the likers with more likes, so ties share a rank.
+- **Evidence (5 Dec, `dw_csv` and the A11 result files):**
+  - `DIM_USER` has a follower count for the 21,955 profiled users (median 1,929). 2,079 have 10,000 or more, 155 have 100,000 or more, **12 have a million or more**. 11 of the 12 have posts on the server (`truthsocial` only one); `FoxNews` has none.
+  - The 12 split into people (Trump, Donald Jr., Eric Trump, Scavino: 900–3,300 likes per post on the server) and media brands (NewsMax, Hannity, Bongino, BabylonBee, D'Souza: 220–390 likes per post, with many more posts).
+  - Repeats are concentrated: 20 users hold 62% of all repeated events (Assignment 7, C5), so a big account's likes may come from a small core.
+  - On the sample, the Python result, a step-by-step emulation of the histogram method and the check script's window functions (`ROW_NUMBER`, `RANK`, run in SQLite) agree on every row of both files.
+  - **Run on the full table (5 Dec):** both files equal `Assignment12_check.sql` (C2a sums: 8,599 posts, 6,969,024 likes, 5,922,779 known likes, 236,709 likers, 2,226,525 top-10 likes, 3,952,677 repeated likes; C2b, C3 rows); the sample's files equal the Python result. People (Trump, his sons, Scavino) get 0.63–1.07 likes per post per 1,000 followers, media brands 0.15–0.34. On every account the 10 most active likers give 36–44% of the known likes, and they are the same users (C4: Alan0354 and a1java in the top 10 of all 11 accounts with posts; TUBA1956, UltraMAGA2020, karaleigh729 and the `realDonaldTrump` account in 10). They like 90–98% of an account's posts, each many times: without repeats their share falls to 1.2–8.4%. By follower band (C5) the top-10 share is 38–44% everywhere, while repeats grow with the followers (47% to 67%).
+  - So the concentration is a property of how the events were generated (F1: repeats fall on a small pool of heavy users), and the report gives both readings: with repeats, a few users dominate; counting each user once per post, the audiences are broad.
+- **Why:**
+  - "One or a few accounts with many followers": a million is a round cut that keeps the few largest accounts (12), and C5 of the check script gives the same measures by follower band from 100,000, for context.
+  - Followers are the potential audience; likes per post per 1,000 followers and the audience concentration show who actually reacts and how broadly. It also uses the user dimension in both roles (author and liker).
+  - Assignment 13 (Leslie) looks at how engagement is spread over the posts; Assignment 12 looks at how it is spread over the users who give it, for the largest accounts. The two answer different questions.
+- **Course source:** project text, Assignment 12; LDS guide Part 9 (Lookup, Conditional Split, Aggregate, Derived Column) and 9.3 (Merge Join on sorted inputs, also as a left join); DSS I book, section 2.1 (a dimension used in two roles).
+- **Changes:** Q12; `Assignment 12/` (SSIS project, `Assignment12_check.sql`, README, expected sample files); the root README.
+
+### Considered and not changed
+- **A Script Component with a counter to rank the likers:** not used; the course asks for native components, and the histogram self-join gives the same top 10 exactly.
+- **Engagement per month:** left out of this query; the monthly view belongs to the cube (Assignments 15 and 21).
+- **Likes by the unknown user in the audience columns:** left out, since user −1 is not one person; they still count in `likes`.
+
+## 5 Dec 2026 · Diandra's re-run of Assignments 9-11
+
+### L-18 · Text corrections from Diandra's review and a folder-by-folder check, no result changes
+- **What happened:** Diandra re-ran Assignments 9, 10 and 11 (both packages each) on her laptop: all 12 files equal the ones on GitHub, every row and column, and the numbers in the files match the READMEs. She raised three small points.
+- **1. D4a called the eight dominant retruth rows "reposts of Trump".** They copy Trump's first post, but that post is not in the truths file, so their `original_post_id` is empty and `reposts_trump` = 0 (`DIM_POST`, checked 5 Dec on `dw_csv`: all eight). That is why they are not in Assignment 11's Trump file (her check N5). The flag follows its rule (a retruth whose original is resolved and written by Trump, Assignment 4), so the sentence is corrected, not the flag.
+- **2. Two decimals in Assignment 10 were rounded twice.** The README tables rounded the file's 4-decimal values again: Media's average 44.0850 became 44.09, Justice's ratio 1.6050 became 1.61 and Culture's 0.5350 became 0.54. The exact values are 44.08496, 1.60499 and 0.53497, so 44.08, 1.60 and 0.53. Corrected wherever quoted (Assignment 10 README, L-14, the progress notes, the report draft); the C5 spread table already said 44.08. A scan of every 4-decimal value in the Assignment 9, 10 and 12 result files that ends in 50 found no other figure quoted this way (Assignment 11's shares are computed from the counts).
+- **3. The file connections keep the default output path** (`C:\Users\hajar\…`) as their saved value. That is the last value of the `OutputFolder` expression, which Visual Studio writes into each file connection when it saves; it is evaluated again at every run, so it is never used. Removing it would come back at the next save, so it stays, and the root README explains it.
+- **4. Folder-by-folder review of the same evening** (every README, notebook, check script and SSIS project against the results and the decisions; no result changes, nothing to re-run):
+  - Four Assignment 1 notebooks had markdown notes written before L-13 and L-15 (the second result "without the dominant posts", the Trump file "with the 32,923 retruths", the night-day score "close to 1 for every user"). Each now carries a dated update note; the code and outputs are untouched, so no re-run.
+  - D4b's list of results also given without repeats now includes Q12 (Assignment 12 has the top-10 share without repeats), here and in the Assignment 1 README.
+  - Assignment 8 README: the last two columns of the table by number of posts are over the users with a score (the users who post only at night have none); the headers now say so.
+  - Assignment 11 README: a note that the eight dominant retruth rows are not in the Trump file, and why (point 1).
+  - `cleaned/README.md`: the four files of the human check (`hand_check_human_50_done.csv` and the three readers' files) added to the list of files in the repository.
+  - Root README: the cube (Assignment 14) belongs to Part 1, not Part 2.
+  - Checked and unchanged: the key figures of Assignments 8–12 recomputed from their result files equal the READMEs; every relative link resolves; every notebook ran in order without errors and holds no personal path; every committed SSIS project and package is *DontSaveSensitive* and its only SQL is the source's column list.
+- **Course source:** project text (results must be documented accurately); LDS guide Part 9 (expressions on connection managers).
+- **Changes:** D4a, D4b; the Assignment 1, 8, 10 and 11 READMEs and four Assignment 1 notebooks (markdown only); `cleaned/README.md`; L-14; the root README (Tools); the progress notes and the report draft.
+
+## 5 Dec 2026 · Assignment 13
+
+### L-19 · Assignment 13: engagement concentration over the posts, on the server's events
+- **Rule (Q13):**
+  - Leslie's question and design are kept: is engagement concentrated in a small share of the posts? Likes, retruths, replies and their sum; the share held by the top 1, 5, 10, 25, 50 and 100% of the posts; a second reading without the retruths with copied counters.
+  - What changes:
+    - The source is the fact table: a post's likes, retruths and replies are its `LI`, `RET` and `REP` events (every date, repeats counted), over the posts with their counted creation (`post_created = 1`).
+    - Each measure is ranked on its own.
+    - Three more readings: without repeats (D4b), the 2022 scrape and the 2024 scrape.
+  - The top K is found with native components, as in Q12 (a histogram of the posts per value, joined with itself). The result is a CSV for each copy.
+- **Evidence (5 Dec, Leslie's first version and `dw_csv`):**
+  - Her package read `like_count`, `retruth_count` and `reply_count` from `DIM_POST_IS` (929,582 posts with counters). Recomputed on `dw_csv` it gives exactly her figures: the top 1% hold 52.70%, the top 5% 98.35% (53.28% and 98.53% without copied counters).
+  - But the 35,181 ARFF posts in those counters (median engagement 14,458; truths posts: 1) are 3.8% of the posts and hold 94.2% of the engagement, and 29,621 of the 46,480 posts in the top 5%. The ARFF posts have no events on the server (D6), and their counters are not compressed (F2, W3), so the first reading mostly measured the gap between the two sources.
+  - On the truths posts alone, the same counters give 60.5% for the top 1% and 88.3% for the top 5%. By scrape they differ: the top 1% hold 61% in 2022 and 28% in 2024.
+  - Her package also ranked with a C# Script Component, computed the shares in SQL scripts, and wrote its result into a new table, `OLE_DST_POST_ENGAGEMENT`, in the group database. Its package and project stored an encrypted password (*EncryptSensitiveWithUserKey*) and targeted SQL Server 2025.
+  - On the sample, the Python result, a step-by-step emulation of the histogram method and `Assignment13_check.sql` (window functions, run in SQLite) agree on all 120 rows; C3 of the check script reproduces the first version's figures and the ARFF share.
+  - **Run on the full table (5 Dec):** `concentration_IS.csv` equals `Assignment13_check.sql` C2b on all 120 rows (C2a sums 1,326,182,596 and 27,162,932); the sample's file equals the Python result; C3 gives the first version's 52.70%, 98.35% and the ARFF share 94.23% (29,621 posts). The top 1% of the 890,277 posts hold 58.56% of the engagement, the top 5% 86.38%, the top 10% 94.30%; 370,215 posts (41.6%, all of the 2022 scrape) have none. Without the retruths with copied counters 51.17% and 83.31%; without repeats 44.41% and 78.30%; 2022 scrape 61.21% and 90.17%, 2024 scrape 31.70% and 54.93% (no 2024 post without a like and a reply). 18 of the 20 posts with the most engagement are retruths with copied counters (C4).
+- **Why:**
+  - The clarification sheet says Assignments 7–21 use only the server's events. Likes are the `LI` events, and the counters stay for comparison only (D3). Counters of different sources are never mixed (W3).
+  - Ranking each measure on its own gives the share of that measure held by its own top posts, which is what "concentrated" asks. It also does not depend on how ties are broken.
+  - The readings follow the rules of Assignments 8–12: without copied counters (L-13) and without repeats (D4b). The two scrapes are on different scales (F15).
+  - Native components, a CSV, the shared `DW.conmgr` and *DontSaveSensitive* keep A13 consistent with A8–A12 and with the minimal-SQL rule. A result table in the warehouse would add a table outside schema v6 before the database locks.
+- **Course source:** project text, Assignment 13 and the clarification sheet; LDS guide Part 9 (Aggregate, Union All, Multicast, Derived Column) and 9.3 (Merge Join on sorted inputs); DSS I book, Appendix B.4 (shares of a total over the units).
+- **Changes:** Q13; `Assignment 13/` (SSIS project, `Assignment13_check.sql`, README, expected sample file); the root README. To do on the server before the lock: drop the first version's table `OLE_DST_POST_ENGAGEMENT`.
+
+### Considered and not changed
+- **Ranking by total engagement and reporting the likes, retruths and replies of those posts** (the first version's table): not kept. Ranking each measure on its own answers "how concentrated is each measure"; the engagement rows already rank the posts by their total.
+- **A Gini coefficient:** not added; the six thresholds read more directly and match the first version.

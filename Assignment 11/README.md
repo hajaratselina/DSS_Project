@@ -179,3 +179,4 @@ Without the 39,036 posts whose label has low confidence (4.4% of the posts; Reac
   - A quote is the user's own post with Trump's post inside, and it gets likes of its own (36.2 on average, C4). With quotes, the file has 45 trending posts, 44 of them quotes.
 - **Edge cases** (C3): users with one post; sd = 0; flopping impossible (mean − sd < 0); factor 0 when trending and flopping balance. The report lists them with their counts.
 - **Copied counters:** a retruth with copied counters can be "trending" only because it carries its original's likes. The `_nc` files show the result without them.
+- **The eight dominant retruth rows are not in the Trump file.** They copy Trump's first post, but their original is not in the truths file, so `reposts_trump` = 0 (D4a, L-18; Diandra's check N5). With their copied likes they would only add trending posts that are not their authors' own, and the `_nc` file would leave them out anyway.

@@ -29,7 +29,7 @@
 - `ratio` = avg_likes / avg_likes_others;
 - the same seven figures with `_nc`: without the retruths with copied counters.
 
-Averages and ratios have 4 decimals, rounded half up (L-11). The ratio is computed from the counts, not from the rounded averages. A value is empty if its denominator is 0 (it does not happen on either copy).
+Averages and ratios have 4 decimals, rounded half up (L-11). The ratio is computed from the counts, not from the rounded averages. A value is empty if its denominator is 0 (it does not happen on either copy). The tables below round the exact values to 2 decimals. Rounding the file's 4-decimal values a second time would give 44.09, 1.61 and 0.54 for Media's average and the ratios of Justice and Culture (44.0850, 1.6050 and 0.5350 in the file; exactly 44.08496, 1.60499 and 0.53497).
 
 ## The data flow (both packages, data flow "Category average")
 
@@ -77,8 +77,8 @@ The heavy part is steps 1–5 on 39.5 million rows (the Lookup on `DIM_POST` cac
 |---|---:|---:|---:|---:|---:|---:|---:|
 | No text / media only | 4,421 | 253.35 | 27.35 | **9.26** | 19.63 | 21.16 | **0.93** |
 | Election and January 6 | 27,763 | 58.65 | 27.50 | **2.13** | 36.95 | 20.65 | **1.79** |
-| Media, news links and big tech | 120,428 | 44.09 | 26.03 | **1.69** | 34.51 | 19.07 | **1.81** |
-| Justice, FBI and conspiracy theories | 46,215 | 44.30 | 27.60 | **1.61** | 31.92 | 20.57 | **1.55** |
+| Media, news links and big tech | 120,428 | 44.08 | 26.03 | **1.69** | 34.51 | 19.07 | **1.81** |
+| Justice, FBI and conspiracy theories | 46,215 | 44.30 | 27.60 | **1.60** | 31.92 | 20.57 | **1.55** |
 | Economy, energy and border | 21,448 | 38.81 | 28.21 | **1.38** | 30.76 | 20.92 | **1.47** |
 | Campaign and candidates | 65,981 | 37.31 | 27.76 | **1.34** | 30.80 | 20.38 | **1.51** |
 | Biden, Democrats and the left | 64,068 | 35.94 | 27.89 | **1.29** | 26.37 | 20.75 | **1.27** |
@@ -87,14 +87,14 @@ The heavy part is steps 1–5 on 39.5 million rows (the Lookup on `DIM_POST` cac
 | COVID and health | 16,527 | 21.55 | 28.60 | **0.75** | 19.52 | 21.19 | **0.92** |
 | Community and greetings | 51,619 | 19.88 | 29.00 | **0.69** | 16.79 | 21.43 | **0.78** |
 | Other (general comment) | 222,444 | 19.91 | 31.32 | **0.64** | 15.86 | 22.93 | **0.69** |
-| Culture, sports and entertainment | 38,029 | 15.54 | 29.05 | **0.54** | 14.07 | 21.47 | **0.66** |
+| Culture, sports and entertainment | 38,029 | 15.54 | 29.05 | **0.53** | 14.07 | 21.47 | **0.66** |
 | Reactions | 147,617 | 11.21 | 31.90 | **0.35** | 7.68 | 23.84 | **0.32** |
 
 **What it shows:**
-- **Political news gets the likes.** Election (2.13), Media (1.69), Justice (1.61), Economy (1.38), Campaign (1.34) and Democrats (1.29) are above 1 in both results; Foreign affairs is close to 1; Faith, COVID, Community, Other, Culture and Reactions are below. Without the copied counters the order of these 13 categories changes only between neighbours (Media passes Election; Campaign passes Economy; Faith passes Foreign affairs, at 1.02). Election keeps the highest average without them (36.95 likes per post against Media's 34.51, as in Assignment 9).
+- **Political news gets the likes.** Election (2.13), Media (1.69), Justice (1.60), Economy (1.38), Campaign (1.34) and Democrats (1.29) are above 1 in both results; Foreign affairs is close to 1; Faith, COVID, Community, Other, Culture and Reactions are below. Without the copied counters the order of these 13 categories changes only between neighbours (Media passes Election; Campaign passes Economy; Faith passes Foreign affairs, at 1.02). Election keeps the highest average without them (36.95 likes per post against Media's 34.51, as in Assignment 9).
 - **No text is an artefact of the copied counters.** Its 9.26 falls to 0.93: a third of its posts (1,438 of 4,421) are retruths with copied counters, and they carry 94.8% of its likes (1,061,535 of 1,120,078; 94.9% of the likes with a known date in Assignment 9). A repost of a popular post with no text of its own carries that post's likes. The report gives No text with this note, not as the most liked category.
 - **Reactions is the least liked category** in both results (0.35 and 0.32): posts of three words or fewer with no topic (Assignment 2) get about a third of the likes of a post elsewhere.
-- **The pooled ratio depends a little on a category's size.** The others are every post except the category's own, so a large category moves its own comparison: Media (13.5% of the posts, above average) is compared with weaker others (26.0) and ranks above Justice, though their averages are equal (44.09 and 44.30); Other (25%, below average) is compared with stronger others (31.3) and ranks below Community, though their averages are equal (19.91 and 19.88). The same is why Media passes Election without the copied counters. The averages are in the table, so the report can name both.
+- **The pooled ratio depends a little on a category's size.** The others are every post except the category's own, so a large category moves its own comparison: Media (13.5% of the posts, above average) is compared with weaker others (26.0) and ranks above Justice, though their averages are nearly equal (44.08 and 44.30); Other (25%, below average) is compared with stronger others (31.3) and ranks below Community, though their averages are nearly equal (19.91 and 19.88). The same is why Media passes Election without the copied counters. The averages are in the table, so the report can name both.
 - **The retruths with copied counters** are 5,756 posts (0.65%) with 6,632,190 likes (26.2% of all likes; the same likes as Assignment 9's C6, so none of them has an unknown date).
 
 ### Other readings (C4, full table)

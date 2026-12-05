@@ -8,7 +8,7 @@ GitHub accepts files of up to 25 MB through the website, so the repository holds
 
 | In the repository | Files |
 |---|---|
-| **As CSV** | `categories.csv`, `mined_hashtags.csv`, `hand_check_sample.csv`, `hand_check_done.csv`, `hand_check_human_50.csv`, `posts_arff_clean.csv`, `posts_arff_overlap.csv`, `post_id_map.csv`, `quotes_clean.csv`, `hashtag_items.csv`, `post_hashtags.csv`, `post_urls.csv`, `post_media.csv`, `post_hashtags_orphans.csv`, `post_urls_orphans.csv`, `post_media_orphans.csv`, `open_post_clusters.csv`, `text_mentions.csv`, `text_places.csv`, `text_emoji.csv` |
+| **As CSV** | `categories.csv`, `mined_hashtags.csv`, `hand_check_sample.csv`, `hand_check_done.csv`, `hand_check_human_50.csv`, `hand_check_human_50_done.csv` (with the three readers' files `_DC`, `_SH`, `_LES`), `posts_arff_clean.csv`, `posts_arff_overlap.csv`, `post_id_map.csv`, `quotes_clean.csv`, `hashtag_items.csv`, `post_hashtags.csv`, `post_urls.csv`, `post_media.csv`, `post_hashtags_orphans.csv`, `post_urls_orphans.csv`, `post_media_orphans.csv`, `open_post_clusters.csv`, `text_mentions.csv`, `text_places.csv`, `text_emoji.csv` |
 | **Zipped** (unzip into this folder before use) | `post_categories.zip`, `rule_labels.zip`, `users_clean.zip`, `follows_clean.zip`, `events_clean.zip` (rebuilt 1 Dec from the re-run of 29 Nov, which corrected 8 events) |
 | **Not in the repository** (too large; rebuild with the notebooks) | `posts_clean.csv` (336 MB) and `post_text_fields.csv`, `text_hashtags.csv`, `text_urls.csv`, `url_items.csv`, `media_items.csv` (27–59 MB each) |
 
