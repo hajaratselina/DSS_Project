@@ -40,6 +40,7 @@
 | `results/*_python.csv` | the same four files on the sample |
 | `results/expected_*_python.csv` | the sample's four files computed in Python from `dw_csv` before the run, to compare with the package's |
 | `Assignment11_check.sql` | read-only: coverage (C1), the four files recomputed with `AVG` and `STDEVP` (C2), edge cases (C3), how often reposts of Trump are liked (C4), a spot check of a few users (C5) |
+| `Assignment11_without_repeats.sql` | read-only: the trending and flopping results again without repeated likes, as D4b asks of results that compare users |
 | `Assignment11_confident_labels.sql` | read-only, for Assignments 9–11: every per-category result again without the posts whose label has low confidence, with each category's rank in both readings (L-16) |
 
 **Columns** (every file):
@@ -149,6 +150,12 @@ In `trending_IS`, the other 36,001 rows split into 33,966 with neither a trendin
 The four files equal `expected_*_python.csv`, and the first equals Diandra's run of 3 Dec. The sample has no quote of Trump among its posts, so its Trump file holds only retruths, none trending or flopping. In the sample, 1,087 of the 1,127 users have sd = 0 (Diandra's note): with so few posts per user, the statistic needs the full table.
 
 **Diandra's run of 3 Dec on the full table** (retruths only, every post): the same 54,061 rows, 57,990 trending and 9,257 flopping; her Trump file had 32,813 posts, 1 trending and 260 flopping.
+
+### Without repeated likes (`Assignment11_without_repeats.sql`, D4b)
+Counting each post's likes without the repeated ones (52% of all likes), with each user's mean and sd recomputed the same way. The columns with repeats reproduce the published results exactly (57,990 and 9,257; 45 and 260; the per-category shares).
+- **Every post:** trending rises from 57,990 to 65,745 posts (6.5% to 7.4%), flopping from 9,257 to 13,806 (1.0% to 1.6%); 8,197 users have a trending post instead of 8,262. Repeats pile up on a few posts, so they widen a user's sd; without them more posts stand out on either side.
+- **Per category:** the first six keep their places (No text, Campaign, Faith, Justice, Community, Economy), as do Election, Media and Reactions; COVID and Democrats move up one place, Culture down two, Foreign affairs and Other swap. Every trending share rises, by 0.2–1.9 points, and every flopping share by 0.1–0.7.
+- **Reposts of Trump:** 49 trending instead of 45, 451 flopping instead of 260. Without repeats the users' normal is lower and tighter, so more of their unliked retruths of Trump fall below it; the conclusion holds: the retruths flop and the quotes carry the trending posts.
 
 ### The per-category results on confident labels (`Assignment11_confident_labels.sql`, L-16)
 Without the 39,036 posts whose label has low confidence (4.4% of the posts; Reactions, Other and No text have none), the per-category results of Assignments 9–11 keep their order:
