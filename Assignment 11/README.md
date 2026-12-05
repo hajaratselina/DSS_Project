@@ -119,17 +119,22 @@ In `trending_IS`, the other 36,001 rows split into 33,966 with neither a trendin
 - **A post trends in 6.5% of cases and flops in 1.0%.** 8,262 users have at least one trending post and 3,217 at least one flopping post.
 - **Per category, against each user's own normal:**
 
-  | Category | Trending | Flopping |
-  |---|---:|---:|
-  | No text | 15.5% | 2.0% |
-  | Campaign | 10.8% | 2.4% |
-  | Faith | 8.7% | 1.8% |
-  | Justice | 8.2% | 1.0% |
-  | Community | 8.1% | 1.1% |
-  | Election | 6.8% | 0.8% |
-  | Other | 5.9% | 0.6% |
-  | Media | 5.0% | 0.8% |
-  | Reactions | 3.8% | 0.6% |
+  | Category | Posts | Trending | Flopping | Trending without copied counters |
+  |---|---:|---:|---:|---:|
+  | No text | 4,421 | 15.5% | 2.0% | 9.9% |
+  | Campaign | 65,981 | 10.8% | 2.4% | 11.4% |
+  | Faith | 36,323 | 8.7% | 1.8% | 10.7% |
+  | Justice | 46,215 | 8.2% | 1.0% | 9.6% |
+  | Community | 51,619 | 8.1% | 1.1% | 9.5% |
+  | Economy | 21,448 | 8.0% | 2.0% | 8.8% |
+  | Culture | 38,029 | 7.8% | 2.1% | 9.1% |
+  | COVID | 16,527 | 7.6% | 1.0% | 9.3% |
+  | Democrats | 64,068 | 7.2% | 1.0% | 8.6% |
+  | Election | 27,763 | 6.8% | 0.8% | 8.1% |
+  | Foreign affairs | 27,394 | 6.1% | 1.6% | 7.1% |
+  | Other | 222,444 | 5.9% | 0.6% | 8.2% |
+  | Media | 120,428 | 5.0% | 0.8% | 6.1% |
+  | Reactions | 147,617 | 3.8% | 0.6% | 6.0% |
 
   The order differs from Assignment 10's, which compared categories over all posts. Here each post is compared with its own author: Campaign posts stand out most within an author's output, while Media and Reactions are an author's ordinary posts. No text leads only through the copied counters: without them Campaign (11.4%) and Faith (10.7%) lead, No text falls to 9.9%, and Media (6.1%) and Reactions (6.0%) stay last.
 - **Copied counters hide trending posts.** Without them, trending rises from 57,990 to 71,677. A retruth with copied counters carries its original's likes (about 1,150 on average, Assignment 9 C6), and that inflates its author's sd. For example, the user with the most posts (8,267) has sd 44.5 with them and 1.3 without, and 313 of their Reactions posts then trend. 281 users get a different normal.
