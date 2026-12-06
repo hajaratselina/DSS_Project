@@ -1,0 +1,235 @@
+﻿<Dimension xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="b5d4a27f-aa63-484f-8c00-b5ab9a314a81" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>Flags</ID>
+  <Name>Flags</Name>
+  <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+  <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+  <Annotations>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramLayout</Name>
+      <Value>
+        <dds xmlns="">
+          <diagram fontclsid="{0BE35203-8F91-11CE-9DE3-00AA004BB851}" mouseiconclsid="{0BE35204-8F91-11CE-9DE3-00AA004BB851}" defaultlayout="MSDDS.Rectilinear" defaultlineroute="MSDDS.Rectilinear" version="7" nextobject="2" scale="100" pagebreakanchorx="0" pagebreakanchory="0" pagebreaksizex="0" pagebreaksizey="0" scrollleft="-980" scrolltop="-6767" gridx="150" gridy="150" marginx="5000" marginy="5000" zoom="100" x="5001" y="17410" backcolor="2039583" defaultpersistence="2" PrintPageNumbersMode="3" PrintMarginTop="0" PrintMarginBottom="635" PrintMarginLeft="0" PrintMarginRight="0" marqueeselectionmode="0" mousepointer="0" snaptogrid="0" autotypeannotation="1" showscrollbars="0" viewpagebreaks="0" donotforceconnectorsbehindshapes="1" backpictureclsid="{00000000-0000-0000-0000-000000000000}">
+            <font>
+              <ddsxmlobjectstreamwrapper binary="0100000090019e330100065461686f6d61" />
+            </font>
+            <mouseicon>
+              <ddsxmlobjectstreamwrapper binary="6c74000000000000" />
+            </mouseicon>
+          </diagram>
+          <layoutmanager>
+            <ddsxmlobj />
+          </layoutmanager>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="DIM_FLAGS_IS" left="20" top="0" logicalid="1" controlid="1" masterid="0" hint1="0" hint2="0" width="3000" height="3876" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e0000b80b0000240f0000" />
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="Group_ID_21_DIM_FLAGS_IS" vartype="8" />
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0" />
+          </ddscontrol>
+        </dds>
+      </Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowFriendlyNames</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowRelationshipNames</Name>
+      <Value>false</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:UseDiagramDefaultLayout</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramViewPortLeft</Name>
+      <Value>-980</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramViewPortTop</Name>
+      <Value>-6767</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramBoundingLeft</Name>
+      <Value>20</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramBoundingTop</Name>
+      <Value>0</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramZoom</Name>
+      <Value>100</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ARDiagramLayout</Name>
+      <Value>
+        <DiagramLayout ZoomPercent="100" ViewPortX="0" ViewPortY="0" xmlns="">
+          <Shapes NodeWidth="165">
+            <Shape Id="Flags Key" Expanded="true">
+              <Attributes>
+                <Attribute Id="Flags Key" />
+                <Attribute Id="Post Created" />
+                <Attribute Id="Dominant Post" />
+                <Attribute Id="Media Known" />
+                <Attribute Id="Is Repeat" />
+              </Attributes>
+              <Position x="20" y="20" />
+            </Shape>
+          </Shapes>
+        </DiagramLayout>
+      </Value>
+    </Annotation>
+  </Annotations>
+  <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+  <State>Unprocessed</State>
+  <Source xsi:type="DataSourceViewBinding" dwd:design-time-name="c5a62dee-7572-4e8d-a5ec-9897ddac6b72">
+    <DataSourceViewID>DW_IS</DataSourceViewID>
+  </Source>
+  <ErrorConfiguration dwd:design-time-name="2421c9bb-b1f9-4245-83f0-711727733a66">
+    <KeyNotFound>ReportAndStop</KeyNotFound>
+    <KeyDuplicate>ReportAndStop</KeyDuplicate>
+    <NullKeyNotAllowed>ReportAndStop</NullKeyNotAllowed>
+  </ErrorConfiguration>
+  <CurrentStorageMode>Molap</CurrentStorageMode>
+  <Attributes>
+    <Attribute dwd:design-time-name="bc4a937e-5947-49cf-a13b-e2a6467a7f67">
+      <ID>Flags Key</ID>
+      <Name>Flags Key</Name>
+      <Usage>Key</Usage>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="c2c1e9ce-db96-41b5-a550-389831e19063">
+          <DataType>UnsignedTinyInt</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="4b61b56a-8bc5-4a82-9c03-5eb3bd821a6f">
+            <TableID>Group_ID_21_DIM_FLAGS_IS</TableID>
+            <ColumnID>flags_key</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <AttributeRelationships>
+        <AttributeRelationship dwd:design-time-name="251a5ce2-6ce0-4d95-92d7-58563e241883">
+          <AttributeID>Is Repeat</AttributeID>
+          <Name>Repeat</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="2373688e-b992-4d97-8a21-28f24af92c38">
+          <AttributeID>Dominant Post</AttributeID>
+          <Name>Dominant</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="46112eeb-e1ab-458b-86c0-9255809e36c5">
+          <AttributeID>Post Created</AttributeID>
+          <Name>Created</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="3105a541-836a-403a-a384-1123d6e91be2">
+          <AttributeID>Media Known</AttributeID>
+          <Name>Media</Name>
+        </AttributeRelationship>
+      </AttributeRelationships>
+      <OrderBy>Key</OrderBy>
+      <AttributeHierarchyOrdered>false</AttributeHierarchyOrdered>
+      <AttributeHierarchyVisible>false</AttributeHierarchyVisible>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="b96e91dd-dad6-4759-b8dc-91ef99fee473">
+      <ID>Is Repeat</ID>
+      <Name>Repeat</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="372cd9cc-50b4-40ad-97c6-47e220093a52">
+          <DataType>Boolean</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="5d1e5ba7-bef6-4675-8992-24444a701978">
+            <TableID>Group_ID_21_DIM_FLAGS_IS</TableID>
+            <ColumnID>is_repeat</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="3f50efe9-575c-427a-9610-e5b93de7ebfe">
+        <DataType>WChar</DataType>
+        <DataSize>20</DataSize>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="19728e94-417b-40e6-94a0-5faee6f68a4f">
+          <TableID>Group_ID_21_DIM_FLAGS_IS</TableID>
+          <ColumnID>repeat_label</ColumnID>
+        </Source>
+      </NameColumn>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="7b1a80c8-4c50-449b-ac71-22a77b80457c">
+      <ID>Dominant Post</ID>
+      <Name>Dominant</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="4bb13bd8-8c4c-4f00-be24-cf4acb2162ce">
+          <DataType>Boolean</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="8aba3f2a-3e7b-436e-a41e-ded5bfb57e1e">
+            <TableID>Group_ID_21_DIM_FLAGS_IS</TableID>
+            <ColumnID>dominant_post</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="f19db91d-a7be-4b2d-8df3-b9ec237e904b">
+        <DataType>WChar</DataType>
+        <DataSize>20</DataSize>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="179bc04b-281d-4944-9074-90714534a151">
+          <TableID>Group_ID_21_DIM_FLAGS_IS</TableID>
+          <ColumnID>dominant_label</ColumnID>
+        </Source>
+      </NameColumn>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="fc99677c-947f-4b25-a7d7-6ce590a35b4b">
+      <ID>Post Created</ID>
+      <Name>Created</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="cae37ebd-7f56-481b-bc61-71f8dab1ca09">
+          <DataType>Boolean</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="6c5fa467-4631-443a-b79e-38d6ba89baeb">
+            <TableID>Group_ID_21_DIM_FLAGS_IS</TableID>
+            <ColumnID>post_created</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="1a0f05c8-31fa-4140-acc6-6e7d6e439909">
+        <DataType>WChar</DataType>
+        <DataSize>20</DataSize>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="20501665-ea7e-4ee6-9a60-72e407512e72">
+          <TableID>Group_ID_21_DIM_FLAGS_IS</TableID>
+          <ColumnID>created_label</ColumnID>
+        </Source>
+      </NameColumn>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="4af479e2-8971-4ffb-a409-97851b78666c">
+      <ID>Media Known</ID>
+      <Name>Media</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="cda98bdb-3ad4-4dc8-8f61-b521ed4c5770">
+          <DataType>Boolean</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="76d3ed3d-d018-425a-87e1-307c800cf412">
+            <TableID>Group_ID_21_DIM_FLAGS_IS</TableID>
+            <ColumnID>media_known</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="c6bac57b-c5c7-4148-ac74-10fa6713c83e">
+        <DataType>WChar</DataType>
+        <DataSize>20</DataSize>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="48c5413a-e4fe-4ac5-b7a7-c192d1242c7e">
+          <TableID>Group_ID_21_DIM_FLAGS_IS</TableID>
+          <ColumnID>media_label</ColumnID>
+        </Source>
+      </NameColumn>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+  </Attributes>
+  <ddl300:ProcessingState>Unprocessed</ddl300:ProcessingState>
+</Dimension>

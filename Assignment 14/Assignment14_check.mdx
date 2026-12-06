@@ -1,0 +1,26 @@
+// Assignment 14 · check of the cube against earlier results
+// Run in SSMS: connect to Analysis Services at http://131.114.50.57/olap/msmdpump.dll,
+// New Query > MDX, database Group_ID_21_Cube. Read-only: changes nothing.
+// Run one check at a time: select it and press F5.
+
+// C1. Events per event type
+//     Expected: likes 25,345,226 · retruths 9,763,673 · replies 3,313,991 (Assignment 13, C1);
+//     creations 1,034,697 (repeats included); total 39,457,587 (every fact row).
+SELECT [Measures].[Events] ON 0,
+       [Event Type].[Event Type].MEMBERS ON 1
+FROM [TruthSocial];
+
+// C2. Counted post creations (flag post_created)
+//     Expected: Post creation 890,277 (the posts of Assignments 12 and 13).
+//     Fewer than the 1,034,697 creation events of C1, which include repeated creations.
+SELECT [Measures].[Events] ON 0,
+       [Flags].[Created].MEMBERS ON 1
+FROM [TruthSocial];
+
+// C3. Events on realDonaldTrump's posts (author user_key 19119), per event type
+//     Expected: likes 4,137,965 (Assignment 12, big_accounts_IS.csv).
+//     Creation events 1,262 include one repeat; Assignment 12 counts 1,261 posts.
+SELECT [Measures].[Events] ON 0,
+       [Event Type].[Event Type].MEMBERS ON 1
+FROM [TruthSocial]
+WHERE [Author].[User].&[19119];
