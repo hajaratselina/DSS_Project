@@ -429,7 +429,7 @@ Two teammates reviewed Assignments 1–7. Every point is tracked in the Docs tra
 ### L-20 · The datacube: Diandra's project, reviewed against the course slides and the queries of Part 2
 - **Rule (Q14):**
   - One cube, `TruthSocial` (Analysis Services database `Group_ID_21_Cube`), on `FACT_EVENTS_IS` and its six dimension tables, `_IS` only (D6, clarification sheet).
-  - Built by Diandra as a Visual Studio Analysis Services project (`Assignment 14/Assignment14_SSAS/`, solution `Group_ID_21_Cube.slnx`), deployed and processed on 6 Dec. Reviewed the same day and completed (the review fixes are listed below).
+  - Built by Diandra as a Visual Studio Analysis Services project (`Assignment 14/Assignment14_SSAS/`, solution `Group_ID_21_Cube.slnx`), deployed and processed on 6 Dec. Reviewed on 6–7 Dec and redeployed on 7 Dec (the review fixes are listed below).
   - Dimensions and hierarchies:
     - Date, type Time. Calendar: Year → Quarter → Month → Day. Seasons: Season Year → Season → Day. Months, quarters and seasons are keyed on the unique `month_key`, `quarter_key` and `season_key` (L-08).
     - Time. Day part: Day Night → Part Of Day → Hour (L-03).
@@ -470,3 +470,4 @@ Two teammates reviewed Assignments 1–7. Every point is tracked in the Docs tra
 - **Build warnings** ("create hierarchies" on Category, Flags and User; "avoid visible attribute hierarchies" on Date and Time): left. They are best-practice hints; the queries use the attributes directly.
 - **The provider:** .NET SqlClient, as the project refused the newest OLE DB driver; it affects processing time only.
 - **Aggregation design:** none for now. The cube is small enough for MOLAP without designed aggregations; if the Part 2 queries are slow, the wizard can add them without changing any result.
+- **Sorting the *Unknown* members last, or the categories by key** (review of 7 Dec): not changed. Moving *Unknown* after 2026 would let `PrevMember` and `ParallelPeriod` skip it, but it means new member keys and a redeploy for what one filter in the A17 and A18 queries does; the categories sort by name, and a query or dashboard that needs the order of Assignments 9–11 orders by the key. Nothing in Assignments 15–21 needs a new table or view in the warehouse, so the lock of 11 Dec blocks nothing in Part 2.

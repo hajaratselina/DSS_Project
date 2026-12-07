@@ -2,7 +2,7 @@
 
 **The project text:** build a data cube on the data warehouse, with the dimensions, hierarchies and measures needed to answer the MDX queries of Assignments 15–21.
 
-**Our cube:** `TruthSocial` in the SSAS database `Group_ID_21_Cube`, built on the server's tables (`_IS`). One measure group on the fact table of the events, six dimensions, and the user dimension in two roles: the user who acts (likes, retruths, replies) and the author of the post. Built by Diandra (6 Dec); reviewed and completed the same day (L-20): account names, *Unknown* labels, the parts of the day in time order, the database ID of the course's set-up, a Posts measure and the calculated measures.
+**Our cube:** `TruthSocial` in the SSAS database `Group_ID_21_Cube`, built on the server's tables (`_IS`). One measure group on the fact table of the events, six dimensions, and the user dimension in two roles: the user who acts (likes, retruths, replies) and the author of the post. Built by Diandra (6 Dec); reviewed on 6–7 Dec and redeployed on 7 Dec (L-20): account names, *Unknown* labels, the parts of the day in time order, the database ID of the course's set-up, a Posts measure and the calculated measures.
 
 ## Why it is built this way
 - **The queries decide the dimensions.** Assignments 15–21 count events by time (day, month, quarter, season, hour, part of day), by event type, by category, by user and by the event flags. Every one of these is a key on `FACT_EVENTS_IS`, so the cube needs only the fact table and the dimensions it points to.
@@ -12,7 +12,7 @@
 
 ## How we read it
 - **Source:** the server's warehouse, `Group_ID_21_DB`, schema `Group_ID_21`, tables ending in `_IS` (clarification sheet: Assignments 7–21 use only the server's events).
-- **Unknown members** (W11): the rows with key −1 in every dimension (unknown user, date, hour, category) are ordinary members, shown as "Unknown" (LDS guide 11.3). No foreign key is NULL, so every event is counted.
+- **Unknown members** (W11): the rows with key −1 (unknown user, date, hour, category) are ordinary members, shown as "Unknown" (LDS guide 11.3). No foreign key is NULL, so every event is counted.
 - **Likes, retruths and replies** are `Events` of one event type (D3). The calculated measures `Likes`, `Retruths`, `Replies` and `Creations` fix that type themselves, so a query does not have to slice by `Event Type` (put them beside `[Event Type]` on an axis and every row shows the same number: use `Events` there).
 - **Counted creations:** a post is counted once, on its creation event that is not a repeat. The `Posts` measure sums `post_created` (L2); `Flags` > `Created` = "Post creation" gives the same number as a slice. `Creations` (event type CR) counts every creation event, repeats included.
 - **Repeats** (D4b): `Flags` > `Repeat` separates first-time events from repeated ones, so every result can be given with and without repeats.
@@ -23,7 +23,7 @@
 | File | What it is |
 |---|---|
 | `Assignment14_SSAS/` | the SSAS project (`Group_ID_21_Cube.slnx`): the data source `DW.ds`, the data source view `DW_IS.dsv`, six dimensions (`.dim`), the cube `TruthSocial.cube` and its partition |
-| `Assignment14_check.mdx` | read-only: the cube's numbers (C1–C10): totals against Assignments 10–13, and by year, category, season, account, part of the day, plus the member counts |
+| `Assignment14_check.mdx` | read-only: the cube's numbers (C1–C10): totals against Assignments 12–13, and by year, category, season, account, part of the day, plus the member counts |
 | `Assignment14_check.sql` | read-only: the same C1–C10 in plain SQL on the `_IS` tables; each must equal its MDX twin |
 
 ## The cube
@@ -83,7 +83,7 @@ The media measures are known only for the 2022 truths posts (`Flags` > `Media` =
    - **The database ID** (`Assignment14_SSAS.database`) is `Group_ID_21_Cube`, as the course's set-up asks (the ID, not only the name, carries the account). The first deployment (6 Dec) used the ID `Assignment14_SSAS`. In SSMS, open the server's Databases folder and check each of our databases (right-click > Properties > ID). If one has the ID `Assignment14_SSAS`, whatever its name, delete it first (right-click > Delete > OK): otherwise the deployment either stops because the name is taken or leaves two copies of the cube. Deleting only removes the deployed copy; the next step rebuilds it.
 4. Right-click the project > Deploy. It builds, deploys and processes the cube: about 3.5 minutes over the VPN, with a delay of about 30 seconds at each deploy and process (course slides).
 5. **To query it:** SSMS > Connect > Analysis Services, server `http://131.114.50.57/olap/msmdpump.dll`, Windows Authentication. New Query > MDX, database `Group_ID_21_Cube`. Run `Assignment14_check.mdx` one check at a time (select it, F5), and `Assignment14_check.sql` on the database engine (`131.114.50.57`, `Group_ID_21_DB`): each C must give the same numbers in both.
-6. **Before committing:** do not add the `.user` files or the `bin`/`obj` folders; check that `DW.ds` has `Password=` with nothing after it.
+6. **Before committing:** deploying makes Visual Studio rewrite `DW.ds` and `Group_ID_21_Cube.dwproj` (it adds `Persist Security Info=True` and a new internal id, no password): undo both with `git restore "Assignment 14/Assignment14_SSAS/DW.ds" "Assignment 14/Assignment14_SSAS/Group_ID_21_Cube.dwproj"`. Do not add the `.user` files or the `bin`/`obj`/`.vs` folders (they are git-ignored); check that `DW.ds` has `Password=` with nothing after it.
 
 ## Results
 
@@ -119,7 +119,8 @@ C3 also gives 1,262 creation events on Trump's posts against Assignment 12's 1,2
 The review's fixes show in the results: accounts carry their usernames, every −1 member reads "Unknown", and the parts of the day come in time order. Categories are listed alphabetically in the cube (by key in SQL); the numbers are the same.
 
 ## Notes for the report
-- **Naming** (course slides): the SSAS project and database carry the group's account, `Group_ID_21_Cube`, as the other groups' cubes on the server.
+- **Naming** (course slides): the SSAS project and database carry the group's account, `Group_ID_21_Cube`.
 - **The provider:** the data source uses the .NET SqlClient provider. The project refused the newest OLE DB driver ("the specified provider is not supported"); the build suggests OLE DB for speed, which matters only for processing time, not for the result.
 - **Build warnings left on purpose:** "create hierarchies" on Category, Flags and User (they have no natural levels) and "avoid visible attribute hierarchies" on Date and Time (the MDX queries use the attributes directly). They are best-practice hints, not errors.
+- **For the queries of Part 2:** the *Unknown* members sort first (key −1), so `PrevMember` or `ParallelPeriod` on 2022 or on a season of 2022 lands on *Unknown*; Assignments 17 and 18 leave it out explicitly (L-20). Categories sort by name; a query that wants the order of Assignments 9–11 orders by the key.
 - **No post dimension and no copied-counters flag in the cube** (W16, L-13): results that need single posts or the retruths with copied counters stay with the SSIS queries (Assignments 9–13).
