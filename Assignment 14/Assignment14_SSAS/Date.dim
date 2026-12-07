@@ -127,7 +127,6 @@
     <Attribute dwd:design-time-name="43a5b268-4849-493b-9c40-21d647f7dc80">
       <ID>Date Key</ID>
       <Name>Day</Name>
-      <Type>Date</Type>
       <Usage>Key</Usage>
       <KeyColumns>
         <KeyColumn dwd:design-time-name="6c255b4f-67f4-4d11-a738-526326edd670">
@@ -138,11 +137,12 @@
           </Source>
         </KeyColumn>
       </KeyColumns>
-      <NameColumn dwd:design-time-name="61e36c7e-31da-4d19-be3d-c2f234744823">
+      <NameColumn dwd:design-time-name="8c371b3f-adc4-4f85-90d1-419c49d620bb">
         <DataType>WChar</DataType>
-        <Source xsi:type="ColumnBinding" dwd:design-time-name="431bb902-2ab6-4393-8448-e3d2fa2e75c7">
+        <DataSize>10</DataSize>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="ce09148f-a698-4746-a5ad-bba59b55b46f">
           <TableID>Group_ID_21_DIM_DATE_IS</TableID>
-          <ColumnID>full_date</ColumnID>
+          <ColumnID>date_label</ColumnID>
         </Source>
       </NameColumn>
       <AttributeRelationships>
@@ -162,7 +162,6 @@
     <Attribute dwd:design-time-name="f2dfa830-0005-41c0-bfb7-054e8a814fdd">
       <ID>Month Key</ID>
       <Name>Month</Name>
-      <Type>Months</Type>
       <KeyColumns>
         <KeyColumn dwd:design-time-name="f2f9eaa1-c0fb-4ec4-bf5f-b1c50239199f">
           <DataType>Integer</DataType>
@@ -193,7 +192,6 @@
     <Attribute dwd:design-time-name="fd06272a-052f-4147-80c3-05af80673d8c">
       <ID>Quarter Key</ID>
       <Name>Quarter</Name>
-      <Type>Quarters</Type>
       <KeyColumns>
         <KeyColumn dwd:design-time-name="903f1b19-dcb7-4478-8a6c-061ec928088a">
           <DataType>Integer</DataType>
@@ -224,7 +222,6 @@
     <Attribute dwd:design-time-name="ecbba018-6067-4057-bfbe-fd80937c8f4d">
       <ID>Year</ID>
       <Name>Year</Name>
-      <Type>Years</Type>
       <KeyColumns>
         <KeyColumn dwd:design-time-name="ca27b256-c969-4e28-96a0-a7d8f118c500">
           <DataType>SmallInt</DataType>
@@ -234,11 +231,12 @@
           </Source>
         </KeyColumn>
       </KeyColumns>
-      <NameColumn dwd:design-time-name="fe6addb4-6eda-4724-9537-fac1965f22ea">
+      <NameColumn dwd:design-time-name="62aa0fc0-ae81-4539-bb9e-be932d8e54db">
         <DataType>WChar</DataType>
-        <Source xsi:type="ColumnBinding" dwd:design-time-name="209063f9-e413-4615-95c3-35161c4c063c">
+        <DataSize>10</DataSize>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="87eb151a-a95d-4293-8e12-f4895032d22c">
           <TableID>Group_ID_21_DIM_DATE_IS</TableID>
-          <ColumnID>year</ColumnID>
+          <ColumnID>year_label</ColumnID>
         </Source>
       </NameColumn>
       <OrderBy>Key</OrderBy>
@@ -257,11 +255,12 @@
           </Source>
         </KeyColumn>
       </KeyColumns>
-      <NameColumn dwd:design-time-name="ef4282f8-c1e1-4c2d-9ca0-4f3dcf9a8275">
+      <NameColumn dwd:design-time-name="a9d25601-90e2-4531-8eaa-56659902d16e">
         <DataType>WChar</DataType>
-        <Source xsi:type="ColumnBinding" dwd:design-time-name="cb7b79b4-d7fb-4029-8153-b8545a8351c3">
+        <DataSize>10</DataSize>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="b00c1d54-e187-4a38-b673-97d69b45fe68">
           <TableID>Group_ID_21_DIM_DATE_IS</TableID>
-          <ColumnID>season_year</ColumnID>
+          <ColumnID>season_year_label</ColumnID>
         </Source>
       </NameColumn>
       <OrderBy>Key</OrderBy>

@@ -304,6 +304,7 @@
                   <xs:element name="media_count" msprop:FriendlyName="media_count" msprop:DbColumnName="media_count" msprop:design-time-name="76f835ad-e854-4429-b54a-43e65009520c" type="xs:int" />
                   <xs:element name="media_kb" msprop:FriendlyName="media_kb" msprop:DbColumnName="media_kb" msprop:design-time-name="53c80d98-52f9-40cd-89fc-dd37ae42a71a" type="xs:int" />
                   <xs:element name="media_kb_first_use" msprop:FriendlyName="media_kb_first_use" msprop:DbColumnName="media_kb_first_use" msprop:design-time-name="7777dc5b-97b7-4f76-b77e-dd5dffa9f290" type="xs:int" />
+                  <xs:element name="post_created_n" msdata:ReadOnly="true" msprop:Description="" msprop:design-time-name="37d6d940-a831-40db-a504-d40ba9c7359c" msprop:IsLogical="True" msprop:DbColumnName="post_created_n" msprop:ComputedColumnExpression="CAST(post_created AS INT)" type="xs:int" minOccurs="0" />
                 </xs:sequence>
               </xs:complexType>
             </xs:element>
@@ -342,24 +343,45 @@
                   </xs:element>
                   <xs:element name="season_year" msprop:FriendlyName="season_year" msprop:DbColumnName="season_year" msprop:design-time-name="fbe36959-fcfc-414e-9e61-7f9c359985b5" type="xs:short" />
                   <xs:element name="season_key" msprop:FriendlyName="season_key" msprop:DbColumnName="season_key" msprop:design-time-name="651bc1d1-155b-4e9e-8142-0b54299b400c" type="xs:int" />
-                  <xs:element name="quarter_label" msdata:ReadOnly="true" msprop:Description="" msprop:design-time-name="faaa6a98-4bfb-410f-b1f7-f7f99361fcb2" msprop:IsLogical="True" msprop:DbColumnName="quarter_label" msprop:ComputedColumnExpression="CAST(year AS NVARCHAR(4)) + ' Q' + CAST(quarter AS NVARCHAR(1))" minOccurs="0">
+                  <xs:element name="quarter_label" msdata:ReadOnly="true" msprop:Description="" msprop:design-time-name="faaa6a98-4bfb-410f-b1f7-f7f99361fcb2" msprop:IsLogical="True" msprop:DbColumnName="quarter_label" msprop:ComputedColumnExpression="CASE WHEN quarter_key = -1 THEN N'Unknown' ELSE CAST(year AS NVARCHAR(4)) + N' Q' + CAST(quarter AS NVARCHAR(1)) END" minOccurs="0">
                     <xs:simpleType>
                       <xs:restriction base="xs:string">
                         <xs:maxLength value="7" />
                       </xs:restriction>
                     </xs:simpleType>
                   </xs:element>
-                  <xs:element name="month_label" msdata:ReadOnly="true" msprop:Description="" msprop:design-time-name="ed8f4095-03d1-40ec-97d4-a5a7adf74fa9" msprop:IsLogical="True" msprop:DbColumnName="month_label" msprop:ComputedColumnExpression="month_name + ' ' + CAST(year AS NVARCHAR(4))" minOccurs="0">
+                  <xs:element name="month_label" msdata:ReadOnly="true" msprop:Description="" msprop:design-time-name="ed8f4095-03d1-40ec-97d4-a5a7adf74fa9" msprop:IsLogical="True" msprop:DbColumnName="month_label" msprop:ComputedColumnExpression="CASE WHEN month_key = -1 THEN N'Unknown' ELSE month_name + N' ' + CAST(year AS NVARCHAR(4)) END" minOccurs="0">
                     <xs:simpleType>
                       <xs:restriction base="xs:string">
                         <xs:maxLength value="15" />
                       </xs:restriction>
                     </xs:simpleType>
                   </xs:element>
-                  <xs:element name="season_label" msdata:ReadOnly="true" msprop:Description="" msprop:design-time-name="b3acfc6a-7159-4f2b-b693-67fc3eb64c83" msprop:IsLogical="True" msprop:DbColumnName="season_label" msprop:ComputedColumnExpression="season + ' ' + CAST(season_year AS NVARCHAR(4))" minOccurs="0">
+                  <xs:element name="season_label" msdata:ReadOnly="true" msprop:Description="" msprop:design-time-name="b3acfc6a-7159-4f2b-b693-67fc3eb64c83" msprop:IsLogical="True" msprop:DbColumnName="season_label" msprop:ComputedColumnExpression="CASE WHEN season_key = -1 THEN N'Unknown' ELSE season + N' ' + CAST(season_year AS NVARCHAR(4)) END" minOccurs="0">
                     <xs:simpleType>
                       <xs:restriction base="xs:string">
                         <xs:maxLength value="15" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="date_label" msdata:ReadOnly="true" msprop:Description="" msprop:design-time-name="59177428-a9f4-46cb-be51-1d6f01658a88" msprop:IsLogical="True" msprop:DbColumnName="date_label" msprop:ComputedColumnExpression="CASE WHEN date_key = -1 THEN N'Unknown' ELSE CONVERT(NVARCHAR(10), full_date, 23) END" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="10" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="year_label" msdata:ReadOnly="true" msprop:Description="" msprop:design-time-name="62e2d647-5360-4f77-a140-c1b097c4a099" msprop:IsLogical="True" msprop:DbColumnName="year_label" msprop:ComputedColumnExpression="CASE WHEN year = -1 THEN N'Unknown' ELSE CAST(year AS NVARCHAR(4)) END" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="10" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="season_year_label" msdata:ReadOnly="true" msprop:Description="" msprop:design-time-name="f456a79a-976d-4c43-9925-0a6534e1292e" msprop:IsLogical="True" msprop:DbColumnName="season_year_label" msprop:ComputedColumnExpression="CASE WHEN season_year = -1 THEN N'Unknown' ELSE CAST(season_year AS NVARCHAR(4)) END" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="10" />
                       </xs:restriction>
                     </xs:simpleType>
                   </xs:element>
@@ -392,6 +414,8 @@
                       </xs:restriction>
                     </xs:simpleType>
                   </xs:element>
+                  <xs:element name="part_of_day_key" msdata:ReadOnly="true" msprop:Description="" msprop:design-time-name="e0626d00-75ec-4a53-a27f-a55fb4db5481" msprop:IsLogical="True" msprop:DbColumnName="part_of_day_key" msprop:ComputedColumnExpression="CASE part_of_day WHEN N'Morning' THEN 1 WHEN N'Afternoon' THEN 2 WHEN N'Evening' THEN 3 WHEN N'Night' THEN 4 ELSE -1 END" type="xs:int" minOccurs="0" />
+                  <xs:element name="day_night_key" msdata:ReadOnly="true" msprop:Description="" msprop:design-time-name="4b3b5a3c-4abf-4ea4-8b3c-16e79bac997b" msprop:IsLogical="True" msprop:DbColumnName="day_night_key" msprop:ComputedColumnExpression="CASE day_night WHEN N'Day' THEN 1 WHEN N'Night' THEN 2 ELSE -1 END" type="xs:int" minOccurs="0" />
                 </xs:sequence>
               </xs:complexType>
             </xs:element>
@@ -483,6 +507,13 @@
                     <xs:simpleType>
                       <xs:restriction base="xs:string">
                         <xs:maxLength value="100" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="account_name" msdata:ReadOnly="true" msprop:Description="" msprop:design-time-name="655964d4-9834-46af-a41d-e92c800951a8" msprop:IsLogical="True" msprop:DbColumnName="account_name" msprop:ComputedColumnExpression="CASE WHEN is_unknown = 1 THEN N'Unknown' ELSE COALESCE(NULLIF(username, N''), N'user ' + CAST(COALESCE(same_account_as, user_id) AS NVARCHAR(20))) END" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="130" />
                       </xs:restriction>
                     </xs:simpleType>
                   </xs:element>

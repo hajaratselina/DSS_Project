@@ -406,7 +406,7 @@
   <MeasureGroups>
     <MeasureGroup dwd:design-time-name="eec3992c-b16d-4b4a-b106-45045cdd6034">
       <ID>FACT EVENTS IS</ID>
-      <Name>FACT EVENTS IS</Name>
+      <Name>Events</Name>
       <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
       <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
       <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
@@ -454,6 +454,17 @@
             <DataSize>4</DataSize>
             <Source xsi:type="RowBinding" dwd:design-time-name="b9a7fbd9-2408-48cd-b5c0-96138382bc53">
               <TableID>Group_ID_21_FACT_EVENTS_IS</TableID>
+            </Source>
+          </Source>
+        </Measure>
+        <Measure dwd:design-time-name="132b7b24-6776-449b-b23c-4682a6d27794">
+          <ID>Posts</ID>
+          <Name>Posts</Name>
+          <Source dwd:design-time-name="f132875c-574f-4376-a9b4-a3b8874b0b9c">
+            <DataType>Integer</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="16db60fa-d9b5-4fe0-a494-1ea930b788b6">
+              <TableID>Group_ID_21_FACT_EVENTS_IS</TableID>
+              <ColumnID>post_created_n</ColumnID>
             </Source>
           </Source>
         </Measure>
@@ -594,4 +605,48 @@
   <Source dwd:design-time-name="2131fd8f-6f47-4c59-accd-fafa53d77749">
     <DataSourceViewID>DW_IS</DataSourceViewID>
   </Source>
+  <MdxScripts>
+    <MdxScript dwd:design-time-name="1564ac69-c524-4fda-b8c1-371f98e56deb">
+      <ID>MdxScript</ID>
+      <Name>MdxScript</Name>
+      <Commands>
+        <Command>
+          <Text>CALCULATE;
+
+/* Assignment 14: calculated measures, defined once for A15-A21 */
+CREATE MEMBER CURRENTCUBE.[Measures].[Creations]
+ AS ([Measures].[Events], [Event Type].[Event Type].&amp;[1]),
+ FORMAT_STRING = &quot;#,##0&quot;, VISIBLE = 1, ASSOCIATED_MEASURE_GROUP = 'Events';
+
+CREATE MEMBER CURRENTCUBE.[Measures].[Likes]
+ AS ([Measures].[Events], [Event Type].[Event Type].&amp;[2]),
+ FORMAT_STRING = &quot;#,##0&quot;, VISIBLE = 1, ASSOCIATED_MEASURE_GROUP = 'Events';
+
+CREATE MEMBER CURRENTCUBE.[Measures].[Retruths]
+ AS ([Measures].[Events], [Event Type].[Event Type].&amp;[3]),
+ FORMAT_STRING = &quot;#,##0&quot;, VISIBLE = 1, ASSOCIATED_MEASURE_GROUP = 'Events';
+
+CREATE MEMBER CURRENTCUBE.[Measures].[Replies]
+ AS ([Measures].[Events], [Event Type].[Event Type].&amp;[4]),
+ FORMAT_STRING = &quot;#,##0&quot;, VISIBLE = 1, ASSOCIATED_MEASURE_GROUP = 'Events';
+
+CREATE MEMBER CURRENTCUBE.[Measures].[Engagement]
+ AS [Measures].[Likes] + [Measures].[Retruths] + [Measures].[Replies],
+ FORMAT_STRING = &quot;#,##0&quot;, VISIBLE = 1, ASSOCIATED_MEASURE_GROUP = 'Events';
+
+CREATE MEMBER CURRENTCUBE.[Measures].[Likes per Post]
+ AS IIF([Measures].[Posts] = 0, NULL, [Measures].[Likes] / [Measures].[Posts]),
+ FORMAT_STRING = &quot;#,##0.00&quot;, VISIBLE = 1, ASSOCIATED_MEASURE_GROUP = 'Events';
+
+CREATE MEMBER CURRENTCUBE.[Measures].[Media GB]
+ AS [Measures].[Media KB] / 1048576,
+ FORMAT_STRING = &quot;#,##0.00&quot;, VISIBLE = 1, ASSOCIATED_MEASURE_GROUP = 'Events';
+
+CREATE MEMBER CURRENTCUBE.[Measures].[Media GB First Use]
+ AS [Measures].[Media KB First Use] / 1048576,
+ FORMAT_STRING = &quot;#,##0.00&quot;, VISIBLE = 1, ASSOCIATED_MEASURE_GROUP = 'Events';</Text>
+        </Command>
+      </Commands>
+    </MdxScript>
+  </MdxScripts>
 </Cube>

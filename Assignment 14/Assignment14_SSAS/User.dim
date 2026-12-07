@@ -140,6 +140,14 @@
           </Source>
         </KeyColumn>
       </KeyColumns>
+      <NameColumn dwd:design-time-name="0882e92e-fbfb-4920-8d77-b06eccdbb759">
+        <DataType>WChar</DataType>
+        <DataSize>130</DataSize>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="48b57af3-0901-422d-95c2-559c6ed751cc">
+          <TableID>Group_ID_21_DIM_USER_IS</TableID>
+          <ColumnID>account_name</ColumnID>
+        </Source>
+      </NameColumn>
       <OrderBy>Key</OrderBy>
       <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
       <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>

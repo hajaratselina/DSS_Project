@@ -23,6 +23,7 @@ json_download/
 **/obj/
 **/.vs/
 *.dtproj.user
+*.dwproj.user
 
 # Source data (course files and outside archives): kept on the shared drive with cleaned/, never pushed
 ProjectData/

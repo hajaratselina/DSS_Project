@@ -131,7 +131,7 @@ The only SQL is the column lists of the source and the Lookups. The earlier vers
    - Retruths are the rarest: 76% of the posts have none, so the top 25% already hold all of them.
 2. **Why so many posts have nothing.**
    - Every post without engagement is from the 2022 scrape: 48.9% of its posts, against none of the 2024 scrape.
-   - By the counters, which the events follow on about 95% of the posts (D3): 240,307 of the 372,931 2022 posts with no engagement (64%) are retruths. A retruth is not liked itself (F17), so most of these zeros are retruths, not ignored posts.
+   - By the counters, which the events follow on about 95% of the posts (D3): 240,307 of the 372,931 2022 posts with zero counters (64%) are retruths. The 372,931 is not the 370,215 above: it counts posts whose counters are all zero, while the 370,215 counts posts with no like, retruth or reply event. A retruth is not liked itself (F17), so most of these zeros are retruths, not ignored posts.
    - Every 2024 post has at least one like and one reply. That collection seems to hold only posts that already had reactions, so it has no zeros (F15).
 3. **The very top is copied counters.**
    - C4, the 20 posts with the most engagement:

@@ -49,6 +49,7 @@ We build a data warehouse on posts, users and events (likes, retruths, replies a
 ├── Assignment 11/         trending and flopping posts per user and category, and for the reposts of Trump (SSIS project, results, SQL check, README)
 ├── Assignment 12/         the accounts with a million followers: reach and audience concentration (SSIS project, results, SQL check, README)
 ├── Assignment 13/         how concentrated engagement is over the posts (SSIS project, results, SQL check, README)
+├── Assignment 14/         the datacube (the SSAS project Assignment14_SSAS, SQL and MDX checks, README)
 └── cleaned/               cleaned files (small ones as CSV, large ones zipped) + README
 ```
 
@@ -71,7 +72,7 @@ Each assignment has its own folder with its own README.
 | 11 | Trending and flopping per user and category | Done (4 Dec): Diandra's version of 3 Dec checked and rebuilt on the same design (L-15); 4 files equal to the SQL check; 6.5% of posts trending, 1.0% flopping; Trump file with quotes: 45 trending (44 quotes), 260 flopping (all retruths) |
 | 12 | Accounts with a million followers: reach and who likes them | Done (5 Dec): 12 accounts, both files equal to the SQL check (L-17); people 0.63–1.07 likes per post per 1,000 followers, media brands 0.15–0.34; the same 10 heavy likers give 36–44% of every account's likes, almost all through repeats |
 | 13 | Is engagement concentrated in a few posts? | Done (5 Dec): Leslie's question, rebuilt on the server's events (L-19); 120 rows, both files equal their checks. The top 1% of the 890,277 posts hold 58.6% of the engagement, the top 5% 86.4%; 41.6% of posts have none (mostly 2022 retruths). Without copied counters 51.2 / 83.3%, without repeats 44.4 / 78.3%, 2024 scrape 31.7 / 54.9% |
-| 14 | Datacube | Not started |
+| 14 | Datacube | Built (6 Dec, Diandra; reviewed 6–7 Dec): cube `TruthSocial` on the `_IS` tables (L-20): 6 dimensions (User twice, as Actor and Author), hierarchies Calendar, Seasons and Day part, measures Events, Posts, Media KB (each use and first use) and calculated Likes, Retruths, Replies, Engagement, Likes per Post, Media GB; redeployed 7 Dec with the review fixes: all ten checks (C1–C10) equal in the cube and in SQL |
 | 15–21 | MDX queries and dashboards | Not started |
 
 ## Deadlines
@@ -118,4 +119,5 @@ The full list, with reasons, is in [`DECISIONS.md`](DECISIONS.md). In short:
 - [`Assignment 11/`](Assignment%2011/): trending and flopping posts per user and category (`Assignment11_SSIS/Assignment11_SSIS.slnx`; results in `results/`).
 - [`Assignment 12/`](Assignment%2012/): the accounts with a million followers (`Assignment12_SSIS/Assignment12_SSIS.slnx`; results in `results/`).
 - [`Assignment 13/`](Assignment%2013/): how concentrated engagement is over the posts (`Assignment13_SSIS/Assignment13_SSIS.slnx`; results in `results/`).
+- [`Assignment 14/`](Assignment%2014/): the datacube (open `Assignment14_SSAS/Group_ID_21_Cube.slnx` in Visual Studio, set the password in `DW.ds`, deploy; the README has the steps).
 - [`DECISIONS.md`](DECISIONS.md): read this before writing any query; [`DECISION_LOG.md`](DECISION_LOG.md) explains each change since 28 Nov and where in the course it comes from.

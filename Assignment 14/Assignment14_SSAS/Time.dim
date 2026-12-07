@@ -141,15 +141,22 @@
       <ID>Day Night</ID>
       <Name>Day Night</Name>
       <KeyColumns>
-        <KeyColumn dwd:design-time-name="ccc6cfc5-0ac9-42c0-bf3a-dbef58ef8484">
-          <DataType>WChar</DataType>
-          <DataSize>7</DataSize>
-          <Source xsi:type="ColumnBinding" dwd:design-time-name="359fdae3-cb02-4235-82ed-56caf68a1190">
+        <KeyColumn dwd:design-time-name="07e30971-beb2-49be-b5f4-90d951f4ef90">
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="032eac38-234d-428d-99ab-7ed53527a8f9">
             <TableID>Group_ID_21_DIM_TIME_IS</TableID>
-            <ColumnID>day_night</ColumnID>
+            <ColumnID>day_night_key</ColumnID>
           </Source>
         </KeyColumn>
       </KeyColumns>
+      <NameColumn dwd:design-time-name="b9213e61-f0cd-4e9a-ba5f-3f6195dc7cec">
+        <DataType>WChar</DataType>
+        <DataSize>7</DataSize>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="77d7ddf2-2679-4c3e-b631-5fe4d78252a7">
+          <TableID>Group_ID_21_DIM_TIME_IS</TableID>
+          <ColumnID>day_night</ColumnID>
+        </Source>
+      </NameColumn>
       <OrderBy>Key</OrderBy>
       <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
       <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
@@ -158,15 +165,22 @@
       <ID>Part Of Day</ID>
       <Name>Part Of Day</Name>
       <KeyColumns>
-        <KeyColumn dwd:design-time-name="9884dad0-58ff-41d6-a7ca-43caf13e1cb5">
-          <DataType>WChar</DataType>
-          <DataSize>10</DataSize>
-          <Source xsi:type="ColumnBinding" dwd:design-time-name="b6c432ff-abf6-487c-9003-1d915b77f623">
+        <KeyColumn dwd:design-time-name="b21ecfec-8858-4cc0-9b5f-1f1a8d93767f">
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="5fb0fe22-8bd2-44e3-bfa6-6b4a579e22ad">
             <TableID>Group_ID_21_DIM_TIME_IS</TableID>
-            <ColumnID>part_of_day</ColumnID>
+            <ColumnID>part_of_day_key</ColumnID>
           </Source>
         </KeyColumn>
       </KeyColumns>
+      <NameColumn dwd:design-time-name="74b0d71d-727a-4210-9e09-4fac26a9a231">
+        <DataType>WChar</DataType>
+        <DataSize>10</DataSize>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="be6a9248-a131-4ac0-bf8c-1c3b29c8f12a">
+          <TableID>Group_ID_21_DIM_TIME_IS</TableID>
+          <ColumnID>part_of_day</ColumnID>
+        </Source>
+      </NameColumn>
       <AttributeRelationships>
         <AttributeRelationship dwd:design-time-name="0b412a54-093f-4418-a4fa-183903c8d7eb">
           <AttributeID>Day Night</AttributeID>

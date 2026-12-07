@@ -363,7 +363,7 @@ Two teammates reviewed Assignments 1–7. Every point is tracked in the Docs tra
   - The 12 split into people (Trump, Donald Jr., Eric Trump, Scavino: 900–3,300 likes per post on the server) and media brands (NewsMax, Hannity, Bongino, BabylonBee, D'Souza: 220–390 likes per post, with many more posts).
   - Repeats are concentrated: 20 users hold 62% of all repeated events (Assignment 7, C5), so a big account's likes may come from a small core.
   - On the sample, the Python result, a step-by-step emulation of the histogram method and the check script's window functions (`ROW_NUMBER`, `RANK`, run in SQLite) agree on every row of both files.
-  - **Run on the full table (5 Dec):** both files equal `Assignment12_check.sql` (C2a sums: 8,599 posts, 6,969,024 likes, 5,922,779 known likes, 236,709 likers, 2,226,525 top-10 likes, 3,952,677 repeated likes; C2b, C3 rows); the sample's files equal the Python result. People (Trump, his sons, Scavino) get 0.63–1.07 likes per post per 1,000 followers, media brands 0.15–0.34. On every account the 10 most active likers give 36–44% of the known likes, and they are the same users (C4: Alan0354 and a1java in the top 10 of all 11 accounts with posts; TUBA1956, UltraMAGA2020, karaleigh729 and the `realDonaldTrump` account in 10). They like 90–98% of an account's posts, each many times: without repeats their share falls to 1.2–8.4%. By follower band (C5) the top-10 share is 38–44% everywhere, while repeats grow with the followers (47% to 67%).
+  - **Run on the full table (5 Dec):** both files equal `Assignment12_check.sql` (C2a sums: 8,599 posts, 6,969,024 likes, 5,922,779 known likes, 236,709 likers, 2,226,525 top-10 likes, 3,952,677 repeated likes; C2b, C3 rows); the sample's files equal the Python result. People (Trump, his sons, Scavino) get 0.63–1.07 likes per post per 1,000 followers, media brands 0.15–0.34. On every account the 10 most active likers give 36–44% of the known likes, and they are the same users (C4: Alan0354 and a1java in the top 10 of all 11 accounts with posts; TUBA1956, UltraMAGA2020, karaleigh729 and the `realDonaldTrump` account in 10). Each of them likes 71–98% of an account's posts (D'Souza's 55–58%), each many times. Without repeats, ranked by distinct posts liked (a top 10 of its own), the top 10's share falls to 1.2–8.4%. *(Wording corrected 6 Dec: it said 90–98% and "their share".)* By follower band (C5) the top-10 share is 38–44% everywhere, while repeats grow with the followers (47% to 67%).
   - So the concentration is a property of how the events were generated (F1: repeats fall on a small pool of heavy users), and the report gives both readings: with repeats, a few users dominate; counting each user once per post, the audiences are broad.
 - **Why:**
   - "One or a few accounts with many followers": a million is a round cut that keeps the few largest accounts (12), and C5 of the check script gives the same measures by follower band from 100,000, for context.
@@ -418,8 +418,55 @@ Two teammates reviewed Assignments 1–7. Every point is tracked in the Docs tra
   - The readings follow the rules of Assignments 8–12: without copied counters (L-13) and without repeats (D4b). The two scrapes are on different scales (F15).
   - Native components, a CSV, the shared `DW.conmgr` and *DontSaveSensitive* keep A13 consistent with A8–A12 and with the minimal-SQL rule. A result table in the warehouse would add a table outside schema v6 before the database locks.
 - **Course source:** project text, Assignment 13 and the clarification sheet; LDS guide Part 9 (Aggregate, Union All, Multicast, Derived Column) and 9.3 (Merge Join on sorted inputs); DSS I book, Appendix B.4 (shares of a total over the units).
-- **Changes:** Q13; `Assignment 13/` (SSIS project, `Assignment13_check.sql`, README, expected sample file); the root README. To do on the server before the lock: drop the first version's table `OLE_DST_POST_ENGAGEMENT`.
+- **Changes:** Q13; `Assignment 13/` (SSIS project, `Assignment13_check.sql`, README, expected sample file); the root README. On the server: the first version's table `OLE_DST_POST_ENGAGEMENT` was dropped on 5 Dec, so the group database holds only the schema v6 tables again.
 
 ### Considered and not changed
 - **Ranking by total engagement and reporting the likes, retruths and replies of those posts** (the first version's table): not kept. Ranking each measure on its own answers "how concentrated is each measure"; the engagement rows already rank the posts by their total.
 - **A Gini coefficient:** not added; the six thresholds read more directly and match the first version.
+
+## 6 Dec 2026 · Assignment 14
+
+### L-20 · The datacube: Diandra's project, reviewed against the course slides and the queries of Part 2
+- **Rule (Q14):**
+  - One cube, `TruthSocial` (Analysis Services database `Group_ID_21_Cube`), on `FACT_EVENTS_IS` and its six dimension tables, `_IS` only (D6, clarification sheet).
+  - Built by Diandra as a Visual Studio Analysis Services project (`Assignment 14/Assignment14_SSAS/`, solution `Group_ID_21_Cube.slnx`), deployed and processed on 6 Dec. Reviewed the same day and completed (the review fixes are listed below).
+  - Dimensions and hierarchies:
+    - Date, type Time. Calendar: Year → Quarter → Month → Day. Seasons: Season Year → Season → Day. Months, quarters and seasons are keyed on the unique `month_key`, `quarter_key` and `season_key` (L-08).
+    - Time. Day part: Day Night → Part Of Day → Hour (L-03).
+    - User, role-playing as Actor and Author (W4). Attributes User, Account (account = `same_account_as` if set, else the user id; W5, L-10) and Is Profiled.
+    - Category (with Category Kind), Event Type, Flags (the junk dimension, W17).
+  - No post dimension (W16). The −1 rows are ordinary *Unknown* members (W11).
+  - Measures (measure group Events): Events (count of rows), Posts (sum of `post_created`), Media Count, Media KB (each use) and Media KB First Use (each file once) (W8).
+  - Calculated measures (MDX script): Creations, Likes, Retruths, Replies (`Events` of that type, D3), Engagement, Likes per Post, Media GB and Media GB First Use (KB / 1024²).
+  - Labels, sort keys, the account key and the 0/1 number of `post_created` are named calculations in the data source view, not new columns in the warehouse.
+  - The data source uses the SQL login and "Use the service account"; the repository keeps `DW.ds` without the password (`PasswordRemoved`).
+- **Review fixes (6–7 Dec), each checked on the project files:**
+  - The database ID and name changed from `Assignment14_SSAS` to `Group_ID_21_Cube`: the course's set-up step changes the ID in the `.database` file, and names carry the group's account (slides lds.09, 5).
+  - Account showed numbers: it now has a name column (`account_name`, the account's username).
+  - *Unknown* members showed "-1 Q0", "Unknown -1", 1900-01-01 or −1: every date label now gives "Unknown" for the −1 row (`quarter_label`, `month_label`, `season_label`, and the new `date_label`, `year_label`, `season_year_label`).
+  - Part Of Day and Day Night were keyed on their names, so they sorted alphabetically (Afternoon, Evening, Morning, Night): they are now keyed on `part_of_day_key` (1–4) and `day_night_key` (1–2), in time order, and keep their names.
+  - The date attributes had the types Days, Months, Quarters, Years: now Regular, as slide 9 advises; the dimension keeps type Time (slide 8).
+  - The measure group is named Events; the Posts measure and the calculated measures were added (slides 13 and 36: calculated members).
+- **Evidence:**
+  - Diandra's first deployment (6 Dec, `Assignment14_check.mdx` C1–C3) equals every earlier result: 39,457,587 events (25,345,226 likes, 9,763,673 retruths, 3,313,991 replies, 1,034,697 creation events), 890,277 counted post creations, 4,137,965 likes on Trump's posts (Assignment 12).
+  - Every hierarchy is natural on the data (6 Dec, `dw_csv`, whose dimension rows are the `_IS` rows): the 1,691 days fall into 57 months, each in exactly one quarter (20) and one season (21); each season lies in one season year; each part of the day in one of day or night.
+  - The 487,297 user rows form 487,171 accounts, and the username is the same within every account (L-10 links ids only on the same username), so the account's name is well defined.
+  - A validator read the reviewed project back: every file parses, every table, column, key, relationship, attribute, hierarchy level and MDX reference exists.
+  - The media figures of W8 use 1 GB = 1024² KB, so Media GB does too.
+  - The redeployment (7 Dec) gives the same numbers in the cube and in SQL for all ten checks C1–C10 (`Assignment14_check.mdx` against `Assignment14_check.sql`): the totals above, 57 category-year cells, 182 season-category cells of likes, the top 10 accounts of September 2022, the parts of the day and the member counts (1,691 days, 25 hours, 487,297 users in 487,171 accounts). Detail in `Assignment 14/README.md`.
+- **Why:**
+  - The project text asks for the hierarchies and the measures the queries need: events by acting account and month (A15); media by creation year, with *Media* = known (A16); events by category and year (A17); likes by category and season against the season a year before (A18).
+  - Unique, ordered keys give one member per month, quarter and season, sorted in time; attribute relationships along the hierarchies let Analysis Services reuse lower-level aggregations.
+  - Defining the calculated measures once, in the cube, gives every query and dashboard the same definition of a like or of engagement (lesson 20, metrics).
+  - Readable member names (accounts, "Unknown", parts of the day in order) make the query results readable without a lookup.
+- **Course source:** project text, Assignment 14 and the introduction ("document the datacube creation process"); slides lds.09 (SSAS: naming 5, deployment 6, data source and impersonation 7, dimension and attribute types 8–9, build, deploy and process 10–11, calculated members 13 and 36); LDS guide Part 11 (11.1 data source, DSV and named calculations; 11.2 attribute relationships and natural hierarchies; 11.3 unknown member). DSS I book 2.1 (hierarchies; a dimension in two roles) and 3.4 (junk dimension).
+- **Changes:** Q14; `Assignment 14/` (the SSAS project, `Assignment14_check.mdx`, `Assignment14_check.sql`, README); the root README; `.gitignore` (`*.dwproj.user`).
+
+### Considered and not changed
+- **An XMLA script instead of the project:** a script version (create and process) was drafted on 6 Dec before Diandra's project was known. It was dropped: her project is deployed, matches every result, and Visual Studio is the course's tool (slides lds.09). Its check scripts were merged into hers (C4–C10).
+- **A distinct count of active users and a follower band:** not added now. No Part 1 result needs them; if the Part 2 queries or dashboards (A19–A21) do, a distinct count goes in its own measure group (it is not additive).
+- **Time-intelligence members in the cube** (previous year, previous season): left to the queries of Assignments 17 and 18. The *Unknown* year (key −1) sorts before 2022, so a generic "previous year" member would compare 2022 with the unknown dates; the queries exclude it explicitly.
+- **`has_copied_counters` in the cube:** still left out (L-13). The MDX queries count events and likes, not likes per post.
+- **Build warnings** ("create hierarchies" on Category, Flags and User; "avoid visible attribute hierarchies" on Date and Time): left. They are best-practice hints; the queries use the attributes directly.
+- **The provider:** .NET SqlClient, as the project refused the newest OLE DB driver; it affects processing time only.
+- **Aggregation design:** none for now. The cube is small enough for MOLAP without designed aggregations; if the Part 2 queries are slow, the wizard can add them without changing any result.

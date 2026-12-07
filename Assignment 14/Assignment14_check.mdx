@@ -1,7 +1,9 @@
-// Assignment 14 · check of the cube against earlier results
-// Run in SSMS: connect to Analysis Services at http://131.114.50.57/olap/msmdpump.dll,
+// Assignment 14 · Checks of the cube TruthSocial (database Group_ID_21_Cube)
+// Run in SSMS: Connect > Analysis Services, server http://131.114.50.57/olap/msmdpump.dll,
 // New Query > MDX, database Group_ID_21_Cube. Read-only: changes nothing.
 // Run one check at a time: select it and press F5.
+// Each check has a twin with the same number in Assignment14_check.sql (plain SQL on the _IS tables):
+// the two must give exactly the same numbers.
 
 // C1. Events per event type
 //     Expected: likes 25,345,226 · retruths 9,763,673 · replies 3,313,991 (Assignment 13, C1);
@@ -10,17 +12,70 @@ SELECT [Measures].[Events] ON 0,
        [Event Type].[Event Type].MEMBERS ON 1
 FROM [TruthSocial];
 
-// C2. Counted post creations (flag post_created)
-//     Expected: Post creation 890,277 (the posts of Assignments 12 and 13).
+// C2. Counted post creations (flag post_created), and the Posts measure
+//     Expected: Post creation 890,277 (the posts of Assignments 12 and 13), and Posts = 890,277 on the All row.
 //     Fewer than the 1,034,697 creation events of C1, which include repeated creations.
-SELECT [Measures].[Events] ON 0,
+SELECT { [Measures].[Events], [Measures].[Posts] } ON 0,
        [Flags].[Created].MEMBERS ON 1
 FROM [TruthSocial];
 
 // C3. Events on realDonaldTrump's posts (author user_key 19119), per event type
-//     Expected: likes 4,137,965 (Assignment 12, big_accounts_IS.csv).
+//     Expected: likes 4,137,965 (Assignment 12, big_accounts_IS.csv); Posts 1,261.
 //     Creation events 1,262 include one repeat; Assignment 12 counts 1,261 posts.
-SELECT [Measures].[Events] ON 0,
+SELECT { [Measures].[Events], [Measures].[Posts] } ON 0,
        [Event Type].[Event Type].MEMBERS ON 1
 FROM [TruthSocial]
 WHERE [Author].[User].&[19119];
+
+// C4. Every measure, stored and calculated, over the whole cube
+//     Expected: as C1 and C2; Engagement 38,422,890 (Assignment 13); Likes per Post 28.47 (Assignment 10);
+//     media 72.2 GB every use and 51.8 GB each file once (DECISIONS, notes for the report).
+SELECT { [Measures].[Events], [Measures].[Creations], [Measures].[Likes], [Measures].[Retruths],
+         [Measures].[Replies], [Measures].[Engagement], [Measures].[Posts], [Measures].[Likes per Post],
+         [Measures].[Media Count], [Measures].[Media KB], [Measures].[Media KB First Use],
+         [Measures].[Media GB], [Measures].[Media GB First Use] } ON 0
+FROM [TruthSocial];
+
+// C5. By year of the event date (Calendar hierarchy). "Unknown" = the unknown date (-1, L-01).
+SELECT { [Measures].[Events], [Measures].[Likes], [Measures].[Posts],
+         [Measures].[Media KB], [Measures].[Media KB First Use] } ON 0,
+       NON EMPTY [Date].[Calendar].[Year].MEMBERS ON 1
+FROM [TruthSocial];
+
+// C6. Events by category and year (the basis of Assignment 17)
+SELECT [Measures].[Events] ON 0,
+       NON EMPTY [Category].[Category].[Category].MEMBERS * [Date].[Calendar].[Year].MEMBERS ON 1
+FROM [TruthSocial];
+
+// C7. Likes by season and category (the basis of Assignment 18)
+SELECT [Measures].[Likes] ON 0,
+       NON EMPTY [Date].[Seasons].[Season].MEMBERS * [Category].[Category].[Category].MEMBERS ON 1
+FROM [TruthSocial];
+
+// C8. The 10 accounts with the most events in September 2022, then the month's total (the shape of Assignment 15)
+SELECT [Measures].[Events] ON 0,
+       { TOPCOUNT([Actor].[Account].[Account].MEMBERS, 10, [Measures].[Events]),
+         [Actor].[Account].[All] } ON 1
+FROM [TruthSocial]
+WHERE [Date].[Month].&[202209];
+
+// C9. By part of the day (in time order), and by the repeat flag
+SELECT [Measures].[Events] ON 0,
+       NON EMPTY [Time].[Day part].[Part Of Day].MEMBERS ON 1
+FROM [TruthSocial];
+
+SELECT [Measures].[Events] ON 0,
+       [Flags].[Repeat].[Repeat].MEMBERS ON 1
+FROM [TruthSocial];
+
+// C10. Members of each dimension
+//      Expected: 1,691 days, 25 hours (with Unknown), 487,297 users, 487,171 accounts, 15 categories, 4 event types.
+WITH MEMBER [Measures].[Days]        AS [Date].[Day].[Day].MEMBERS.COUNT
+     MEMBER [Measures].[Hours]       AS [Time].[Hour].[Hour].MEMBERS.COUNT
+     MEMBER [Measures].[Users]       AS [Actor].[User].[User].MEMBERS.COUNT
+     MEMBER [Measures].[Accounts]    AS [Actor].[Account].[Account].MEMBERS.COUNT
+     MEMBER [Measures].[Categories]  AS [Category].[Category].[Category].MEMBERS.COUNT
+     MEMBER [Measures].[Event Types] AS [Event Type].[Event Type].[Event Type].MEMBERS.COUNT
+SELECT { [Measures].[Days], [Measures].[Hours], [Measures].[Users], [Measures].[Accounts],
+         [Measures].[Categories], [Measures].[Event Types] } ON 0
+FROM [TruthSocial];

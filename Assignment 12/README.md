@@ -25,7 +25,7 @@ A second file names each account's top 10 likers.
   - `likes_known`, `distinct_likers`, and `likes_per_liker` = likes_known / distinct_likers.
   - `top10_likes`: the likes given by the 10 users who liked the account most; `top10_pct` = its share of `likes_known`. Users tied at the 10th place do not change the sum.
   - `repeat_likes`, `repeat_pct`: likes that repeat a (post, user) pair already liked (`is_repeat = 1`).
-  - **Without repeats** (D4b, results that compare users): `likes_known_norep` = the distinct (post, liker) pairs; `top10_posts_liked` = the same top 10 measured by distinct posts liked; `top10_norep_pct`.
+  - **Without repeats** (D4b, results that compare users): `likes_known_norep` = the distinct (post, liker) pairs; `top10_posts_liked` = the distinct posts liked by the top 10 likers **ranked by distinct posts liked**, a ranking of its own (it can hold different users from the top 10 by likes: on Donald Jr., rumble and Scavino it gives 2,670, 1,673 and 3,217, against 2,669, 1,666 and 3,211 for the top 10 by likes); `top10_norep_pct` = that number as a share of `likes_known_norep`.
 - **Top likers file:** each liker's `rank` = 1 + the number of likers with more likes on that account, so tied likers share a rank and an account can list more than 10 rows. `posts_liked` = the distinct posts of the account the user liked.
 - Ratios and shares (in %) are rounded to 4 decimals; they are empty when their denominator is 0.
 - **Only the server's events** (clarification sheet): the result is on `FACT_EVENTS_IS`; the `_python` files are the same package on the sample, for checking.
@@ -57,7 +57,7 @@ OLE DB Source (6 fact columns) → Lookup Event type → Derived Column "Counter
    └─ Conditional Split "Known likers" → Aggregate "Per liker" → Multicast "Likers"                  │
         ├─ Aggregate "Likers per account" → Sort ─────────────────────────────────────────────────┤
         ├─ Top 10 by likes:        Aggregate "Histogram" → self Merge Join → Aggregate "Rank" ─────┤
-        ├─ Top 10 by posts liked:  the same ───────────────────────────────────────────────────────┤
+        ├─ Top 10 by posts liked:  the same steps, ranked on posts liked ──────────────────────────┤
         └─ Merge Join with "Rank" → Conditional Split rank ≤ 10 → Lookups (names) → Sort → top_likers.csv
 OLE DB Source "Accounts" (DIM_USER) → Conditional Split ≥ 1,000,000 → Sort ─→ 4 Merge Joins (left) ─┘
 → Derived Column "Ratios" → Sort → big_accounts.csv
@@ -114,7 +114,7 @@ Shares are of the likes by known users, about 85% of each account's likes.
 
 - **People get more likes than brands, also per follower.** Trump, his sons and Scavino get 0.63–1.07 likes per post per 1,000 followers. The media brands (NewsMax, D'Souza, Bongino, BabylonBee, Hannity, Rumble) get 0.15–0.34, although they post far more (D'Souza 2,507 posts). Eric Trump turns followers into likes best (1.07), Trump himself has the most likes per post (3,281). `FoxNews` has a profile with a million followers and no post on the server.
 - **Ten users give over a third of the likes, on every account.** The 10 most active likers give 36–44% of the likes by known users (55% on `truthsocial`'s single post). And they are **the same users on every account** (C4): Alan0354 and a1java are in the top 10 of all 11 accounts with posts; TUBA1956, UltraMAGA2020, karaleigh729 and realDonaldTrump in 10; WarriorNurse and MichaelDC519 in 9. TUBA1956 alone gives 7.3% of all known likes on the big accounts (432,890).
-- **The concentration is made of repeats.** These users like almost every post of each account (90–98% of the posts, D'Souza 58%), and each post many times: TUBA1956 liked Trump's posts 246,763 times, 217 times per post liked. Without repeats each of them counts once per post, and the top 10's share falls to 1.2–8.4%. Repeated likes are 48–72% of the known likes, highest on the people's accounts (Trump 72.4%, Eric 70.4%, Donald Jr. 68.7%).
+- **The concentration is made of repeats.** These users like most posts of each account (each of the top 10 likers liked 71–98% of the account's posts, the lowest on NewsMax, rumble and Hannity; D'Souza's 55–58%), and each post many times: TUBA1956 liked Trump's posts 246,763 times, 217 times per post liked. Without repeats every user counts once per post; ranked that way (a top 10 of its own, by distinct posts liked), the top 10's share falls to 1.2–8.4%. Repeated likes are 48–72% of the known likes, highest on the people's accounts (Trump 72.4%, Eric 70.4%, Donald Jr. 68.7%).
 - **Copied counters hardly matter here:** only 4 of Eric Trump's posts are retruths with copied counters (15,050 likes); every other account has none.
 - **Big accounts against slightly smaller ones** (C5, pooled per follower band, accounts with posts):
 
