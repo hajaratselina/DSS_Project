@@ -1,0 +1,20 @@
+// Assignment 17 · events per category, % change against the previous year
+// SSAS: http://131.114.50.57/olap/msmdpump.dll, database Group_ID_21_Cube.
+// The Unknown year and category are left out; 2022 has no previous year (it would be Unknown).
+WITH
+  SET [Known Years] AS
+      Filter( [Date].[Calendar].[Year].MEMBERS, [Date].[Calendar].CurrentMember.Name <> "Unknown" )
+  MEMBER [Measures].[Events Previous Year] AS
+      IIF( [Date].[Calendar].CurrentMember.PrevMember.Name = "Unknown", NULL,
+           ( [Measures].[Events], [Date].[Calendar].CurrentMember.PrevMember ) )
+  MEMBER [Measures].[Change %] AS
+      IIF( IsEmpty( [Measures].[Events Previous Year] ) OR [Measures].[Events Previous Year] = 0, NULL,
+           ( [Measures].[Events] - [Measures].[Events Previous Year] ) / [Measures].[Events Previous Year] ),
+      FORMAT_STRING = "Percent"
+SELECT
+  { [Measures].[Events], [Measures].[Events Previous Year], [Measures].[Change %] } ON COLUMNS,
+  NonEmpty(
+      Filter( [Category].[Category].[Category].MEMBERS,
+              [Category].[Category].CurrentMember.Name <> "Unknown" ) * [Known Years],
+      [Measures].[Events] ) ON ROWS
+FROM [TruthSocial];
