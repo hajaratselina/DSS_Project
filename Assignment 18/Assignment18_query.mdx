@@ -1,0 +1,27 @@
+// Assignment 18 · per season, the categories whose likes exceed the average likes per category
+// of the same season a year earlier, with the % increase
+// SSAS: http://131.114.50.57/olap/msmdpump.dll, database Group_ID_21_Cube.
+// Unknown seasons and category left out; seasons whose previous year is Unknown have no comparison.
+WITH
+  SET [Real Categories] AS
+      Filter( [Category].[Category].[Category].MEMBERS, [Category].[Category].CurrentMember.Name <> "Unknown" )
+  SET [Known Seasons] AS
+      Filter( [Date].[Seasons].[Season].MEMBERS, [Date].[Seasons].CurrentMember.Name <> "Unknown" )
+  MEMBER [Measures].[Previous Season] AS
+      IIF( ParallelPeriod( [Date].[Seasons].[Season Year], 1, [Date].[Seasons].CurrentMember ) IS NULL, NULL,
+           ParallelPeriod( [Date].[Seasons].[Season Year], 1, [Date].[Seasons].CurrentMember ).Name )
+  MEMBER [Measures].[Avg Likes Previous Season] AS
+      IIF( IsEmpty( [Measures].[Previous Season] ) OR [Measures].[Previous Season] = "Unknown", NULL,
+           Avg( [Real Categories],
+                ( [Measures].[Likes],
+                  ParallelPeriod( [Date].[Seasons].[Season Year], 1, [Date].[Seasons].CurrentMember ) ) ) )
+  MEMBER [Measures].[Increase %] AS
+      ( [Measures].[Likes] - [Measures].[Avg Likes Previous Season] ) / [Measures].[Avg Likes Previous Season],
+      FORMAT_STRING = "Percent"
+SELECT
+  { [Measures].[Likes], [Measures].[Previous Season],
+    [Measures].[Avg Likes Previous Season], [Measures].[Increase %] } ON COLUMNS,
+  Filter( [Known Seasons] * [Real Categories],
+          NOT IsEmpty( [Measures].[Avg Likes Previous Season] )
+          AND [Measures].[Likes] > [Measures].[Avg Likes Previous Season] ) ON ROWS
+FROM [TruthSocial];
