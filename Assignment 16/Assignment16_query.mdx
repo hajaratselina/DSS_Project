@@ -1,0 +1,27 @@
+// Assignment 16 · Average yearly media storage, and the grand total
+// SSAS: http://131.114.50.57/olap/msmdpump.dll, database Group_ID_21_Cube. Run one query at a time.
+// Only "Media known" posts (2022, L-02); the average uses the years with such posts (Posts > 0).
+
+// Q1. Our approach: a file counts every time it is used (Media KB)
+WITH
+  SET [Media Years] AS
+      Filter( [Date].[Calendar].[Year].MEMBERS, [Measures].[Posts] > 0 )
+  MEMBER [Date].[Calendar].[Average per year] AS Avg( [Media Years] )
+  MEMBER [Date].[Calendar].[Grand total]      AS Aggregate( [Media Years] )
+SELECT
+  { [Measures].[Media KB], [Measures].[Media GB], [Measures].[Posts] } ON COLUMNS,
+  { [Media Years], [Date].[Calendar].[Average per year], [Date].[Calendar].[Grand total] } ON ROWS
+FROM [TruthSocial]
+WHERE [Flags].[Media].[Media known];
+
+// Q2. Other approach: each file counts once (only the measures change)
+WITH
+  SET [Media Years] AS
+      Filter( [Date].[Calendar].[Year].MEMBERS, [Measures].[Posts] > 0 )
+  MEMBER [Date].[Calendar].[Average per year] AS Avg( [Media Years] )
+  MEMBER [Date].[Calendar].[Grand total]      AS Aggregate( [Media Years] )
+SELECT
+  { [Measures].[Media KB First Use], [Measures].[Media GB First Use], [Measures].[Posts] } ON COLUMNS,
+  { [Media Years], [Date].[Calendar].[Average per year], [Date].[Calendar].[Grand total] } ON ROWS
+FROM [TruthSocial]
+WHERE [Flags].[Media].[Media known];
