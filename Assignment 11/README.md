@@ -2,6 +2,8 @@
 
 **The question:** for each user and category, (1) the *trending percentage*, the share of the user's posts whose likes exceed the user's average by at least one standard deviation; (2) the *trending factor*, (#trending − #flopping) normalised so that −1 means only flopping and 1 only trending, where a flopping post has likes below the user's average by at least one standard deviation. Document the edge cases. Save the same statistics in a separate file, only for the posts that reposted content from Donald Trump.
 
+**In short:** 6.5% of the 890,277 posts are trending for their author and 1.0% flopping; Campaign posts trend most (10.8%), Reactions least (3.8%). Among the reposts of Trump, 45 trend (44 of them quotes) and 260 flop (all retruths). Every file equals the SQL check.
+
 **History:** Diandra built and ran the first version on 3 Dec. Its logic was checked on 4 Dec against an independent Python computation of the sample and was exact on every row. The project was then rebuilt on the same design, to add what Q11 and L-13 ask for and to make the Trump file meaningful (L-15):
 - the reposts of Trump also include the posts that **quote** one of his posts;
 - the same two files **without the retruths with copied counters** (L-13);

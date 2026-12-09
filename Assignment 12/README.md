@@ -8,6 +8,8 @@
 
 A second file names each account's top 10 likers.
 
+**In short:** 12 accounts have a million followers. People (Trump, his sons, Scavino) get 0.63–1.07 likes per post per 1,000 followers, media brands 0.15–0.34. On every account the same 10 heavy likers give 36–44% of the known likes, almost all through repeats: counting each liker once per post, the top 10's share is 1.2–8.4%.
+
 ## Why it is interesting
 - **Followers are not engagement.** A follower count is the size of the potential audience; likes show who actually reacts. Dividing likes per post by the followers puts accounts of different size on one scale, and separates the people (Trump and his family, his staff) from the media brands (NewsMax, Hannity, Bongino, BabylonBee), which post far more but get fewer likes per post.
 - **Broad support or a few super-fans?** On a small platform, a big account's success could rest on a handful of very active users. Earlier results point that way: 20 users hold 62% of all repeated events (Assignment 7, C5). The top-10 share and the repeat share measure this per account, and the second file shows whether the same super-fans sit at the top of every big account.
@@ -72,7 +74,7 @@ OLE DB Source "Accounts" (DIM_USER) → Conditional Split ≥ 1,000,000 → Sort
    - The value is in the top 10 when `above` < 10, with min(n, 10 − above) of its likers, so `top10_likes` = Σ min(n, 10 − above) × v.
    - The same `above` gives each liker's rank, `above + 1`, for the second file.
 
-   The histogram is small (one row per distinct number of likes), so the self-join stays small even for Trump's likers.
+   The histogram is small (one row per distinct number of likes), so the self-join stays small even for Trump's likers. The simpler alternative, a Sort by likes and a Script Component that numbers the rows, needs code in a script; the project asks for native components where possible (L-17), and the histogram also gives tied likers the same rank.
 5. **File 1:** every big account from `DIM_USER`, Merge-Joined (left) with the four results, so an account without posts keeps a row with zeros; *Ratios* computes the ratios and shares.
 
 ## Running it

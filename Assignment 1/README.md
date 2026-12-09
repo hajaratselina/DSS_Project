@@ -2,6 +2,8 @@
 
 **Project:** Truth Social Events Data Warehouse · Decision Support Systems (801AA), Module II · University of Pisa
 
+**In short:** what is in the data, and what must be fixed before loading it. The notebooks profile and clean every source: 929,591 posts (894,401 truths + 35,190 ARFF), 487,296 users, 716,643 sample events. The issues with the largest effect on the results are the counters copied onto retruths, the placeholder event dates and the repeated post ids (re-scraped copies merged into one post; the 144,420 old ids in `post_id_map.csv` point to the kept post); each is flagged and measured, nothing is deleted.
+
 This folder holds the 12 Jupyter notebooks of Assignment 1. Six of them profile the source files, and six clean them. Every notebook is saved with its outputs, so the results can be read without re-running anything.
 
 ---

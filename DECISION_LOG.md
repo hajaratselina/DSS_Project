@@ -471,3 +471,20 @@ Two teammates reviewed Assignments 1–7. Every point is tracked in the Docs tra
 - **The provider:** .NET SqlClient, as the project refused the newest OLE DB driver; it affects processing time only.
 - **Aggregation design:** none for now. The cube is small enough for MOLAP without designed aggregations; if the Part 2 queries are slow, the wizard can add them without changing any result.
 - **Sorting the *Unknown* members last, or the categories by key** (review of 7 Dec): not changed. Moving *Unknown* after 2026 would let `PrevMember` and `ParallelPeriod` skip it, but it means new member keys and a redeploy for what one filter in the A17 and A18 queries does; the categories sort by name, and a query or dashboard that needs the order of Assignments 9–11 orders by the key. Nothing in Assignments 15–21 needs a new table or view in the warehouse, so the lock of 11 Dec blocks nothing in Part 2.
+
+## 9 Dec 2026 · Diandra's evaluation of Part 1
+
+### L-21 · Presentation fixes from the evaluation, and the contents of the zip
+- **What happened:** Diandra evaluated Part 1 as an examiner would (`LDS_Group21_Part1_Evaluation.pdf`, 9 Dec): complete and technically sound, no correctness issue, every result verified; the weaknesses are in presentation (long READMEs, some elaborate solutions). She listed ten changes for before 11 Dec.
+- **Already done:** the A12 and A13 wording (pushed 7 Dec, L-17, L-19); the reason for the systematic sample next to its check (Assignment 6 README); the state of the database (16 tables of schema v6, checked by her on 8 Dec).
+- **Done now (text only, no result changes):**
+  - The root README opens with one index: each assignment's main file and its result in one line (it replaces the Progress table and the *Where to start* list).
+  - Every assignment README opens with an *In short* line, the question and the answer, before the method; each figure in it was checked against the README's own body.
+  - Assignment 2: a paragraph on the two broad categories. *Media, news links and big tech* and *Other (general comment)* hold 38.3% of all posts, 38.5% of the server's posts and 37.6% of the server's events (41.0% of the 2022 events, 10.6% of the 2024 ones; Assignment 14, check C6); what each holds, why neither is split, and that every per-category result lists them as rows of their own.
+  - Assignment 7: the four build guides are labelled supporting material (not moved, as other files link to them by name).
+  - Assignment 12: the simpler ranking (a Sort and a Script Component numbering the rows) is named, with why the histogram self-join was kept (native components, ties share a rank).
+  - `CHANGES_after_11_Dec.md`: the file the rules ask for, for any change to the Part 1 code after 11 Dec, with its format.
+- **The zip:** `LDS_project_Group_ID_21.zip`. It leaves out every data file: the original dataset (as the project asks) and the derived data (`cleaned/` but its README, `categories.csv` and the hand-check files; `dw_csv`, `json_download`), which the notebooks rebuild. About 40 MB, mostly the results of Assignments 8 and 11. Also left out: `bin`, `obj`, `.vs`, the `.user` files and `.git`.
+- **Not done:** resetting the saved output path in the SSIS file connections (her item 8, low priority): it needs re-saving and re-running every package before the lock, the value returns at the next save, and it is never used (L-18, point 3). Her advice for the report and the oral (the data flow of each assignment in one line, why each Merge Join or Lookup, a map from hierarchies to queries, the cube screenshots, a 10-page selection) goes into Part 2.
+- **Course source:** project text (delivery: one zip, without the original dataset; later changes to Part 1 in a dedicated file).
+- **Changes:** the root README; the READMEs of Assignments 1–14 and of `cleaned/`; `CHANGES_after_11_Dec.md` (new).

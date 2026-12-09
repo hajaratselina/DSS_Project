@@ -1,5 +1,7 @@
 # Assignment 7 · Load the `_IS` tables with SSIS
 
+**In short:** load the `_IS` tables with SSIS, with the event rules of Assignment 1 redone in SSIS. The dimensions equal the `_python` copy; all 39,457,587 server events are loaded in 20 restartable chunks, the answer to the table's size and to a connection that dropped once mid-load, and checked against the server; 729,844 placeholder dates get the unknown date.
+
 The SSIS project `Assignment7_SSIS` loads the `_IS` copy of the warehouse (`Group_ID_21_DB`, schema `Group_ID_21`):
 - **the 7 dimension tables from the CSVs of Assignment 4** (`dw_csv`, schema v6), like Assignment 5;
 - **the fact table from the server's full events table** `ProjectAdditionalData2627.dbo.events` (39,457,587 events, 2022–2024), with the event preprocessing of Assignment 1 done in SSIS. As the clarification sheet says, from here on (Assignments 7–21) only these server events are used; the dimensions may hold rows without a fact (for example the ARFF posts of 2025–2026).
@@ -12,16 +14,16 @@ Built with Visual Studio Community and *SQL Server Integration Services Projects
 |---|---|
 | `Assignment7_SSIS/` | the SSIS project: `Load_Dimensions.dtsx`, `Load_Facts.dtsx`, the shared connection `DW.conmgr`, `Assignment7_SSIS.dtproj` / `.slnx` |
 | `Assignment7_precheck.sql` | read-only checks run **before** the fact load: do the server's events find their (US Eastern) dates, posts and users in our dimensions, and which timestamps are placeholders (C6, C7)? |
-| `Assignment7_SSIS_guide_part1_dimensions.md` | click-by-click build of `Load_Dimensions.dtsx` |
-| `Assignment7_SSIS_guide_part2_facts.md` | click-by-click build of `Load_Facts.dtsx`, including the chunked full load (section 7) |
-| `Assignment7_SSIS_guide_part3_v5.md` | the changes to both packages for schema v5 (25 Nov) |
-| `Assignment7_SSIS_guide_part4_v6.md` | the changes to both packages for schema v6 (28 Nov): `DIM_FLAGS`, quarter and season keys, US Eastern keys, placeholder dates, `media_known`, `flags_key`, `StartFrom` |
+| `Assignment7_SSIS_guide_part1_dimensions.md` | *supporting material:* click-by-click build of `Load_Dimensions.dtsx` |
+| `Assignment7_SSIS_guide_part2_facts.md` | *supporting material:* click-by-click build of `Load_Facts.dtsx`, including the chunked full load (section 7) |
+| `Assignment7_SSIS_guide_part3_v5.md` | *supporting material:* the changes to both packages for schema v5 (25 Nov) |
+| `Assignment7_SSIS_guide_part4_v6.md` | *supporting material:* the changes to both packages for schema v6 (28 Nov): `DIM_FLAGS`, quarter and season keys, US Eastern keys, placeholder dates, `media_known`, `flags_key`, `StartFrom` |
 | `Assignment7_check_dimensions.sql` | after the dimension load: the 7 `_IS` dimensions against the `_python` ones (D1) and the v6 values: quarter and season keys, day parts, flags, linked accounts, Eastern creation keys (D2–D6) |
 | `Assignment7_check_facts.sql` | after the fact load: `FACT_EVENTS_IS` against the server (F1–F8) and the v6 rules row by row (F9), the Eastern keys against SQL Server's own conversion (F10), events per flag combination (F11) |
 | `Assignment7_restart_point.sql` | where to restart the chunked load after a dropped connection |
 | `Assignment7_assumption_checks.sql` | ten read-only checks of our assumptions on the loaded `_IS` tables (C1–C8 on 25 Nov, all re-run on v6 on 1 Dec with C9–C10, the busiest days in Eastern time); results in `DECISIONS.md` and `DECISION_LOG.md` L-04 |
 
-**The guides build on each other:** parts 1 and 2 build the two packages for schema v4, part 3 adds the changes for v5 and part 4 those for v6. The saved packages are the result of all four.
+**The four guides are supporting material**, the notes we built the packages from; the deliverable is the SSIS project and the check scripts. **The guides build on each other:** parts 1 and 2 build the two packages for schema v4, part 3 adds the changes for v5 and part 4 those for v6. The saved packages are the result of all four.
 
 **Running the project on another computer:**
 - **Password:** the repository holds none. Visual Studio runs a package from the saved files, so a password that is only typed in (protection level *DontSaveSensitive*) never reaches the run (login error 0x80040E4D). To run: set the project's protection level to *EncryptSensitiveWithUserKey* (Properties → Security; let it update the packages), open `DW.conmgr`, type the password, tick *Save my password*, *Test Connection*, save all. The password is then stored encrypted for your Windows account only. **Before committing:** set the project **and every package** back to *DontSaveSensitive* and save all. That removes the saved password; the project and its packages must always have the same protection level, or the build fails. Assignments 8 and 9 work the same way.

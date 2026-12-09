@@ -1,0 +1,63 @@
+// Assignment 15 · For each month: the events of each account, and the total over all accounts
+// SSAS: http://131.114.50.57/olap/msmdpump.dll, database Group_ID_21_Cube. Run one query at a time
+// (select it, F5). Account = the acting user's account (Actor > Account: same_account_as if set,
+// else the user id; W5, L-10). Months by the event's date (US Eastern); the 729,844 events with
+// an unknown date are left out of Q1-Q2 and shown apart in Q3.
+
+// Q1. Main result: for each month, the total over all accounts (Actor = All), then every account
+//     with events in that month, largest first. Repeats counted as given (D4b).
+WITH
+  SET [Months] AS
+      NonEmpty( Filter( [Date].[Calendar].[Month].MEMBERS,
+                        [Date].[Calendar].CurrentMember.Name <> "Unknown" ),
+                [Measures].[Events] )
+SELECT
+  { [Measures].[Events] } ON COLUMNS,
+  Generate( [Months],
+      { ( [Date].[Calendar].CurrentMember, [Actor].[Account].[All] ) }
+    + Order( NonEmpty( { [Date].[Calendar].CurrentMember } * [Actor].[Account].[Account].MEMBERS,
+                       [Measures].[Events] ),
+             [Measures].[Events], BDESC ) ) ON ROWS
+FROM [TruthSocial];
+
+// Q2. The same without repeated events (D4b: results that compare users are also given without
+//     repeats). Only the slicer changes.
+WITH
+  SET [Months] AS
+      NonEmpty( Filter( [Date].[Calendar].[Month].MEMBERS,
+                        [Date].[Calendar].CurrentMember.Name <> "Unknown" ),
+                [Measures].[Events] )
+SELECT
+  { [Measures].[Events] } ON COLUMNS,
+  Generate( [Months],
+      { ( [Date].[Calendar].CurrentMember, [Actor].[Account].[All] ) }
+    + Order( NonEmpty( { [Date].[Calendar].CurrentMember } * [Actor].[Account].[Account].MEMBERS,
+                       [Measures].[Events] ),
+             [Measures].[Events], BDESC ) ) ON ROWS
+FROM [TruthSocial]
+WHERE [Flags].[Repeat].[First time];
+
+// Q3. Check, one row per month (Unknown included, and the grand total): events, events without
+//     repeats, and the number of accounts with events, with and without repeats (the Unknown account
+//     counts as one; Q1 lists Accounts + 1 rows per month). Equal to C1 of the SQL check.
+WITH
+  MEMBER [Measures].[Events First Time] AS ( [Measures].[Events], [Flags].[Repeat].[First time] )
+  MEMBER [Measures].[Accounts] AS
+      Count( NonEmpty( [Actor].[Account].[Account].MEMBERS, [Measures].[Events] ) )
+  MEMBER [Measures].[Accounts First Time] AS
+      Count( NonEmpty( [Actor].[Account].[Account].MEMBERS, [Measures].[Events First Time] ) )
+SELECT
+  { [Measures].[Events], [Measures].[Events First Time],
+    [Measures].[Accounts], [Measures].[Accounts First Time] } ON COLUMNS,
+  { NonEmpty( [Date].[Calendar].[Month].MEMBERS, [Measures].[Events] ), [Date].[Calendar].[All] } ON ROWS
+FROM [TruthSocial];
+
+// Q4. Check: the 5 accounts with the most events in the busiest month (September 2022), with and
+//     without repeats. Equal to C2 of the SQL check (and, with repeats, to Assignment 14's C8).
+WITH
+  MEMBER [Measures].[Events First Time] AS ( [Measures].[Events], [Flags].[Repeat].[First time] )
+SELECT
+  { [Measures].[Events], [Measures].[Events First Time] } ON COLUMNS,
+  TOPCOUNT( [Actor].[Account].[Account].MEMBERS, 5, [Measures].[Events] ) ON ROWS
+FROM [TruthSocial]
+WHERE [Date].[Month].&[202209];

@@ -2,6 +2,8 @@
 
 **The question:** for each user, (number of posts released 8pm–8am) / (number of posts released 8am–8pm), and the same score for likes.
 
+**In short:** 249,421 users get a score. Over all users, posts at night / posts by day = 0.564, and likes 0.965 (0.947 without repeats): posts follow a daily cycle, likes are nearly flat over the hours.
+
 **How we read it** (`DECISIONS.md` Q8, D4b, W10):
 - **Night is 20:00–07:59 and day is 08:00–19:59, in US Eastern time** (schema v6, D2). The packages read the band from `DIM_TIME.day_night`, so the hours aren't recomputed.
 - **Posts** are the user's creation events (`CR`) with `is_repeat = 0`. That counts the user's own posts, retruths included (L2), with the user as author (`author_user_key`). The 144,420 second creations of merged post ids are repeats, so they aren't counted.

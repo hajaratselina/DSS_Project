@@ -4,6 +4,8 @@
 
 **Our cube:** `TruthSocial` in the SSAS database `Group_ID_21_Cube`, built on the server's tables (`_IS`). One measure group on the fact table of the events, six dimensions, and the user dimension in two roles: the user who acts (likes, retruths, replies) and the author of the post. Built by Diandra (6 Dec); reviewed on 6–7 Dec and redeployed on 7 Dec (L-20): account names, *Unknown* labels, the parts of the day in time order, the database ID of the course's set-up, a Posts measure and the calculated measures.
 
+**In short:** the hierarchies Calendar, Seasons and Day part serve Assignments 15–21; the measures are Events, Posts and Media KB (each use and each file once), with calculated likes, retruths, replies and engagement. All ten checks give the same numbers in the cube and in SQL.
+
 ## Why it is built this way
 - **The queries decide the dimensions.** Assignments 15–21 count events by time (day, month, quarter, season, hour, part of day), by event type, by category, by user and by the event flags. Every one of these is a key on `FACT_EVENTS_IS`, so the cube needs only the fact table and the dimensions it points to.
 - **No post dimension** (`DECISIONS.md` W16): no query groups by single post, and a dimension with one member per post (890,277 on the server) would make processing slow for nothing. The category, the author and the flags are on the fact itself, so no query needs the post.

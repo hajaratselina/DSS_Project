@@ -1,5 +1,7 @@
 # Assignment 3 · Data warehouse schema
 
+**In short:** a star schema for the events, created twice (`_python` and `_IS`). Schema v6 has 16 tables, 8 per copy: the fact table of the events and seven dimension tables, with the user dimension in two roles (who acts, who wrote the post), a junk dimension for the event flags, unknown members (key −1) instead of NULL keys, and US Eastern date and hour keys.
+
 The warehouse schema for the Truth Social events, created twice in the group database: tables ending in `_python` (filled by Python in Assignment 5) and tables ending in `_IS` (filled by SSIS in Assignment 7). Both copies have exactly the same columns.
 
 **Database:** server `131.114.50.57` (SQL Server 2022), database `Group_ID_21_DB`, schema **`Group_ID_21`** (group 21). Status on 3 Dec 2026: **16 tables of schema v6** (`Assignment3_DataWarehouse_v6.sql`), 8 per copy, loaded by Assignment 5 (reloaded 1 Dec) and Assignment 7 (reloaded 2 Dec), every check passed.

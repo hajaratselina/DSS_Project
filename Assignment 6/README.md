@@ -1,5 +1,7 @@
 # Assignment 6 · Download 5% of the server's events into JSON
 
+**In short:** download at least 5% of the server's events to JSON. We take the events with `event_id % 20 = 0`: exactly 1,972,879 events (5.000%). This systematic sample was chosen because it is exact, the same on every run, and selected on the server; its shares of event types, years and unknown users match the full table within 0.019 points.
+
 `Assignment6_download_events.ipynb` downloads 5% of `ProjectAdditionalData2627.dbo.events` (the server's full events table, 2022–2024) into one JSON file. As the clarification sheet says, the 5% comes only from that table and the assignment is **standalone**: no other assignment reads the file.
 
 **Standard library + `pyodbc` only** (no pandas-like packages), *ODBC Driver 18 for SQL Server*, the university VPN. Same connection settings as Assignment 5: login `Group_ID_21`, password from the environment variable `DSS_DB_PASSWORD` or asked when the cell runs (never stored).

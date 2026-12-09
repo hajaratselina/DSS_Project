@@ -1,5 +1,7 @@
 # Assignment 5 · Load the `_python` tables
 
+**In short:** load the `_python` tables from the CSVs of Assignment 4, efficiently. 2,135,283 rows in 5.0 minutes with `pyodbc` (prepared inserts in batches), restartable after a dropped connection; the tables equal the files.
+
 `Assignment5_upload_python.ipynb` loads the 8 CSVs of Assignment 4 (`dw_csv`) into the 8 `_python` tables of the warehouse (`Group_ID_21_DB`, schema `Group_ID_21`, **schema v6** of Assignment 3: no bridge tables; media and hashtags are indicators on the posts; a junk dimension `DIM_FLAGS`). The `_IS` tables are loaded by SSIS in Assignment 7.
 
 **Standard library + `pyodbc` only** (the database driver; no pandas-like packages), Python 3.12.7 (compiles on 3.11), *ODBC Driver 18 for SQL Server*, and the university VPN when off campus.

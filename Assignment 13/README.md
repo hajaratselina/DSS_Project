@@ -4,6 +4,8 @@
 
 **Our query** (Leslie's question; `DECISIONS.md` Q13, `DECISION_LOG.md` L-19): is engagement concentrated in a small share of the posts, or spread evenly over them? The query covers every post on the server and four measures: likes, retruths, replies, and their sum (engagement). For each measure it gives the share held by the top 1, 5, 10, 25, 50 and 100% of the posts.
 
+**In short:** yes. The top 1% of the 890,277 posts hold 58.6% of the engagement and the top 5% hold 86.4%, while 41.6% have none. The concentration holds without the retruths with copied counters (51.2% and 83.3%) and without repeats (44.4% and 78.3%).
+
 ## Why it is interesting
 - **It follows from the earlier results:**
   - In Assignment 10 the median post of every category gets 0–4 likes while the averages run to 11–253 (F16).

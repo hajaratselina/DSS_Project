@@ -1,5 +1,7 @@
 # Assignment 4 · One CSV per warehouse table
 
+**In short:** one CSV per warehouse table, with the standard library only. The run of 30 Nov (schema v6) writes 8 CSVs, and every check passes: keys, read-back, uniqueness, the flag formula, the Eastern creation keys.
+
 `Assignment4_split_csv.ipynb` (the notebook, with explanations and the results of the run) and `Assignment4_split_csv.py` (the same code as a command-line script) turn the cleaned data of Assignments 1 and 2 into one CSV per table of the warehouse schema of Assignment 3 (**schema v6**, `Assignment3_DataWarehouse_v6.sql`: 8 tables, no bridges). The same CSVs fill both copies of the warehouse: the `_python` tables (Assignment 5, Python) and the dimensions of the `_IS` tables (Assignment 7, SSIS).
 
 **Standard library only** (no pandas-like packages, as the project requires). Run on Python 3.12.7; it also compiles on 3.11 (`DECISIONS.md` L5).

@@ -4,6 +4,9 @@ This folder holds the files that the notebooks of **Assignment 1** (cleaning) an
 
 ## What is in the repository
 
+**In the submitted zip of Part 1** only this README, `categories.csv` and the hand-check files (`hand_check_*.csv`) are included; every other file here is rebuilt by Assignments 1 and 2 (root README, *Data*).
+
+
 GitHub accepts files of up to 25 MB through the website, so the repository holds only part of the folder. Every file can be rebuilt by running the notebooks (order below). **The whole folder, as of the Assignment 1 re-run of 29 Nov, is also on the [team's shared drive](https://drive.google.com/drive/folders/1mXBPjIjr1SQ0orQcebYCW5Oom-sT_P4f?usp=sharing)** (CSVs only, without the zips), next to the course data folders (`ProjectData`, `truth_social`, `trump-truth-social-archive-main`, `TruthSocial_2024ElectionInitiative-main`) and `dw_csv`; none of these go to GitHub.
 
 | In the repository | Files |

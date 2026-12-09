@@ -2,6 +2,8 @@
 
 **The question:** for each post category (Assignment 2) and each month, the ratio between the cumulative number of likes of the category and the total number of posts, including reposted ones.
 
+**In short:** 462 rows (14 categories × 33 months), equal to the SQL check. In October 2024, No text has 252.92 cumulative likes per post, Election 58.26 … Reactions 11.09; without the retruths with copied counters, Election leads (36.55) and No text falls to 18.98.
+
 **How we read it** (`DECISIONS.md` Q9, `DECISION_LOG.md` L-12):
 - **Likes** are the `LI` events on the category's posts (`FACT_EVENTS.category_key`, the post's category on every event). Repeated likes are counted as given (D3, D4b).
 - **Posts** are the category's posts created: `post_created = 1`, a `CR` event that is not a repeat (L2). **Retruths are posts too, so reposted content is included.** The `RET` events are not posts: they are reactions to a post, generated from its retruth counter (D4b), so they are not counted. `Assignment9_check.sql` C5 shows the ratio if they were.

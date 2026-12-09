@@ -2,6 +2,8 @@
 
 **Project:** Truth Social Events Data Warehouse · Decision Support Systems (801AA), Module II · University of Pisa
 
+**In short:** the posts need meaningful, interpretable categories. We give each post one of 14: 11 topics, plus Reactions, Other and No text, from rules, data mining and a classifier. A blind human check of 50 labels gives 66% fit and 84% fit or arguable. Two broad categories, *Other* and *Media*, hold 38% of the posts (see *The two broad categories* below).
+
 Assignment 2 asks for a set of **meaningful, clearly defined and interpretable categories for the posts**, based on their topics and/or other information in the dataset, defined by hand or with data mining. This folder holds the four Jupyter notebooks that build them. They read the cleaned files of Assignment 1 and write the category dimension the data warehouse needs (`categories.csv`) and the category of every post (`post_categories.csv`). Every notebook is saved with its outputs, so the results can be read without re-running anything.
 
 *Revised on 15 November 2026 after the team's review:* word lists checked against their most frequent matches; community tags no longer hide a topic named in the sentence; two categories renamed and all definitions widened to match the lists; a test-based rule for small classes; the classifier scores reported as agreement with the rules, not accuracy; the hand check weighted by group size. *22 November:* the human check of 50 posts done (section 4). *1 December:* both hand checks described as checks of plausibility, with their limits (team's review of Assignments 1–7).
@@ -66,6 +68,11 @@ One main category per post: 11 topics, plus Reactions, Other and No text. The fu
 | 12 | Reactions | three words or fewer and no topic signal ("lol", "amen") | 151,770 | 16.3 |
 | 13 | Other (general comment) | more than three words, no topic signal, no confident prediction | 226,231 | 24.3 |
 | 14 | No text / media only | no usable text | 11,764 | 1.3 |
+
+**The two broad categories.** *Media, news links and big tech* and *Other (general comment)* are the largest: 38.3% of all posts (14.0% and 24.3%), 38.5% of the server's posts, and 37.6% of the server's events (20.7% and 16.9%), or 41.0% of the 2022 events and 10.6% of the 2024 ones (Assignment 14, check C6).
+- *Media* holds mostly posts whose content is a shared link: the text is the link, or a few words around it, and the linked page is not in the data, so the signal is the outlet, not the story.
+- *Other* is the residual class by definition: more than three words, no topic signal, no confident prediction. Part 3 looked for hidden topics in it and found none (FP-Growth gives follow-train bundles and everyday word pairs; the texts form no clear clusters), and the classifier gives a topic only above probability 0.5, because a lower limit would assign topics to coin-flip posts.
+- So both are kept as they are, not split by guesswork. Every per-category result (Assignments 9–11) lists them as rows of their own, so the eleven topics can be read without them, and the report states their share.
 
 ### What each part found
 

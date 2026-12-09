@@ -2,6 +2,8 @@
 
 **The question:** for each category, the ratio between the average number of likes of the category and the average number of likes across all the other categories.
 
+**In short:** Election's posts get 2.13 times the average likes of the other categories' posts, Media 1.69, Justice 1.60 … Culture 0.53, Reactions 0.35. No text's 9.26 falls to 0.93 without the retruths with copied counters. 14 rows, equal to the SQL check.
+
 **How we read it** (`DECISIONS.md` Q10, `DECISION_LOG.md` L-14):
 - **The average is per post:** the category's likes divided by its posts. **Every post counts, also one with no like**, so a category is not flattered by leaving its unliked posts out.
 - **Likes** are the `LI` events on the category's posts (`FACT_EVENTS.category_key`, the post's category on every event). Repeated likes are counted as given (D3, D4b), as in Assignments 8 and 9.
