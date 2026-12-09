@@ -1,10 +1,10 @@
-# Assignment 17 · Events per category against the previous year
+# Assignment 17 · Events per category against the previous year (MDX)
 
 **The project text:** for each category, calculate the percentage change in the total number of events compared to the previous year.
 
-**Our answer:** 42 rows, the 14 categories in 2022, 2023 and 2024. Every category falls by 95–99.9% in 2023 and rises again in 2024 (+804% to +2,269%). The cube and the SQL check give the same 42 rows.
+**In short:** 42 rows, the 14 categories in 2022, 2023 and 2024. Every category falls by 95–99.9% in 2023 and rises again in 2024 (+804% to +2,269%). The cube and the SQL check give the same 42 rows.
 
-## How we read it
+## How we read it (`DECISIONS.md` Q17, `DECISION_LOG.md` L-22)
 - **Events** are all the event types (creations, likes, retruths, replies) on the posts of the category, by the year of the event.
 - **Previous year** is the year before on the Calendar hierarchy (`PrevMember` at the Year level): 2024 against 2023, 2023 against 2022.
 - **2022 has no change:** its previous member is the Unknown year (the −1 date, which sorts first, L-20), so the query leaves it empty instead of comparing with unknown dates.

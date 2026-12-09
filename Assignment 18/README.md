@@ -1,10 +1,10 @@
-# Assignment 18 · Seasons above the previous year's average
+# Assignment 18 · Seasons above the previous year's average (MDX)
 
 **The project text:** for each season, identify the categories where likes exceed the average of the same season in the previous year, and report the increase percentage.
 
-**Our answer:** 46 season–category pairs: Winter 2023 (3 categories), Winter 2024 (11), Spring 2024 (12), Summer 2024 (all 14) and Autumn 2024 (6). No category passes in Spring, Summer or Autumn 2023. The cube and the SQL check give the same 46 rows.
+**In short:** 46 season–category pairs: Winter 2023 (3 categories), Winter 2024 (11), Spring 2024 (12), Summer 2024 (all 14) and Autumn 2024 (6). No category passes in Spring, Summer or Autumn 2023. The cube and the SQL check give the same 46 rows.
 
-## How we read it (`DECISIONS.md` Q18)
+## How we read it (`DECISIONS.md` Q18, `DECISION_LOG.md` L-22)
 - **Season** = season of `season_year` y (December counts with the following winter, W10).
 - **The average of the same season in the previous year** = the average likes per category in that season of y−1: its likes divided by the categories with likes (all 14 in every season compared).
 - **A category passes** when its likes in season s of y exceed that average; **% increase** = (likes − average) / average.

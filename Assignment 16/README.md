@@ -1,10 +1,10 @@
-# Assignment 16 · Average yearly media storage
+# Assignment 16 · Average yearly media storage (MDX)
 
 **The project text:** calculate the average yearly media storage space required, along with the grand total. Use these estimates: JPG 400 KB, PNG 2 MB, GIF 10 MB. Media can be counted every time they are used, or once each. Specify which approach the query implements, and explain how to modify it for the other.
 
-**Our answer:** the media of the 2022 posts take **72.21 GB** counting a file every time it is used (75,713,536 KB over 756,489 posts), and **51.82 GB** counting each file once (54,338,864 KB). 2022 is the only year with known media, so the average per year and the grand total are both 72.21 GB (every use) or 51.82 GB (each file once). The cube, the MDX and the SQL check give the same numbers.
+**In short:** the media of the 2022 posts take **72.21 GB** counting a file every time it is used (75,713,536 KB over 756,489 posts), and **51.82 GB** counting each file once (54,338,864 KB). 2022 is the only year with known media, so the average per year and the grand total are both 72.21 GB (every use) or 51.82 GB (each file once). The cube, the MDX and the SQL check give the same numbers.
 
-## How we read it
+## How we read it (`DECISIONS.md` Q16, `DECISION_LOG.md` L-22)
 - **The estimates are already in the warehouse** (`DECISIONS.md` W8): each post carries `media_kb` (its files, every time used) and `media_kb_first_use` (a file counts only on the first post that uses it, by creation time). The cube sums them as the measures Media KB and Media KB First Use; Media GB = KB / 1024² (W8).
 - **A year is the year the post was created:** the media sizes sit on the post's counted creation (`post_created = 1`, L2), so the Calendar year of that event is the post's year.
 - **Our query implements "every use"** (Q16): the storage a platform needs if every post stores its own copy. The other approach is Q2 (below).
@@ -56,6 +56,7 @@ Run on 8 Dec (cube redeployed on 7 Dec, L-20).
 The 756,489 posts are the 2022 truths posts with media data (756,481 + the 8 dominant posts, Assignment 7 check). Files used again account for 28% of the every-use total (72.21 against 51.82 GB).
 
 ## Notes for the report
+- **302 posts with media are not in the cube:** they have no creation event on the server, so their media (0.27 GB) are not on any fact row. On all posts of `DIM_POST` the totals are 72.47 GB (every use) and about 52.0 GB (each file once); the cube and this query give 72.21 and 51.82 GB (`DECISIONS.md`, notes for the report; Assignment 7, `Assignment7_check_facts.sql` F7–F8).
 - **Empty is not zero in the cube.** A first version used `NonEmpty(years, Media KB)` and averaged over Unknown, 2022 and 2023 (25,237,845 KB). Likes and replies dated 2023 or with an unknown date, on 2022 posts, have no media size; the cube adds them up as 0, not as empty, so `NonEmpty` kept those years. Filtering on Posts > 0 keeps only the years in which posts with known media were created.
 - **Why not average over 2022–2024:** dividing by the three years with posts (25.2 million KB a year) would treat the unknown media of 2023 and 2024 as zero storage. The average uses only the years with media data (L-02); if 2024's media were known, the same query would average over both years without changes.
 - **Avg and Aggregate:** `Avg` divides the sum over the set by the number of non-empty cells; `Aggregate` applies each measure's own aggregation over the set (a sum for these measures), so the grand total stays right for any measure on COLUMNS.
