@@ -12,15 +12,15 @@ Each folder has a README that opens with the question and the answer, then the m
 
 | # | Assignment | Main file | Result |
 |---|---|---|---|
-| 1 | [Data preparation and cleaning](Assignment%201/) | 12 notebooks; the README gives the order to run them | 929,591 posts (894,401 truths + 35,190 ARFF), 487,296 users, 716,643 sample events |
-| 2 | [Post categories](Assignment%202/) | `Assignment2_post_categories.ipynb` (then parts 2-4) | 14 categories, one per post; human check of 50 labels by all three of us: 66% fit, 84% fit or arguable |
-| 3 | [Warehouse schema](Assignment%203/) | `Assignment3_DataWarehouse_v6.sql` (the README has the diagram) | schema v6: 16 tables, 8 per copy (`_python`, `_IS`), a junk dimension for the event flags, US Eastern keys |
-| 4 | [One CSV per table (Python)](Assignment%204/) | `Assignment4_split_csv.ipynb` | 8 CSVs (`dw_csv`), all checks passed |
-| 5 | [Load the `_python` tables](Assignment%205/) | `Assignment5_upload_python.ipynb` | 2,135,283 rows in 5.0 min with `pyodbc`, restartable; the tables equal the files |
-| 6 | [Download 5% of the events](Assignment%206/) | `Assignment6_download_events.ipynb` | 1,972,879 events (exactly 5.000%, `event_id % 20 = 0`); shares within 0.019 points of the full table |
-| 7 | [Load the `_IS` tables (SSIS)](Assignment%207/) | `Assignment7_SSIS/Assignment7_SSIS.slnx` | all 39,457,587 server events in 20 restartable chunks, checked against the server; 729,844 placeholder dates set to unknown |
-| 8 | [Night-day score per user](Assignment%208/) | `Assignment8_SSIS/Assignment8_SSIS.slnx` -> `results/night_day_IS.csv` | 249,421 users; posts night/day 0.564, likes 0.965 |
-| 9 | [Cumulative likes per category and month](Assignment%209/) | `Assignment9_SSIS/Assignment9_SSIS.slnx` -> `results/cumulative_likes_IS.csv` | 462 rows (14 categories × 33 months), equal to the SQL check |
+| 1 | [Data preparation and cleaning](Assignment%2001/) | 12 notebooks; the README gives the order to run them | 929,591 posts (894,401 truths + 35,190 ARFF), 487,296 users, 716,643 sample events |
+| 2 | [Post categories](Assignment%2002/) | `Assignment2_post_categories.ipynb` (then parts 2-4) | 14 categories, one per post; human check of 50 labels by all three of us: 66% fit, 84% fit or arguable |
+| 3 | [Warehouse schema](Assignment%2003/) | `Assignment3_DataWarehouse_v6.sql` (the README has the diagram) | schema v6: 16 tables, 8 per copy (`_python`, `_IS`), a junk dimension for the event flags, US Eastern keys |
+| 4 | [One CSV per table (Python)](Assignment%2004/) | `Assignment4_split_csv.ipynb` | 8 CSVs (`dw_csv`), all checks passed |
+| 5 | [Load the `_python` tables](Assignment%2005/) | `Assignment5_upload_python.ipynb` | 2,135,283 rows in 5.0 min with `pyodbc`, restartable; the tables equal the files |
+| 6 | [Download 5% of the events](Assignment%2006/) | `Assignment6_download_events.ipynb` | 1,972,879 events (exactly 5.000%, `event_id % 20 = 0`); shares within 0.019 points of the full table |
+| 7 | [Load the `_IS` tables (SSIS)](Assignment%2007/) | `Assignment7_SSIS/Assignment7_SSIS.slnx` | all 39,457,587 server events in 20 restartable chunks, checked against the server; 729,844 placeholder dates set to unknown |
+| 8 | [Night-day score per user](Assignment%2008/) | `Assignment8_SSIS/Assignment8_SSIS.slnx` -> `results/night_day_IS.csv` | 249,421 users; posts night/day 0.564, likes 0.965 |
+| 9 | [Cumulative likes per category and month](Assignment%2009/) | `Assignment9_SSIS/Assignment9_SSIS.slnx` -> `results/cumulative_likes_IS.csv` | 462 rows (14 categories × 33 months), equal to the SQL check |
 | 10 | [Category average likes against the others](Assignment%2010/) | `Assignment10_SSIS/Assignment10_SSIS.slnx` -> `results/category_average_IS.csv` | Election 2.13 ... Reactions 0.35; No text 9.26, 0.93 without the copied counters |
 | 11 | [Trending and flopping per user and category](Assignment%2011/) | `Assignment11_SSIS/Assignment11_SSIS.slnx` -> `results/trending_IS.csv`, `trending_trump_IS.csv` | 6.5% of posts trending, 1.0% flopping; reposts of Trump: 45 trending (44 quotes), 260 flopping |
 | 12 | [Accounts with a million followers](Assignment%2012/) | `Assignment12_SSIS/Assignment12_SSIS.slnx` -> `results/big_accounts_IS.csv`, `top_likers_IS.csv` | 12 accounts; the same 10 heavy likers give 36-44% of each account's likes, almost all through repeats |
@@ -70,15 +70,15 @@ We build a data warehouse on posts, users and events (likes, retruths, replies a
 ├── README.md              this file
 ├── DECISIONS.md           every decision and assumption, with its reason
 ├── DECISION_LOG.md        dated log of the changes since 28 Nov (schema v6), with the course source of each
-├── Assignment 1/          data preparation and cleaning (12 notebooks + README)
-├── Assignment 2/          post categories (4 notebooks + README; the hand-check files are in cleaned/)
-├── Assignment 3/          warehouse schema (SQL scripts + README with the schema diagram)
-├── Assignment 4/          split into one CSV per warehouse table (notebook + script + README)
-├── Assignment 5/          load of the _python tables with pyodbc (notebook + README)
-├── Assignment 6/          download of 5% of the server events to JSON (notebook + README)
-├── Assignment 7/          SSIS load of the _IS tables (SSIS project, SQL checks, build guides, README)
-├── Assignment 8/          night-day score per user (SSIS project, results CSVs, SQL checks, README)
-├── Assignment 9/          cumulative likes per post, per category and month (SSIS project, results, SQL check, README)
+├── Assignment 01/         data preparation and cleaning (12 notebooks + README)
+├── Assignment 02/         post categories (4 notebooks + README; the hand-check files are in cleaned/)
+├── Assignment 03/         warehouse schema (SQL scripts + README with the schema diagram)
+├── Assignment 04/         split into one CSV per warehouse table (notebook + script + README)
+├── Assignment 05/         load of the _python tables with pyodbc (notebook + README)
+├── Assignment 06/         download of 5% of the server events to JSON (notebook + README)
+├── Assignment 07/         SSIS load of the _IS tables (SSIS project, SQL checks, build guides, README)
+├── Assignment 08/         night-day score per user (SSIS project, results CSVs, SQL checks, README)
+├── Assignment 09/         cumulative likes per post, per category and month (SSIS project, results, SQL check, README)
 ├── Assignment 10/         average likes per post of each category against all the others (SSIS project, results, SQL check, README)
 ├── Assignment 11/         trending and flopping posts per user and category, and for the reposts of Trump (SSIS project, results, SQL check, README)
 ├── Assignment 12/         the accounts with a million followers: reach and audience concentration (SSIS project, results, SQL check, README)

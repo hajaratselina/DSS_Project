@@ -11,7 +11,7 @@
 ```
 Project/
 ├── json_download/      output: events_5pct.json (210 MB, not in the repository)
-└── Assignment 6/
+└── Assignment 06/
     └── Assignment6_download_events.ipynb
 ```
 

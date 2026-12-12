@@ -34,7 +34,7 @@ Two ideas:
 
 ## 1. Project
 
-Project `Assignment7_SSIS` in `LDS-repo\Assignment 7`, TargetServerVersion **SQL Server 2022**, package renamed **`Load_Dimensions.dtsx`**. Open it by double-clicking it in Solution Explorer.
+Project `Assignment7_SSIS` in `LDS-repo\Assignment 07`, TargetServerVersion **SQL Server 2022**, package renamed **`Load_Dimensions.dtsx`**. Open it by double-clicking it in Solution Explorer.
 
 ## 2. Database connection `DW`
 
@@ -148,7 +148,7 @@ For each table, in this order: `DIM_DATE`, `DIM_TIME`, `DIM_CATEGORY`, `DIM_USER
 
 ## 7. Check in SSMS
 
-Open `Assignment 7\Assignment7_check_dimensions.sql` in SSMS (File -> Open -> File...) and press **Execute** (F5). One row per table: `rows_python` = `rows_IS`, and `only_in_python` = `only_in_IS` = **0** everywhere. That proves the `_IS` dimensions are identical to the `_python` ones of Assignment 5 (same CSVs, same keys).
+Open `Assignment 07\Assignment7_check_dimensions.sql` in SSMS (File -> Open -> File...) and press **Execute** (F5). One row per table: `rows_python` = `rows_IS`, and `only_in_python` = `only_in_IS` = **0** everywhere. That proves the `_IS` dimensions are identical to the `_python` ones of Assignment 5 (same CSVs, same keys).
 
 ## 8. Column types per file (the Advanced page of each Flat File connection)
 

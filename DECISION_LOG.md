@@ -214,7 +214,7 @@ Two teammates reviewed Assignments 1-7. Every point is tracked in the Docs track
 - **Course source:**
   - Project text, Assignment 8 (the score per user) and Assignment 7 (*the smaller fact table is suggested for verifying results manually*).
   - LDS guide Part 9 (ETL transformations in SSIS: Lookup, Derived Column, Aggregate).
-- **Changes:** Q8; `Assignment 8/` (the packages' Scores column, `Assignment8_check.sql` N5, README).
+- **Changes:** Q8; `Assignment 08/` (the packages' Scores column, `Assignment8_check.sql` N5, README).
 
 ### Considered and not changed
 - **A filter on the number of posts inside the package:** left out, see L-11.
@@ -242,7 +242,7 @@ Two teammates reviewed Assignments 1-7. Every point is tracked in the Docs track
   - Project text, Assignment 9.
   - DSS I, lesson 16 (running totals with analytic functions, and reports without them); DSS I book 5.4-5.5.
   - LDS guide 9.3 and exercise 9.4 (Merge Join needs sorted inputs; a customer × month grid built with Merge Join). Part 9 (Lookup, Derived Column, Aggregate, Multicast).
-- **Changes:** Q9; `Assignment 9/` (the SSIS project, `Assignment9_check.sql`, README).
+- **Changes:** Q9; `Assignment 09/` (the SSIS project, `Assignment9_check.sql`, README).
 
 ### L-13: The comparison leaves out every retruth with copied counters, not only the dominant posts
 - **Rule (changes D4a):**
@@ -519,5 +519,6 @@ Two teammates reviewed Assignments 1-7. Every point is tracked in the Docs track
   - The expected value in one comment of `Assignment7_precheck.sql` (C7) now gives the 4 real end-of-day events found on 1 Dec, as in D1.
   - Part 4 of Assignment 2 again says that the check of the rejected alternative for the low-confidence labels was an AI-assisted reading of 30 posts.
   - Deadline dates removed from the READMEs and the log. The changes file is now `CHANGES_after_Part1.md`, with no date in its name.
+  - The folders of Assignments 1-9 are now `Assignment 01` to `Assignment 09`, so GitHub lists 1-18 in order. Every link and path follows, and so does the saved output folder of Assignments 8 and 9 (`Project.params` and the file connections), plus two print labels in the Assignment 4 and 5 notebooks and their outputs.
   - Plain typing everywhere outside code and outputs: dashes, minus signs, ellipses, middle dots and curly quotes are plain characters, arrows outside the data-flow diagrams are `->`, and two clauses joined by a semicolon are two sentences.
 - **Changes:** the files above, text only. Part 1 isn't handed in yet, so nothing goes in `CHANGES_after_Part1.md`.

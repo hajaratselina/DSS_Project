@@ -4,11 +4,11 @@
     SSIS:Name="OutputFolder">
     <SSIS:Properties>
       <SSIS:Property
-        SSIS:Name="ID">{40788b01-4381-47f6-b29d-2c01452491cd}</SSIS:Property>
+        SSIS:Name="ID">{5b9575c8-e21f-48af-8c54-13f96a60ed8a}</SSIS:Property>
       <SSIS:Property
         SSIS:Name="CreationName"></SSIS:Property>
       <SSIS:Property
-        SSIS:Name="Description">Folder the result CSVs are written to: the results folder of Assignment 8 in your copy of the repository</SSIS:Property>
+        SSIS:Name="Description">Folder the result CSVs are written to: the results folder of Assignment 9 in your copy of the repository</SSIS:Property>
       <SSIS:Property
         SSIS:Name="IncludeInDebugDump">0</SSIS:Property>
       <SSIS:Property
@@ -16,7 +16,7 @@
       <SSIS:Property
         SSIS:Name="Sensitive">0</SSIS:Property>
       <SSIS:Property
-        SSIS:Name="Value">C:\Users\hajar\GitHub\LDS-repo\Assignment 8\results</SSIS:Property>
+        SSIS:Name="Value">C:\Users\hajar\GitHub\LDS-repo\Assignment 09\results</SSIS:Property>
       <SSIS:Property
         SSIS:Name="DataType">18</SSIS:Property>
     </SSIS:Properties>

@@ -11,7 +11,7 @@ v6 (28 Nov 2026, DECISION_LOG.md L-01 to L-10): date and hour keys in US Eastern
 dates and hours -> -1; media_known and flags_key on the facts, dim_flags; same_account_as for shared
 usernames; part_of_day nested in day_night; quarter_key and season_key.
 
-Usage (from the folder `Assignment 4`):   python Assignment4_split_csv.py
+Usage (from the folder `Assignment 04`):   python Assignment4_split_csv.py
 """
 import csv
 import os
@@ -155,7 +155,7 @@ tables = {}          # every table written: name -> Writer (rows, header, path)
 counts = Counter()   # problems met on the way, printed in 4.9
 dates = set()        # every calendar day used by posts and events (for dim_date, 4.8)
 START = time.time()
-print("reading from", CLEANED.name, "| writing to", OUT.name, "(folders next to `Assignment 4`)")
+print("reading from", CLEANED.name, "| writing to", OUT.name, "(folders next to `Assignment 04`)")
 missing = [n for n in ["categories.csv", "post_categories.csv", "users_clean.csv", "posts_clean.csv",
                        "posts_arff_clean.csv", "post_id_map.csv", "quotes_clean.csv", "media_items.csv",
                        "post_media.csv", "text_hashtags.csv", "post_hashtags.csv", "hashtag_items.csv",

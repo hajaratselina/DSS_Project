@@ -5,25 +5,25 @@
   DTS:CreationName="Microsoft.Package"
   DTS:CreatorComputerName="SELINALENOVO"
   DTS:CreatorName="SELINALENOVO\hajar"
-  DTS:DTSID="{5CBC1F74-A233-49CD-BD25-ECEA69482DEF}"
+  DTS:DTSID="{9D1F0A30-08AE-48CA-B0D7-5B64BA5327CF}"
   DTS:ExecutableType="Microsoft.Package"
   DTS:LastModifiedProductVersion="17.0.1016.0"
   DTS:LocaleID="1033"
-  DTS:ObjectName="CumulativeLikes_IS"
+  DTS:ObjectName="CumulativeLikes_python"
   DTS:PackageType="5"
   DTS:ProtectionLevel="0"
   DTS:VersionBuild="3"
-  DTS:VersionGUID="{C1A03CD6-A4DA-4621-B62B-06FBDC23B649}">
+  DTS:VersionGUID="{D74EF41D-F8A7-4FC1-B341-D8D6B448B938}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
     <DTS:ConnectionManager
       DTS:refId="Package.ConnectionManagers[Results]"
       DTS:CreationName="FLATFILE"
-      DTS:DTSID="{E5390039-DAED-4EAA-8EA4-835BDD89807F}"
+      DTS:DTSID="{87F58766-6D34-4D9B-B384-98FA968D43C5}"
       DTS:ObjectName="Results">
       <DTS:PropertyExpression
-        DTS:Name="ConnectionString">@[$Project::OutputFolder] + "\\cumulative_likes_IS.csv"</DTS:PropertyExpression>
+        DTS:Name="ConnectionString">@[$Project::OutputFolder] + "\\cumulative_likes_python.csv"</DTS:PropertyExpression>
       <DTS:ObjectData>
         <DTS:ConnectionManager
           DTS:Format="Delimited"
@@ -33,7 +33,7 @@
           DTS:RowDelimiter=""
           DTS:TextQualifier="_x0022_"
           DTS:CodePage="65001"
-          DTS:ConnectionString="C:\Users\hajar\GitHub\LDS-repo\Assignment 9\results\cumulative_likes_IS.csv">
+          DTS:ConnectionString="C:\Users\hajar\GitHub\LDS-repo\Assignment 09\results\cumulative_likes_python.csv">
           <DTS:FlatFileColumns>
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -41,7 +41,7 @@
               DTS:DataType="3"
               DTS:TextQualified="True"
               DTS:ObjectName="category_key"
-              DTS:DTSID="{621C1CA0-BCD3-4948-B0FC-85FC0691FCA8}"
+              DTS:DTSID="{DB3255D9-DBD7-41AC-93FF-338427C2BD2D}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -50,7 +50,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="category_code"
-              DTS:DTSID="{E219EB3C-028B-4505-8A4E-0E6F8C26E426}"
+              DTS:DTSID="{55F356B6-8DAB-4861-99A9-B790803DD6B6}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -59,7 +59,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="category_name"
-              DTS:DTSID="{C9F1321A-330E-414B-9028-9981F88D6E1C}"
+              DTS:DTSID="{3D575DF6-9EA8-48FA-8BB9-ADEC8DDA5ED2}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -67,7 +67,7 @@
               DTS:DataType="3"
               DTS:TextQualified="True"
               DTS:ObjectName="month_key"
-              DTS:DTSID="{54209F0E-C6B2-431B-B4ED-AD745490EBCA}"
+              DTS:DTSID="{FFF15F39-6773-453D-B151-9E7E2B1F4406}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -75,7 +75,7 @@
               DTS:DataType="20"
               DTS:TextQualified="True"
               DTS:ObjectName="likes_month"
-              DTS:DTSID="{9734B049-2F69-45C5-A7EB-46D728C52CBF}"
+              DTS:DTSID="{32B07F2D-A7B7-40B8-ACA1-610D2BABDC33}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -83,7 +83,7 @@
               DTS:DataType="20"
               DTS:TextQualified="True"
               DTS:ObjectName="posts_month"
-              DTS:DTSID="{70D86144-2A90-46DF-A6A9-EE88A262A791}"
+              DTS:DTSID="{002B9BB0-1093-413A-ABB0-CAB056B5DBB4}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -91,7 +91,7 @@
               DTS:DataType="20"
               DTS:TextQualified="True"
               DTS:ObjectName="cum_likes"
-              DTS:DTSID="{86197649-2412-4285-A804-1233B801DB29}"
+              DTS:DTSID="{BE44CCA5-3332-4771-A70F-072D00C46F14}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -99,7 +99,7 @@
               DTS:DataType="20"
               DTS:TextQualified="True"
               DTS:ObjectName="cum_posts"
-              DTS:DTSID="{87808A9B-E73B-435F-A07E-E7C06C205488}"
+              DTS:DTSID="{A4935214-8B67-4402-8538-6B9DAA46697C}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -109,7 +109,7 @@
               DTS:DataScale="4"
               DTS:TextQualified="True"
               DTS:ObjectName="ratio"
-              DTS:DTSID="{76B1F5CB-3E10-43D6-8FCD-EAF4B0C26E2E}"
+              DTS:DTSID="{C8D85E86-46A4-48BC-802D-CEF706FE5162}"
               DTS:CreationName="" />
           </DTS:FlatFileColumns>
         </DTS:ConnectionManager>
@@ -122,7 +122,7 @@
       DTS:refId="Package\Cumulative likes"
       DTS:CreationName="Microsoft.Pipeline"
       DTS:Description="Data Flow Task"
-      DTS:DTSID="{9397C9EA-0E46-4A73-BFB7-3EB39FBA3792}"
+      DTS:DTSID="{610814E6-00B6-4E02-A8C7-000B3A171CBC}"
       DTS:ExecutableType="Microsoft.Pipeline"
       DTS:LocaleID="-1"
       DTS:ObjectName="Cumulative likes"
@@ -146,13 +146,13 @@
                   description="Specifies the SQL statement that generates the lookup table."
                   expressionType="Notify"
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT category_key, category_code, category_name FROM Group_ID_21.DIM_CATEGORY_IS</property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT category_key, category_code, category_name FROM Group_ID_21.DIM_CATEGORY_python</property>
                 <property
                   dataType="System.String"
                   description="Specifies a SQL statement that uses parameters to generate the lookup table."
                   expressionType="Notify"
                   name="SqlCommandParam"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select * from (SELECT category_key, category_code, category_name FROM Group_ID_21.DIM_CATEGORY_IS) [refTable]
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select * from (SELECT category_key, category_code, category_name FROM Group_ID_21.DIM_CATEGORY_python) [refTable]
 where [refTable].[category_key] = ?</property>
                 <property
                   dataType="System.Int32"
@@ -712,13 +712,13 @@ where [refTable].[category_key] = ?</property>
                   description="Specifies the SQL statement that generates the lookup table."
                   expressionType="Notify"
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT event_type_key, event_type_code FROM Group_ID_21.DIM_EVENT_TYPE_IS</property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT event_type_key, event_type_code FROM Group_ID_21.DIM_EVENT_TYPE_python</property>
                 <property
                   dataType="System.String"
                   description="Specifies a SQL statement that uses parameters to generate the lookup table."
                   expressionType="Notify"
                   name="SqlCommandParam"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select * from (SELECT event_type_key, event_type_code FROM Group_ID_21.DIM_EVENT_TYPE_IS) [refTable]
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select * from (SELECT event_type_key, event_type_code FROM Group_ID_21.DIM_EVENT_TYPE_python) [refTable]
 where [refTable].[event_type_key] = ?</property>
                 <property
                   dataType="System.Int32"
@@ -1267,13 +1267,13 @@ where [refTable].[event_type_key] = ?</property>
                   description="Specifies the SQL statement that generates the lookup table."
                   expressionType="Notify"
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT date_key, month_key FROM Group_ID_21.DIM_DATE_IS</property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT date_key, month_key FROM Group_ID_21.DIM_DATE_python</property>
                 <property
                   dataType="System.String"
                   description="Specifies a SQL statement that uses parameters to generate the lookup table."
                   expressionType="Notify"
                   name="SqlCommandParam"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select * from (SELECT date_key, month_key FROM Group_ID_21.DIM_DATE_IS) [refTable]
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select * from (SELECT date_key, month_key FROM Group_ID_21.DIM_DATE_python) [refTable]
 where [refTable].[date_key] = ?</property>
                 <property
                   dataType="System.Int32"
@@ -1529,7 +1529,7 @@ where [refTable].[date_key] = ?</property>
                   description="The SQL command to be executed."
                   name="SqlCommand"
                   UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT category_key, date_key, event_type_key, post_created, date_usable
-FROM Group_ID_21.FACT_EVENTS_IS</property>
+FROM Group_ID_21.FACT_EVENTS_python</property>
                 <property
                   dataType="System.String"
                   description="The variable that contains the SQL command to be executed."

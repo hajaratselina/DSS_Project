@@ -5,25 +5,25 @@
   DTS:CreationName="Microsoft.Package"
   DTS:CreatorComputerName="DIANDRA"
   DTS:CreatorName="DIANDRA\chioz"
-  DTS:DTSID="{9494395B-0AC5-409C-9020-944A3337B9A3}"
+  DTS:DTSID="{23E68FC4-B994-4A8C-99F8-8D22DDD852BC}"
   DTS:ExecutableType="Microsoft.Package"
   DTS:LastModifiedProductVersion="17.0.1016.0"
   DTS:LocaleID="1033"
-  DTS:ObjectName="NightDay_python"
+  DTS:ObjectName="NightDay_IS"
   DTS:PackageType="5"
   DTS:ProtectionLevel="0"
   DTS:VersionBuild="2"
-  DTS:VersionGUID="{57054593-91F0-4728-B5B2-76137228A331}">
+  DTS:VersionGUID="{862A4C42-9D01-4335-9590-CD1404E6A2D5}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
     <DTS:ConnectionManager
       DTS:refId="Package.ConnectionManagers[Results]"
       DTS:CreationName="FLATFILE"
-      DTS:DTSID="{1EA88DC1-9557-4EA4-9E2A-E81E2FD3381F}"
+      DTS:DTSID="{BF1FE226-B481-4586-863F-607441C80FFC}"
       DTS:ObjectName="Results">
       <DTS:PropertyExpression
-        DTS:Name="ConnectionString">@[$Project::OutputFolder] + "\\night_day_python.csv"</DTS:PropertyExpression>
+        DTS:Name="ConnectionString">@[$Project::OutputFolder] + "\\night_day_IS.csv"</DTS:PropertyExpression>
       <DTS:ObjectData>
         <DTS:ConnectionManager
           DTS:Format="Delimited"
@@ -33,7 +33,7 @@
           DTS:RowDelimiter=""
           DTS:TextQualifier="_x0022_"
           DTS:CodePage="65001"
-          DTS:ConnectionString="C:\Users\hajar\GitHub\LDS-repo\Assignment 8\results\night_day_python.csv">
+          DTS:ConnectionString="C:\Users\hajar\GitHub\LDS-repo\Assignment 08\results\night_day_IS.csv">
           <DTS:FlatFileColumns>
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -41,7 +41,7 @@
               DTS:DataType="3"
               DTS:TextQualified="True"
               DTS:ObjectName="user_key"
-              DTS:DTSID="{E580A100-73B3-4A8A-9C5F-87B4BD3E90F5}"
+              DTS:DTSID="{93E3738C-125A-490D-BAB7-1D3E2887EF48}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -49,7 +49,7 @@
               DTS:DataType="20"
               DTS:TextQualified="True"
               DTS:ObjectName="post_night"
-              DTS:DTSID="{6796D04E-5AD4-4DF2-ACF7-6CB8CDD99228}"
+              DTS:DTSID="{664FA146-7455-438B-8F31-584AFF06BB9E}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -57,7 +57,7 @@
               DTS:DataType="20"
               DTS:TextQualified="True"
               DTS:ObjectName="post_day"
-              DTS:DTSID="{5F7451C5-119A-4B51-8E5A-97047AEBB5F9}"
+              DTS:DTSID="{8C12788E-EFBD-4BD7-91CE-6B8019425891}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -65,7 +65,7 @@
               DTS:DataType="20"
               DTS:TextQualified="True"
               DTS:ObjectName="like_night"
-              DTS:DTSID="{B6D3AC3D-2DE7-473E-ADCC-008ADF86BE19}"
+              DTS:DTSID="{B7089ECB-CF6A-4B2E-B5A8-E10BEC4788CE}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -73,7 +73,7 @@
               DTS:DataType="20"
               DTS:TextQualified="True"
               DTS:ObjectName="like_day"
-              DTS:DTSID="{BD8734D2-1B06-4C12-ACDF-EFDECE6474F4}"
+              DTS:DTSID="{104EB969-943D-42E0-8EC1-317F6903108F}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -81,7 +81,7 @@
               DTS:DataType="20"
               DTS:TextQualified="True"
               DTS:ObjectName="like_night_norep"
-              DTS:DTSID="{30C0267F-EEA7-44DC-9F56-C3F89F4AE099}"
+              DTS:DTSID="{9582FC49-2266-4C45-9272-DBC734206AFC}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -89,7 +89,7 @@
               DTS:DataType="20"
               DTS:TextQualified="True"
               DTS:ObjectName="like_day_norep"
-              DTS:DTSID="{158C5104-76BB-4034-846C-18FFF3C3420F}"
+              DTS:DTSID="{A7C9452A-26DB-4738-B36A-822A6DE8579C}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -99,7 +99,7 @@
               DTS:DataScale="4"
               DTS:TextQualified="True"
               DTS:ObjectName="post_score"
-              DTS:DTSID="{504F9683-44C0-4A00-B0FC-E3D65130B7B0}"
+              DTS:DTSID="{9DFB0A04-6B93-4294-B8FB-B9EF4AD41EAB}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -109,7 +109,7 @@
               DTS:DataScale="4"
               DTS:TextQualified="True"
               DTS:ObjectName="like_score"
-              DTS:DTSID="{8B79BFB5-AA60-4B5F-90F0-88E4B39EF3A9}"
+              DTS:DTSID="{9F738D46-6BD1-49BC-B510-546D4C2ACC37}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -119,7 +119,7 @@
               DTS:DataScale="4"
               DTS:TextQualified="True"
               DTS:ObjectName="like_score_norep"
-              DTS:DTSID="{866415E2-304A-4478-B33A-A4C77C67DB20}"
+              DTS:DTSID="{C0E0CB90-65F7-4084-A133-C934BA5E1A8A}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -128,7 +128,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="username"
-              DTS:DTSID="{ECFFFBB4-7443-40DA-854B-9330E1344645}"
+              DTS:DTSID="{DC16F963-3785-4AB6-BC6E-88BB8B866B79}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -136,7 +136,7 @@
               DTS:DataType="20"
               DTS:TextQualified="True"
               DTS:ObjectName="follower_count"
-              DTS:DTSID="{C55490CF-BE0F-4344-B352-485932FC05A1}"
+              DTS:DTSID="{2D4718D9-8E86-4D12-B175-ABBC1A5E8BAE}"
               DTS:CreationName="" />
           </DTS:FlatFileColumns>
         </DTS:ConnectionManager>
@@ -149,7 +149,7 @@
       DTS:refId="Package\Night day score"
       DTS:CreationName="Microsoft.Pipeline"
       DTS:Description="Data Flow Task"
-      DTS:DTSID="{FFA73F7E-1FE9-4AB7-81AD-A3DA3F8AFA55}"
+      DTS:DTSID="{595BBB9E-9715-4322-816C-8A45EE0B7AD2}"
       DTS:ExecutableType="Microsoft.Pipeline"
       DTS:LocaleID="-1"
       DTS:ObjectName="Night day score"
@@ -407,13 +407,13 @@
                   description="Specifies the SQL statement that generates the lookup table."
                   expressionType="Notify"
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT event_type_key, event_type_code FROM Group_ID_21.DIM_EVENT_TYPE_python</property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT event_type_key, event_type_code FROM Group_ID_21.DIM_EVENT_TYPE_IS</property>
                 <property
                   dataType="System.String"
                   description="Specifies a SQL statement that uses parameters to generate the lookup table."
                   expressionType="Notify"
                   name="SqlCommandParam"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select * from (SELECT event_type_key, event_type_code FROM Group_ID_21.DIM_EVENT_TYPE_python) [refTable]
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select * from (SELECT event_type_key, event_type_code FROM Group_ID_21.DIM_EVENT_TYPE_IS) [refTable]
 where [refTable].[event_type_key] = ?</property>
                 <property
                   dataType="System.Int32"
@@ -870,7 +870,7 @@ where [refTable].[event_type_key] = ?</property>
                   name="SqlCommand"
                   UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT actor_user_key, author_user_key, event_type_key, time_key,
        is_repeat, time_of_day_usable
-FROM Group_ID_21.FACT_EVENTS_python</property>
+FROM Group_ID_21.FACT_EVENTS_IS</property>
                 <property
                   dataType="System.String"
                   description="The variable that contains the SQL command to be executed."
@@ -1488,13 +1488,13 @@ FROM Group_ID_21.FACT_EVENTS_python</property>
                   description="Specifies the SQL statement that generates the lookup table."
                   expressionType="Notify"
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT time_key, day_night FROM Group_ID_21.DIM_TIME_python</property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT time_key, day_night FROM Group_ID_21.DIM_TIME_IS</property>
                 <property
                   dataType="System.String"
                   description="Specifies a SQL statement that uses parameters to generate the lookup table."
                   expressionType="Notify"
                   name="SqlCommandParam"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select * from (SELECT time_key, day_night FROM Group_ID_21.DIM_TIME_python) [refTable]
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select * from (SELECT time_key, day_night FROM Group_ID_21.DIM_TIME_IS) [refTable]
 where [refTable].[time_key] = ?</property>
                 <property
                   dataType="System.Int32"
@@ -1647,13 +1647,13 @@ where [refTable].[time_key] = ?</property>
                   description="Specifies the SQL statement that generates the lookup table."
                   expressionType="Notify"
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT user_key, username, follower_count FROM Group_ID_21.DIM_USER_python</property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">SELECT user_key, username, follower_count FROM Group_ID_21.DIM_USER_IS</property>
                 <property
                   dataType="System.String"
                   description="Specifies a SQL statement that uses parameters to generate the lookup table."
                   expressionType="Notify"
                   name="SqlCommandParam"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select * from (SELECT user_key, username, follower_count FROM Group_ID_21.DIM_USER_python) [refTable]
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor, Microsoft.DataTransformationServices.Controls, Version=17.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91">select * from (SELECT user_key, username, follower_count FROM Group_ID_21.DIM_USER_IS) [refTable]
 where [refTable].[user_key] = ?</property>
                 <property
                   dataType="System.Int32"
@@ -1878,13 +1878,41 @@ where [refTable].[user_key] = ?</property>
       <GraphLayout
         Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="153.5,42"
-          Id="Package\Night day score\OLE DB Source"
-          TopLeft="28,65.5416663411177" />
+          Size="111.5,42"
+          Id="Package\Night day score\Scores"
+          TopLeft="55,597.749997788419" />
         <NodeLayout
           Size="102.5,42"
           Id="Package\Night day score\Time"
           TopLeft="50.5,154.916665897187" />
+        <NodeLayout
+          Size="172,42"
+          Id="Package\Night day score\Flat File Destination"
+          TopLeft="49,757.458331076014" />
+        <NodeLayout
+          Size="101,42"
+          Id="Package\Night day score\User"
+          TopLeft="68,674.708331124443" />
+        <NodeLayout
+          Size="153.5,42"
+          Id="Package\Night day score\OLE DB Source"
+          TopLeft="28,65.5416663411177" />
+        <NodeLayout
+          Size="118.5,42"
+          Id="Package\Night day score\Per user"
+          TopLeft="59,519.916665154613" />
+        <NodeLayout
+          Size="121.5,42"
+          Id="Package\Night day score\Counters"
+          TopLeft="26,359.624998409922" />
+        <NodeLayout
+          Size="103.5,42"
+          Id="Package\Night day score\Keep"
+          TopLeft="67,430.166665170756" />
+        <NodeLayout
+          Size="128.5,42"
+          Id="Package\Night day score\Event type"
+          TopLeft="34,254.041665404828" />
         <EdgeLayout
           Id="Package\Night day score.Paths[OLE DB Source Output]"
           TopLeft="103.25,107.541666341118">
@@ -1907,38 +1935,42 @@ where [refTable].[user_key] = ?</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="128.5,42"
-          Id="Package\Night day score\Event type"
-          TopLeft="34,254.041665404828" />
         <EdgeLayout
-          Id="Package\Night day score.Paths[Lookup Match Output]"
-          TopLeft="100,196.916665897187">
+          Id="Package\Night day score.Paths[Lookup Match Output2]"
+          TopLeft="118.5,716.708331124443">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,57.1249995076408"
+              EndConnector="16.5,40.749999951571"
               Start="0,0"
-              End="0,49.6249995076408">
+              End="16.5,33.249999951571">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,49.6249995076408" />
+                    End="0,16.3749999757855" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,16.3749999757855"
+                    Point2="0,20.3749999757855"
+                    Point3="4,20.3749999757855" />
+                  <mssgle:LineSegment
+                    End="12.5,20.3749999757855" />
+                  <mssgle:CubicBezierSegment
+                    Point1="12.5,20.3749999757855"
+                    Point2="16.5,20.3749999757855"
+                    Point3="16.5,24.3749999757855" />
+                  <mssgle:LineSegment
+                    End="16.5,33.249999951571" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-48.19138671875,19.0078122538204,96.3827734375,11.609375"
+              BoundingBox="-39.94138671875,25.3749999757855,96.3827734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="121.5,42"
-          Id="Package\Night day score\Counters"
-          TopLeft="26,359.624998409922" />
         <EdgeLayout
           Id="Package\Night day score.Paths[Lookup Match Output1]"
           TopLeft="98.25,296.041665404828">
@@ -1975,10 +2007,76 @@ where [refTable].[user_key] = ?</property>
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="103.5,42"
-          Id="Package\Night day score\Keep"
-          TopLeft="67,430.166665170756" />
+        <EdgeLayout
+          Id="Package\Night day score.Paths[Lookup Match Output]"
+          TopLeft="100,196.916665897187">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,57.1249995076408"
+              Start="0,0"
+              End="0,49.6249995076408">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,49.6249995076408" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,19.0078122538204,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Night day score.Paths[Keep]"
+          TopLeft="118.5,472.166665170756">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,47.749999983857"
+              Start="0,0"
+              End="0,40.249999983857">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,40.249999983857" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-11.4509765625,14.4838867106785,22.901953125,11.2822265625"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Night day score.Paths[Derived Column Output1]"
+          TopLeft="114.625,639.749997788419">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,34.9583333360239"
+              Start="0,0"
+              End="0,27.4583333360239">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,27.4583333360239" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
         <EdgeLayout
           Id="Package\Night day score.Paths[Derived Column Output]"
           TopLeft="86.75,401.624998409922">
@@ -2013,38 +2111,6 @@ where [refTable].[user_key] = ?</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="118.5,42"
-          Id="Package\Night day score\Per user"
-          TopLeft="59,519.916665154613" />
-        <EdgeLayout
-          Id="Package\Night day score.Paths[Keep]"
-          TopLeft="118.5,472.166665170756">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,47.749999983857"
-              Start="0,0"
-              End="0,40.249999983857">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,40.249999983857" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-11.4509765625,14.4838867106785,22.901953125,11.2822265625"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="111.5,42"
-          Id="Package\Night day score\Scores"
-          TopLeft="55,597.749997788419" />
         <EdgeLayout
           Id="Package\Night day score.Paths[Aggregate Output 1]"
           TopLeft="114.5,561.916665154613">
@@ -2065,72 +2131,6 @@ where [refTable].[user_key] = ?</property>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="101,42"
-          Id="Package\Night day score\User"
-          TopLeft="68,674.708331124443" />
-        <EdgeLayout
-          Id="Package\Night day score.Paths[Derived Column Output1]"
-          TopLeft="114.625,639.749997788419">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,34.9583333360239"
-              Start="0,0"
-              End="0,27.4583333360239">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,27.4583333360239" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="172,42"
-          Id="Package\Night day score\Flat File Destination"
-          TopLeft="49,757.458331076014" />
-        <EdgeLayout
-          Id="Package\Night day score.Paths[Lookup Match Output2]"
-          TopLeft="118.5,716.708331124443">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="16.5,40.749999951571"
-              Start="0,0"
-              End="16.5,33.249999951571">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,16.3749999757855" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,16.3749999757855"
-                    Point2="0,20.3749999757855"
-                    Point3="4,20.3749999757855" />
-                  <mssgle:LineSegment
-                    End="12.5,20.3749999757855" />
-                  <mssgle:CubicBezierSegment
-                    Point1="12.5,20.3749999757855"
-                    Point2="16.5,20.3749999757855"
-                    Point3="16.5,24.3749999757855" />
-                  <mssgle:LineSegment
-                    End="16.5,33.249999951571" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-39.94138671875,25.3749999757855,96.3827734375,11.609375"
-              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>

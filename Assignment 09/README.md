@@ -56,7 +56,7 @@ The heavy part is steps 1-4 on 39.5 million rows. The Sorts and the Merge Join o
 ## Running it
 1. Open `Assignment9_SSIS/Assignment9_SSIS.slnx` in Visual Studio (*SQL Server Integration Services Projects 2022+*, as for Assignments 7 and 8).
 2. **Password:** the repository holds none. To run, set the project and both packages to *EncryptSensitiveWithUserKey*, open `DW.conmgr`, type the password, tick *Save my password*, click *Test Connection*, then *OK* and save all (Ctrl+Shift+S). Visual Studio runs a package from the saved files, so a password that's only typed in fails (login error 0x80040E4D).
-3. **Output folder:** open `Project.params` and set `OutputFolder` to the `Assignment 9\results` folder of your copy of the repository.
+3. **Output folder:** open `Project.params` and set `OutputFolder` to the `Assignment 09\results` folder of your copy of the repository.
 4. Run `CumulativeLikes_python.dtsx` (seconds), then `CumulativeLikes_IS.dtsx` (it reads 39.5 million fact rows over the VPN: 10-30 minutes, as Assignment 8).
 5. In SSMS, run `Assignment9_check.sql` in one window, and compare it with the CSVs.
 6. **Before committing:** set the project **and every package** back to *DontSaveSensitive* and save all. That removes the saved password. The project and its packages must always have the same protection level, or the build fails.

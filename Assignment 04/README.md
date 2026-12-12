@@ -14,12 +14,12 @@ The script expects the usual project layout:
 Project/
 ├── cleaned/            input: the files written by Assignments 1 and 2
 ├── dw_csv/             output: created by the script
-└── Assignment 4/
+└── Assignment 04/
     ├── Assignment4_split_csv.ipynb
     └── Assignment4_split_csv.py
 ```
 
-In Jupyter, open the notebook and run all cells (*Restart & Run All*). Or, from the `Assignment 4` folder:
+In Jupyter, open the notebook and run all cells (*Restart & Run All*). Or, from the `Assignment 04` folder:
 
 ```
 python Assignment4_split_csv.py
