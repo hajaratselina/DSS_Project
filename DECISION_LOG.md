@@ -1,31 +1,31 @@
 # Decision log
 
-A dated record of every decision we take or change, with **why** and **where in the course it comes from**. `DECISIONS.md` holds the rules as they stand now; this file keeps the history behind them, so we can always trace a rule back to the evidence and the course material.
+A dated record of every decision we take or change, with **why** and **where in the course it comes from**. `DECISIONS.md` holds the rules as they stand now. This file keeps the history behind them, so we can always trace a rule back to the evidence and the course material.
 
 **Course sources cited**
 - **DSS I book:** *Decision Support Databases Essentials* (Module I): section 2.1 (conceptual model: fact types, dimensional attributes, hierarchies), section 3.4 (project quality control: logical design rules), Appendix B.4 (Inventory case study: averages over periods).
-- **LDS guide:** the Laboratory of Data Science study guide (Module II, lessons 1–24): Part 9 (ETL transformations), Part 10 (surrogate keys), Part 11 (SSAS: unknown member, hierarchies, attribute relationships).
+- **LDS guide:** the Laboratory of Data Science study guide (Module II, lessons 1-24): Part 9 (ETL transformations), Part 10 (surrogate keys), Part 11 (SSAS: unknown member, hierarchies, attribute relationships).
 - **Project text:** `lds_project-2627-november.pdf` and the November clarification sheet.
 
-Earlier decisions (17–25 Nov) are dated in the header of `DECISIONS.md`; from 28 Nov every change is logged here.
+Earlier decisions (17-25 Nov) are dated in the header of `DECISIONS.md`. From 28 Nov every change is logged here.
 
 ---
 
-## 28 Nov 2026 · After the team's review of Assignments 1–7
+## 28 Nov 2026: After the team's review of Assignments 1-7
 
-Two teammates reviewed Assignments 1–7. Every point is tracked in the Docs tracker *Teammates' review of A1–A7*. The decisions below change data, so they lead to **schema v6** and a full reload (Assignments 4, 5, 7). L-07 to L-10 come from step 1 of the to-do list: checking Assignments 8–21 against v6 (two passes). They were settled before reloading, so nothing has to be redone twice.
+Two teammates reviewed Assignments 1-7. Every point is tracked in the Docs tracker *Teammates' review of A1-A7*. The decisions below change data, so they lead to **schema v6** and a full reload (Assignments 4, 5, 7). L-07 to L-10 come from step 1 of the to-do list: checking Assignments 8-21 against v6 (two passes). They were settled before reloading, so nothing has to be redone twice.
 
-### L-01 · Placeholder dates point to the unknown date (−1), in both copies
+### L-01: Placeholder dates point to the unknown date (-1), in both copies
 - **Rule (changes D1):**
   - A like, retruth or reply stamped at exact midnight (`00:00:00.000`), at the end-of-day value (`23:59:59.999`) or at the sample's cap (`2026-09-20 13:59:59.999`) has an unknown date and an unknown hour.
-  - Its `date_key` and `time_key` are −1, and `date_usable = 0`.
+  - Its `date_key` and `time_key` are -1, and `date_usable = 0`.
   - The event stays in every count. Creation events are not affected: they take their post's time.
 - **Evidence (checked 28 Nov):**
   - Sample event 35579087 is `2024-07-07 23:59:59.999` in `subsample_events.xml` and `2024-07-08 00:00:00.000` on the server. SQL Server's `datetime` rounds `.999` up to the next day.
   - 729,843 of the server's 729,844 midnight events fall on their post's creation day.
   - In the sample, all 1,462 end-of-day events are dated the day before their post (Assignment 1, events cleaning 1.6).
   - So the date is a stand-in derived from the post, not the day the event happened.
-  - Server check before the v6 fact load (`Assignment7_precheck.sql` C7, 1 Dec): no like, retruth or reply at the sample's cap (`2026-09-20 14:00:00.000` as stored), so the exact-midnight rule covers every placeholder on the server. 4 events fall in the last 10 ms of a day (`23:59:59.990` or later); the end-of-day value `.999` cannot be stored there (it rounds to the next midnight), and about 4.4 such events are expected by chance among 38.4 million timestamps, so they are real times and keep their date.
+  - Server check before the v6 fact load (`Assignment7_precheck.sql` C7, 1 Dec): no like, retruth or reply at the sample's cap (`2026-09-20 14:00:00.000` as stored), so the exact-midnight rule covers every placeholder on the server. 4 events fall in the last 10 ms of a day (`23:59:59.990` or later). The end-of-day value `.999` cannot be stored there (it rounds to the next midnight), and about 4.4 such events are expected by chance among 38.4 million timestamps, so they are real times and keep their date.
 - **Why:**
   - The facts are transaction facts. Their date dimension is the date the event occurred. Here that date is unknown.
   - The course rule for an unknown dimension value is the "Not Found" member, not a guessed value.
@@ -33,19 +33,19 @@ Two teammates reviewed Assignments 1–7. Every point is tracked in the Docs tra
 - **Course source:**
   - DSS I book 2.1, *fact types*: a transaction fact's dimension is the *event date*.
   - DSS I book 3.4, *logical design*, rule 2: *"when a fact record is missing a dimension data, the foreign key value is the surrogate key of the record 'Not Found'"*.
-  - LDS guide 11.3: the −1 rows are ordinary "Unknown" members in the cube.
+  - LDS guide 11.3: the -1 rows are ordinary "Unknown" members in the cube.
 - **Effect:**
   - About 17% of the 2024 server events leave the date-based results.
   - Assignments 9, 15, 17, 18 and 20 count only events with a known date. Assignment 15 shows the unknown month separately or leaves it out, and says so.
   - The busiest day changes (L-04).
 - **Implementation note (found in step 6, 28 Nov):**
-  - Assignment 1's `midnight` test looked only at `00:00:00` and ignored the milliseconds. So it also caught 8 sample likes, retruths and replies with real milliseconds in the first second after midnight (`00:00:00.251`, `00:00:00.073`…).
+  - Assignment 1's `midnight` test looked only at `00:00:00` and ignored the milliseconds. So it also caught 8 sample likes, retruths and replies with real milliseconds in the first second after midnight (`00:00:00.251`, `00:00:00.073`...).
   - Since November these had wrongly lost their hour.
   - The test now requires exactly midnight: no fraction, or only zeros, as on the server (`00:00:00.000`).
   - In the sample, every exact-midnight event is a creation (426), so `date_usable = 0` stays at 1,742 and 8 more events keep their hour.
-- **Changes:** D1; **Assignment 1 events cleaning** (its rule table and `DATE_NOT_USABLE` also cover a non-creation event at exact midnight, plus one sentence on the server's rounding; re-run, since its rules are the ones Assignment 7 applies); Assignment 4 (date key −1 when `date_usable = 0`); the Derived Column of `Load_Facts.dtsx`; `Assignment7_check_facts.sql`.
+- **Changes:** D1; **Assignment 1 events cleaning** (its rule table and `DATE_NOT_USABLE` also cover a non-creation event at exact midnight, plus one sentence on the server's rounding; re-run, since its rules are the ones Assignment 7 applies); Assignment 4 (date key -1 when `date_usable = 0`); the Derived Column of `Load_Facts.dtsx`; `Assignment7_check_facts.sql`.
 
-### L-02 · Media measures stay 0; a status flag `media_known` tells unknown from none
+### L-02: Media measures stay 0; a status flag `media_known` tells unknown from none
 - **Rule (changes W8):**
   - `media_count`, `media_kb` and `media_kb_first_use` on the fact stay NOT NULL, with 0 by default.
   - A new fact column `media_known` (bit) is 1 when the post has media data: the truths posts of the 2022 scrape.
@@ -61,64 +61,64 @@ Two teammates reviewed Assignments 1–7. Every point is tracked in the Docs tra
   - DSS I book Appendix B.4: average = sum / number of periods, not the SQL AVG over rows.
 - **Changes:** W8; schema v6 (both fact tables); Assignment 4; Assignment 5 column list; `Load_Facts.dtsx`; the check scripts; the cube (a "Media known" attribute).
 
-### L-03 · `part_of_day` nests inside `day_night`
+### L-03: `part_of_day` nests inside `day_night`
 - **Rule (changes W10):**
-  - `day_night` stays as it is: night 20:00–07:59, day 08:00–19:59.
-  - `part_of_day` becomes Morning 08–11, Afternoon 12–15, Evening 16–19, Night 20–07.
-  - Hour → part of day → day/night is then one hierarchy.
-- **Evidence:** before this change, `part_of_day` used 6-hour blocks (Night 00–05, Morning 06–11, Afternoon 12–17, Evening 18–23). So 21:00 was "Night" in one attribute and "Evening" in the other (raised by a teammate).
+  - `day_night` stays as it is: night 20:00-07:59, day 08:00-19:59.
+  - `part_of_day` becomes Morning 08-11, Afternoon 12-15, Evening 16-19, Night 20-07.
+  - Hour -> part of day -> day/night is then one hierarchy.
+- **Evidence:** before this change, `part_of_day` used 6-hour blocks (Night 00-05, Morning 06-11, Afternoon 12-17, Evening 18-23). So 21:00 was "Night" in one attribute and "Evening" in the other (raised by a teammate).
 - **Why:**
   - Two attributes of one dimension must not give one word two meanings.
   - Bands that roll up into each other give a natural hierarchy with an attribute relationship, which SSAS uses for aggregations.
-  - Assignment 8 defines night as 20:00–07:59, so that is the band to keep.
+  - Assignment 8 defines night as 20:00-07:59, so that is the band to keep.
 - **Course source:**
   - DSS I book 2.1, *Step 4*: time periods follow the logic of the event analysed.
   - DSS I book 2.1, *Step 5*, and DSS I book 3.4, 4(d), on hierarchies and readable attribute values.
   - LDS guide 11.2, *attribute relationships*.
 - **Changes:** W10; Assignment 4 (`dim_time.csv`); both `DIM_TIME` tables (reloaded with the rest).
 
-### L-04 · The busiest day: correct the claim, frame Assignment 20 on the week of 13–19 July 2024
-- **Rule:** the "busiest day" is measured on events with a known date (L-01). Assignment 20 shows the reaction in the week of 13–19 July 2024: the shooting on 13 July, followed by the Republican National Convention (15–18 July).
+### L-04: The busiest day: correct the claim, frame Assignment 20 on the week of 13-19 July 2024
+- **Rule:** the "busiest day" is measured on events with a known date (L-01). Assignment 20 shows the reaction in the week of 13-19 July 2024: the shooting on 13 July, followed by the Republican National Convention (15-18 July).
 - **Evidence (28 Nov, on the v5 tables, so UTC dates with the placeholders counted):**
-  - On the whole server, the ten busiest days are 5–15 September 2022 (top: 14 Sep 2022, 394,439 events).
-  - In 2024, 15–19 July holds five of the seven busiest days (18 Jul 78,514; 16 Jul 77,944 events with a real date).
+  - On the whole server, the ten busiest days are 5-15 September 2022 (top: 14 Sep 2022, 394,439 events).
+  - In 2024, 15-19 July holds five of the seven busiest days (18 Jul 78,514; 16 Jul 77,944 events with a real date).
   - 60% of the events dated 14 July 2024 were placeholders.
 - **Confirmed on the v6 warehouse (1 Dec, US Eastern dates, known dates only; `Assignment7_assumption_checks.sql` C9, C10):**
-  - The 15 busiest days are all 1–15 September 2022; the busiest is 14 Sep 2022 with 394,680 events.
-  - In 2024, 15–19 July are five of the six busiest days: 18 Jul 78,224; 16 Jul 74,352; 15 Jul 67,304; 19 Jul 64,625 (22 Jul 60,028 and 17 Jul 59,294 follow).
-  - The week of Assignment 20, day by day: 13 Jul 41,803 · 14 Jul 48,348 · 15 Jul 67,304 · 16 Jul 74,352 · 17 Jul 59,294 · 18 Jul 78,224 · 19 Jul 64,625. Activity rises after the shooting and peaks on 18 July, the last night of the convention, so the choice of week holds.
+  - The 15 busiest days are all 1-15 September 2022. The busiest is 14 Sep 2022 with 394,680 events.
+  - In 2024, 15-19 July are five of the six busiest days: 18 Jul 78,224; 16 Jul 74,352; 15 Jul 67,304; 19 Jul 64,625 (22 Jul 60,028 and 17 Jul 59,294 follow).
+  - The week of Assignment 20, day by day: 13 Jul 41,803; 14 Jul 48,348; 15 Jul 67,304; 16 Jul 74,352; 17 Jul 59,294; 18 Jul 78,224; 19 Jul 64,625. Activity rises after the shooting and peaks on 18 July, the last night of the convention, so the choice of week holds.
 - **Why:** the earlier claim ("14 July 2024, 76,902 events, the busiest day on the server") was wrong. The week also covers the convention, which the data cannot separate from the shooting, so the dashboard names both.
 - **Course source:** project text, Assignment 20 (*"behavior in reaction to a specific, relevant event"*).
 - **Changes:** the Assignment 3 README, the `DECISIONS.md` note for Assignment 20, finding F12 of the report draft.
 
-### L-05 · Smaller code changes made in the same reload
+### L-05: Smaller code changes made in the same reload
 - **Assignment 5:**
   - Check that every CSV row has as many fields as its table has columns (`zip` silently ignored a difference).
-  - Count `author_user_key = −1` in the final check.
+  - Count `author_user_key = -1` in the final check.
   - Say "v6" where the notebook still says v4.
-- **Assignments 4 and 5:** print paths relative to the repository, not the full `C:\Users\…` path.
-- **Assignment 6:** not affected by the reload; re-run on 2 Dec only so that it prints a relative path, like Assignments 4 and 5 (same 1,972,879 events and shares).
+- **Assignments 4 and 5:** print paths relative to the repository, not the full `C:\Users\...` path.
+- **Assignment 6:** not affected by the reload. Re-run on 2 Dec only so that it prints a relative path, like Assignments 4 and 5 (same 1,972,879 events and shares).
 - **`Load_Facts.dtsx`:** `StartFrom` back to 0.
 - **Why:** the teammates' points 10, 11, 12, 15 and 16. They are cheap now, because these notebooks run again anyway.
 - **Course source:** LDS guide 6, *checklist before running on the full project data* (row counts, foreign keys, read-back).
 
-### L-06 · Text corrections (no data change)
+### L-06: Text corrections (no data change)
 - **Changes:**
   - Assignment 1 README: merge sections 4 and 5, drop "provisional", and state repeats and dominant posts as in D4a/D4b.
   - Assignment 2 README: the human check measures plausibility (agreement), not accuracy; add one line on its limits.
   - Assignment 3 README: the right number of foreign keys (24, 12 per copy, under v5; 26, 13 per copy, since v6 added `DIM_FLAGS`).
   - Assignment 6 README: call it a systematic 1-in-20 sample, not "representative".
-- **Why:** the teammates' points 1–4, 6 and 14.
+- **Why:** the teammates' points 1-4, 6 and 14.
 - **Already done on 28 Nov:** L3, L4 and L6 now match the saved SSIS packages (the cast in the source query, the "Check constraints" box, commit sizes, lookup behaviour).
 
-### L-07 · The warehouse clock is US Eastern time (date and hour keys)
+### L-07: The warehouse clock is US Eastern time (date and hour keys)
 - **Rule (changes D2):**
   - `date_key` and `time_key`, in both copies, are the date and hour in US Eastern time (`America/New_York`, with daylight saving), not UTC.
   - `event_time` on the fact keeps the UTC time the keys are derived from, for tracing: for a creation, the post-id time; for any other event, the time as stored on the server. This is what both copies already store.
   - `DIM_POST.created_at` stays in UTC (from the post id). Its `created_date_key` and `created_time_key` are in Eastern time.
 - **Evidence (step 1 of the to-do list, 28 Nov):**
-  - With UTC keys, the night band 20:00–07:59 is 16:00–04:00 in New York in summer (15:00–03:00 in winter). Assignment 8's "night" would count US afternoons and evenings.
-  - Post creations peak at 15–20 UTC, which is 11:00–16:00 in New York.
+  - With UTC keys, the night band 20:00-07:59 is 16:00-04:00 in New York in summer (15:00-03:00 in winter). Assignment 8's "night" would count US afternoons and evenings.
+  - Post creations peak at 15-20 UTC, which is 11:00-16:00 in New York.
   - The 13 July 2024 shooting happened at 18:11 New York time (22:11 UTC), so that evening's reactions were split over two UTC dates.
   - The 2022 source itself stored creation times in US Eastern time (Assignment 1).
 - **Why:**
@@ -138,25 +138,25 @@ Two teammates reviewed Assignments 1–7. Every point is tracked in the Docs tra
   - DSS I book 3.4, 4: dimensions must be defined once and shared (one clock for both copies).
 - **Changes:** D2; Assignment 4 (date and hour keys of facts and posts); the source query and Derived Column of `Load_Facts.dtsx`; the check scripts. The busiest days and the night-day figures are redone after the reload.
 
-### L-08 · Unique keys for quarters and seasons in `DIM_DATE`
+### L-08: Unique keys for quarters and seasons in `DIM_DATE`
 - **Rule (adds to W10):**
   - `DIM_DATE` gets `quarter_key` (YYYYQ, e.g. 20243) and `season_key` (season year × 10 + season number: winter 1, spring 2, summer 3, autumn 4; e.g. 20243 = summer 2024).
-  - The unknown row (−1) gets −1 for both.
+  - The unknown row (-1) gets -1 for both.
 - **Why:**
-  - The cube's quarter and season levels need a key that is unique across years, and an order. With `quarter` (1–4) or `season` (a name) alone, the cube would merge every year's Q3 or summer into one member.
+  - The cube's quarter and season levels need a key that is unique across years, and an order. With `quarter` (1-4) or `season` (a name) alone, the cube would merge every year's Q3 or summer into one member.
   - A single integer key is simpler than a composite key and sorts correctly.
 - **Course source:**
   - DSS I book 2.2 (surrogate key YYYYMMDD for dates; month as YYYYMM) and Appendix B.4 (*"a value of the attribute Quarter is an integer of the form YYYYQ"*).
   - LDS guide 11.2, *key column pitfall*.
 - **Changes:** W10; schema v6 (`DIM_DATE` in both copies); Assignment 4.
 
-### L-09 · A junk dimension for the event flags (`DIM_FLAGS`)
+### L-09: A junk dimension for the event flags (`DIM_FLAGS`)
 - **Rule (new W17):**
   - A small dimension `DIM_FLAGS` holds every combination of four status flags of an event: `is_repeat`, `dominant_post`, `post_created` and `media_known`. That makes 16 rows, each with a readable label for each flag (for example "Repeat" / "First time").
   - The fact gets `flags_key` = `is_repeat` + 2 × `dominant_post` + 4 × `post_created` + 8 × `media_known`, so no Lookup is needed.
-  - The four flag columns stay on the fact for the SSIS queries of Assignments 8–13.
+  - The four flag columns stay on the fact for the SSIS queries of Assignments 8-13.
 - **Evidence (second pass of step 1, 28 Nov):**
-  - The cube must slice by these flags: Assignment 16 needs `media_known`; D4b needs user results with and without repeats; D4a needs the dominant posts.
+  - The cube must slice by these flags: Assignment 16 needs `media_known`. D4b needs user results with and without repeats. D4a needs the dominant posts.
   - A dimension built straight from the fact table would have one member per event: 39.5 million members.
 - **Why:**
   - Several small status indicators belong together in one junk dimension with one row per combination. That keeps the cube small.
@@ -166,7 +166,7 @@ Two teammates reviewed Assignments 1–7. Every point is tracked in the Docs tra
   - DSS I book 3.4, 4(d): attribute values that read as words, not 0/1 codes.
 - **Changes:** W17 (new); schema v6 (`DIM_FLAGS` and `FACT_EVENTS.flags_key` in both copies); Assignment 4 (`dim_flags.csv`, `flags_key`); Assignment 5 (one more table); `Load_Dimensions.dtsx` (one more data flow); the Derived Column of `Load_Facts.dtsx`; the check scripts.
 
-### L-10 · Users who share a username are linked as one account
+### L-10: Users who share a username are linked as one account
 - **Rule (extends W5):**
   - When several user ids carry exactly the same username, `same_account_as` on each of them points to the lowest of those ids, as W5 already does for the four twin accounts.
   - The ids stay separate.
@@ -188,20 +188,20 @@ Two teammates reviewed Assignments 1–7. Every point is tracked in the Docs tra
 ### Considered and not changed
 - **Outdated comments in the v5 SQL:** the v3 and v4 lines are a deliberate change log.
 - **Re-running Assignment 4 for verification:** it was already run with every input file and reproduced by a teammate. It runs again anyway in the v6 reload.
-- **Python 3.12 versus the course's "below 3.12":** left as it is (team decision). The code was checked to compile under 3.11.
+- **Python 3.12 versus the course's "below 3.12":** left as it is (team decision). We checked that the code compiles under 3.11.
 - **A follows table for follower-network queries (Assignments 12, 13, 19):** not added. Each user's list is capped at 50 and 992 users have none, so it would be weak evidence. Assignment 12 uses `follower_count` on `DIM_USER`.
 - **Empty usernames (19 users):** left empty in the tables. The cube shows them through a named calculation (the username, or "user" plus the id), so no table changes.
 - **A post dimension in the cube:** still left out (W16). Every query the cube answers uses the fact's own keys.
 - **Hours in the cube's date dimension:** date and hour stay separate dimensions. Assignment 20 crosses them.
 
-## 2 Dec 2026 · Assignment 8
+## 2 Dec 2026: Assignment 8
 
-### L-11 · How the night-day score is reported
+### L-11: How the night-day score is reported
 - **Rule (extends Q8):**
-  - Night is 20:00–07:59 on the US Eastern hour keys, read from `DIM_TIME.day_night`.
+  - Night is 20:00-07:59 on the US Eastern hour keys, read from `DIM_TIME.day_night`.
   - Likes also get a score without repeated likes (`like_score_norep`), as D4b asks for results that compare users.
   - Scores are rounded to 4 decimals, half up (`DT_NUMERIC(18,4)`).
-  - Every user id is kept, also with one post; ids that share a username are not merged.
+  - Every user id is kept, also with one post. Ids that share a username are not merged.
   - The report reads the post scores from 10 posts on.
 - **Evidence (2 Dec, `Assignment8_check.sql`):**
   - Over the 18,672 users who post, the median post score is 0: over half have no night post, mostly because they posted once or twice. From 10 posts on (3,760 users) it is 0.535, from 50 on (1,751) 0.543, close to the overall 0.564.
@@ -220,9 +220,9 @@ Two teammates reviewed Assignments 1–7. Every point is tracked in the Docs tra
 - **A filter on the number of posts inside the package:** left out, see L-11.
 - **Saving the SSIS password:** the projects keep no password in the repository. Visual Studio runs a package from its saved files, so each teammate saves the password locally (protection level *EncryptSensitiveWithUserKey*) and clears it before committing (Assignment 7 and 8 READMEs).
 
-## 3 Dec 2026 · Assignment 9
+## 3 Dec 2026: Assignment 9
 
-### L-12 · How the cumulative likes per post are computed
+### L-12: How the cumulative likes per post are computed
 - **Rule (extends Q9):**
   - For category c and month m: likes (`LI` events on c's posts) from the first month up to m, divided by c's posts (`post_created = 1`, retruths included) from the first month up to m.
   - The month is the event's month on the US Eastern calendar (L-07). Likes with an unknown date are left out and counted (`Assignment9_check.sql` C1).
@@ -232,62 +232,62 @@ Two teammates reviewed Assignments 1–7. Every point is tracked in the Docs tra
 - **Evidence (3 Dec, the sample computed from `dw_csv`):**
   - 783 rows, 14 categories, 56 months; 457,984 likes with a known date (1,039 left out) and 2,418 posts, the same 881 + 1,537 posts as Assignment 8 on this copy.
   - 5 sample rows have likes before the category's first post, and 6 months have no activity inside a category's range: both cases occur, so the rule for them is needed.
-  - The package's steps and the window-function query of the check script were each compared with a direct running total on 200–300 random cases: identical.
-  - **Run on the full table (3 Dec):** 462 rows (14 categories × 33 months), equal row by row to the window-function query (C2b); the October 2024 figures add up to the 24,920,225 likes with a known date and the 890,277 posts (C1, C2a); the spot check on `date_key` alone (C3) agrees. The sample's file equals the Python result.
+  - We compared the package's steps and the window-function query of the check script with a direct running total on 200-300 random cases: identical.
+  - **Run on the full table (3 Dec):** 462 rows (14 categories × 33 months), equal row by row to the window-function query (C2b). The October 2024 figures add up to the 24,920,225 likes with a known date and the 890,277 posts (C1, C2a). The spot check on `date_key` alone (C3) agrees. The sample's file equals the Python result.
 - **Why:**
   - Likes and posts over the same months give a ratio that reads as "likes per post so far". The other readings of "total number of posts" are computed in C5 for the report.
   - A row for every month after the start keeps the series continuous, as "each month" asks, without inventing rows before a category exists.
   - SSIS has no window function and no cross join: a Merge Join on a constant key pairs every month with every earlier monthly row, and an Aggregate sums them. That is the self-join running total, done on the few hundred monthly rows, so the blocking Sorts cost nothing.
 - **Course source:**
   - Project text, Assignment 9.
-  - DSS I, lesson 16 (running totals with analytic functions, and reports without them); DSS I book 5.4–5.5.
-  - LDS guide 9.3 and exercise 9.4 (Merge Join needs sorted inputs; a customer × month grid built with Merge Join); Part 9 (Lookup, Derived Column, Aggregate, Multicast).
+  - DSS I, lesson 16 (running totals with analytic functions, and reports without them); DSS I book 5.4-5.5.
+  - LDS guide 9.3 and exercise 9.4 (Merge Join needs sorted inputs; a customer × month grid built with Merge Join). Part 9 (Lookup, Derived Column, Aggregate, Multicast).
 - **Changes:** Q9; `Assignment 9/` (the SSIS project, `Assignment9_check.sql`, README).
 
-### L-13 · The comparison leaves out every retruth with copied counters, not only the dominant posts
+### L-13: The comparison leaves out every retruth with copied counters, not only the dominant posts
 - **Rule (changes D4a):**
   - Main results keep every event, as before.
   - The comparison that D4a gave "without the dominant posts" now leaves out every post with `has_copied_counters = 1`: the retruths that carry their original's counters. The dominant posts are among them.
   - Assignment 9 shows it at the last month (`Assignment9_check.sql` C6). Assignments 10 and 11 give their second result this way, for all posts and for the posts that repost Trump.
 - **Evidence (3 Dec, A9 check C6 on the full table, and `dw_csv`):**
   - On the server, 5,756 retruths with copied counters (0.65% of the posts, all from the 2022 scrape) hold 6,632,190 of the 24,920,225 likes with a known date: 26.6%.
-  - Their share differs a lot by category: No text 94.9%, Election 37.8%, Reactions 32.1%, Justice 28.7%, against 8.9–10.0% for Faith, COVID and Culture. Without them, No text falls from 252.9 to 19.0 likes per post and Reactions from 11.09 to 7.56; the other categories keep almost the same order.
+  - Their share differs a lot by category: No text 94.9%, Election 37.8%, Reactions 32.1%, Justice 28.7%, against 8.9-10.0% for Faith, COVID and Culture. Without them, No text falls from 252.9 to 19.0 likes per post and Reactions from 11.09 to 7.56. The other categories keep almost the same order.
   - The eight dominant retruth rows hold 250,720 of these likes: alone they explain little of the effect (Reactions 9.4 without them).
   - Only 75 of the 5,963 retruths with copied counters in the warehouse have their original in the data, so the likes are rarely counted twice. What they distort is the likes per post: one repost carries the whole popularity of a post that is otherwise missing.
 - **Why:**
   - The events are the given data and every later result (cube, MDX, dashboards) counts them, so the main result keeps them: flag, don't delete.
-  - A comparison exists to show how much a doubtful part of the data moves a result. The doubtful part is every copied counter, not the nine largest; the nine hold only 3.8% of the copied likes (250,720 of 6,632,190), so leaving out only them would hide the rest.
+  - A comparison exists to show how much a doubtful part of the data moves a result. The doubtful part is every copied counter, not the nine largest. The nine hold only 3.8% of the copied likes (250,720 of 6,632,190), so leaving out only them would hide the rest.
   - One comparison instead of two keeps each result readable: the dominant posts are a subset of the new one.
 - **Course source:**
   - LDS guide 9.1 (ETL data quality: flag doubtful data, keep it, and handle it in the analysis).
   - DSS I book 3.4, rule 3 (status indicators on the fact, here `has_copied_counters` and `dominant_post`, used to filter results).
-  - Project text, Assignment 7 (the instructors' events are the data for Assignments 7–21) and the project check of 24 Nov (such choices are ours to state as assumptions).
+  - Project text, Assignment 7 (the instructors' events are the data for Assignments 7-21) and the project check of 24 Nov (such choices are ours to state as assumptions).
 - **Changes:** D4a, Q9, Q10, Q11; `Assignment9_check.sql` C4b, C6; the Assignment 9, Assignment 1 and `cleaned` READMEs; the report's Assumptions paragraph.
 
 ### Considered and not changed
-- **`has_copied_counters` in `DIM_FLAGS` and on the fact, for the cube:** not added. It would change the schema and need a full reload before the database locks on 11 Dec. The SSIS queries (Assignments 9–11) read the flag from `DIM_POST` with a Lookup, and the MDX queries (15–18) count events and likes per account, year, season and category, not likes per post, so the cube does not need it. Where copied counters can still move an MDX result (Assignment 18 compares the seasons of 2023 with those of 2022, which hold every copied like), the report says so. If a dashboard needs it, the data source view can add it as a named calculation from `DIM_POST`.
+- **`has_copied_counters` in `DIM_FLAGS` and on the fact, for the cube:** not added. It would change the schema and need a full reload. The SSIS queries (Assignments 9-11) read the flag from `DIM_POST` with a Lookup, and the MDX queries (15-18) count events and likes per account, year, season and category, not likes per post, so the cube does not need it. Where copied counters can still move an MDX result (Assignment 18 compares the seasons of 2023 with those of 2022, which hold every copied like), the report says so. If a dashboard needs it, the data source view can add it as a named calculation from `DIM_POST`.
 - **The 207 ARFF retruths with copied counters:** they have no events on the server, so they change no result.
 
-## 3 Dec 2026 · Assignment 10
+## 3 Dec 2026: Assignment 10
 
-### L-14 · How each category's average likes are compared with the other categories
+### L-14: How each category's average likes are compared with the other categories
 - **Rule (extends Q10):**
-  - avg(c) = likes of c / posts of c. Likes are the `LI` events on c's posts, of every date and repeats included; posts are `post_created = 1`, retruths included (L2). A post with no like counts with 0.
+  - avg(c) = likes of c / posts of c. Likes are the `LI` events on c's posts, of every date and repeats included. Posts are `post_created = 1`, retruths included (L2). A post with no like counts with 0.
   - avg(others) = the likes of all the other categories added up / their posts added up (pooled). ratio(c) = avg(c) / avg(others), computed from the counts.
   - Every date counts: the question has no time, so the 425,001 likes with an unknown date (L-01) are in, unlike Assignment 9's months.
-  - The unknown category (−1) is left out: it has no post and no like.
+  - The unknown category (-1) is left out: it has no post and no like.
   - One file holds both results: the main columns with every event, the `_nc` columns without the posts with `has_copied_counters = 1` (L-13).
-  - Averages and ratio rounded to 4 decimals, half up (L-11); empty if a denominator is 0.
+  - Averages and ratio rounded to 4 decimals, half up (L-11). Empty if a denominator is 0.
 - **Evidence (3 Dec, the sample computed from `dw_csv`; Assignment 9's results):**
   - The sample gives 14 rows, 459,023 likes and 2,418 posts; without copied counters 195,371 likes and 2,399 posts. The package's steps (emulated) and the plain SQL of `Assignment10_check.sql` C2 (run in SQLite) both give the Python result exactly.
   - Pooled and unpooled readings differ a lot when categories differ in size: on the server the posts per category run from 4,421 (No text) to 222,444 (Other). On the sample, Election's ratio is 0.46 pooled and 0.47 as the mean of the other averages, but Reactions' is 4.79 against 2.77 and No text's 6.29 against 10.25.
-  - **Run on the full table (3 Dec):** 14 rows with all 25,345,226 likes and 890,277 posts (C1, C2a), equal row by row to the plain-SQL query (C2b) and to the spot check (C3); the sample's file equals the Python result.
-  - Ratios: Election 2.13, Media 1.69, Justice 1.60 … Culture 0.53, Reactions 0.35; No text 9.26, but 0.93 without the retruths with copied counters, which carry 94.8% of its likes. Without them the other 13 categories change places only between neighbours.
-  - C4: as the mean of the other averages, every ratio falls (Media 0.94, because No text's 253 likes per post weighs as one of 13); known dates only moves No text to 9.41 and the others by less than 0.08; no like falls on a post without a creation on the server.
+  - **Run on the full table (3 Dec):** 14 rows with all 25,345,226 likes and 890,277 posts (C1, C2a), equal row by row to the plain-SQL query (C2b) and to the spot check (C3). The sample's file equals the Python result.
+  - Ratios: Election 2.13, Media 1.69, Justice 1.60 ... Culture 0.53, Reactions 0.35; No text 9.26, but 0.93 without the retruths with copied counters, which carry 94.8% of its likes. Without them the other 13 categories change places only between neighbours.
+  - C4: as the mean of the other averages, every ratio falls (Media 0.94, because No text's 253 likes per post weighs as one of 13); known dates only moves No text to 9.41 and the others by less than 0.08. No like falls on a post without a creation on the server.
   - A side effect of pooling, stated in the README: a large category is compared with the others without itself, so Media (13.5% of the posts) ranks above Justice and Community above Other although their averages are nearly equal.
 - **Why:**
   - "Average likes in the category" is an average per post: likes / posts. Leaving out the posts with no like would compare the liked posts only and hide how often a category goes unnoticed.
-  - The pooled average of the others is the average likes of a post outside the category. The mean of the 13 other averages would give a category of 4,421 posts the weight of one of 222,444; an average over a group is the sum over the number of units (DSS I, Appendix B.4). C4 gives it for the report.
+  - The pooled average of the others is the average likes of a post outside the category. The mean of the 13 other averages would give a category of 4,421 posts the weight of one of 222,444. An average over a group is the sum over the number of units (DSS I, Appendix B.4). C4 gives it for the report.
   - The question has no time dimension, so no like is left out for lack of a date. C4 shows the known-date reading beside it.
   - Both results in one file keep the comparison of L-13 side by side, as the report shows it.
   - In SSIS, "all the other categories" is the total minus the category: an Aggregate without group-by gives the totals, and a Merge Join on a constant key puts them on every category row (the Assignment 9 construct). No subquery and no SQL logic beyond the source's column list.
@@ -301,43 +301,43 @@ Two teammates reviewed Assignments 1–7. Every point is tracked in the Docs tra
 - **The mean of the other categories' averages as the result:** kept as a reading in `Assignment10_check.sql` C4 (`b_mean_of_others`), see the Why above.
 - **Leaving out repeated likes or the likes on posts whose creation is not on the server:** the main result counts the events as given (D3, D4b), as Assignments 8 and 9. C4 gives both readings, so the report can say how much they move the ratio (without repeats No text falls to 5.71 and Election to 1.74; on the server no like falls on a post without its creation).
 
-## 4 Dec 2026 · Assignment 11
+## 4 Dec 2026: Assignment 11
 
-### L-15 · Trending and flopping: the reposts of Trump include quotes; four files
+### L-15: Trending and flopping: the reposts of Trump include quotes; four files
 - **Rule (extends Q11):**
-  - Per author: mean and population sd of likes over all their posts (`post_created = 1`, likes = `LI` events, 0 included). Trending: likes ≥ mean + sd; flopping: likes ≤ mean − sd; neither when sd = 0. Per author and category: `trending_pct` = 100 × trending / posts, `trending_factor` = (T − F) / (T + F), 0 when T + F = 0.
+  - Per author: mean and population sd of likes over all their posts (`post_created = 1`, likes = `LI` events, 0 included). Trending: likes ≥ mean + sd; flopping: likes ≤ mean - sd; neither when sd = 0. Per author and category: `trending_pct` = 100 × trending / posts, `trending_factor` = (T - F) / (T + F), 0 when T + F = 0.
   - **A repost of Trump** is a post by another user that retruths one of his own posts (`reposts_trump`) or quotes one of his own posts (not one of his retruths). Trump is `user_id` 27, as in Assignment 4. In the Trump file each post is measured against its author's normal over all their posts.
   - Four files per copy: every post, the reposts of Trump, and both without the retruths with copied counters (L-13). Without them, they count neither as posts nor in the author's normal.
-  - Mean and sd rounded to 4 decimals (L-11); the trending and flopping tests are done exactly in whole numbers (d = n·x − S ≥ 0 and d² ≥ n·Q − S²).
-  - As D4b asks of results that compare users, the totals and the per-category shares are also computed without repeated likes (`Assignment11_without_repeats.sql`). **Run 5 Dec:** trending 57,990 to 65,745 and flopping 9,257 to 13,806 without repeats; the first six categories keep their places, the others move by one or two; the Trump file 49 trending and 451 flopping instead of 45 and 260.
+  - Mean and sd rounded to 4 decimals (L-11). The trending and flopping tests are done exactly in whole numbers (d = n*x - S ≥ 0 and d² ≥ n*Q - S²).
+  - As D4b asks of results that compare users, the totals and the per-category shares are also computed without repeated likes (`Assignment11_without_repeats.sql`). **Run 5 Dec:** trending 57,990 to 65,745 and flopping 9,257 to 13,806 without repeats. The first six categories keep their places, the others move by one or two; the Trump file 49 trending and 451 flopping instead of 45 and 260.
 - **Evidence (4 Dec):**
   - Diandra's package of 3 Dec gives, on the sample, exactly the result of an independent Python computation from `dw_csv` (1,774 rows: posts, trending, flopping, mean and sd). On the full table it gave 54,061 rows, 18,672 authors, 890,277 posts, 57,990 trending and 9,257 flopping posts.
   - Its Trump file (retruths only) gave 32,813 posts with 1 trending and 260 flopping. A retruth is not liked itself (L-13): only 1 of the 32,923 retruths of Trump in the warehouse has any like. So the file measured only that retruths get no likes.
   - The warehouse holds 685 posts by other users that quote one of Trump's own posts (716 quotes of him in all, 31 by Trump himself). Quotes are the user's own posts: 72% of the quotes of Trump have likes, 184 on average (`like_count`), and none is also a retruth of him.
-  - The whole-number test agrees with the floating-point test on 260,000 random cases; the check script's `AVG`/`STDEVP` reading, run in SQLite on the sample, gives the same four files as Python.
-  - **Run on the full table (4 Dec):** all eight files equal the plain-SQL recomputation (C2b) row by row, apart from one mean of exactly 1.35875 that SQL's floating-point `ROUND` gives as 1.3587; the sample's files equal the Python result. Every post: 54,061 rows, 57,990 trending, 9,257 flopping, as Diandra's run. Trump file: 33,498 posts (32,813 retruths, 685 quotes), 45 trending (44 quotes), 260 flopping (all retruths); the retruths of Trump have 0 likes but one (C4), the quotes 36.2 on average against 29.6 for other posts.
+  - The whole-number test agrees with the floating-point test on 260,000 random cases. The check script's `AVG`/`STDEVP` reading, run in SQLite on the sample, gives the same four files as Python.
+  - **Run on the full table (4 Dec):** all eight files equal the plain-SQL recomputation (C2b) row by row, apart from one mean of exactly 1.35875 that SQL's floating-point `ROUND` gives as 1.3587. The sample's files equal the Python result. Every post: 54,061 rows, 57,990 trending, 9,257 flopping, as Diandra's run. Trump file: 33,498 posts (32,813 retruths, 685 quotes), 45 trending (44 quotes), 260 flopping (all retruths); the retruths of Trump have 0 likes but one (C4), the quotes 36.2 on average against 29.6 for other posts.
   - Without copied counters, trending rises from 57,990 to 71,677: a retruth with copied counters inflates its author's sd (the user with the most posts: 44.5 with them, 1.3 without), so 281 users get a different normal.
 - **Why:**
   - "Posts that reposted content from Donald Trump": a quote reposts his content with the user's comment, as a retruth does without one. Retruths alone cannot answer a question about likes, because they carry none of their own.
-  - Measuring against the author's normal over all their posts is what "the user's average" says; the Trump file restricts the posts counted, not the normal.
+  - Measuring against the author's normal over all their posts is what "the user's average" says. The Trump file restricts the posts counted, not the normal.
   - The four files keep the comparison of L-13 beside the main result, as Assignments 9 and 10 do.
 - **Course source:**
   - Project text, Assignment 11 (the definitions, "document the edge cases in the report", the separate file).
   - DSS I book, Appendix B.4 (averages over the units); LDS guide Part 9 (Lookup with ignore failure, Aggregate, Derived Column) and 9.3 (Merge Join on sorted inputs).
-- **Changes:** Q11; `Assignment 11/` (rebuilt SSIS project, `Assignment11_check.sql` with Diandra's checks N1–N5 and her spot check folded into C1–C5, README, expected sample files); the root README.
+- **Changes:** Q11; `Assignment 11/` (rebuilt SSIS project, `Assignment11_check.sql` with Diandra's checks N1-N5 and her spot check folded into C1-C5, README, expected sample files); the root README.
 
 ### Considered and not changed
 - **Trump's own posts in the Trump file:** left out, as `reposts_trump` leaves out his own retruths: the file is about other users reposting him.
-- **A sample sd (n − 1):** kept the population sd that Q11 set on 17 Nov: the posts are all of the user's posts, not a sample of them.
-- **Trending only for posts above a minimum of likes:** not added; the definition is relative to each user, and the report gives the share of users for whom flopping is impossible (C3).
+- **A sample sd (n - 1):** kept the population sd that Q11 set on 17 Nov: the posts are all of the user's posts, not a sample of them.
+- **Trending only for posts above a minimum of likes:** not added. The definition is relative to each user, and the report gives the share of users for whom flopping is impossible (C3).
 
-## 5 Dec 2026 · The per-category results on confident labels
+## 5 Dec 2026: The per-category results on confident labels
 
-### L-16 · Assignments 9-11 are also computed without the low-confidence labels
+### L-16: Assignments 9-11 are also computed without the low-confidence labels
 - **Rule (carries out the C7 rule of Assignment 7):**
   - Every per-category result of Assignments 9, 10 and 11 is recomputed without the posts whose category label has `category_confidence = 'low'`, beside the result on all posts, with each category's rank in both readings (`Assignment 11/Assignment11_confident_labels.sql`, C1-C4).
   - Kept: labels of high or medium confidence, and the labels with no confidence at all (Reactions, Other, No text), which are definitions rather than guesses (Assignment 2).
-  - The main results stay on all posts; the report gives one line on whether the leading categories hold.
+  - The main results stay on all posts. The report gives one line on whether the leading categories hold.
 - **Evidence (5 Dec, `dw_csv`):**
   - Low-confidence labels: 40,387 of the 929,591 posts in the warehouse (4.3%), all in topics 1-11, from 0.9% of Community to 15.9% of Foreign affairs.
   - High alone (145,138 posts, 15.6%) would drop most of each topic and every post of Reactions, Other and No text, so it could not compare the 14 categories (the C7 note: high alone is too small).
@@ -351,53 +351,53 @@ Two teammates reviewed Assignments 1–7. Every point is tracked in the Docs tra
 - **Course source:** Assignment 7 assumption check C7 and its rule in `DECISIONS.md` (notes for the report); LDS guide 9.1 (flag doubtful data, keep it, and show its effect).
 - **Changes:** `Assignment 11/Assignment11_confident_labels.sql` and README; the report draft.
 
-## 5 Dec 2026 · Assignment 12
+## 5 Dec 2026: Assignment 12
 
-### L-17 · Assignment 12: the accounts with a million followers, their reach and how concentrated their audience is
+### L-17: Assignment 12: the accounts with a million followers, their reach and how concentrated their audience is
 - **Rule (Q12):**
   - The query: for every account with `follower_count` ≥ 1,000,000, its reach (posts, likes, likes per post, likes per post per 1,000 followers, also without the retruths with copied counters) and the concentration of its audience (distinct likers, likes per liker, the share of the top 10 likers, the share of repeated likes, the top-10 share without repeats). A second file names each account's top 10 likers.
-  - Posts and likes as in Assignments 9–11 (`post_created = 1`; `LI` events, every date, repeats counted). The audience columns use only likes by a known user. Every account above the cut is listed, also without posts (dimension rows without facts, clarification sheet).
+  - Posts and likes as in Assignments 9-11 (`post_created = 1`; `LI` events, every date, repeats counted). The audience columns use only likes by a known user. Every account above the cut is listed, also without posts (dimension rows without facts, clarification sheet).
   - The top 10 is found with native components: per account, a histogram of the likers by number of likes, a Merge Join of the histogram with itself, and an Aggregate of the likers above each value. A liker's rank is 1 + the likers with more likes, so ties share a rank.
 - **Evidence (5 Dec, `dw_csv` and the A11 result files):**
   - `DIM_USER` has a follower count for the 21,955 profiled users (median 1,929). 2,079 have 10,000 or more, 155 have 100,000 or more, **12 have a million or more**. 11 of the 12 have posts on the server (`truthsocial` only one); `FoxNews` has none.
-  - The 12 split into people (Trump, Donald Jr., Eric Trump, Scavino: 900–3,300 likes per post on the server) and media brands (NewsMax, Hannity, Bongino, BabylonBee, D'Souza: 220–390 likes per post, with many more posts).
+  - The 12 split into people (Trump, Donald Jr., Eric Trump, Scavino: 900-3,300 likes per post on the server) and media brands (NewsMax, Hannity, Bongino, BabylonBee, D'Souza: 220-390 likes per post, with many more posts).
   - Repeats are concentrated: 20 users hold 62% of all repeated events (Assignment 7, C5), so a big account's likes may come from a small core.
   - On the sample, the Python result, a step-by-step emulation of the histogram method and the check script's window functions (`ROW_NUMBER`, `RANK`, run in SQLite) agree on every row of both files.
-  - **Run on the full table (5 Dec):** both files equal `Assignment12_check.sql` (C2a sums: 8,599 posts, 6,969,024 likes, 5,922,779 known likes, 236,709 likers, 2,226,525 top-10 likes, 3,952,677 repeated likes; C2b, C3 rows); the sample's files equal the Python result. People (Trump, his sons, Scavino) get 0.63–1.07 likes per post per 1,000 followers, media brands 0.15–0.34. On every account the 10 most active likers give 36–44% of the known likes, and they are the same users (C4: Alan0354 and a1java in the top 10 of all 11 accounts with posts; TUBA1956, UltraMAGA2020, karaleigh729 and the `realDonaldTrump` account in 10). Each of them likes 71–98% of an account's posts (D'Souza's 55–58%), each many times. Without repeats, ranked by distinct posts liked (a top 10 of its own), the top 10's share falls to 1.2–8.4%. *(Wording corrected 6 Dec: it said 90–98% and "their share".)* By follower band (C5) the top-10 share is 38–44% everywhere, while repeats grow with the followers (47% to 67%).
+  - **Run on the full table (5 Dec):** both files equal `Assignment12_check.sql` (C2a sums: 8,599 posts, 6,969,024 likes, 5,922,779 known likes, 236,709 likers, 2,226,525 top-10 likes, 3,952,677 repeated likes; C2b, C3 rows). The sample's files equal the Python result. People (Trump, his sons, Scavino) get 0.63-1.07 likes per post per 1,000 followers, media brands 0.15-0.34. On every account the 10 most active likers give 36-44% of the known likes, and they are the same users (C4: Alan0354 and a1java in the top 10 of all 11 accounts with posts; TUBA1956, UltraMAGA2020, karaleigh729 and the `realDonaldTrump` account in 10). Each of them likes 71-98% of an account's posts (D'Souza's 55-58%), each many times. Without repeats, ranked by distinct posts liked (a top 10 of its own), the top 10's share falls to 1.2-8.4%. *(Wording corrected 6 Dec: it said 90-98% and "their share".)* By follower band (C5) the top-10 share is 38-44% everywhere, while repeats grow with the followers (47% to 67%).
   - So the concentration is a property of how the events were generated (F1: repeats fall on a small pool of heavy users), and the report gives both readings: with repeats, a few users dominate; counting each user once per post, the audiences are broad.
 - **Why:**
   - "One or a few accounts with many followers": a million is a round cut that keeps the few largest accounts (12), and C5 of the check script gives the same measures by follower band from 100,000, for context.
-  - Followers are the potential audience; likes per post per 1,000 followers and the audience concentration show who actually reacts and how broadly. It also uses the user dimension in both roles (author and liker).
-  - Assignment 13 (Leslie) looks at how engagement is spread over the posts; Assignment 12 looks at how it is spread over the users who give it, for the largest accounts. The two answer different questions.
+  - Followers are the potential audience. Likes per post per 1,000 followers and the audience concentration show who actually reacts and how broadly. It also uses the user dimension in both roles (author and liker).
+  - Assignment 13 (Leslie) looks at how engagement is spread over the posts. Assignment 12 looks at how it is spread over the users who give it, for the largest accounts. The two answer different questions.
 - **Course source:** project text, Assignment 12; LDS guide Part 9 (Lookup, Conditional Split, Aggregate, Derived Column) and 9.3 (Merge Join on sorted inputs, also as a left join); DSS I book, section 2.1 (a dimension used in two roles).
 - **Changes:** Q12; `Assignment 12/` (SSIS project, `Assignment12_check.sql`, README, expected sample files); the root README.
 
 ### Considered and not changed
-- **A Script Component with a counter to rank the likers:** not used; the course asks for native components, and the histogram self-join gives the same top 10 exactly.
+- **A Script Component with a counter to rank the likers:** not used. The course asks for native components, and the histogram self-join gives the same top 10 exactly.
 - **Engagement per month:** left out of this query; the monthly view belongs to the cube (Assignments 15 and 21).
-- **Likes by the unknown user in the audience columns:** left out, since user −1 is not one person; they still count in `likes`.
+- **Likes by the unknown user in the audience columns:** left out, since user -1 is not one person. They still count in `likes`.
 
-## 5 Dec 2026 · Diandra's re-run of Assignments 9-11
+## 5 Dec 2026: Diandra's re-run of Assignments 9-11
 
-### L-18 · Text corrections from Diandra's review and a folder-by-folder check, no result changes
+### L-18: Text corrections from Diandra's review and a folder-by-folder check, no result changes
 - **What happened:** Diandra re-ran Assignments 9, 10 and 11 (both packages each) on her laptop: all 12 files equal the ones on GitHub, every row and column, and the numbers in the files match the READMEs. She raised three small points.
 - **1. D4a called the eight dominant retruth rows "reposts of Trump".** They copy Trump's first post, but that post is not in the truths file, so their `original_post_id` is empty and `reposts_trump` = 0 (`DIM_POST`, checked 5 Dec on `dw_csv`: all eight). That is why they are not in Assignment 11's Trump file (her check N5). The flag follows its rule (a retruth whose original is resolved and written by Trump, Assignment 4), so the sentence is corrected, not the flag.
-- **2. Two decimals in Assignment 10 were rounded twice.** The README tables rounded the file's 4-decimal values again: Media's average 44.0850 became 44.09, Justice's ratio 1.6050 became 1.61 and Culture's 0.5350 became 0.54. The exact values are 44.08496, 1.60499 and 0.53497, so 44.08, 1.60 and 0.53. Corrected wherever quoted (Assignment 10 README, L-14, the progress notes, the report draft); the C5 spread table already said 44.08. A scan of every 4-decimal value in the Assignment 9, 10 and 12 result files that ends in 50 found no other figure quoted this way (Assignment 11's shares are computed from the counts).
-- **3. The file connections keep the default output path** (`C:\Users\hajar\…`) as their saved value. That is the last value of the `OutputFolder` expression, which Visual Studio writes into each file connection when it saves; it is evaluated again at every run, so it is never used. Removing it would come back at the next save, so it stays, and the root README explains it.
+- **2. Two decimals in Assignment 10 were rounded twice.** The README tables rounded the file's 4-decimal values again: Media's average 44.0850 became 44.09, Justice's ratio 1.6050 became 1.61 and Culture's 0.5350 became 0.54. The exact values are 44.08496, 1.60499 and 0.53497, so 44.08, 1.60 and 0.53. Corrected wherever quoted (Assignment 10 README, L-14, the progress notes, the report draft). The C5 spread table already said 44.08. A scan of every 4-decimal value in the Assignment 9, 10 and 12 result files that ends in 50 found no other figure quoted this way (Assignment 11's shares are computed from the counts).
+- **3. The file connections keep the default output path** (`C:\Users\hajar\...`) as their saved value. That is the last value of the `OutputFolder` expression, which Visual Studio writes into each file connection when it saves. It is evaluated again at every run, so it is never used. Removing it would come back at the next save, so it stays, and the root README explains it.
 - **4. Folder-by-folder review of the same evening** (every README, notebook, check script and SSIS project against the results and the decisions; no result changes, nothing to re-run):
-  - Four Assignment 1 notebooks had markdown notes written before L-13 and L-15 (the second result "without the dominant posts", the Trump file "with the 32,923 retruths", the night-day score "close to 1 for every user"). Each now carries a dated update note; the code and outputs are untouched, so no re-run.
+  - Four Assignment 1 notebooks had markdown notes written before L-13 and L-15 (the second result "without the dominant posts", the Trump file "with the 32,923 retruths", the night-day score "close to 1 for every user"). Each now carries a dated update note. The code and outputs are untouched, so no re-run.
   - D4b's list of results also given without repeats now includes Q12 (Assignment 12 has the top-10 share without repeats), here and in the Assignment 1 README.
   - Assignment 8 README: the last two columns of the table by number of posts are over the users with a score (the users who post only at night have none); the headers now say so.
   - Assignment 11 README: a note that the eight dominant retruth rows are not in the Trump file, and why (point 1).
   - `cleaned/README.md`: the four files of the human check (`hand_check_human_50_done.csv` and the three readers' files) added to the list of files in the repository.
   - Root README: the cube (Assignment 14) belongs to Part 1, not Part 2.
-  - Checked and unchanged: the key figures of Assignments 8–12 recomputed from their result files equal the READMEs; every relative link resolves; every notebook ran in order without errors and holds no personal path; every committed SSIS project and package is *DontSaveSensitive* and its only SQL is the source's column list.
+  - Checked and unchanged: the key figures of Assignments 8-12 recomputed from their result files equal the READMEs; every relative link resolves. Every notebook ran in order without errors and holds no personal path. Every committed SSIS project and package is *DontSaveSensitive* and its only SQL is the source's column list.
 - **Course source:** project text (results must be documented accurately); LDS guide Part 9 (expressions on connection managers).
 - **Changes:** D4a, D4b; the Assignment 1, 8, 10 and 11 READMEs and four Assignment 1 notebooks (markdown only); `cleaned/README.md`; L-14; the root README (Tools); the progress notes and the report draft.
 
-## 5 Dec 2026 · Assignment 13
+## 5 Dec 2026: Assignment 13
 
-### L-19 · Assignment 13: engagement concentration over the posts, on the server's events
+### L-19: Assignment 13: engagement concentration over the posts, on the server's events
 - **Rule (Q13):**
   - Leslie's question and design are kept: is engagement concentrated in a small share of the posts? Likes, retruths, replies and their sum; the share held by the top 1, 5, 10, 25, 50 and 100% of the posts; a second reading without the retruths with copied counters.
   - What changes:
@@ -411,71 +411,71 @@ Two teammates reviewed Assignments 1–7. Every point is tracked in the Docs tra
   - On the truths posts alone, the same counters give 60.5% for the top 1% and 88.3% for the top 5%. By scrape they differ: the top 1% hold 61% in 2022 and 28% in 2024.
   - Her package also ranked with a C# Script Component, computed the shares in SQL scripts, and wrote its result into a new table, `OLE_DST_POST_ENGAGEMENT`, in the group database. Its package and project stored an encrypted password (*EncryptSensitiveWithUserKey*) and targeted SQL Server 2025.
   - On the sample, the Python result, a step-by-step emulation of the histogram method and `Assignment13_check.sql` (window functions, run in SQLite) agree on all 120 rows; C3 of the check script reproduces the first version's figures and the ARFF share.
-  - **Run on the full table (5 Dec):** `concentration_IS.csv` equals `Assignment13_check.sql` C2b on all 120 rows (C2a sums 1,326,182,596 and 27,162,932); the sample's file equals the Python result; C3 gives the first version's 52.70%, 98.35% and the ARFF share 94.23% (29,621 posts). The top 1% of the 890,277 posts hold 58.56% of the engagement, the top 5% 86.38%, the top 10% 94.30%; 370,215 posts (41.6%, all of the 2022 scrape) have none. Without the retruths with copied counters 51.17% and 83.31%; without repeats 44.41% and 78.30%; 2022 scrape 61.21% and 90.17%, 2024 scrape 31.70% and 54.93% (no 2024 post without a like and a reply). 18 of the 20 posts with the most engagement are retruths with copied counters (C4).
+  - **Run on the full table (5 Dec):** `concentration_IS.csv` equals `Assignment13_check.sql` C2b on all 120 rows (C2a sums 1,326,182,596 and 27,162,932). The sample's file equals the Python result. C3 gives the first version's 52.70%, 98.35% and the ARFF share 94.23% (29,621 posts). The top 1% of the 890,277 posts hold 58.56% of the engagement, the top 5% 86.38%, the top 10% 94.30%; 370,215 posts (41.6%, all of the 2022 scrape) have none. Without the retruths with copied counters 51.17% and 83.31%; without repeats 44.41% and 78.30%; 2022 scrape 61.21% and 90.17%, 2024 scrape 31.70% and 54.93% (no 2024 post without a like and a reply). 18 of the 20 posts with the most engagement are retruths with copied counters (C4).
 - **Why:**
-  - The clarification sheet says Assignments 7–21 use only the server's events. Likes are the `LI` events, and the counters stay for comparison only (D3). Counters of different sources are never mixed (W3).
+  - The clarification sheet says Assignments 7-21 use only the server's events. Likes are the `LI` events, and the counters stay for comparison only (D3). Counters of different sources are never mixed (W3).
   - Ranking each measure on its own gives the share of that measure held by its own top posts, which is what "concentrated" asks. It also does not depend on how ties are broken.
-  - The readings follow the rules of Assignments 8–12: without copied counters (L-13) and without repeats (D4b). The two scrapes are on different scales (F15).
-  - Native components, a CSV, the shared `DW.conmgr` and *DontSaveSensitive* keep A13 consistent with A8–A12 and with the minimal-SQL rule. A result table in the warehouse would add a table outside schema v6 before the database locks.
+  - The readings follow the rules of Assignments 8-12: without copied counters (L-13) and without repeats (D4b). The two scrapes are on different scales (F15).
+  - Native components, a CSV, the shared `DW.conmgr` and *DontSaveSensitive* keep A13 consistent with A8-A12 and with the minimal-SQL rule. A result table in the warehouse would add a table outside schema v6.
 - **Course source:** project text, Assignment 13 and the clarification sheet; LDS guide Part 9 (Aggregate, Union All, Multicast, Derived Column) and 9.3 (Merge Join on sorted inputs); DSS I book, Appendix B.4 (shares of a total over the units).
 - **Changes:** Q13; `Assignment 13/` (SSIS project, `Assignment13_check.sql`, README, expected sample file); the root README. On the server: the first version's table `OLE_DST_POST_ENGAGEMENT` was dropped on 5 Dec, so the group database holds only the schema v6 tables again.
 
 ### Considered and not changed
 - **Ranking by total engagement and reporting the likes, retruths and replies of those posts** (the first version's table): not kept. Ranking each measure on its own answers "how concentrated is each measure"; the engagement rows already rank the posts by their total.
-- **A Gini coefficient:** not added; the six thresholds read more directly and match the first version.
+- **A Gini coefficient:** not added. The six thresholds read more directly and match the first version.
 
-## 6 Dec 2026 · Assignment 14
+## 6 Dec 2026: Assignment 14
 
-### L-20 · The datacube: Diandra's project, reviewed against the course slides and the queries of Part 2
+### L-20: The datacube: Diandra's project, reviewed against the course slides and the queries of Part 2
 - **Rule (Q14):**
   - One cube, `TruthSocial` (Analysis Services database `Group_ID_21_Cube`), on `FACT_EVENTS_IS` and its six dimension tables, `_IS` only (D6, clarification sheet).
-  - Built by Diandra as a Visual Studio Analysis Services project (`Assignment 14/Assignment14_SSAS/`, solution `Group_ID_21_Cube.slnx`), deployed and processed on 6 Dec. Reviewed on 6–7 Dec and redeployed on 7 Dec (the review fixes are listed below).
+  - Built by Diandra as a Visual Studio Analysis Services project (`Assignment 14/Assignment14_SSAS/`, solution `Group_ID_21_Cube.slnx`), deployed and processed on 6 Dec. Reviewed on 6-7 Dec and redeployed on 7 Dec (the review fixes are listed below).
   - Dimensions and hierarchies:
-    - Date, type Time. Calendar: Year → Quarter → Month → Day. Seasons: Season Year → Season → Day. Months, quarters and seasons are keyed on the unique `month_key`, `quarter_key` and `season_key` (L-08).
-    - Time. Day part: Day Night → Part Of Day → Hour (L-03).
+    - Date, type Time. Calendar: Year -> Quarter -> Month -> Day. Seasons: Season Year -> Season -> Day. Months, quarters and seasons are keyed on the unique `month_key`, `quarter_key` and `season_key` (L-08).
+    - Time. Day part: Day Night -> Part Of Day -> Hour (L-03).
     - User, role-playing as Actor and Author (W4). Attributes User, Account (account = `same_account_as` if set, else the user id; W5, L-10) and Is Profiled.
     - Category (with Category Kind), Event Type, Flags (the junk dimension, W17).
-  - No post dimension (W16). The −1 rows are ordinary *Unknown* members (W11).
+  - No post dimension (W16). The -1 rows are ordinary *Unknown* members (W11).
   - Measures (measure group Events): Events (count of rows), Posts (sum of `post_created`), Media Count, Media KB (each use) and Media KB First Use (each file once) (W8).
   - Calculated measures (MDX script): Creations, Likes, Retruths, Replies (`Events` of that type, D3), Engagement, Likes per Post, Media GB and Media GB First Use (KB / 1024²).
   - Labels, sort keys, the account key and the 0/1 number of `post_created` are named calculations in the data source view, not new columns in the warehouse.
-  - The data source uses the SQL login and "Use the service account"; the repository keeps `DW.ds` without the password (`PasswordRemoved`).
-- **Review fixes (6–7 Dec), each checked on the project files:**
+  - The data source uses the SQL login and "Use the service account". The repository keeps `DW.ds` without the password (`PasswordRemoved`).
+- **Review fixes (6-7 Dec), each checked on the project files:**
   - The database ID and name changed from `Assignment14_SSAS` to `Group_ID_21_Cube`: the course's set-up step changes the ID in the `.database` file, and names carry the group's account (slides lds.09, 5).
   - Account showed numbers: it now has a name column (`account_name`, the account's username).
-  - *Unknown* members showed "-1 Q0", "Unknown -1", 1900-01-01 or −1: every date label now gives "Unknown" for the −1 row (`quarter_label`, `month_label`, `season_label`, and the new `date_label`, `year_label`, `season_year_label`).
-  - Part Of Day and Day Night were keyed on their names, so they sorted alphabetically (Afternoon, Evening, Morning, Night): they are now keyed on `part_of_day_key` (1–4) and `day_night_key` (1–2), in time order, and keep their names.
+  - *Unknown* members showed "-1 Q0", "Unknown -1", 1900-01-01 or -1: every date label now gives "Unknown" for the -1 row (`quarter_label`, `month_label`, `season_label`, and the new `date_label`, `year_label`, `season_year_label`).
+  - Part Of Day and Day Night were keyed on their names, so they sorted alphabetically (Afternoon, Evening, Morning, Night): they are now keyed on `part_of_day_key` (1-4) and `day_night_key` (1-2), in time order, and keep their names.
   - The date attributes had the types Days, Months, Quarters, Years: now Regular, as slide 9 advises; the dimension keeps type Time (slide 8).
-  - The measure group is named Events; the Posts measure and the calculated measures were added (slides 13 and 36: calculated members).
+  - The measure group is named Events. The Posts measure and the calculated measures were added (slides 13 and 36: calculated members).
 - **Evidence:**
-  - Diandra's first deployment (6 Dec, `Assignment14_check.mdx` C1–C3) equals every earlier result: 39,457,587 events (25,345,226 likes, 9,763,673 retruths, 3,313,991 replies, 1,034,697 creation events), 890,277 counted post creations, 4,137,965 likes on Trump's posts (Assignment 12).
+  - Diandra's first deployment (6 Dec, `Assignment14_check.mdx` C1-C3) equals every earlier result: 39,457,587 events (25,345,226 likes, 9,763,673 retruths, 3,313,991 replies, 1,034,697 creation events), 890,277 counted post creations, 4,137,965 likes on Trump's posts (Assignment 12).
   - Every hierarchy is natural on the data (6 Dec, `dw_csv`, whose dimension rows are the `_IS` rows): the 1,691 days fall into 57 months, each in exactly one quarter (20) and one season (21); each season lies in one season year; each part of the day in one of day or night.
   - The 487,297 user rows form 487,171 accounts, and the username is the same within every account (L-10 links ids only on the same username), so the account's name is well defined.
   - A validator read the reviewed project back: every file parses, every table, column, key, relationship, attribute, hierarchy level and MDX reference exists.
   - The media figures of W8 use 1 GB = 1024² KB, so Media GB does too.
-  - The redeployment (7 Dec) gives the same numbers in the cube and in SQL for all ten checks C1–C10 (`Assignment14_check.mdx` against `Assignment14_check.sql`): the totals above, 57 category-year cells, 182 season-category cells of likes, the top 10 accounts of September 2022, the parts of the day and the member counts (1,691 days, 25 hours, 487,297 users in 487,171 accounts). Detail in `Assignment 14/README.md`.
+  - The redeployment (7 Dec) gives the same numbers in the cube and in SQL for all ten checks C1-C10 (`Assignment14_check.mdx` against `Assignment14_check.sql`): the totals above, 57 category-year cells, 182 season-category cells of likes, the top 10 accounts of September 2022, the parts of the day and the member counts (1,691 days, 25 hours, 487,297 users in 487,171 accounts). Detail in `Assignment 14/README.md`.
 - **Why:**
   - The project text asks for the hierarchies and the measures the queries need: events by acting account and month (A15); media by creation year, with *Media* = known (A16); events by category and year (A17); likes by category and season against the season a year before (A18).
   - Unique, ordered keys give one member per month, quarter and season, sorted in time; attribute relationships along the hierarchies let Analysis Services reuse lower-level aggregations.
   - Defining the calculated measures once, in the cube, gives every query and dashboard the same definition of a like or of engagement (lesson 20, metrics).
   - Readable member names (accounts, "Unknown", parts of the day in order) make the query results readable without a lookup.
-- **Course source:** project text, Assignment 14 and the introduction ("document the datacube creation process"); slides lds.09 (SSAS: naming 5, deployment 6, data source and impersonation 7, dimension and attribute types 8–9, build, deploy and process 10–11, calculated members 13 and 36); LDS guide Part 11 (11.1 data source, DSV and named calculations; 11.2 attribute relationships and natural hierarchies; 11.3 unknown member). DSS I book 2.1 (hierarchies; a dimension in two roles) and 3.4 (junk dimension).
+- **Course source:** project text, Assignment 14 and the introduction ("document the datacube creation process"); slides lds.09 (SSAS: naming 5, deployment 6, data source and impersonation 7, dimension and attribute types 8-9, build, deploy and process 10-11, calculated members 13 and 36); LDS guide Part 11 (11.1 data source, DSV and named calculations; 11.2 attribute relationships and natural hierarchies; 11.3 unknown member). DSS I book 2.1 (hierarchies; a dimension in two roles) and 3.4 (junk dimension).
 - **Changes:** Q14; `Assignment 14/` (the SSAS project, `Assignment14_check.mdx`, `Assignment14_check.sql`, README); the root README; `.gitignore` (`*.dwproj.user`).
 
 ### Considered and not changed
-- **An XMLA script instead of the project:** a script version (create and process) was drafted on 6 Dec before Diandra's project was known. It was dropped: her project is deployed, matches every result, and Visual Studio is the course's tool (slides lds.09). Its check scripts were merged into hers (C4–C10).
-- **A distinct count of active users and a follower band:** not added now. No Part 1 result needs them; if the Part 2 queries or dashboards (A19–A21) do, a distinct count goes in its own measure group (it is not additive).
-- **Time-intelligence members in the cube** (previous year, previous season): left to the queries of Assignments 17 and 18. The *Unknown* year (key −1) sorts before 2022, so a generic "previous year" member would compare 2022 with the unknown dates; the queries exclude it explicitly.
+- **An XMLA script instead of the project:** a script version (create and process) was drafted on 6 Dec before Diandra's project was known. We dropped it: her project is deployed, matches every result, and Visual Studio is the course's tool (slides lds.09). Its check scripts were merged into hers (C4-C10).
+- **A distinct count of active users and a follower band:** not added now. No Part 1 result needs them. If the Part 2 queries or dashboards (A19-A21) do, a distinct count goes in its own measure group (it is not additive).
+- **Time-intelligence members in the cube** (previous year, previous season): left to the queries of Assignments 17 and 18. The *Unknown* year (key -1) sorts before 2022, so a generic "previous year" member would compare 2022 with the unknown dates; the queries exclude it explicitly.
 - **`has_copied_counters` in the cube:** still left out (L-13). The MDX queries count events and likes, not likes per post.
-- **Build warnings** ("create hierarchies" on Category, Flags and User; "avoid visible attribute hierarchies" on Date and Time): left. They are best-practice hints; the queries use the attributes directly.
+- **Build warnings** ("create hierarchies" on Category, Flags and User; "avoid visible attribute hierarchies" on Date and Time): left. They are best-practice hints. The queries use the attributes directly.
 - **The provider:** .NET SqlClient, as the project refused the newest OLE DB driver; it affects processing time only.
-- **Aggregation design:** none for now. The cube is small enough for MOLAP without designed aggregations; if the Part 2 queries are slow, the wizard can add them without changing any result.
-- **Sorting the *Unknown* members last, or the categories by key** (review of 7 Dec): not changed. Moving *Unknown* after 2026 would let `PrevMember` and `ParallelPeriod` skip it, but it means new member keys and a redeploy for what one filter in the A17 and A18 queries does; the categories sort by name, and a query or dashboard that needs the order of Assignments 9–11 orders by the key. Nothing in Assignments 15–21 needs a new table or view in the warehouse, so the lock of 11 Dec blocks nothing in Part 2.
+- **Aggregation design:** none for now. The cube is small enough for MOLAP without designed aggregations. If the Part 2 queries are slow, the wizard can add them without changing any result.
+- **Sorting the *Unknown* members last, or the categories by key** (review of 7 Dec): not changed. Moving *Unknown* after 2026 would let `PrevMember` and `ParallelPeriod` skip it, but it means new member keys and a redeploy for what one filter in the A17 and A18 queries does. The categories sort by name, and a query or dashboard that needs the order of Assignments 9-11 orders by the key. Nothing in Assignments 15-21 needs a new table or view in the warehouse, so Part 2 needs no change to the database.
 
-## 9 Dec 2026 · Diandra's evaluation of Part 1
+## 9 Dec 2026: Diandra's evaluation of Part 1
 
-### L-21 · Presentation fixes from the evaluation, and the contents of the zip
-- **What happened:** Diandra evaluated Part 1 as an examiner would (`LDS_Group21_Part1_Evaluation.pdf`, 9 Dec): complete and technically sound, no correctness issue, every result verified; the weaknesses are in presentation (long READMEs, some elaborate solutions). She listed ten changes for before 11 Dec.
+### L-21: Presentation fixes from the evaluation, and the contents of the zip
+- **What happened:** Diandra evaluated Part 1 as an examiner would (`LDS_Group21_Part1_Evaluation.pdf`, 9 Dec): complete and technically sound, no correctness issue, every result verified. The weaknesses are in presentation (long READMEs, some elaborate solutions). She listed ten changes.
 - **Already done:** the A12 and A13 wording (pushed 7 Dec, L-17, L-19); the reason for the systematic sample next to its check (Assignment 6 README); the state of the database (16 tables of schema v6, checked by her on 8 Dec).
 - **Done now (text only, no result changes):**
   - The root README opens with one index: each assignment's main file and its result in one line (it replaces the Progress table and the *Where to start* list).
@@ -483,19 +483,41 @@ Two teammates reviewed Assignments 1–7. Every point is tracked in the Docs tra
   - Assignment 2: a paragraph on the two broad categories. *Media, news links and big tech* and *Other (general comment)* hold 38.3% of all posts, 38.5% of the server's posts and 37.6% of the server's events (41.0% of the 2022 events, 10.6% of the 2024 ones; Assignment 14, check C6); what each holds, why neither is split, and that every per-category result lists them as rows of their own.
   - Assignment 7: the four build guides are labelled supporting material (not moved, as other files link to them by name).
   - Assignment 12: the simpler ranking (a Sort and a Script Component numbering the rows) is named, with why the histogram self-join was kept (native components, ties share a rank).
-  - `CHANGES_after_11_Dec.md`: the file the rules ask for, for any change to the Part 1 code after 11 Dec, with its format.
+  - `CHANGES_after_Part1.md`: the file the rules ask for, for any change to the Part 1 code after it is handed in, with its format.
 - **The zip:** `LDS_project_Group_ID_21.zip`. It leaves out every data file: the original dataset (as the project asks) and the derived data (`cleaned/` but its README, `categories.csv` and the hand-check files; `dw_csv`, `json_download`), which the notebooks rebuild. About 40 MB, mostly the results of Assignments 8 and 11. Also left out: `bin`, `obj`, `.vs`, the `.user` files and `.git`.
-- **Not done:** resetting the saved output path in the SSIS file connections (her item 8, low priority): it needs re-saving and re-running every package before the lock, the value returns at the next save, and it is never used (L-18, point 3). Her advice for the report and the oral (the data flow of each assignment in one line, why each Merge Join or Lookup, a map from hierarchies to queries, the cube screenshots, a 10-page selection) goes into Part 2.
+- **Not done:** resetting the saved output path in the SSIS file connections (her item 8, low priority): it needs re-saving and re-running every package, the value returns at the next save, and it is never used (L-18, point 3). Her advice for the report and the oral (the data flow of each assignment in one line, why each Merge Join or Lookup, a map from hierarchies to queries, the cube screenshots, a 10-page selection) goes into Part 2.
 - **Course source:** project text (delivery: one zip, without the original dataset; later changes to Part 1 in a dedicated file).
-- **Changes:** the root README; the READMEs of Assignments 1–14 and of `cleaned/`; `CHANGES_after_11_Dec.md` (new).
+- **Changes:** the root README; the READMEs of Assignments 1-14 and of `cleaned/`; `CHANGES_after_Part1.md` (new).
 
-## 9 Dec 2026 · Assignments 15–18
+## 9 Dec 2026: Assignments 15-18
 
-### L-22 · The first MDX queries: Diandra's 16–18 checked, 15 built
-- **Rule (Q15–Q18):** each query has an MDX file, a read-only SQL check on the `_IS` tables and a README; the results are equal in both.
+### L-22: The first MDX queries: Diandra's 16-18 checked, 15 built
+- **Rule (Q15-Q18):** each query has an MDX file, a read-only SQL check on the `_IS` tables and a README. The results are equal in both.
   - **A15** (built 9 Dec): for each month, the total over all accounts (Actor = *All*), then every account with events, largest first (`Generate` over the months, `Order` within each). Account as in Q15 (`same_account_as` if set, else the user id; the unknown user is one row, *Unknown*). The 729,844 events with an unknown date are left out of the months and shown apart in check Q3. Q2 gives the same without repeats (D4b).
-  - **A16–A18** (Diandra, 8 Dec): A16 averages the media storage over the years in which posts with known media were created (`Posts > 0`, not `NonEmpty`: likes dated 2023 on 2022 posts count as 0, not empty), every use in Q1 and each file once in Q2. A17 compares each year with `PrevMember` and leaves 2022 empty, as its previous member is the Unknown year. A18 compares each season with `ParallelPeriod` on the Seasons hierarchy; the 2022 seasons have no comparison.
+  - **A16-A18** (Diandra, 8 Dec): A16 averages the media storage over the years in which posts with known media were created (`Posts > 0`, not `NonEmpty`: likes dated 2023 on 2022 posts count as 0, not empty), every use in Q1 and each file once in Q2. A17 compares each year with `PrevMember` and leaves 2022 empty, as its previous member is the Unknown year. A18 compares each season with `ParallelPeriod` on the Seasons hierarchy; the 2022 seasons have no comparison.
 - **Evidence (9 Dec):**
-  - A15: Q1 has 844,318 rows (844,285 account–month pairs + 33 totals) = SQL C3; Q3 = SQL C1 on all 35 rows; Q4 = SQL C2 (and Assignment 14's C8). In every month the accounts add up to the total; the totals add up to 38,727,743, with the 729,844 of unknown date the 39,457,587 of the fact table. Year totals 35,064,112 / 202,295 / 3,461,336 = Assignment 14's C5.
-  - A16–A18, checked against the cube checks of Assignment 14 (C4, C6, C7, equal to SQL on 7 Dec): A16's totals are C4's (75,713,536 and 54,338,864 KB); A17's 42 changes recomputed from C6, from −99.91% to −95.21% in 2023 and +803.98% to +2,268.79% in 2024, and the category shares in its notes (Campaign 6.9% → 31.3%, Media 22.3% → 7.9%); A18's 46 pairs, eight seasonal averages and largest increases recomputed from C7.
-- **Changes:** Q15–Q18; `Assignment 15/` (new); the A16 README (the 302 posts with media but no creation event, 0.27 GB not in the cube); the A15–A18 READMEs aligned with those of A1–A14 (title marked *(MDX)*, an *In short* line, the rule and log entry next to *How we read it*); the root README (index rows 15–18).
+  - A15: Q1 has 844,318 rows (844,285 account-month pairs + 33 totals) = SQL C3; Q3 = SQL C1 on all 35 rows. Q4 = SQL C2 (and Assignment 14's C8). In every month the accounts add up to the total. The totals add up to 38,727,743, with the 729,844 of unknown date the 39,457,587 of the fact table. Year totals 35,064,112 / 202,295 / 3,461,336 = Assignment 14's C5.
+  - A16-A18, checked against the cube checks of Assignment 14 (C4, C6, C7, equal to SQL on 7 Dec): A16's totals are C4's (75,713,536 and 54,338,864 KB). A17's 42 changes recomputed from C6, from -99.91% to -95.21% in 2023 and +803.98% to +2,268.79% in 2024, and the category shares in its notes (Campaign 6.9% -> 31.3%, Media 22.3% -> 7.9%). A18's 46 pairs, eight seasonal averages and largest increases recomputed from C7.
+- **Changes:** Q15-Q18; `Assignment 15/` (new); the A16 README (the 302 posts with media but no creation event, 0.27 GB not in the cube); the A15-A18 READMEs aligned with those of A1-A14 (title marked *(MDX)*, an *In short* line, the rule and log entry next to *How we read it*); the root README (index rows 15-18).
+
+## 10 Dec 2026: Final run of every check
+
+### L-23: Every check run again on the final database
+- **What happened:** on 10 Dec we ran every check once more on the final `_IS` and `_python` tables and on the processed cube: the SQL scripts of Assignments 3 (`check_schema`, `inventory`, `server_checks`, `timestamp_peaks`), 7 (`precheck`, `check_dimensions`, `check_facts`, `assumption_checks`), 8 (`check`, `spot_check`), 9, 10, 11 (`check`, `without_repeats`, `confident_labels`) and 12-18, and the MDX of Assignments 14 (C1-C10), 15 (Q3, Q4), 16, 17 and 18. Not rerun: `Assignment3_sample_vs_server.sql` (neither the sample nor the server's events have changed) and the full Q1 and Q2 of Assignment 15 (about 844,000 rows each, compared in full on 9 Dec; C3 still gives their row count).
+- **Evidence:** we compared every number with the README of its assignment and with this log. None differed. Among them: 39,457,587 events with unique ids; 16 tables with the row counts of schema v6; every `_IS` dimension equal to its `_python` twin; 0 broken rules and 9 trusted constraints on `FACT_EVENTS_IS`; 890,277 posts created; media 72.21 / 51.82 GB; the results of Assignments 8-13 to the last digit; the MDX of 14-18 equal to their SQL checks cell by cell (A14 C6 and C7, A15 Q3 on 35 rows, A17's 42 rows, A18's 46 rows).
+- **Also found:** `Assignment 15/Assignment15_check.sql` was missing from the working folder (not deleted in git). We restored it from the last commit, unchanged, before running it.
+- **Changes:** a *Final check* section at the end of the READMEs of Assignments 1-18 (in Assignment 1, section 5; Sources becomes 6); one line under the index of the root README. No code and no result changed.
+
+## 12 Dec 2026: Plainer wording
+
+### L-24: The READMEs, notebook notes and comments rewritten in plainer language
+- **What happened:** we went through every Assignment folder (1-18) and the root files and rewrote the text in plainer, shorter language, as we'd explain it to each other: the READMEs, the markdown cells and code comments of the notebooks, the comments of the SQL and MDX scripts, and the Assignment 7 build guides.
+- **What didn't change:** no code, query, SSIS package, cube file or result. In the notebooks only markdown cells and comments changed (code, outputs and execution counts are as they were), and in the scripts only comment lines changed. Both were checked against the last commit, and every number in the edited text is the same as before.
+- **Also corrected:**
+  - Assignment 2 now says that all three of us did the human check of 50 labels: Diandra and Selina read the posts blind, and Leslie read them as the third reader, starting from Diandra's file. The settled figures don't change (66% fit, 84% fit or arguable). The same in `DECISIONS.md` and `cleaned/README.md`.
+  - Two stale lines on where the hand-check files are kept (root README, `cleaned/README.md`) now point to `cleaned/`.
+  - The expected value in one comment of `Assignment7_precheck.sql` (C7) now gives the 4 real end-of-day events found on 1 Dec, as in D1.
+  - Part 4 of Assignment 2 again says that the check of the rejected alternative for the low-confidence labels was an AI-assisted reading of 30 posts.
+  - Deadline dates removed from the READMEs and the log. The changes file is now `CHANGES_after_Part1.md`, with no date in its name.
+  - Plain typing everywhere outside code and outputs: dashes, minus signs, ellipses, middle dots and curly quotes are plain characters, arrows outside the data-flow diagrams are `->`, and two clauses joined by a semicolon are two sentences.
+- **Changes:** the files above, text only. Part 1 isn't handed in yet, so nothing goes in `CHANGES_after_Part1.md`.

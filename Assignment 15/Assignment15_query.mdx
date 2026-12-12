@@ -1,9 +1,3 @@
-// Assignment 15 · For each month: the events of each account, and the total over all accounts
-// SSAS: http://131.114.50.57/olap/msmdpump.dll, database Group_ID_21_Cube. Run one query at a time
-// (select it, F5). Account = the acting user's account (Actor > Account: same_account_as if set,
-// else the user id; W5, L-10). Months by the event's date (US Eastern); the 729,844 events with
-// an unknown date are left out of Q1-Q2 and shown apart in Q3.
-
 // Q1. Main result: for each month, the total over all accounts (Actor = All), then every account
 //     with events in that month, largest first. Repeats counted as given (D4b).
 WITH

@@ -1,10 +1,11 @@
--- Assignment 12 · Independent check of the SSIS packages BigAccounts_IS.dtsx and BigAccounts_python.dtsx
+-- Assignment 12: Independent check of the SSIS packages BigAccounts_IS.dtsx and BigAccounts_python.dtsx
+
 -- Recomputes the two result files of each copy with plain SQL (window functions, which SSIS lacks) and compares them
 -- with what the packages wrote:
 --   results\big_accounts_<copy>.csv   every account with at least 1,000,000 followers: reach and audience concentration
 --   results\top_likers_<copy>.csv     each account's top 10 likers (rank = 1 + likers with more likes; ties share a rank)
--- READ-ONLY: only SELECTs and temporary tables. Schema v6. Run the whole script in one window (C1 builds #a12_likes).
---
+-- READ-ONLY: only SELECTs and temporary tables. Schema v6. Run the whole script in one window (C1 builds #a12_likes)
+
 -- How Q12 is read (DECISIONS.md Q12, DECISION_LOG L-17):
 --   big account = DIM_USER.follower_count >= 1,000,000 (the 2022 profile snapshot); every one is listed, also without posts
 --   posts = post_created = 1 on the account's posts; likes = LI events on them, every date, repeats counted (D3, D4b)
@@ -15,7 +16,7 @@
 --   without repeats (D4b): likes_known_norep = known likes with is_repeat = 0 = distinct (post, liker) pairs;
 --   top10_posts_liked = the same top 10 measured by distinct posts liked
 --   shares in %, ratios rounded to 4 decimals; empty when the denominator is 0
---
+
 -- C1  the big accounts and the likes on their posts (kept in #a12_likes)
 -- C2  file 1 recomputed: a) summary per copy  b) every row, to compare with big_accounts_<copy>.csv
 -- C3  file 2 recomputed with RANK(): every row, to compare with top_likers_<copy>.csv
@@ -24,7 +25,7 @@
 USE Group_ID_21_DB;
 GO
 
--- ===== C1. The big accounts and every like or creation on their posts =====
+-- C1. The big accounts and every like or creation on their posts
 DROP TABLE IF EXISTS #a12_big;
 SELECT 'IS' AS copy, user_key, username, follower_count, following_count
 INTO #a12_big
@@ -58,7 +59,7 @@ SELECT copy, COUNT(DISTINCT author_user_key) AS accounts_with_events, SUM(create
        (SELECT COUNT(*) FROM #a12_big b WHERE b.copy = l.copy) AS big_accounts
 FROM #a12_likes l GROUP BY copy ORDER BY copy;
 
--- ===== C2. File 1: one row per big account =====
+-- C2. File 1: one row per big account
 DROP TABLE IF EXISTS #a12_accounts;
 WITH acc AS (
     SELECT copy, author_user_key,
@@ -113,7 +114,7 @@ FROM #a12_accounts GROUP BY copy ORDER BY copy;
 -- C2b. Every row, in the order of the file
 SELECT * FROM #a12_accounts ORDER BY copy, follower_count DESC, author_user_key;
 
--- ===== C3. File 2: the top 10 likers of each account (RANK: ties share a rank) =====
+-- C3. File 2: the top 10 likers of each account (RANK: ties share a rank)
 WITH liker AS (
     SELECT copy, author_user_key, actor_user_key, COUNT(*) AS likes, SUM(1 - is_repeat) AS posts_liked
     FROM #a12_likes WHERE is_like = 1 AND actor_user_key <> -1
@@ -130,7 +131,7 @@ JOIN #a12_accounts a ON a.copy = r.copy AND a.author_user_key = r.author_user_ke
 WHERE r.rank_ <= 10
 ORDER BY r.copy, b.follower_count DESC, r.author_user_key, r.rank_, r.actor_user_key;
 
--- ===== C4. For the report: the same super-likers on every big account? (full table only) =====
+-- C4. For the report: the same super-likers on every big account?
 WITH liker AS (
     SELECT author_user_key, actor_user_key, COUNT(*) AS likes
     FROM #a12_likes WHERE copy = 'IS' AND is_like = 1 AND actor_user_key <> -1
@@ -146,7 +147,7 @@ SELECT t.actor_user_key AS liker_user_key, u.username, u.follower_count, t.accou
 FROM top_ t JOIN Group_ID_21.DIM_USER_IS u ON u.user_key = t.actor_user_key
 ORDER BY t.accounts_topped DESC, t.likes_on_topped DESC;
 
--- ===== C5. For the report: the same measures for every account with 100,000+ followers, by band (full table only) =====
+-- C5. For the report: the same measures for every account with 100,000+ followers, by band (full table only)
 WITH acc AS (
     SELECT u.user_key, u.follower_count,
            CASE WHEN u.follower_count >= 1000000 THEN '1 M+' WHEN u.follower_count >= 500000 THEN '500 k - 1 M'

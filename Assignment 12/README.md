@@ -1,6 +1,6 @@
-# Assignment 12 · The accounts with a million followers: reach and who likes them (SSIS)
+# Assignment 12: The accounts with a million followers: reach and who likes them (SSIS)
 
-**The project text:** define an interesting query focused on one or a few accounts with many followers, answer it in SSIS, and explain why it is interesting.
+**The project text:** define an interesting query focused on one or a few accounts with many followers, answer it in SSIS, and explain why it's interesting.
 
 **Our query (`DECISIONS.md` Q12, `DECISION_LOG.md` L-17):** for every account with at least **1,000,000 followers**:
 - **Reach:** how many posts it published and how many likes they got, per post and per 1,000 followers;
@@ -8,29 +8,29 @@
 
 A second file names each account's top 10 likers.
 
-**In short:** 12 accounts have a million followers. People (Trump, his sons, Scavino) get 0.63–1.07 likes per post per 1,000 followers, media brands 0.15–0.34. On every account the same 10 heavy likers give 36–44% of the known likes, almost all through repeats: counting each liker once per post, the top 10's share is 1.2–8.4%.
+**In short:** 12 accounts have a million followers. People (Trump, his sons, Scavino) get 0.63-1.07 likes per post per 1,000 followers, media brands 0.15-0.34. On every account the same 10 heavy likers give 36-44% of the known likes, almost all through repeats: counting each liker once per post, the top 10's share is 1.2-8.4%.
 
-## Why it is interesting
-- **Followers are not engagement.** A follower count is the size of the potential audience; likes show who actually reacts. Dividing likes per post by the followers puts accounts of different size on one scale, and separates the people (Trump and his family, his staff) from the media brands (NewsMax, Hannity, Bongino, BabylonBee), which post far more but get fewer likes per post.
-- **Broad support or a few super-fans?** On a small platform, a big account's success could rest on a handful of very active users. Earlier results point that way: 20 users hold 62% of all repeated events (Assignment 7, C5). The top-10 share and the repeat share measure this per account, and the second file shows whether the same super-fans sit at the top of every big account.
-- **It uses the user dimension in both roles:** the author of the post (the big account) and the user who likes it.
+## Why it's interesting
+- **Followers aren't engagement.** A follower count is the size of the potential audience. Likes show who actually reacts. Dividing likes per post by the followers puts accounts of different sizes on one scale, and separates the people (Trump and his family, his staff) from the media brands (NewsMax, Hannity, Bongino, BabylonBee), which post far more but get fewer likes per post.
+- **Broad support or a few super-fans?** On a small platform, a big account's success could depend on a handful of very active users. Earlier results already pointed that way: 20 users hold 62% of all repeated events (Assignment 7, C5). The top-10 share and the repeat share measure this per account, and the second file shows whether the same super-fans sit at the top of every big account.
+- **It uses the user dimension in both of its roles:** the author of the post (the big account) and the user who likes it.
 
 ## How we read it
 (`DECISIONS.md` Q12, `DECISION_LOG.md` L-17)
-- **A big account** has `follower_count` ≥ 1,000,000 in `DIM_USER`: 12 accounts. The follower count is the profile snapshot of 2022 (Assignment 1). Every one is listed, also an account without posts on the server (`FoxNews`): dimension rows without facts are allowed (clarification sheet).
+- **A big account** has `follower_count` ≥ 1,000,000 in `DIM_USER`: 12 accounts. The follower count is the profile snapshot of 2022 (Assignment 1). We list every one of them, even an account with no posts on the server (`FoxNews`): dimension rows without facts are allowed (clarification sheet).
 - **Reach:**
   - `posts`: the account's posts, `post_created = 1` (one per post, retruths included, L2).
   - `likes`: the `LI` events on them, every date, repeats counted (D3, D4b).
   - `likes_per_post` and `likes_per_post_per_1k_followers` = likes per post × 1,000 / followers.
   - `posts_nc`, `likes_nc`, `likes_per_post_nc`: the same without the retruths with copied counters (D4a, L-13).
-- **Audience** (only likes by a known user; the server's unknown user −1 has no identity to count):
+- **Audience** (only likes by a known user, since the server's unknown user -1 can't be told apart):
   - `likes_known`, `distinct_likers`, and `likes_per_liker` = likes_known / distinct_likers.
-  - `top10_likes`: the likes given by the 10 users who liked the account most; `top10_pct` = its share of `likes_known`. Users tied at the 10th place do not change the sum.
+  - `top10_likes`: the likes given by the 10 users who liked the account most; `top10_pct` = its share of `likes_known`. Users tied in 10th place don't change the sum.
   - `repeat_likes`, `repeat_pct`: likes that repeat a (post, user) pair already liked (`is_repeat = 1`).
   - **Without repeats** (D4b, results that compare users): `likes_known_norep` = the distinct (post, liker) pairs; `top10_posts_liked` = the distinct posts liked by the top 10 likers **ranked by distinct posts liked**, a ranking of its own (it can hold different users from the top 10 by likes: on Donald Jr., rumble and Scavino it gives 2,670, 1,673 and 3,217, against 2,669, 1,666 and 3,211 for the top 10 by likes); `top10_norep_pct` = that number as a share of `likes_known_norep`.
 - **Top likers file:** each liker's `rank` = 1 + the number of likers with more likes on that account, so tied likers share a rank and an account can list more than 10 rows. `posts_liked` = the distinct posts of the account the user liked.
-- Ratios and shares (in %) are rounded to 4 decimals; they are empty when their denominator is 0.
-- **Only the server's events** (clarification sheet): the result is on `FACT_EVENTS_IS`; the `_python` files are the same package on the sample, for checking.
+- Ratios and shares (in %) are rounded to 4 decimals. They are empty when their denominator is 0.
+- **We only use the server's events** (clarification sheet): the result is on `FACT_EVENTS_IS`, and the `_python` files are the same package run on the sample, for checking.
 
 ## Files
 
@@ -40,14 +40,14 @@ A second file names each account's top 10 likers.
 | `results/big_accounts_IS.csv` | one row per account with a million followers: reach and audience |
 | `results/top_likers_IS.csv` | each account's top 10 likers |
 | `results/*_python.csv` | the same two files on the sample |
-| `results/expected_*_python.csv` | the sample's two files computed in Python from `dw_csv` before the run, to compare with the package's |
+| `results/expected_*_python.csv` | the sample's two files, computed in Python from `dw_csv` before the run, to compare with the package's |
 | `Assignment12_check.sql` | read-only: coverage (C1), both files recomputed with window functions (C2, C3), the super-likers shared between accounts (C4), the same measures for every account with 100,000+ followers by band (C5) |
 
 **Columns:**
 - `big_accounts`: `author_user_key, username, follower_count, following_count, posts, likes, likes_per_post, likes_per_post_per_1k_followers, posts_nc, likes_nc, likes_per_post_nc, likes_known, distinct_likers, likes_per_liker, top10_likes, top10_pct, repeat_likes, repeat_pct, likes_known_norep, top10_posts_liked, top10_norep_pct`, sorted by followers, largest first.
 - `top_likers`: `author_user_key, username, rank, liker_user_key, liker_username, liker_follower_count, likes, posts_liked`, sorted by the account's followers, then rank.
 
-SSIS writes numbers below 1 without the leading zero (`.5508`), as in Assignments 8–11.
+SSIS writes numbers below 1 without the leading zero (`.5508`), as in Assignments 8-11.
 
 ## The data flow (both packages, data flow "Big accounts")
 
@@ -65,16 +65,16 @@ OLE DB Source "Accounts" (DIM_USER) → Conditional Split ≥ 1,000,000 → Sort
 → Derived Column "Ratios" → Sort → big_accounts.csv
 ```
 
-1. **The big accounts' events.** The source reads six fact columns, with no filter and no logic. *Counters* marks likes, creations, likes by a known user, repeated likes and known likes that are not repeats. *Big accounts* keeps the events on posts whose author has a million followers or more, and *Without copied counters* zeroes the counters of the retruths with copied counters for the `_nc` columns.
+1. **The big accounts' events.** The source reads six fact columns, with no filter and no logic. *Counters* marks likes, creations, likes by a known user, repeated likes and known likes that aren't repeats. *Big accounts* keeps the events on posts whose author has a million followers or more, and *Without copied counters* zeroes the counters of the retruths with copied counters for the `_nc` columns.
 2. **Per account:** an Aggregate sums the counters.
-3. **Per account and liker:** an Aggregate gives each known liker's likes and distinct posts liked on that account; a second Aggregate counts the likers.
-4. **The top 10 without a window function.** SSIS has no `RANK()`, so the package finds the top 10 with native components:
+3. **Per account and liker:** an Aggregate gives each known liker's likes and distinct posts liked on that account. A second Aggregate counts the likers.
+4. **The top 10 without a window function.** SSIS has no `RANK()`, so we find the top 10 with native components:
    - *Histogram* groups an account's likers by their number of likes: value v, and n likers with v likes.
    - A Merge Join pairs every value with every other value of the same account (both inputs sorted, LDS guide 9.3), and an Aggregate sums the likers above each value: `above` = the likers with more than v likes.
-   - The value is in the top 10 when `above` < 10, with min(n, 10 − above) of its likers, so `top10_likes` = Σ min(n, 10 − above) × v.
+   - The value is in the top 10 when `above` < 10, with min(n, 10 - above) of its likers, so `top10_likes` = Σ min(n, 10 - above) × v.
    - The same `above` gives each liker's rank, `above + 1`, for the second file.
 
-   The histogram is small (one row per distinct number of likes), so the self-join stays small even for Trump's likers. The simpler alternative, a Sort by likes and a Script Component that numbers the rows, needs code in a script; the project asks for native components where possible (L-17), and the histogram also gives tied likers the same rank.
+   The histogram is small (one row per distinct number of likes), so the self-join stays small even for Trump's likers. The simpler option, a Sort by likes plus a Script Component that numbers the rows, needs code in a script. The project asks for native components where possible (L-17), and the histogram also gives tied likers the same rank.
 5. **File 1:** every big account from `DIM_USER`, Merge-Joined (left) with the four results, so an account without posts keeps a row with zeros; *Ratios* computes the ratios and shares.
 
 ## Running it
@@ -83,15 +83,15 @@ OLE DB Source "Accounts" (DIM_USER) → Conditional Split ≥ 1,000,000 → Sort
    1. Open `DW.conmgr`, type the password and tick *Save my password*.
    2. Click *Test Connection*, then *OK*.
    3. Save all (Ctrl+Shift+S).
-3. **Output folder:** open `Project.params`. `OutputFolder` is `C:\Users\hajar\GitHub\LDS-repo\Assignment 12\results`; change it if your copy of the repository is elsewhere.
-4. Run `BigAccounts_python.dtsx` (seconds), then `BigAccounts_IS.dtsx`. It reads 39.5 million fact rows over the VPN: 10–30 minutes, as Assignments 8–11. If the OLE DB Source fails in `PrimeOutput` (0xC0202009), the VPN dropped: run it again.
+3. **Output folder:** open `Project.params`. `OutputFolder` is `C:\Users\hajar\GitHub\LDS-repo\Assignment 12\results`. Change it if your copy of the repository is elsewhere.
+4. Run `BigAccounts_python.dtsx` (seconds), then `BigAccounts_IS.dtsx`. It reads 39.5 million fact rows over the VPN: 10-30 minutes, as Assignments 8-11. If the OLE DB Source fails in `PrimeOutput` (0xC0202009), the VPN dropped, so just run it again.
 5. In SSMS, run `Assignment12_check.sql` in one window. Compare C2a with the column sums of `big_accounts_<copy>.csv`, C2b with its rows, and C3 with `top_likers_<copy>.csv`. Save C4 and C5 for the report.
 6. **Before committing:** set the project **and every package** back to *DontSaveSensitive* and save all.
 
 ## Results
 
-Run on 5 Dec. **Every file equals its check:**
-- The sample's two files equal those computed in Python before the run, on every value (`expected_*_python.csv`).
+Run on 5 Dec. **Every file matches its check:**
+- The sample's two files match the ones we computed in Python before the run, on every value (`expected_*_python.csv`).
 - On the full table, `Assignment12_check.sql` C2a gives the column sums of `big_accounts_IS.csv` exactly: 12 rows, 8,599 posts, 6,969,024 likes, 5,922,779 known likes, 236,709 likers (summed over the accounts), 2,226,525 top-10 likes, 3,952,677 repeated likes, 69,951 top-10 posts liked. C2b and C3 give the same rows as the two files.
 - The likes of each account's top likers in `top_likers_IS.csv` add up to its `top10_likes`. On the full table no two likers tie at the 10th place, so the file has exactly 10 rows per account with posts (110).
 
@@ -114,28 +114,32 @@ Run on 5 Dec. **Every file equals its check:**
 
 Shares are of the likes by known users, about 85% of each account's likes.
 
-- **People get more likes than brands, also per follower.** Trump, his sons and Scavino get 0.63–1.07 likes per post per 1,000 followers. The media brands (NewsMax, D'Souza, Bongino, BabylonBee, Hannity, Rumble) get 0.15–0.34, although they post far more (D'Souza 2,507 posts). Eric Trump turns followers into likes best (1.07), Trump himself has the most likes per post (3,281). `FoxNews` has a profile with a million followers and no post on the server.
-- **Ten users give over a third of the likes, on every account.** The 10 most active likers give 36–44% of the likes by known users (55% on `truthsocial`'s single post). And they are **the same users on every account** (C4): Alan0354 and a1java are in the top 10 of all 11 accounts with posts; TUBA1956, UltraMAGA2020, karaleigh729 and realDonaldTrump in 10; WarriorNurse and MichaelDC519 in 9. TUBA1956 alone gives 7.3% of all known likes on the big accounts (432,890).
-- **The concentration is made of repeats.** These users like most posts of each account (each of the top 10 likers liked 71–98% of the account's posts, the lowest on NewsMax, rumble and Hannity; D'Souza's 55–58%), and each post many times: TUBA1956 liked Trump's posts 246,763 times, 217 times per post liked. Without repeats every user counts once per post; ranked that way (a top 10 of its own, by distinct posts liked), the top 10's share falls to 1.2–8.4%. Repeated likes are 48–72% of the known likes, highest on the people's accounts (Trump 72.4%, Eric 70.4%, Donald Jr. 68.7%).
-- **Copied counters hardly matter here:** only 4 of Eric Trump's posts are retruths with copied counters (15,050 likes); every other account has none.
+- **People get more likes than brands, even per follower.** Trump, his sons and Scavino get 0.63-1.07 likes per post per 1,000 followers. The media brands (NewsMax, D'Souza, Bongino, BabylonBee, Hannity, Rumble) get 0.15-0.34, although they post far more (D'Souza 2,507 posts). Eric Trump turns followers into likes best (1.07), Trump himself has the most likes per post (3,281). `FoxNews` has a profile with a million followers but no posts on the server.
+- **Ten users give over a third of the likes, on every account.** The 10 most active likers give 36-44% of the likes by known users (55% on `truthsocial`'s single post). And they are **the same users on every account** (C4): Alan0354 and a1java are in the top 10 of all 11 accounts with posts; TUBA1956, UltraMAGA2020, karaleigh729 and realDonaldTrump in 10; WarriorNurse and MichaelDC519 in 9. TUBA1956 alone gives 7.3% of all known likes on the big accounts (432,890).
+- **The concentration comes from repeats.** These users like most posts of each account (each of the top 10 likers liked 71-98% of the account's posts, the lowest on NewsMax, rumble and Hannity; D'Souza's 55-58%), and each post many times: TUBA1956 liked Trump's posts 246,763 times, 217 times per post liked. Without repeats every user counts once per post. Ranked that way (a top 10 of its own, by distinct posts liked), the top 10's share falls to 1.2-8.4%. Repeated likes are 48-72% of the known likes, highest on the people's accounts (Trump 72.4%, Eric 70.4%, Donald Jr. 68.7%).
+- **Copied counters hardly matter here:** only 4 of Eric Trump's posts are retruths with copied counters (15,050 likes). Every other account has none.
 - **Big accounts against slightly smaller ones** (C5, pooled per follower band, accounts with posts):
 
 | Band | Accounts | Posts | Likes per post | Top 10 likers' share | Repeated likes | Likes per liker |
 |---|---:|---:|---:|---:|---:|---:|
 | 1 M+ | 11 | 8,599 | 810.4 | 37.6% | 66.7% | 25.0 |
-| 500 k – 1 M | 26 | 13,112 | 258.5 | 41.6% | 52.8% | 16.6 |
-| 250 k – 500 k | 29 | 11,784 | 140.2 | 43.5% | 50.5% | 14.6 |
-| 100 k – 250 k | 84 | 32,107 | 76.3 | 44.1% | 47.3% | 12.2 |
+| 500 k - 1 M | 26 | 13,112 | 258.5 | 41.6% | 52.8% | 16.6 |
+| 250 k - 500 k | 29 | 11,784 | 140.2 | 43.5% | 50.5% | 14.6 |
+| 100 k - 250 k | 84 | 32,107 | 76.3 | 44.1% | 47.3% | 12.2 |
 
-  The top 10's share is about the same in every band, so a small core is not special to the biggest accounts. What grows with the followers is the share of repeats and the likes per liker: the larger the account, the more often its core likes the same post again.
+  The top 10's share is about the same in every band, so a small core isn't special to the biggest accounts. What grows with the followers is the share of repeats and the likes per liker: the larger the account, the more often its core likes the same post again.
 
-**How to read it (for the report).** The pattern fits how the events were generated (F1): the like events follow each post's counter, and the repeats fall on a small pool of heavy users, the same pool for every account (Assignment 7, C5: 20 users hold 62% of all repeated events). One of them is the `realDonaldTrump` account itself, which likes every other big account with posts. So the query shows a property of this dataset more than of real users. Counting each user once per post (without repeats), the big accounts' audiences are broad: no 10 users give more than 8.4% of an account's (post, user) pairs. Both readings are in the file, and the report states both.
+**How to read it (for the report).** The pattern fits how the events were generated (F1): the like events follow each post's counter, and the repeats fall on a small pool of heavy users, the same pool for every account (Assignment 7, C5: 20 users hold 62% of all repeated events). One of them is the `realDonaldTrump` account itself, which likes every other big account with posts. So the query shows more about this dataset than about real users. Counting each user once per post (without repeats), the big accounts' audiences are broad: no 10 users give more than 8.4% of an account's (post, user) pairs. Both readings are in the file, and we give both in the report.
 
 ### Sample (`_python`)
-The sample holds only 91 of the big accounts' creation events, and 92% of its likes on them fall on Trump's ARFF posts, which the server does not have (D6), so it serves only to check the package. Its two files equal the Python result: 12 accounts, 91 posts, 171,895 likes, 146,246 known likes, 111 top-liker rows (ties included).
+The sample holds only 91 of the big accounts' creation events, and 92% of its likes on them fall on Trump's ARFF posts, which the server doesn't have (D6), so it's only useful for checking the package. Its two files match the Python result: 12 accounts, 91 posts, 171,895 likes, 146,246 known likes, 111 top-liker rows (ties included).
 
 ## Notes for the report
-- **The follower count is one snapshot** (the profile scrape of 2022), so `likes_per_post_per_1k_followers` compares accounts with each other; it is not a real engagement rate. The 2022 counters, and so the likes, are compressed (F2).
-- **Likes by the unknown user** (−1, about 15% of the server's likes) count in `likes` but not in the audience columns, which need a known user.
-- **Copied counters:** a retruth with copied counters carries its original's likes (L-13); the `_nc` columns show the reach without them.
+- **The follower count is one snapshot** (the profile scrape of 2022), so `likes_per_post_per_1k_followers` compares accounts with each other. It isn't a real engagement rate. The 2022 counters, and so the likes, are compressed (F2).
+- **Likes by the unknown user** (-1, about 15% of the server's likes) count in `likes` but not in the audience columns, which need a known user.
+- **Copied counters:** a retruth with copied counters carries its original's likes (L-13). The `_nc` columns show the reach without them.
 - **The cut at a million followers** gives the few accounts the question asks for. C5 gives the same measures for every account with 100,000+ followers, by band, to show whether the million-follower accounts differ from slightly smaller ones.
+
+## Final check
+
+We ran the check scripts again on the final database, and every figure above came out the same: 12 big accounts, 8,599 posts, 6,969,024 likes; the per-account table, the top likers and the bands of C5.

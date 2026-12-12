@@ -1,7 +1,10 @@
--- Assignment 16 · check of the MDX results in plain SQL on the server's tables (_IS)
--- Run on the database engine: 131.114.50.57, database Group_ID_21_DB. Read-only.
--- Expected (8 Dec): one row, 2022: media_kb 75,713,536 · media_kb_first_use 54,338,864 · posts 756,489,
--- equal to Q1 and Q2 of Assignment16_query.mdx.
+-- Assignment 16: check of the MDX results in plain SQL on the server's tables (_IS)
+
+-- Run on the database engine
+-- Read-only
+-- Expected: one row, 2022: media_kb 75,713,536; media_kb_first_use 54,338,864; posts 756,489,
+-- equal to Q1 and Q2 of Assignment16_query.mdx
+
 SELECT d.[year],
        SUM(f.media_kb)           AS media_kb,
        SUM(f.media_kb_first_use) AS media_kb_first_use,

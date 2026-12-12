@@ -1,36 +1,36 @@
--- =====================================================================
--- Assignment 3 · Truth Social events data warehouse (Group 21) · v6, 28 Nov 2026
--- v6 (after the team's review of Assignments 1-7; every change is in DECISION_LOG.md):
+-- Assignment 3: Truth Social events data warehouse (v6)
+
+-- What changed in v6 (after the team's review of Assignments 1-7; every change is in DECISION_LOG.md):
 --     FACT_EVENTS: media_known (L-02: 1 when the post has media data; the media measures stay 0,
---               never NULL) and flags_key (L-09) to the new junk dimension DIM_FLAGS;
---               date_key and time_key are US Eastern time (L-07); placeholder dates and hours
+--               never NULL) and flags_key (L-09), pointing to the new junk dimension DIM_FLAGS;
+--               date_key and time_key are in US Eastern time (L-07); placeholder dates and hours
 --               point to the unknown members -1 (L-01).
---     DIM_FLAGS: new (L-09), the 16 combinations of is_repeat, dominant_post, post_created,
+--     DIM_FLAGS: new (L-09), the 16 combinations of is_repeat, dominant_post, post_created and
 --               media_known, with readable labels; flags_key = is_repeat + 2*dominant_post
---               + 4*post_created + 8*media_known (checked by a constraint in both tables).
+--               + 4*post_created + 8*media_known (a constraint checks it in both tables).
 --     DIM_DATE: quarter_key (YYYYQ) and season_key (season_year*10 + 1 winter .. 4 autumn) (L-08).
---     DIM_TIME: part_of_day nested in day_night (L-03): no new column, new values from Assignment 4.
---     DIM_POST: created_date_key and created_time_key in US Eastern time; created_at stays UTC (L-07).
---     DIM_USER: same_account_as also links ids that share a username (L-10): no new column.
--- v5 (25 Nov, W16): no bridge tables; media and hashtags as indicators on the post; category_key,
+--     DIM_TIME: part_of_day nested inside day_night (L-03): no new column, just new values from Assignment 4.
+--     DIM_POST: created_date_key and created_time_key in US Eastern time; created_at stays in UTC (L-07).
+--     DIM_USER: same_account_as now also links ids that share a username (L-10): no new column.
+
+-- v5 (25 Nov, W16): no bridge tables; media and hashtags kept as indicators on the post; category_key,
 --     post_created and the post's media numbers on the fact.
+
 -- v4: FACT_EVENTS.event_id NOT NULL and unique. v3: columns fitted to the cleaned files.
--- Star schema, created twice: tables ending in _python (filled by Python, Assignment 5) and
--- _IS (filled by SSIS, Assignment 7). Same columns in both. 16 tables, 13 foreign keys per copy.
+-- A star schema, built twice: tables ending in _python (filled by Python, Assignment 5) and
+-- _IS (filled by SSIS, Assignment 7), with the same columns. 16 tables, 13 foreign keys per copy.
 -- Grain of the fact table: one event (creation, like, retruth, reply) on a post.
--- Unknown members use key -1 (written by the CSVs of Assignment 4), so every foreign key
--- is NOT NULL. Date and hour keys are US Eastern time (America/New_York); event_time and
--- created_at are UTC, for tracing (DECISIONS.md D2).
--- Re-runnable: drops every table of v1-v6 (also the old bridges and dimensions, in both
--- dbo and Group_ID_21) and creates the 16 tables again, EMPTY: reload with Assignments 5 and 7.
+-- Unknown members use key -1 (written by the Assignment 4 CSVs), so every foreign key can be
+-- NOT NULL. Date and hour keys are in US Eastern time (America/New_York); event_time and
+-- created_at are in UTC, for tracing (DECISIONS.md D2).
+
 -- Guard (added 1 Dec, after an accidental re-run emptied the loaded warehouse): the script stops
--- before dropping anything if any table of schema Group_ID_21 holds rows. To rebuild on purpose,
--- empty the tables first (Assignment 5 section 5.3 and the first task of Load_Dimensions.dtsx).
--- =====================================================================
+-- before dropping anything if any table in schema Group_ID_21 has rows
+
 USE Group_ID_21_DB;
 GO
 
--- 0. Guard: stop if the warehouse holds data (no table is named directly, so it also runs before the first build)
+-- 0. Guard: stop if the warehouse has data (no table is named directly, so it also runs before the first build)
 IF EXISTS (SELECT 1
            FROM sys.tables t
            JOIN sys.partitions p ON p.object_id = t.object_id AND p.index_id IN (0, 1)
@@ -427,6 +427,6 @@ SELECT (SELECT COUNT(*) FROM sys.foreign_keys  WHERE schema_id = SCHEMA_ID('Grou
        (SELECT COUNT(*) FROM sys.check_constraints WHERE schema_id = SCHEMA_ID('Group_ID_21')) AS check_constraints; -- expect 4
 GO
 
--- end of the guard of section 0: back to normal execution
+-- end of the section 0 guard: back to normal execution
 SET NOEXEC OFF;
 GO

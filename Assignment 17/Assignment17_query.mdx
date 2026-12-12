@@ -1,6 +1,4 @@
-// Assignment 17 · Events per category, % change against the previous year
-// SSAS: http://131.114.50.57/olap/msmdpump.dll, database Group_ID_21_Cube.
-// The Unknown year and category are left out; 2022 has no previous year (it would be Unknown).
+// The Unknown year and category are left out. 2022 has no previous year (it would be Unknown).
 WITH
   SET [Known Years] AS
       Filter( [Date].[Calendar].[Year].MEMBERS, [Date].[Calendar].CurrentMember.Name <> "Unknown" )

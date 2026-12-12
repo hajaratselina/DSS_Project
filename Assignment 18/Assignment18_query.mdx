@@ -1,7 +1,7 @@
-// Assignment 18 · per season, the categories whose likes exceed the average likes per category
+// Assignment 18: per season, the categories whose likes exceed the average likes per category
 // of the same season a year earlier, with the % increase
-// SSAS: http://131.114.50.57/olap/msmdpump.dll, database Group_ID_21_Cube.
-// Unknown seasons and category left out; seasons whose previous year is Unknown have no comparison.
+
+// Unknown seasons and category left out. Seasons whose previous year is Unknown have no comparison.
 WITH
   SET [Real Categories] AS
       Filter( [Category].[Category].[Category].MEMBERS, [Category].[Category].CurrentMember.Name <> "Unknown" )

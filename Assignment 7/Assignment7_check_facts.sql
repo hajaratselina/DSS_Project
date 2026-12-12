@@ -1,9 +1,9 @@
--- =====================================================================
--- Assignment 7 · check after Load_Facts.dtsx (read-only), schema v6
+-- Assignment 7: check after Load_Facts.dtsx (read-only), schema v6
 -- FACT_EVENTS_IS against the server's events table, the pre-check
--- (23 Nov) and the v6 decisions (DECISION_LOG.md L-01, L-02, L-07, L-09).
--- Expected values in the comments; "0" means any other value is an error.
--- =====================================================================
+-- (23 Nov) and the v6 decisions (DECISION_LOG.md L-01, L-02, L-07, L-09)
+
+-- Expected values are in the comments; "0" means any other value is an error
+
 USE Group_ID_21_DB;
 GO
 
@@ -13,7 +13,7 @@ SELECT (SELECT COUNT_BIG(*) FROM ProjectAdditionalData2627.dbo.events) AS server
        (SELECT COUNT(DISTINCT event_id) FROM Group_ID_21.FACT_EVENTS_IS) AS distinct_event_ids;
 GO
 
--- F2. Events per type (LI 25,345,226 · RET 9,763,673 · REP 3,313,991 · CR 1,034,697)
+-- F2. Events per type (LI 25,345,226; RET 9,763,673; REP 3,313,991; CR 1,034,697)
 --     date and hour unknown: 0 for CR; for LI, RET and REP their exact-midnight events (pre-check C6)
 SELECT t.event_type_code, COUNT_BIG(*) AS events,
        SUM(CAST(f.is_repeat AS INT))          AS repeats,

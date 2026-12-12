@@ -1,12 +1,12 @@
--- =====================================================================
--- Assignment 7 · pre-check before the SSIS load (read-only), schema v6
+-- Assignment 7: pre-check before the SSIS load (read-only), schema v6
 -- Will every server event find its dimension rows in the _IS tables?
 -- The _python dimensions hold exactly the rows the _IS dimensions will
--- get (same Assignment 4 CSVs, same keys), so they are used here.
--- Server: ProjectAdditionalData2627.dbo.events (39,457,587 events).
+-- get (same Assignment 4 CSVs, same keys), so we use them here
+
 -- Each block returns one small grid (C1 ... C7); a few minutes in all.
+
 -- v6: dates are US Eastern days (L-07), placeholders get -1 (L-01).
--- =====================================================================
+
 USE Group_ID_21_DB;
 GO
 
@@ -80,7 +80,7 @@ GO
 --     The sample's end-of-day value 23:59:59.999 is stored here as the next day's 00:00:00.000
 --     (datetime rounds .999 up), so C6 already counts it. The sample's cap 2026-09-20 13:59:59.999
 --     would be stored as 14:00:00.000, which the midnight rule does not catch.
---     Expected: cap_time = 0 and near_end_of_day = 0. If either is not 0, stop and send it.
+--     Expected: cap_time = 0. near_end_of_day was 4 on 1 Dec: real times, about as many as chance gives (L-01).
 SELECT SUM(CASE WHEN e.[timestamp] = '2026-09-20T14:00:00' THEN 1 ELSE 0 END)                  AS cap_time,
        SUM(CASE WHEN CAST(e.[timestamp] AS time) >= '23:59:59.990' THEN 1 ELSE 0 END)           AS near_end_of_day,
        SUM(CASE WHEN CAST(e.[timestamp] AS time) = '00:00:00' THEN 1 ELSE 0 END)                AS exact_midnight   -- 729,844 (= C6)

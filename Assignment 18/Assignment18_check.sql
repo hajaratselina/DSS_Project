@@ -1,6 +1,8 @@
--- Assignment 18 · SQL check of the MDX (database Group_ID_21_DB, _IS tables). Read-only.
--- season_key - 10 = the same season a year earlier (season_year*10 + season, L-08).
--- Expected: 46 rows, equal to Assignment18_query.mdx.
+-- Assignment 18: SQL check of the MDX
+-- Read-only
+-- season_key - 10 = the same season a year earlier (season_year*10 + season, L-08)
+-- Expected: 46 rows, equal to Assignment18_query.mdx
+
 WITH s AS (
   SELECT d.season_key, d.season, d.season_year, c.category_name, COUNT(*) AS likes
   FROM Group_ID_21.FACT_EVENTS_IS f

@@ -1,15 +1,15 @@
--- Assignment 13 · Independent check of the SSIS packages Concentration_IS.dtsx and Concentration_python.dtsx
+-- Assignment 13: Independent check of the SSIS packages Concentration_IS.dtsx and Concentration_python.dtsx
 -- Recomputes results\concentration_<copy>.csv with plain SQL (ROW_NUMBER, which SSIS lacks) and compares it with
 -- what the packages wrote. READ-ONLY: only SELECTs and temporary tables. Schema v6. Run the whole script in one window.
---
+
 -- How Q13 is read (DECISIONS.md Q13, DECISION_LOG L-19; Leslie's question):
 --   post = post_created = 1 (one per post, retruths included, L2); its likes, retruths and replies = its LI, RET and
 --   REP events, every date, repeats counted (D3, D4b); engagement = likes + retruths + replies
---   readings: all posts · without the retruths with copied counters (L-13) · without repeated events (is_repeat = 0,
---   D4b) · the posts of the 2022 scrape · the posts of the 2024 scrape (their counters are on another scale, F15)
+--   readings: all posts; without the retruths with copied counters (L-13); without repeated events (is_repeat = 0,
+--   D4b); the posts of the 2022 scrape; the posts of the 2024 scrape (their counters are on another scale, F15)
 --   top x% = the ceiling(posts * x / 100) posts with the highest value of that measure; ties do not change the sum
 --   shares in %, rounded to 4 decimals
---
+
 -- C1  coverage: posts and events per copy
 -- C2  the file recomputed: a) summary per copy  b) every row, in the order of the file
 -- C3  for the report: the reading on DIM_POST's counters (Leslie's first version) and why it differs
@@ -17,7 +17,7 @@
 USE Group_ID_21_DB;
 GO
 
--- ===== C1. Posts with their likes, retruths and replies (kept in #a13_posts) =====
+-- C1. Posts with their likes, retruths and replies (kept in #a13_posts)
 DROP TABLE IF EXISTS #a13_posts;
 SELECT 'IS' AS copy, f.post_key,
        SUM(CASE WHEN t.event_type_code = 'LI'  THEN 1 ELSE 0 END) AS likes,
@@ -49,7 +49,7 @@ SELECT copy, SUM(CASE WHEN created > 0 THEN 1 ELSE 0 END) AS posts,
        SUM(likes) AS likes, SUM(retruths) AS retruths, SUM(replies) AS replies
 FROM #a13_posts GROUP BY copy ORDER BY copy;
 
--- ===== C2. The file =====
+-- C2. The file
 DROP TABLE IF EXISTS #a13_values;
 WITH p AS (
     SELECT a.*, d.has_copied_counters, d.scrape_year
@@ -96,7 +96,7 @@ FROM #a13_result GROUP BY copy ORDER BY copy;
 SELECT copy, reading, measure, posts, total, posts_with_zero, zero_pct, top_pct_of_posts, top_posts, top_sum, top_share_pct
 FROM #a13_result ORDER BY copy, reading_id, measure_id, top_pct_of_posts;
 
--- ===== C3. For the report: the same shares on DIM_POST's counters (Leslie's first version) =====
+-- C3. For the report: the same shares on DIM_POST's counters (Leslie's first version)
 -- The counters include the ARFF posts, whose counters are not compressed (median engagement 14,458 against 1),
 -- and the posts without server events; the events are what Assignments 7-21 analyse (clarification sheet, D3, W3).
 WITH c AS (
@@ -112,7 +112,7 @@ SELECT 'counters, all sources' AS reading, MAX(n) AS posts,
        SUM(CASE WHEN post_source = 'arff' AND rn <= (n * 5 + 99) / 100 THEN 1 ELSE 0 END) AS arff_posts_in_top5
 FROM r;
 
--- ===== C4. For the report: the 20 posts with the most engagement (full table) =====
+-- C4. For the report: the 20 posts with the most engagement
 SELECT TOP 20 v.post_key, d.post_id, d.post_kind, u.username AS author, c.category_name,
        d.has_copied_counters, d.dominant_post, d.scrape_year,
        a.likes, a.retruths, a.replies, a.likes + a.retruths + a.replies AS engagement

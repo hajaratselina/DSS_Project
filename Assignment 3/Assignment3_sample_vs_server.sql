@@ -1,11 +1,10 @@
--- =====================================================================
--- Assignment 3 · does our events sample match the server's events table? (v2)
--- 2,000 events of our sample, WITHOUT the eight dominant retruth posts
+-- Assignment 3: does our events sample match the server's events table? (v2)
+-- 2,000 events from our sample, WITHOUT the eight dominant retruth posts
 -- (in v1, 1,256 of the 1,500 non-creation events were on them):
 -- 1,500 random LI/RET/REP + 500 CR of truths posts, event_id <= 39,457,587,
 -- compared by event_id with ProjectAdditionalData2627.
--- Read-only: only temporary tables (#...), gone when the window is closed.
--- =====================================================================
+-- Read-only: only temporary tables (#...), which disappear when the window is closed
+
 USE ProjectAdditionalData2627;
 GO
 DROP TABLE IF EXISTS #s; DROP TABLE IF EXISTS #m; DROP TABLE IF EXISTS #c;

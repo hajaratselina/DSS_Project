@@ -1,8 +1,6 @@
--- =====================================================================
--- Assignment 3 · server checks on ProjectAdditionalData2627.dbo.events
--- Read-only. Each block returns one small grid (Q1 ... Q7).
--- The table has 39.5 M rows: the whole script may take a few minutes.
--- =====================================================================
+-- Assignment 3: server checks on ProjectAdditionalData2627.dbo.events
+-- Read-only
+
 USE ProjectAdditionalData2627;
 GO
 

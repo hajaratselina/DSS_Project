@@ -1,4 +1,4 @@
-"""Assignment 4 · split the cleaned data into one CSV per warehouse table (schema v6).
+"""Assignment 4: split the cleaned data into one CSV per warehouse table (schema v6).
 
 Truth Social events data warehouse, group 21. Standard library only (no pandas-like packages),
 Python 3.9 or newer (run on 3.12.7). The same code as the notebook Assignment4_split_csv.ipynb, which explains every

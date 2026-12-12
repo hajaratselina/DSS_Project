@@ -1,12 +1,15 @@
--- Assignment 11 · The trending and flopping results without repeated likes (D4b)
+-- Assignment 11: The trending and flopping results without repeated likes (D4b)
+
 -- D4b: results that rank or compare users (Q8, Q11, Q15) are also shown without repeats. A repeated like is an LI event
 -- that repeats a (post, user) already liked (is_repeat = 1; 52% of all likes, Assignment 10 C4). Here every post's likes
 -- are counted twice: as given (the published result) and without repeats; each author's mean and sd, the trending and
 -- flopping tests and the per-category shares are then computed for both. READ-ONLY. Full table (_IS) only.
+
 -- Posts, authors and the Trump posts as in Assignment11_check.sql (L-15).
---
+
 -- C1  totals: posts, trending, flopping, users with a trending post, for every post and for the reposts of Trump
 -- C2  per category: share of trending and flopping posts, with and without repeats, and the rank of each category
+
 USE Group_ID_21_DB;
 GO
 
@@ -52,7 +55,7 @@ INTO #nr_flags
 FROM #nr_posts p JOIN authors a ON a.author_user_key = p.author_user_key;
 GO
 
--- ===== C1. Totals =====
+-- C1. Totals
 SELECT 'C1' AS chk, x.which, COUNT(*) AS posts,
        SUM(trending) AS trending, SUM(flopping) AS flopping,
        SUM(trending_nr) AS trending_without_repeats, SUM(flopping_nr) AS flopping_without_repeats,
@@ -61,11 +64,12 @@ SELECT 'C1' AS chk, x.which, COUNT(*) AS posts,
 FROM (SELECT 'every post' AS which, * FROM #nr_flags
       UNION ALL SELECT 'reposts of Trump', * FROM #nr_flags WHERE trump_post = 1) x
 GROUP BY x.which ORDER BY x.which DESC;
--- 'every post', with repeats: must equal trending_IS.csv (890,277 posts, 57,990 trending, 9,257 flopping);
--- 'reposts of Trump': trending_trump_IS.csv (33,498 posts, 45 trending, 260 flopping).
+-- 'every post', with repeats: must equal trending_IS.csv (890,277 posts, 57,990 trending, 9,257 flopping)
+
+-- 'reposts of Trump': trending_trump_IS.csv (33,498 posts, 45 trending, 260 flopping)
 GO
 
--- ===== C2. Per category: shares with and without repeats =====
+-- C2. Per category: shares with and without repeats
 WITH r AS (
     SELECT category_key,
            100.0 * SUM(trending) / COUNT(*) AS t, 100.0 * SUM(trending_nr) / COUNT(*) AS tn,

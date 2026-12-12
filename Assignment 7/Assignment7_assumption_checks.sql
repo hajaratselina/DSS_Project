@@ -1,15 +1,9 @@
-/* =====================================================================
-   Assignment7_assumption_checks.sql   (group 21, schema v6, _IS tables)
-   ---------------------------------------------------------------------
-   Read-only checks to run BEFORE we finalise DECISIONS.md and the
-   Assumptions section of the report. Nothing is written or changed.
-   Each check says which assumption it tests and what result keeps it.
-   Run in SSMS on Group_ID_21_DB; one result grid per check.
-   Swap _IS for _python to run the same checks on the Python copy.
-   v6: dates and hours are US Eastern (L-07); placeholder dates are the
-   unknown date -1 (L-01), so the date-based checks (C1, C8-C10)
-   show them apart. First run on v5: 28 Nov 2026.
-   ===================================================================== */
+-- Assignment7_assumption_checks.sql   (group 21, schema v6, _IS tables)
+
+-- Read-only checks of the assumptions in DECISIONS.md and in the
+-- report's Assumptions section. Nothing is written or changed.
+-- Each check says which assumption it tests and what result keeps it.
+   
 USE Group_ID_21_DB;
 GO
 

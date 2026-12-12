@@ -1,10 +1,10 @@
-# Assignment 7 · SSIS guide, part 3: changes for schema v5
+# Assignment 7: SSIS guide, part 3 (changes for schema v5)
 
-Schema v5 (25 Nov) drops the media and hashtag tables and their bridges, adds four indicators to the post, and adds the category, `post_created` and the media indicators to the fact table (`DECISIONS.md` W16). The `_IS` tables were recreated empty by `Assignment3_DataWarehouse_v5.sql`, so both packages need a few changes and one more run each.
+Schema v5 (25 Nov) drops the media and hashtag tables and their bridges, adds four indicators to the post, and adds the category, `post_created` and the media indicators to the fact table (`DECISIONS.md` W16). `Assignment3_DataWarehouse_v5.sql` recreated the `_IS` tables empty, so both packages needed a few changes and one more run each.
 
-> **Version note (2 Dec):** the v5 script mentioned here is no longer in the folder (it is in the Git history); schema v6 replaced it, and part 4 lists the changes made on top of this part.
+> **Version note (2 Dec):** the v5 script mentioned here isn't in the folder any more (it's in the Git history). Schema v6 replaced it, and part 4 lists the changes we made on top of this part.
 
-Basics as in part 1 (section 0): double-click to edit, right-click → *Execute Task* to test one box, **Shift+F5** to stop, **Ctrl+S** to save.
+Basics as in part 1 (section 0): double-click to edit, right-click -> *Execute Task* to test one box, **Shift+F5** to stop, **Ctrl+S** to save.
 
 ---
 
@@ -18,11 +18,11 @@ In the **Control Flow**, select and **Delete** the Data Flow Tasks `DIM_MEDIA`, 
 Empty _IS tables → DIM_DATE → DIM_TIME → DIM_EVENT_TYPE → DIM_CATEGORY → DIM_USER → DIM_POST
 ```
 
-At the bottom, in **Connection Managers**, delete the four flat-file connections `dim_media`, `dim_hashtag`, `bridge_post_media`, `bridge_post_hashtag` (right-click → Delete).
+At the bottom, in **Connection Managers**, delete the four flat-file connections `dim_media`, `dim_hashtag`, `bridge_post_media`, `bridge_post_hashtag` (right-click -> Delete).
 
 ### A2. The SQL of *Empty _IS tables*
 
-Double-click it → *SQLStatement* → **…** → replace the text with:
+Double-click it -> *SQLStatement* -> **...** -> replace the text with:
 
 ```sql
 DELETE FROM Group_ID_21.FACT_EVENTS_IS;
@@ -39,7 +39,7 @@ DELETE FROM Group_ID_21.DIM_DATE_IS;
 `dim_post.csv` lost `has_media` and gained `media_count`, `media_kb`, `media_kb_first_use`, `hashtag_count` (after `reply_count`). The flat-file connection must read the new header:
 
 1. Double-click the connection **`dim_post`** (Connection Managers).
-2. **Columns** page: click **Reset Columns** (bottom right) and answer *Yes*. The preview now shows 27 columns, ending `… reply_count, media_count, media_kb, media_kb_first_use, hashtag_count, has_copied_counters, dominant_post`.
+2. **Columns** page: click **Reset Columns** (bottom right) and answer *Yes*. The preview now shows 27 columns, ending `... reply_count, media_count, media_kb, media_kb_first_use, hashtag_count, has_copied_counters, dominant_post`.
 3. **Advanced** page: Reset Columns set every type back to string, so set all types again as in part 1, section 8 (D8), with these changes: **no `has_media`**, and
 
 | Column | DataType | NULL allowed |
@@ -51,12 +51,12 @@ DELETE FROM Group_ID_21.DIM_DATE_IS;
 
 4. OK. Open the `DIM_POST` Data Flow:
    - **Flat File Source**: double-click; if it asks to refresh the columns, *Yes*; **Columns** page: all ticked; *Retain null values* still ticked.
-   - **Data Conversion**: `has_media` is gone; keep `reposts_trump`, `has_copied_counters`, `dominant_post` → Boolean [DT_BOOL] (if it shows a red ✖ for the missing column, open it and click OK; remove the `has_media` line if it is still listed).
-   - **OLE DB Destination**: double-click → if it warns about missing columns, *Yes*; **Mappings**: right-click → **Map Items by Matching Names**, then set the three flags to their `Copy of …` inputs. Check that the four new columns have a line and that nothing maps to `<ignore>`.
+   - **Data Conversion**: `has_media` is gone. Keep `reposts_trump`, `has_copied_counters`, `dominant_post` -> Boolean [DT_BOOL] (if it shows a red ✖ for the missing column, open it and click OK; remove the `has_media` line if it is still listed).
+   - **OLE DB Destination**: double-click -> if it warns about missing columns, *Yes*; **Mappings**: right-click -> **Map Items by Matching Names**, then set the three flags to their `Copy of ...` inputs. Check that the four new columns have a line and that nothing maps to `<ignore>`.
 
 ### A4. Run
 
-**F5.** Expected on the arrows: `DIM_DATE` 1,691 · `DIM_TIME` 25 · `DIM_EVENT_TYPE` 4 · `DIM_CATEGORY` 15 · `DIM_USER` 487,297 · `DIM_POST` 929,592. Then in SSMS run the updated `Assignment7_check_dimensions.sql` (6 tables, `_IS` = `_python`, 0 differing rows).
+**F5.** Expected on the arrows: `DIM_DATE` 1,691; `DIM_TIME` 25; `DIM_EVENT_TYPE` 4; `DIM_CATEGORY` 15; `DIM_USER` 487,297; `DIM_POST` 929,592. Then in SSMS run the updated `Assignment7_check_dimensions.sql` (6 tables, `_IS` = `_python`, 0 differing rows).
 
 ---
 
@@ -66,7 +66,7 @@ Only the `FACT_EVENTS` Data Flow changes: the post lookups bring four more colum
 
 ### B1. The two post lookups
 
-Double-click **"Post direct"** → **Connection** page → replace the SQL query with:
+Double-click **"Post direct"** -> **Connection** page -> replace the SQL query with:
 
 ```sql
 SELECT post_id, post_key, author_user_key, category_key, created_at, dominant_post,
@@ -74,9 +74,9 @@ SELECT post_id, post_key, author_user_key, category_key, created_at, dominant_po
 FROM Group_ID_21.DIM_POST_IS
 ```
 
-**Columns** page: keep `truth_id` → `post_id`; tick also **`category_key`, `media_count`, `media_kb`, `media_kb_first_use`** (on the right). OK.
+**Columns** page: keep `truth_id` -> `post_id`; tick also **`category_key`, `media_count`, `media_kb`, `media_kb_first_use`** (on the right). OK.
 
-Do the same on **"Kept post"** (same query; join `kept_id` → `post_id`; tick the same four extra columns, output aliases unchanged).
+Do the same on **"Kept post"** (same query; join `kept_id` -> `post_id`; tick the same four extra columns, output aliases unchanged).
 
 ### B2. Union All
 
@@ -105,7 +105,7 @@ Add four lines (they use `is_repeat_f` from the first Derived Column):
 
 ### B5. Destination
 
-Double-click the **OLE DB Destination** → if it warns about new columns, *Yes* → **Mappings**: add
+Double-click the **OLE DB Destination** -> if it warns about new columns, *Yes* -> **Mappings**: add
 
 | Destination column | Input column |
 |---|---|

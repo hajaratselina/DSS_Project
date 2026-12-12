@@ -1,14 +1,15 @@
--- Assignments 9-11 · Do the per-category results hold on the confident labels only?
+-- Assignments 9-11: Do the per-category results hold on the confident labels only?
+
 -- The sensitivity check promised by assumption check C7 (Assignment 7) and DECISIONS.md (notes for the report):
 -- every per-category result of Assignments 9, 10 and 11, recomputed without the posts whose category label has LOW
 -- confidence, beside the result on all posts. READ-ONLY: only SELECTs and one temporary table. Full table (_IS) only.
---
+
 -- Which posts are "confident" (DECISION_LOG L-16):
 --   category_confidence 'high' or 'medium' (the labels of topics 1-11 that the rules or the classifier gave with confidence);
 --   no confidence at all (NULL): Reactions, Other and No text. Their labels are not guesses but definitions
 --   (Reactions = three words or fewer and no topic; No text = no text; Other = no topic found), so they stay.
 --   Left out: category_confidence = 'low' (40,387 of the 929,591 posts in the warehouse, 4.3%, from 0.9% of Community to 15.9% of Foreign affairs; C7 of Assignment 7).
---
+
 -- C1  posts per category and confidence level, and the share left out
 -- C2  Assignment 9 at the last month (October 2024): likes with a known date / posts, all and confident
 -- C3  Assignment 10: likes per post / likes per post of all other categories (pooled), all and confident,
@@ -16,6 +17,7 @@
 -- C4  Assignment 11: share of trending and flopping posts per category, all and confident (each author's normal
 --     stays over all their posts: a low-confidence label changes the post's category, not its likes)
 -- Every result gives the category's rank in both readings: the question is whether the leading categories hold.
+
 USE Group_ID_21_DB;
 GO
 
@@ -40,7 +42,7 @@ JOIN Group_ID_21.DIM_POST_IS p ON p.post_key = e.post_key
 GROUP BY e.post_key, e.author_user_key, e.category_key, p.has_copied_counters, p.category_confidence;
 GO
 
--- ===== C1. Posts per category and confidence level =====
+-- C1. Posts per category and confidence level
 SELECT 'C1' AS chk, c.category_code,
        SUM(CASE WHEN x.confidence = 'high'   THEN 1 ELSE 0 END) AS high,
        SUM(CASE WHEN x.confidence = 'medium' THEN 1 ELSE 0 END) AS medium,
@@ -55,7 +57,7 @@ ORDER BY c.category_key;
 -- Total: 890,277 posts on the server (Assignments 7-11).
 GO
 
--- ===== C2. Assignment 9 at October 2024: cumulative likes (known dates) / posts =====
+-- C2. Assignment 9 at October 2024: cumulative likes (known dates) / posts
 WITH per_cat AS (
     SELECT category_key,
            SUM(likes_known) AS likes, SUM(created) AS posts,
@@ -75,7 +77,7 @@ ORDER BY rank_all;
 -- All posts: must equal Assignment 9's October 2024 row of cumulative_likes_IS.csv (No text 252.9 ... Reactions 11.1).
 GO
 
--- ===== C3. Assignment 10: likes per post against all other categories (pooled) =====
+-- C3. Assignment 10: likes per post against all other categories (pooled)
 WITH per_cat AS (
     SELECT category_key,
            CAST(SUM(likes) AS FLOAT) AS l, CAST(SUM(created) AS FLOAT) AS p,
@@ -105,7 +107,7 @@ ORDER BY rank_all;
 -- All posts: must equal the ratio column of Assignment 10's category_average_IS.csv (Election 2.1328 ... Reactions 0.3513).
 GO
 
--- ===== C4. Assignment 11: share of trending and flopping posts per category =====
+-- C4. Assignment 11: share of trending and flopping posts per category
 WITH posts AS (
     SELECT * FROM #cl_posts WHERE created > 0 AND author_user_key <> -1
 ),

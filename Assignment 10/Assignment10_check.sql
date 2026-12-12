@@ -1,7 +1,9 @@
--- Assignment 10 · Independent check of the SSIS packages CategoryAverage_IS.dtsx and CategoryAverage_python.dtsx
--- Recomputes the result with plain SQL and compares it with what the packages wrote
--- (results\category_average_IS.csv, results\category_average_python.csv).
--- READ-ONLY: only SELECTs (and one temporary table). Schema v6.
+-- Assignment 10: Independent check of the SSIS packages CategoryAverage_IS.dtsx and CategoryAverage_python.dtsx
+
+-- Recomputes the result with SQL and compares it with what the packages wrote
+-- (results\category_average_IS.csv, results\category_average_python.csv)
+
+-- Read-only: only SELECTs (and one temporary table). Schema v6.
 --
 -- How Q10 is read (DECISIONS.md Q10, DECISION_LOG L-14):
 --   likes(c) = LI events on c's posts, every date (the question has no time), repeats counted as given (D3, D4b)
@@ -18,7 +20,7 @@
 USE Group_ID_21_DB;
 GO
 
--- ===== C1. Coverage per copy =====
+-- C1. Coverage per copy
 SELECT 'C1' AS chk, x.copy,
        SUM(CASE WHEN x.code = 'LI' THEN 1 ELSE 0 END)                               AS likes_all,        -- _IS: every LI event (25,345,226)
        SUM(CASE WHEN x.code = 'LI' AND x.category_key = -1 THEN 1 ELSE 0 END)       AS likes_unknown_category,  -- expected 0
@@ -40,7 +42,7 @@ ORDER BY x.copy;
 -- In C2a, likes and posts of all categories must add up to likes_all and posts_all.
 GO
 
--- ===== C2. The result, recomputed with GROUP BY and SUM(...) OVER () =====
+-- C2. The result, recomputed with GROUP BY and SUM(...) OVER ()
 -- per_cat: likes and posts per category, with and without the copied counters.
 -- The totals of all categories come from SUM(...) OVER () (DSS I lesson 16, a window over the whole result);
 -- the other categories are the totals minus the category itself. Kept in #a10 for C2a and C2b: run C2 as one batch.
@@ -106,7 +108,7 @@ JOIN Group_ID_21.DIM_CATEGORY_IS c ON c.category_key = a.category_key
 ORDER BY a.copy, a.category_key;
 GO
 
--- ===== C3. Spot check on the full table, without window functions and without the temporary table =====
+-- C3. Spot check on the full table, without window functions and without the temporary table
 -- For COVID, Media and Reactions: the category's figures, and the other categories counted directly with <>.
 -- Compare with the rows covid, media, react of category_average_IS.csv.
 SELECT 'C3' AS chk, c.category_code,
@@ -123,7 +125,7 @@ WHERE c.category_code IN ('covid', 'media', 'react')
 ORDER BY c.category_code;
 GO
 
--- ===== C4. Other readings, for the report (full table; the CSV keeps the Q10 reading) =====
+-- C4. Other readings, for the report (full table; the CSV keeps the Q10 reading)
 -- a_q10            the result: pooled average of the other categories (all their likes / all their posts)
 -- b_mean_of_others the category's average / the plain mean of the other 13 categories' averages
 --                  (every category weighs the same, however many posts it has)
@@ -176,7 +178,7 @@ JOIN Group_ID_21.DIM_CATEGORY_IS c ON c.category_key = w.category_key
 ORDER BY a_q10 DESC;
 GO
 
--- ===== C5. How the likes are spread over each category's posts (full table, for the report) =====
+-- C5. How the likes are spread over each category's posts (full table, for the report)
 -- likes per post = LI events on the post; every post created counts, also with 0 likes.
 -- An average can be pulled up by a few very popular posts: the median and the maximum show whether it is.
 WITH posts AS (

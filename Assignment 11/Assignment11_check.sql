@@ -1,12 +1,13 @@
--- Assignment 11 · Independent check of the SSIS packages Trending_IS.dtsx and Trending_python.dtsx
+-- Assignment 11: Independent check of the SSIS packages Trending_IS.dtsx and Trending_python.dtsx
+
 -- Recomputes the four result files of each copy with plain SQL and compares them with what the packages wrote:
---   results\trending_<copy>.csv          every post
---   results\trending_trump_<copy>.csv    the posts that repost Donald Trump (retruths and quotes of his posts, L-15)
---   results\trending_nc_<copy>.csv       the same without the retruths with copied counters (L-13)
+--   results\trending_<copy>.csv (every post)
+--   results\trending_trump_<copy>.csv (the posts that repost Donald Trump (retruths and quotes of his posts, L-15))
+--   results\trending_nc_<copy>.csv (the same without the retruths with copied counters (L-13))
 --   results\trending_trump_nc_<copy>.csv
--- READ-ONLY: only SELECTs and temporary tables. Schema v6. Run the whole script in one window (C1 builds #a11_posts).
--- Based on Diandra's check of 3 Dec (N1-N5); rebuilt on 4 Dec for the quotes of Trump and the copied counters.
---
+
+-- Read-only: only SELECTs and temporary tables. Schema v6. Run the whole script in one window (C1 builds #a11_posts)
+
 -- How Q11 is read (DECISIONS.md Q11, DECISION_LOG L-15):
 --   a post = post_created = 1 (one per post, retruths included, L2); its likes = its LI events, 0 included
 --   the author's normal = mean and population sd of likes over ALL the author's posts (in the _nc files: all but the
@@ -14,16 +15,17 @@
 --   per author and category: trending_pct = 100 * trending / posts; trending_factor = (T - F) / (T + F), 0 when T + F = 0
 --   repost of Trump = reposts_trump (a retruth of one of his own posts) OR a quote of one of his own posts (not of a
 --   retruth of his), by someone else; Trump = user_id 27 (realDonaldTrump), as Assignment 4 uses for reposts_trump
---
+
 -- C1  coverage per copy: posts, authors, reposts of Trump (retruths, quotes), retruths with copied counters
 -- C2  the four files recomputed with AVG and STDEVP (the package uses exact integer sums instead): summary, then every row
 -- C3  edge cases of the authors, for the report: one post, sd = 0, flopping impossible (mean - sd < 0)
 -- C4  the Trump file for the report: how often retruths and quotes of Trump are liked at all
 -- C5  the spot check: a few authors, every category of theirs (as Diandra's Assignment11_spot_check.sql)
+
 USE Group_ID_21_DB;
 GO
 
--- ===== C1. One row per post, per copy (kept in #a11_posts for C2-C5) =====
+-- C1. One row per post, per copy (kept in #a11_posts for C2-C5)
 DROP TABLE IF EXISTS #a11_posts;
 WITH ev AS (
     SELECT 'IS' AS copy, f.post_key, f.author_user_key, f.category_key,
@@ -69,7 +71,7 @@ SELECT 'C1' AS chk, copy, COUNT(*) AS posts, COUNT(DISTINCT author_user_key) AS 
 FROM #a11_posts GROUP BY copy ORDER BY copy;
 GO
 
--- ===== C2. The four files, recomputed =====
+-- C2. The four files, recomputed
 DROP TABLE IF EXISTS #a11_rows;
 WITH readings AS (            -- every post, and every post but the retruths with copied counters
     SELECT copy, '' AS reading, post_key, author_user_key, category_key, likes, trump_post FROM #a11_posts
@@ -120,7 +122,7 @@ JOIN Group_ID_21.DIM_CATEGORY_IS c ON c.category_key = r.category_key
 ORDER BY r.copy, r.result_file, r.author_user_key, r.category_key;
 GO
 
--- ===== C3. Edge cases of the authors (full table, both readings), for the report =====
+-- C3. Edge cases of the authors (full table, both readings), for the report
 WITH readings AS (
     SELECT '' AS reading, author_user_key, likes FROM #a11_posts WHERE copy = 'IS'
     UNION ALL
@@ -139,7 +141,7 @@ SELECT 'C3' AS chk, reading, COUNT(*) AS authors,
 FROM authors GROUP BY reading ORDER BY reading;
 GO
 
--- ===== C4. The Trump file for the report: retruths and quotes of Trump, liked or not (full table) =====
+-- C4. The Trump file for the report: retruths and quotes of Trump, liked or not (full table)
 SELECT 'C4' AS chk,
        CASE WHEN retruth_trump = 1 THEN 'retruth of Trump' WHEN quote_trump = 1 THEN 'quote of Trump' ELSE 'other post' END AS kind,
        COUNT(*) AS posts, SUM(copied) AS with_copied_counters,
@@ -152,7 +154,7 @@ ORDER BY kind;
 -- flopping when its author's posts are usually liked, and is almost never trending. Quotes have likes of their own.
 GO
 
--- ===== C5. Spot check: a few authors, every category, every file (full table) =====
+-- C5. Spot check: a few authors, every category, every file (full table)
 -- Compare with the rows of the same author_user_key in the four _IS files.
 WITH picked AS (
     SELECT TOP 1 author_user_key, 'most posts' AS why FROM #a11_posts WHERE copy = 'IS'

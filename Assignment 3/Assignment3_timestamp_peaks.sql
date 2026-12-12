@@ -1,8 +1,7 @@
--- =====================================================================
--- Assignment 3 · placeholder times on the server, found from the data
--- (instead of assuming that the last timestamp, 2024-10-29 00:00, is a cap).
--- Read-only. The table has 39.5 M rows: allow a few minutes.
--- =====================================================================
+-- Assignment 3: placeholder times on the server, found from the data
+-- (rather than assuming the last timestamp, 2024-10-29 00:00, is a cap)
+-- Read-only
+
 USE ProjectAdditionalData2627;
 GO
 
@@ -17,7 +16,7 @@ FROM dbo.events
 GROUP BY [timestamp]
 ORDER BY events DESC;
 
--- P2. The same, without creation events (CR times are replaced by the post time anyway)
+-- P2. The same, without creation events (CR times get replaced by the post time anyway)
 SELECT TOP 25 [timestamp], COUNT_BIG(*) AS events
 FROM dbo.events
 WHERE CAST(event_type AS varchar(10)) <> 'CR'

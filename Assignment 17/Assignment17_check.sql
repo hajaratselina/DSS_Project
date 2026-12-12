@@ -1,5 +1,6 @@
--- Assignment 17 · SQL check of the MDX (database Group_ID_21_DB, _IS tables). Read-only.
--- Expected: 42 rows (14 categories x 2022-2024), equal to Assignment17_query.mdx.
+-- Assignment 17: SQL check of the MDX (database Group_ID_21_DB, _IS tables)
+-- Read-only
+-- Expected: 42 rows (14 categories x 2022-2024), equal to Assignment17_query.mdx
 WITH t AS (
   SELECT c.category_name, d.[year], COUNT(*) AS events
   FROM Group_ID_21.FACT_EVENTS_IS f

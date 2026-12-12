@@ -1,7 +1,9 @@
--- Assignment 9 · Independent check of the SSIS packages CumulativeLikes_IS.dtsx and CumulativeLikes_python.dtsx
--- Recomputes the result with plain SQL and compares it with what the packages wrote
--- (results\cumulative_likes_IS.csv, results\cumulative_likes_python.csv).
--- READ-ONLY: only SELECTs. Schema v6: dates are US Eastern days (L-07); placeholder dates are the unknown date -1 (L-01).
+-- Assignment 9: Independent check of the SSIS packages CumulativeLikes_IS.dtsx and CumulativeLikes_python.dtsx
+
+-- Recomputes the result with SQL and compares it with what the packages wrote
+-- (results\cumulative_likes_IS.csv, results\cumulative_likes_python.csv)
+
+-- Read-only: only SELECTs. Schema v6: dates are US Eastern days (L-07); placeholder dates are the unknown date -1 (L-01).
 --
 -- How Q9 is read (DECISIONS.md Q9, DECISION_LOG L-12):
 --   likes = LI events on the category's posts; posts = the category's posts created (post_created = 1, retruths included, L2)
@@ -15,10 +17,11 @@
 -- C4  for the report: the ratio at the last month per category, the dominant posts' share of the likes
 -- C5  for the report: the other readings of "total number of posts" (not the result, see L-12)
 -- C6  for the report: the likes on retruths with copied counters (D4a), and the ratio without those posts
+
 USE Group_ID_21_DB;
 GO
 
--- ===== C1. Coverage per copy =====
+-- C1. Coverage per copy
 SELECT 'C1' AS chk, x.copy,
        SUM(CASE WHEN x.code = 'LI' THEN 1 ELSE 0 END)                         AS likes_all,
        SUM(CASE WHEN x.code = 'LI' AND x.date_usable = 0 THEN 1 ELSE 0 END)   AS likes_unknown_date,     -- left out
@@ -36,10 +39,10 @@ FROM (
 GROUP BY x.copy
 ORDER BY x.copy;
 -- In C2, the cumulative figures of each category's last month must add up to likes_all - likes_unknown_date
--- and to posts_all - posts_unknown_date.
+-- and to posts_all - posts_unknown_date
 GO
 
--- ===== C2. The result, recomputed with window functions =====
+-- C2. The result, recomputed with window functions
 -- Months: every month in which some category has a like or a post. A category's rows start at its first month
 -- with a like or a post; later months without activity repeat the cumulative figures (likes_month = posts_month = 0).
 -- This is what the package does with Merge Join (every month paired with every earlier monthly row) + Aggregate.
@@ -103,7 +106,7 @@ JOIN Group_ID_21.DIM_CATEGORY_IS c ON c.category_key = a.category_key
 ORDER BY a.copy, a.category_key, a.month_key;
 GO
 
--- ===== C3. Spot check on the full table, without DIM_DATE and without window functions =====
+-- C3. Spot check on the full table, without DIM_DATE and without window functions
 -- date_key is YYYYMMDD (US Eastern), so "up to the end of month m" is date_key <= m * 100 + 31; -1 is excluded by date_usable.
 -- Compare each value with the rows (category, 202207 / 202312 / 202407) of cumulative_likes_IS.csv.
 SELECT 'C3' AS chk, c.category_code,
@@ -123,7 +126,7 @@ GROUP BY c.category_code
 ORDER BY c.category_code;
 GO
 
--- ===== C4. For the report =====
+-- C4. For report
 -- C4a. The ratio at each category's last month (likes so far per post so far), full table, highest first
 SELECT 'C4a' AS chk, c.category_code, c.category_name, a.month_key AS last_month, a.cum_likes, a.cum_posts,
        CAST(ROUND(CAST(a.cum_likes AS DECIMAL(38, 10)) / NULLIF(a.cum_posts, 0), 4) AS DECIMAL(18, 4)) AS ratio
@@ -145,7 +148,7 @@ GROUP BY c.category_code
 HAVING SUM(CASE WHEN f.dominant_post = 1 THEN 1 ELSE 0 END) > 0;
 GO
 
--- ===== C5. Other readings of "the total number of posts" (for the report; the CSV keeps the Q9 reading) =====
+-- C5. Other readings of "the total number of posts" (for the report; the CSV keeps the Q9 reading)
 -- At each category's last month: (a) Q9, posts of the category so far; (b) all posts of the category (the same
 -- denominator for every month); (c) the posts of every category so far; (d) the category's posts plus their reposts
 -- counted as RET events. (b) equals (a) at the last month, so the readings differ only before it.
@@ -172,7 +175,7 @@ ORDER BY c.category_code;
 DROP TABLE #a9;
 GO
 
--- ===== C6. Retruths with copied counters (D4a), October 2024 =====
+-- C6. Retruths with copied counters (D4a), October 2024
 -- A retruth is not liked itself: a counter above zero on it is its original's, copied over, and the server generated
 -- like events from it (has_copied_counters on the post; 5,756 truths posts, the nine dominant posts among them).
 -- The main result keeps them, as every result does (D4a); this shows how much of each category's ratio they make.

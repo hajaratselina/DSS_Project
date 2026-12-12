@@ -1,13 +1,12 @@
--- =====================================================================
--- Assignment 7 · check after Load_Dimensions.dtsx (read-only), schema v6
+-- Assignment 7: check after Load_Dimensions.dtsx (read-only), schema v6
+
 -- Part 1: the _IS dimensions come from the same CSVs as the _python ones
 -- (Assignment 5), so the two copies must be identical:
 -- rows_python = rows_IS and 0 rows only in one of them.
--- Expected rows: DIM_DATE 1,691 · DIM_TIME 25 · DIM_EVENT_TYPE 4 ·
--- DIM_CATEGORY 15 · DIM_FLAGS 16 · DIM_USER 487,297 · DIM_POST 929,592.
+
 -- Part 2: the values that are new in v6 (DECISION_LOG.md L-03, L-07 to
--- L-10). Every column of part 2 must be 0 unless its comment says otherwise.
--- =====================================================================
+-- L-10). Every column in part 2 should be 0 unless its comment says otherwise
+
 USE Group_ID_21_DB;
 GO
 

@@ -1,12 +1,7 @@
-// Assignment 14 · Checks of the cube TruthSocial (database Group_ID_21_Cube)
-// Run in SSMS: Connect > Analysis Services, server http://131.114.50.57/olap/msmdpump.dll,
-// New Query > MDX, database Group_ID_21_Cube. Read-only: changes nothing.
-// Run one check at a time: select it and press F5.
-// Each check has a twin with the same number in Assignment14_check.sql (plain SQL on the _IS tables):
-// the two must give exactly the same numbers.
+// Assignment 14: Checks of the cube TruthSocial
 
 // C1. Events per event type
-//     Expected: likes 25,345,226 · retruths 9,763,673 · replies 3,313,991 (Assignment 13, C1);
+//     Expected: likes 25,345,226; retruths 9,763,673; replies 3,313,991 (Assignment 13, C1);
 //     creations 1,034,697 (repeats included); total 39,457,587 (every fact row).
 SELECT [Measures].[Events] ON 0,
        [Event Type].[Event Type].MEMBERS ON 1
