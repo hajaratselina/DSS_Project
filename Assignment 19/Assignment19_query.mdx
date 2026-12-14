@@ -1,0 +1,121 @@
+// Assignment 19: which topics get more engagement than their share of the posts, and did that change from 2022 to 2024?
+
+// Posts = the cube's Posts measure (counted creations, post_created = 1, L2), not every CR event.
+// Engagement = the cube's Engagement measure (likes + retruths + replies, Assignment 14).
+// Year = the year of the event's date (US Eastern, D2): a post counts in the year it was created, a like in the year
+// it was given. The Unknown year (729,844 events with an unknown date, L-01) and the Unknown category (one event of
+// 2022) are left out of the rows.
+
+// A year's totals are over every category. Known Years are the years with events (NonEmpty, as in Assignment 17:
+// the date dimension also has days of 2025 with no events).
+
+// Engagement index = the category's share of the year's engagement / its share of the year's posts
+// = its engagement per post / the engagement per post of the whole year (1 = the year's average).
+
+// Q1. Main result: for each year, the year's total (Category = All, index 1), then every category, highest index first.
+WITH
+  SET [Known Years] AS
+      Filter( NonEmpty( [Date].[Calendar].[Year].MEMBERS, [Measures].[Events] ),
+              [Date].[Calendar].CurrentMember.Name <> "Unknown" )
+  SET [Real Categories] AS
+      Filter( [Category].[Category].[Category].MEMBERS, [Category].[Category].CurrentMember.Name <> "Unknown" )
+  MEMBER [Measures].[Year Posts] AS ( [Measures].[Posts], [Category].[Category].[All] )
+  MEMBER [Measures].[Year Engagement] AS ( [Measures].[Engagement], [Category].[Category].[All] )
+  MEMBER [Measures].[Engagement per Post] AS
+      IIF( [Measures].[Posts] = 0, NULL, [Measures].[Engagement] / [Measures].[Posts] ),
+      FORMAT_STRING = "#,##0.00"
+  MEMBER [Measures].[Post Share] AS
+      IIF( [Measures].[Year Posts] = 0, NULL, [Measures].[Posts] / [Measures].[Year Posts] ),
+      FORMAT_STRING = "0.00%"
+  MEMBER [Measures].[Engagement Share] AS
+      IIF( [Measures].[Year Engagement] = 0, NULL, [Measures].[Engagement] / [Measures].[Year Engagement] ),
+      FORMAT_STRING = "0.00%"
+  MEMBER [Measures].[Engagement Index] AS
+      IIF( [Measures].[Posts] = 0 OR [Measures].[Year Engagement] = 0, NULL,
+           [Measures].[Engagement Share] / [Measures].[Post Share] ),
+      FORMAT_STRING = "0.00"
+SELECT
+  { [Measures].[Posts], [Measures].[Engagement], [Measures].[Engagement per Post],
+    [Measures].[Post Share], [Measures].[Engagement Share], [Measures].[Engagement Index] } ON COLUMNS,
+  Generate( [Known Years],
+      { ( [Date].[Calendar].CurrentMember, [Category].[Category].[All] ) }
+    + Order( NonEmpty( { [Date].[Calendar].CurrentMember } * [Real Categories], [Measures].[Events] ),
+             [Measures].[Engagement Index], BDESC ) ) ON ROWS
+FROM [TruthSocial];
+
+// Q2. The same without repeated events (D4b). Only the slicer changes. The posts don't change, because a counted
+//     creation is never a repeat (L2); the engagement keeps each (type, post, user) once.
+WITH
+  SET [Known Years] AS
+      Filter( NonEmpty( [Date].[Calendar].[Year].MEMBERS, [Measures].[Events] ),
+              [Date].[Calendar].CurrentMember.Name <> "Unknown" )
+  SET [Real Categories] AS
+      Filter( [Category].[Category].[Category].MEMBERS, [Category].[Category].CurrentMember.Name <> "Unknown" )
+  MEMBER [Measures].[Year Posts] AS ( [Measures].[Posts], [Category].[Category].[All] )
+  MEMBER [Measures].[Year Engagement] AS ( [Measures].[Engagement], [Category].[Category].[All] )
+  MEMBER [Measures].[Engagement per Post] AS
+      IIF( [Measures].[Posts] = 0, NULL, [Measures].[Engagement] / [Measures].[Posts] ),
+      FORMAT_STRING = "#,##0.00"
+  MEMBER [Measures].[Post Share] AS
+      IIF( [Measures].[Year Posts] = 0, NULL, [Measures].[Posts] / [Measures].[Year Posts] ),
+      FORMAT_STRING = "0.00%"
+  MEMBER [Measures].[Engagement Share] AS
+      IIF( [Measures].[Year Engagement] = 0, NULL, [Measures].[Engagement] / [Measures].[Year Engagement] ),
+      FORMAT_STRING = "0.00%"
+  MEMBER [Measures].[Engagement Index] AS
+      IIF( [Measures].[Posts] = 0 OR [Measures].[Year Engagement] = 0, NULL,
+           [Measures].[Engagement Share] / [Measures].[Post Share] ),
+      FORMAT_STRING = "0.00"
+SELECT
+  { [Measures].[Posts], [Measures].[Engagement], [Measures].[Engagement per Post],
+    [Measures].[Post Share], [Measures].[Engagement Share], [Measures].[Engagement Index] } ON COLUMNS,
+  Generate( [Known Years],
+      { ( [Date].[Calendar].CurrentMember, [Category].[Category].[All] ) }
+    + Order( NonEmpty( { [Date].[Calendar].CurrentMember } * [Real Categories], [Measures].[Events] ),
+             [Measures].[Engagement Index], BDESC ) ) ON ROWS
+FROM [TruthSocial]
+WHERE [Flags].[Repeat].[First time];
+
+// Q3. Check: the totals of every year, the Unknown year included, and of the whole cube (All). The years add up to
+//     890,277 posts and 38,422,890 engagement events (Assignment 14, C4). The Unknown year has engagement but no posts.
+WITH
+  MEMBER [Measures].[Engagement First Time] AS ( [Measures].[Engagement], [Flags].[Repeat].[First time] )
+SELECT
+  { [Measures].[Posts], [Measures].[Engagement], [Measures].[Engagement First Time], [Measures].[Events] } ON COLUMNS,
+  { NonEmpty( [Date].[Calendar].[Year].MEMBERS, [Measures].[Events] ), [Date].[Calendar].[All] } ON ROWS
+FROM [TruthSocial];
+
+// Q4. For the report: each category's index in 2022, 2023 and 2024 side by side, and its change from 2022 to 2024,
+//     the biggest rise first. 2023 is a small collection (12,740 posts), so its index is only a rough guide.
+WITH
+  SET [Real Categories] AS
+      Filter( [Category].[Category].[Category].MEMBERS, [Category].[Category].CurrentMember.Name <> "Unknown" )
+  MEMBER [Measures].[Year Posts] AS ( [Measures].[Posts], [Category].[Category].[All] )
+  MEMBER [Measures].[Year Engagement] AS ( [Measures].[Engagement], [Category].[Category].[All] )
+  MEMBER [Measures].[Post Share] AS
+      IIF( [Measures].[Year Posts] = 0, NULL, [Measures].[Posts] / [Measures].[Year Posts] )
+  MEMBER [Measures].[Engagement Share] AS
+      IIF( [Measures].[Year Engagement] = 0, NULL, [Measures].[Engagement] / [Measures].[Year Engagement] )
+  MEMBER [Measures].[Engagement Index] AS
+      IIF( [Measures].[Posts] = 0 OR [Measures].[Year Engagement] = 0, NULL,
+           [Measures].[Engagement Share] / [Measures].[Post Share] )
+  MEMBER [Measures].[Post Share 2022] AS ( [Measures].[Post Share], [Date].[Calendar].[Year].&[2022] ),
+      FORMAT_STRING = "0.00%"
+  MEMBER [Measures].[Post Share 2024] AS ( [Measures].[Post Share], [Date].[Calendar].[Year].&[2024] ),
+      FORMAT_STRING = "0.00%"
+  MEMBER [Measures].[Index 2022] AS ( [Measures].[Engagement Index], [Date].[Calendar].[Year].&[2022] ),
+      FORMAT_STRING = "0.00"
+  MEMBER [Measures].[Index 2023] AS ( [Measures].[Engagement Index], [Date].[Calendar].[Year].&[2023] ),
+      FORMAT_STRING = "0.00"
+  MEMBER [Measures].[Index 2024] AS ( [Measures].[Engagement Index], [Date].[Calendar].[Year].&[2024] ),
+      FORMAT_STRING = "0.00"
+  MEMBER [Measures].[Change 2022 to 2024] AS
+      IIF( IsEmpty( [Measures].[Index 2022] ) OR IsEmpty( [Measures].[Index 2024] ), NULL,
+           [Measures].[Index 2024] - [Measures].[Index 2022] ),
+      FORMAT_STRING = "+0.00;-0.00"
+SELECT
+  { [Measures].[Post Share 2022], [Measures].[Post Share 2024],
+    [Measures].[Index 2022], [Measures].[Index 2023], [Measures].[Index 2024],
+    [Measures].[Change 2022 to 2024] } ON COLUMNS,
+  Order( [Real Categories], [Measures].[Change 2022 to 2024], BDESC ) ON ROWS
+FROM [TruthSocial];

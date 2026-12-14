@@ -30,7 +30,8 @@ Each folder has a README that opens with the question and the answer, then the m
 | 16 | [Average yearly media storage (MDX)](Assignment%2016/) | `Assignment16_query.mdx`; check `Assignment16_check.sql` | 2022 only (the one year with media data): 72.21 GB counting every use, 51.82 GB each file once; equal to SQL |
 | 17 | [Events per category against the previous year (MDX)](Assignment%2017/) | `Assignment17_query.mdx`; check `Assignment17_check.sql` | 42 rows; every category -95 to -99.9% in 2023, +804 to +2,269% in 2024 (coverage, not activity); equal to SQL |
 | 18 | [Seasons above the previous year's average (MDX)](Assignment%2018/) | `Assignment18_query.mdx`; check `Assignment18_check.sql` | 46 season-category pairs, from Winter 2023 (3) to Summer 2024 (all 14); equal to SQL |
-| 19-21 | MDX query and dashboards | | Part 2 |
+| 19 | [Which topics get more engagement than their share of the posts (MDX)](Assignment%2019/) | `Assignment19_query.mdx`; check `Assignment19_check.sql` | engagement index per year and category (share of engagement / share of posts), Leslie's question; politics led in 2022 (Election 2.20, Campaign 2.03), Community and greetings in 2024 (1.69), Campaign 0.97 with 32% of the posts; equal to SQL |
+| 20-21 | Dashboards | | Part 2 |
 
 **Final check:** we ran every check script of Assignments 3 and 7-18 (SQL and MDX) again on the final database and cube. Every result matched the one in its README. Each README ends with a *Final check* section ([`DECISION_LOG.md`](DECISION_LOG.md) L-23).
 
@@ -84,7 +85,7 @@ We build a data warehouse on posts, users and events (likes, retruths, replies a
 ├── Assignment 12/         the accounts with a million followers: reach and audience concentration (SSIS project, results, SQL check, README)
 ├── Assignment 13/         how concentrated engagement is over the posts (SSIS project, results, SQL check, README)
 ├── Assignment 14/         the datacube (the SSAS project Assignment14_SSAS, SQL and MDX checks, README)
-├── Assignment 15-18/     MDX queries on the cube (query, SQL check, README each)
+├── Assignment 15-19/     MDX queries on the cube (query, SQL check, README each)
 ├── cleaned/               cleaned files (small ones as CSV, large ones zipped) + README
 └── CHANGES_after_Part1.md     changes to the Part 1 code after Part 1 is handed in
 ```

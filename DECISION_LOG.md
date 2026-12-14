@@ -523,3 +523,20 @@ Two teammates reviewed Assignments 1-7. Every point is tracked in the Docs track
   - Assignment 12 now names both exceptions to the 71-98% range: D'Souza (55-58%) and `truthsocial`, whose single post all ten top likers liked (Leslie's review, 14 Dec).
   - Plain typing everywhere outside code and outputs: dashes, minus signs, ellipses, middle dots and curly quotes are plain characters, arrows outside the data-flow diagrams are `->`, and two clauses joined by a semicolon are two sentences.
 - **Changes:** the files above, text only. Part 1 isn't handed in yet, so nothing goes in `CHANGES_after_Part1.md`.
+
+## 14 Dec 2026: Assignment 19
+
+### L-25: Our own MDX query: engagement against share of posts (Leslie's question, rebuilt)
+- **Rule (Q19):** per known year and category, the share of the year's posts, the share of the year's engagement, and the engagement index (one over the other). Posts = the cube's `Posts` measure, engagement = its `Engagement` measure, year = the year of the event. The year totals include the Unknown category, as the *All* member does. Q2 gives the same without repeats, Q3 the totals, Q4 the indexes of 2022-2024 side by side. The SQL check gives the same (C1-C4) and two readings for the report that the cube can't give: without the retruths with copied counters (C5, L-13) and by the year the post was created (C6, W16).
+- **Where it comes from:** Leslie proposed the question and a first version: engagement events divided by `CR` events, per year and category, with its SQL check. We reviewed it together on 14 Dec and kept the question. What we changed, and why:
+  - The denominator is the `Posts` measure (890,277), not the `CR` events (1,034,697): those also count the 144,420 repeated creations of merged post ids (L2).
+  - Engagement per post can't be compared across years: it falls in 2023 and 2024 mostly because less was collected (Assignment 17). Within one year both shares come from the same collection, so the index compares the categories fairly, and 1 is that year's average.
+  - The year is the event's date for both engagement and posts. A like given in 2023 on a 2022 post counts in 2023 (as in Assignment 16), so C6 gives the reading by the post's creation year.
+  - No text's high value is mostly the copied counters (94.8% of its likes, L-14), so C5 shows it without them.
+- **Evidence (14 Dec, the sample):** the sample events of `dw_csv` loaded into SQLite. C1, C2, C5 and C6 equal a separate Python computation of the definitions (70 rows each, every value), C3's years add up to all the sample's posts and engagement, and C4 equals C1's 2022 and 2024 indexes. **Run on the server (14 Dec):** Q1 = C1 and Q2 = C2 on all 42 rows, Q4 = C4 on all 14, Q3 = C3 on all 5; Q3 matches Assignment 14's C4 and C5 (890,277 posts, 38,422,890 engagement events), and C6's years add up to the same 38,422,890.
+  - 2022: Election 2.20, Campaign 2.03, Justice 1.79, Media 1.52 ... Community 0.50, Culture 0.49, Reactions 0.36; No text 13.02, but 1.14 without the copied counters (C5).
+  - 2024: Community and greetings 1.69, Media 1.44, Election 1.17; Campaign and candidates 0.97 with 32.17% of the posts; Reactions 0.58, Culture 0.55.
+  - Without repeats (Q2) and by creation year (C6), 2022 and 2024 keep the same picture. 2023 does not (Community 2.14 by the like's date, 1.08 by the post's), so the report compares 2022 with 2024.
+  - Of the 144,420 repeated creations, 142,856 are dated 2024 (Q3: events - engagement - posts), so the first version's 2024 values were cut almost in half.
+- **Course source:** project text, Assignment 19 (a non-trivial query, justified analytically); the MDX lessons (a tuple with the *All* member for a share of a total, `Generate`, `Order`, `NonEmpty`); DSS I lesson 16 (`SUM(...) OVER (PARTITION BY ...)` for shares, used in the check).
+- **Changes:** `Assignment 19/` (query, check, README); `DECISIONS.md` Q19; the root README (index row 19).
