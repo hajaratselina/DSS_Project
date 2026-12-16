@@ -540,3 +540,26 @@ Two teammates reviewed Assignments 1-7. Every point is tracked in the Docs track
   - Of the 144,420 repeated creations, 142,856 are dated 2024 (Q3: events - engagement - posts), so the first version's 2024 values were cut almost in half.
 - **Course source:** project text, Assignment 19 (a non-trivial query, justified analytically); the MDX lessons (a tuple with the *All* member for a share of a total, `Generate`, `Order`, `NonEmpty`); DSS I lesson 16 (`SUM(...) OVER (PARTITION BY ...)` for shares, used in the check).
 - **Changes:** `Assignment 19/` (query, check, README); `DECISIONS.md` Q19; the root README (index row 19).
+
+## 16 Dec 2026: Assignment 20
+
+### L-26: The dashboard on the reaction to 13 July 2024
+- **Rule (Q20):** one Power BI page, a live connection to the cube (`Group_ID_21_Cube`), no DAX. A daily line chart of likes, retruths and replies (June-July 2024), engagement by hour on 12-14 July, each category's share of each day's engagement (29 June - 21 July), two cards (13-19 July and the week before), and a note with the two events, the 20:00 drop and the events left out. `Assignment20_check.sql` gives every visual's numbers in plain SQL (C1-C4, C6) plus the category shares before and during the week for the report (C5).
+- **Where it comes from:** Leslie built a first version on 15 Dec: Power BI connected to the warehouse, the week of 13-19 July, cards, a daily chart, a doughnut of the three event types, engagement by category, and a map of places mentioned in post text (`text_places.csv`, joined to `DIM_POST_IS`). We rebuilt it on 16 Dec, keeping her week and her cards:
+  - A baseline: one week on its own can't show a reaction, so the charts start before 13 July and the cards compare with the week before.
+  - The hour: the shooting has a known time, so engagement by hour on 12-14 July shows the immediate reaction.
+  - The categories as shares of each day, so the shift between topics shows, not just which topics are large.
+  - No map: the places come from a file outside the warehouse, describe what posts mention rather than where anyone is, and say nothing about the reaction. Her README already noted that its cross-filtering was not checked.
+  - Both events named, as L-04 decided; the cube's measures instead of report measures, so the numbers match A14-A19.
+- **Evidence (16 Dec, `Assignment20_check.sql` on the server and the exported page):**
+  - C1 equals the daily chart: 13 July 22,798 likes, 10,942 retruths, 4,261 replies (41,803 events with the creations, as L-04); 18 July 43,655, 22,225 and 8,400 (78,224 events). Engagement 406,148 in 13-19 July, 244,303 in 6-12 July (+66%), 166,407 in 29 June - 5 July.
+  - C2 equals the hourly chart: 13 July is below 12 July in every hour until 17:00, then 2,761 at 18:00 and 8,477 at 19:00.
+  - C3: over the other 59 days of June-July, 19:00 averages 2,011 and 20:00 937; 20:00 is below 19:00 on 53 of them. 20:00 US Eastern is 00:00 UTC, so the drop comes from how the events were stored (UTC days, D2), not from behaviour.
+  - C4 equals the category chart; C5: Campaign and candidates 16.59% -> 27.51% of the engagement, Community and greetings 26.02% -> 30.41%, Election and January 6 5.21% -> 2.07%, Biden, Democrats and the left 18.12% -> 8.19%.
+  - C6: 164,349 engagement events on posts created in 13-19 July have the unknown date (729,844 in all), so the week's reaction is larger than shown.
+- **Course source:** project text, Assignment 20; lesson 24 (Power BI: a live connection to SSAS uses the cube's measures and hierarchies; slicers and cross-filtering); LDS guide 9.1 (state what is left out).
+- **Changes:** `Assignment 20/` (report, PDF, check, README); `DECISIONS.md` Q20 (Q21 keeps the rest of the old Q20-21 row); the root README (index row 20, folder tree).
+
+### Considered and not changed
+- **A geographic dimension in the cube** (Leslie, 15 Dec): not added. No event has a location, places mentioned in post text say nothing about where anyone is, and adding a dimension would change the schema, the load and the cube on the day the database locks.
+- **A marker line at 13 July on the daily chart:** Power BI draws such lines only on a numeric or date axis, and the cube's Day is a text label, so the note names the dates instead.
