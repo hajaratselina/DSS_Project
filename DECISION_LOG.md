@@ -541,7 +541,7 @@ Two teammates reviewed Assignments 1-7. Every point is tracked in the Docs track
 - **Course source:** project text, Assignment 19 (a non-trivial query, justified analytically); the MDX lessons (a tuple with the *All* member for a share of a total, `Generate`, `Order`, `NonEmpty`); DSS I lesson 16 (`SUM(...) OVER (PARTITION BY ...)` for shares, used in the check).
 - **Changes:** `Assignment 19/` (query, check, README); `DECISIONS.md` Q19; the root README (index row 19).
 
-## 16 Dec 2026: Assignment 20
+## 16 Dec 2026: Assignments 20 and 21
 
 ### L-26: The dashboard on the reaction to 13 July 2024
 - **Rule (Q20):** one Power BI page, a live connection to the cube (`Group_ID_21_Cube`), no DAX. A daily line chart of likes, retruths and replies (June-July 2024), engagement by hour on 12-14 July, each category's share of each day's engagement (29 June - 21 July), two cards (13-19 July and the week before), and a note with the two events, the 20:00 drop and the events left out. `Assignment20_check.sql` gives every visual's numbers in plain SQL (C1-C4, C6) plus the category shares before and during the week for the report (C5).
@@ -560,6 +560,21 @@ Two teammates reviewed Assignments 1-7. Every point is tracked in the Docs track
 - **Course source:** project text, Assignment 20; lesson 24 (Power BI: a live connection to SSAS uses the cube's measures and hierarchies; slicers and cross-filtering); LDS guide 9.1 (state what is left out).
 - **Changes:** `Assignment 20/` (report, PDF, check, README); `DECISIONS.md` Q20 (Q21 keeps the rest of the old Q20-21 row); the root README (index row 20, folder tree).
 
-### Considered and not changed
+### Considered and not changed (Assignment 20)
 - **A geographic dimension in the cube** (Leslie, 15 Dec): not added. No event has a location, places mentioned in post text say nothing about where anyone is, and adding a dimension would change the schema, the load and the cube on the day the database locks.
 - **A marker line at 13 July on the daily chart:** Power BI draws such lines only on a numeric or date axis, and the cube's Day is a text label, so the note names the dates instead.
+
+### L-27: The dashboard on Donald Trump's activity: his posts of 2022
+- **Rule (Q21):** one Power BI page, a live connection to the cube, no DAX, filtered to 2022. Posts and engagement on his posts by month, his posts by category and month, his posts by hour, two small tables (his posts, the engagement on them and likes per post; likes per post on all posts), and a note. Tables instead of cards, because the cards rounded the numbers (1K for 1,237) and the new Card visual offers no way to switch it off. `Assignment21_check.sql` gives every visual's numbers in plain SQL (C1-C4, C8, C9) and the limits of the data (C5-C7).
+- **Why 2022 and why only his posts:**
+  - The server has his 1,237 posts of 2022 and 24 of 2024, all with events; his 35,190 ARFF posts (2025-2026) have none (C6). So 2022 is the period where his activity can be followed; 2024 is one line in the note.
+  - The events with Trump as the acting user (1,062,790 likes, 401,491 retruths and 136,302 replies in 2022) are 90% repeats, on about 103,000 different posts for the likes (C7). They come from how the events were generated (D4b; he is the second most active account of September 2022 in Assignment 15), not from what he did, so they are left out.
+- **Evidence (16 Dec, `Assignment21_check.sql` on the server and the exported page):**
+  - C4, C9: 1,237 posts of 761,250 (0.16%) with 5,895,853 of 34,302,525 engagement events (17.2%); 4,766.25 engagement per post against 45.06, 3,300.49 likes per post against 30.14.
+  - C1: posts by month 1, 0, 7, 197, 193, 258, 389, 177, 15 (February-October); his share of all engagement 10.3% in May, 24.3% in August.
+  - C8: Justice, FBI and conspiracy theories 7, 15 and 11 posts in May-July, 70 of 389 in August (the FBI search at Mar-a-Lago, 8 August), 21 in September; Election and January 6 largest in June and July (37, 42), the months of the January 6 committee hearings.
+  - C2: 14.1% of his posts at 7-8 am against 6.9% of all posts, 7.7% at 9 pm against 4.4%; 5.7% at night (0-6) against 10.1%.
+  - C5: none of his posts has copied counters. C6: 16,346 engagement events on his 2024 posts have the unknown date.
+  - Every visual equals its check; the two tables equal C4 and C9.
+- **Course source:** project text, Assignment 21; lesson 24 (Power BI on a live SSAS connection, filters per visual); LDS guide 9.1 (state what is left out).
+- **Changes:** `Assignment 21/` (report, PDF, check, README); `DECISIONS.md` Q21; the root README (index row 21, folder tree).

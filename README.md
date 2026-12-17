@@ -32,7 +32,7 @@ Each folder has a README that opens with the question and the answer, then the m
 | 18 | [Seasons above the previous year's average (MDX)](Assignment%2018/) | `Assignment18_query.mdx`; check `Assignment18_check.sql` | 46 season-category pairs, from Winter 2023 (3) to Summer 2024 (all 14); equal to SQL |
 | 19 | [Which topics get more engagement than their share of the posts (MDX)](Assignment%2019/) | `Assignment19_query.mdx`; check `Assignment19_check.sql` | engagement index per year and category (share of engagement / share of posts), Leslie's question; politics led in 2022 (Election 2.20, Campaign 2.03), Community and greetings in 2024 (1.69), Campaign 0.97 with 32% of the posts; equal to SQL |
 | 20 | [Reaction to the shooting of 13 July 2024 (Power BI)](Assignment%2020/) | `Assignment20_dashboard.pbix` (and `.pdf`); check `Assignment20_check.sql` | engagement in 13-19 July 66% above the week before; 8,477 in the hour after the shooting, 4.2 times the usual; Campaign 16.6% -> 27.5% of the engagement, Biden 18.1% -> 8.2%; equal to SQL |
-| 21 | Dashboard: Trump's activity | | Part 2 |
+| 21 | [Donald Trump on Truth Social, 2022 (Power BI)](Assignment%2021/) | `Assignment21_dashboard.pbix` (and `.pdf`); check `Assignment21_check.sql` | 1,237 posts (0.16% of 2022's) with 17% of the engagement, 3,300 likes per post against 30; peak in August 2022, when Justice and FBI became 18% of his posts; equal to SQL |
 
 **Final check:** we ran every check script of Assignments 3 and 7-18 (SQL and MDX) again on the final database and cube. Every result matched the one in its README. Each README ends with a *Final check* section ([`DECISION_LOG.md`](DECISION_LOG.md) L-23).
 
@@ -88,6 +88,7 @@ We build a data warehouse on posts, users and events (likes, retruths, replies a
 ├── Assignment 14/         the datacube (the SSAS project Assignment14_SSAS, SQL and MDX checks, README)
 ├── Assignment 15-19/     MDX queries on the cube (query, SQL check, README each)
 ├── Assignment 20/         Power BI dashboard on the reaction to 13 July 2024 (report, PDF, SQL check, README)
+├── Assignment 21/         Power BI dashboard on Donald Trump's posts in 2022 (report, PDF, SQL check, README)
 ├── cleaned/               cleaned files (small ones as CSV, large ones zipped) + README
 └── CHANGES_after_Part1.md     changes to the Part 1 code after Part 1 is handed in
 ```
