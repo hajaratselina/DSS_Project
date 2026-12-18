@@ -34,7 +34,7 @@ Each folder has a README that opens with the question and the answer, then the m
 | 20 | [Reaction to the shooting of 13 July 2024 (Power BI)](Assignment%2020/) | `Assignment20_dashboard.pbix` (and `.pdf`); check `Assignment20_check.sql` | engagement in 13-19 July 66% above the week before; 8,477 in the hour after the shooting, 4.2 times the usual; Campaign 16.6% -> 27.5% of the engagement, Biden 18.1% -> 8.2%; equal to SQL |
 | 21 | [Donald Trump on Truth Social, 2022 (Power BI)](Assignment%2021/) | `Assignment21_dashboard.pbix` (and `.pdf`); check `Assignment21_check.sql` | 1,237 posts (0.16% of 2022's) with 17% of the engagement, 3,300 likes per post against 30; peak in August 2022, when Justice and FBI became 18% of his posts; equal to SQL |
 
-**Final check:** we ran every check script of Assignments 3 and 7-18 (SQL and MDX) again on the final database and cube. Every result matched the one in its README. Each README ends with a *Final check* section ([`DECISION_LOG.md`](DECISION_LOG.md) L-23).
+**Final check:** we ran every check script of Assignments 3 and 7-18 (SQL and MDX) again on the final database and cube. Every result matched the one in its README. Each README ends with a *Final check* section ([`DECISION_LOG.md`](DECISION_LOG.md) L-23). Assignments 19-21 were run and checked against their SQL scripts on 14 and 16 Dec (L-25 to L-27).
 
 Every SSIS assignment (8-13) also runs on the small `_python` tables, for checking by hand (Assignments 9-13 against a Python computation of the same result), and has a plain-SQL check script (`AssignmentN_check.sql`) whose numbers match the package's.
 
@@ -90,6 +90,7 @@ We build a data warehouse on posts, users and events (likes, retruths, replies a
 ├── Assignment 20/         Power BI dashboard on the reaction to 13 July 2024 (report, PDF, SQL check, README)
 ├── Assignment 21/         Power BI dashboard on Donald Trump's posts in 2022 (report, PDF, SQL check, README)
 ├── cleaned/               cleaned files (small ones as CSV, large ones zipped) + README
+├── report/                the report: LaTeX source (Overleaf) and its figures
 └── CHANGES_after_Part1.md     changes to the Part 1 code after Part 1 is handed in
 ```
 
@@ -112,7 +113,7 @@ The full list, with reasons, is in [`DECISIONS.md`](DECISIONS.md). In short:
 - **Python, Assignments 4-6:** the standard library, plus `pyodbc` (the database driver, ODBC Driver 18) for Assignments 5 and 6. The database password is never stored in the repository.
 - **Python, post categories (Assignment 2):** pandas, scikit-learn and mlxtend (any package is allowed there, and the code isn't reused later).
 - **Jupyter notebooks** for every Python assignment (1, 2, 4, 5, 6).
-- **SQL Server (SSMS)** for the warehouse and the read-only check scripts; **SSIS** for the load (Assignment 7) and the queries (Assignments 8-13); **SSAS** for the cube (Assignment 14, Part 1); **MDX** and the dashboards in Part 2.
+- **SQL Server (SSMS)** for the warehouse and the read-only check scripts; **SSIS** for the load (Assignment 7) and the queries (Assignments 8-13); **SSAS** for the cube (Assignment 14, Part 1); **MDX** for Assignments 15-19; **Power BI Desktop**, with a live connection to the cube, for the dashboards (Assignments 20-21). The report is written in LaTeX (Overleaf).
 - **SSIS projects and the password:** the repository holds none. The committed projects and packages are *DontSaveSensitive*. To run one, set the project **and its packages** to *EncryptSensitiveWithUserKey* and save the password in `DW.conmgr`; before committing, set them all back to *DontSaveSensitive* (Assignment 7-13 READMEs).
 - **SSAS project and the password (Assignment 14):** Visual Studio needs the *Analysis Services Projects* extension. `DW.ds` is committed without the password (`PasswordRemoved`). Type it in `DW.ds` only to deploy. Visual Studio then rewrites `DW.ds` and the `.dwproj` (no password, but a changed connection string): undo both with `git restore` before committing (Assignment 14 README).
 - **SSIS output files (Assignments 8-13):** each package writes to `@[$Project::OutputFolder]`, a parameter in `Project.params` that each of us sets to the `results` folder of our own copy. Visual Studio also saves the last value of that expression (the default, `C:\Users\hajar\GitHub\LDS-repo\...`) inside each file connection; that saved value is never used, because the expression is evaluated again at every run.

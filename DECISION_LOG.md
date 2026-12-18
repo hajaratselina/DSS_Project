@@ -578,3 +578,12 @@ Two teammates reviewed Assignments 1-7. Every point is tracked in the Docs track
   - Every visual equals its check; the two tables equal C4 and C9.
 - **Course source:** project text, Assignment 21; lesson 24 (Power BI on a live SSAS connection, filters per visual); LDS guide 9.1 (state what is left out).
 - **Changes:** `Assignment 21/` (report, PDF, check, README); `DECISIONS.md` Q21; the root README (index row 21, folder tree).
+
+## 18 Dec 2026: The report
+
+### L-28: MDX headers and the report's sources in the repository
+- **What happened:**
+  - The query files of Assignments 15-18 now open like Assignment 19's: the title, the server and database, the reading each query implements (with its DECISIONS and log entries) and the SQL check it matches. Assignment 16's header states that Q1 counts a file every time it is used and Q2 each file once, and that switching is switching the measure, as the project text asks. Only comment lines changed: the code, with comments stripped, is the same as before.
+  - `report/` holds the report's LaTeX source and figures. The star schema is redrawn from the column list of the Assignment 3 README (`schema_v6.dot`), because the SSMS diagram is too small to read on a page. The cube screenshots (structure, Date hierarchies, calculations) come from the Visual Studio project, opened without changes. The data source view is also drawn from `DW_IS.dsv` (`cube_dsv.dot`) but is not used in the report: the cube-structure screenshot already shows it.
+  - The root README names the `report/` folder and Power BI, and says when Assignments 19-21 were checked.
+- **Changes:** the four query files (comments only); `report/`; the root README. No result changed. A15-A18 are Part 2 code, so nothing goes in `CHANGES_after_Part1.md`.

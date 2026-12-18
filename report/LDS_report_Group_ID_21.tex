@@ -151,35 +151,165 @@ W16 & \textit{[no bridge tables, indicators instead]} & \textit{[...]} \\
 % =====================================================================
 % Data source view, dimensions and hierarchies (Calendar, Seasons, Day part), User in two roles,
 % measures and calculated measures, the review and the ten checks equal to SQL.
-\shot{figures/cube_dsv.pdf}{0.55}{Data source view of the cube \file{TruthSocial} (drawn from \file{DW_IS.dsv}): seven tables, the user table in two roles (actor, author); \textit{f} marks the named calculations. No post table (W16).}{fig:dsv}
 \shot{figures/cube_structure.png}{0.75}{Cube structure: the measure group on \file{FACT_EVENTS_IS} and the dimensions (User in two roles).}{fig:cubestructure}
 \shot{figures/cube_date_hierarchies.png}{0.6}{The Date dimension: the Calendar and Seasons hierarchies and their attribute relationships.}{fig:datehier}
 \shot{figures/cube_calculations.png}{0.6}{The calculated measures in the cube's calculation script.}{fig:calc}
 \textit{[Steps of the creation, the hierarchies, the measures, the checks.]}
 
 % =====================================================================
-\section{MDX queries (Assignments 15-19)}% about 1.5 pages
+\section{MDX queries (Assignments 15-19)}
 % =====================================================================
-\subsection{Events per account and month (15)} \textit{[...]}
+Each query has an MDX file whose header states the reading it implements, a read-only SQL check on the
+\file{_IS} tables, and a README. Every result below is equal in MDX and SQL. Two traits of the cube shape all
+queries: the \textit{Unknown} members (key $-1$) sort first, so \texttt{PrevMember} or \texttt{ParallelPeriod} on 2022
+would land on them, and the events of 2023 are few, because the server's events come from two collections (2022 and
+the 2024 election).
+
+\subsection{Events per account and month (15)}
+\textbf{Reading.} The account is the acting user (the Actor role), with linked ids counted as one account (W5,
+L-10); events are all types, repeats counted (D4b); months by the event's date, US Eastern (D2). For each month the
+total (the \textit{All} member of Actor) comes first, then every account, largest first (\texttt{Generate} over the
+months, \texttt{Order} within each). The 729,844 events with an unknown date are shown apart, so the totals add up.
+
+\textbf{Result.} 33 months (February 2022 to October 2024) and 844,285 account-month rows. The busiest month is
+September 2022, with 8,480,226 events by 135,861 accounts, led by TUBA1956 (551,780) and realDonaldTrump (386,076).
+Without repeats (Q2, slicer \texttt{[Flags].[Repeat].[First time]}) the month has 4,200,049 events and the leaders
+fall to about a tenth (TUBA1956 54,876): the busiest accounts are mostly repeats.
+
 \subsection{Average yearly media storage (16)}
-% The project asks: state which reading the query implements and how to change the MDX for the other.
-\textit{[Every use (Media KB) vs each file once (Media KB First Use): switch the measure.]}
-\subsection{Events per category against the previous year (17)} \textit{[coverage note]}
-\subsection{Seasons above the previous year's average (18)} \textit{[...]}
+\textbf{Reading.} The sizes (JPG 400 KB, PNG 2 MB, GIF 10 MB) are summed per post in the warehouse (W8). The year is
+the post's creation year, and only the posts with known media are kept (the 2022 truths posts, L-02), so the average
+runs over the years with such posts. \textbf{Our query counts a file every time it is used} (measure
+\texttt{Media KB}): the storage needed if every post keeps its own copy.
+
+\textbf{Result.} 75,713,536 KB, \textbf{72.21 GB}. 2022 is the only year with media data, so the average per year
+equals the grand total.
+
+\textbf{The other approach} counts each file once, on the first post that uses it: \textbf{51.82 GB}. To get it,
+only the measure changes, from \texttt{[Measures].[Media KB]} to \texttt{[Measures].[Media KB First Use]} (Q2 of
+\file{Assignment16_query.mdx}); the sets, the slicer and the average stay the same.
+
+\subsection{Events per category against the previous year (17)}
+\textbf{Reading.} Events of all types by the event's year; previous year = \texttt{PrevMember} on the Calendar
+hierarchy; change = (events $-$ previous) / previous. 2022 has no change, because its previous member is the
+\textit{Unknown} year.
+
+\textbf{Result.} 42 rows. Every category falls by 95.2-99.9\% in 2023 and rises by 804-2,269\% in 2024. These swings
+measure the two collections, not activity: 2023 has 12,740 posts against 761,250 in 2022 and 116,287 in 2024. The
+fairer reading is each category's share within a year: Campaign and candidates goes from 6.9\% of 2022's events to
+31.3\% of 2024's, while Media, news links and big tech falls from 22.3\% to 7.9\%. This is the question Assignment 19
+takes up.
+
+\subsection{Seasons above the previous year's average (18)}
+\textbf{Reading.} Season of \texttt{season\_year} $y$ (December counts with the following winter, W10). The
+reference is the average likes per category in the same season of $y-1$, found with \texttt{ParallelPeriod} on the
+Seasons hierarchy and \texttt{Avg} over the 14 categories; \texttt{Filter} keeps the categories above it and checks
+that the average is not empty (an empty cell counts as 0 in MDX).
+
+\textbf{Result.} 46 season-category pairs: Winter 2023 (3 categories), Winter 2024 (11), Spring 2024 (12), Summer 2024
+(all 14, the election collection) and Autumn 2024 (6). The largest increase is Campaign and candidates in Summer 2024,
+541,125 likes against an average of 1,964.71 a year earlier. The same coverage effect drives it.
+
 \subsection{Our query: engagement against share of posts (19)}
-% The project asks to justify it analytically. Use the report draft's A19 section.
-\textit{[The index, why it matters, the 2022-2024 table.]}
+\textbf{The question} (Leslie's, rebuilt, L-25). In each year, which categories get more engagement (likes,
+retruths, replies) than their share of the posts would give them, and did that change from 2022 to 2024?
+
+\textbf{Why it matters analytically.} The earlier results leave a gap. Assignment 10 shows that categories differ a
+lot in likes per post, but over the whole period; Assignment 17 shows shares of events moving from 2022 to 2024, but
+counts follow the collections; Assignment 13 shows engagement sits in a few posts. None says whether a topic gets
+attention because it is posted a lot or because each post gets more. Raw engagement per post cannot answer that across
+years (45.06 in 2022, 14.78 in 2023, 27.54 in 2024), but within one year both shares come from the same collection,
+so an index compares the categories on equal terms. For decision support, it shows that volume and engagement per post
+can move in opposite directions.
+
+\textbf{Reading.} Index = (category's share of the year's engagement) / (its share of the year's posts), so 1 is the
+year's average. Posts = the cube's \texttt{Posts} measure (890,277 counted creations, not the 1,034,697 creation
+events, L2). In short, with the year's totals taken from the \textit{All} member of Category:
+{\small
+\begin{verbatim}
+MEMBER [Measures].[Engagement Index] AS
+  ( [Measures].[Engagement] / ( [Measures].[Engagement], [Category].[Category].[All] ) )
+  / ( [Measures].[Posts]    / ( [Measures].[Posts],      [Category].[Category].[All] ) )
+\end{verbatim}
+}
+
+\begin{table}[H]\centering\small
+\caption{Engagement index by category, 2022 and 2024 (Q4 = C4 of the SQL check; the full table has all 14).}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Category & Share of posts 2022 & Share of posts 2024 & Index 2022 & Index 2024 \\
+\midrule
+Election and January 6 & 3.13\% & 2.88\% & 2.20 & 1.17 \\
+Campaign and candidates & 3.41\% & 32.17\% & 2.03 & 0.97 \\
+Justice, FBI and conspiracy theories & 4.61\% & 8.19\% & 1.79 & 0.95 \\
+Media, news links and big tech & 14.81\% & 5.66\% & 1.52 & 1.44 \\
+Biden, Democrats and the left & 6.19\% & 13.34\% & 1.50 & 0.72 \\
+Community and greetings & 4.84\% & 11.59\% & 0.50 & 1.69 \\
+Reactions & 18.90\% & 3.03\% & 0.36 & 0.58 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Result.} In 2022 the political and news topics got more than their share; by 2024 most of that edge was
+gone. Campaign and candidates grew to a third of the posts but got only about the average per post (0.97), and
+Community and greetings rose from 0.50 to 1.69. The picture holds without repeats and by the year the post was created
+(SQL C6). Two readings need care: No text's 13.02 in 2022 comes from the retruths with copied counters (1.14 without
+them, L-13), and 2023 changes with the reading by creation year, so the comparison is 2022 against 2024.
 
 % =====================================================================
-\section{Dashboards (Assignments 20-21)}% about 1.5 pages: a screenshot and why it is interesting
+\section{Dashboards (Assignments 20-21)}
 % =====================================================================
+Both dashboards are Power BI pages with a live connection to the cube, so they use its measures and hierarchies as
+they are (no DAX) and every number matches the MDX queries and a read-only SQL check
+(\file{Assignment20_check.sql}, \file{Assignment21_check.sql}).
+
 \subsection{The reaction to 13 July 2024 (20)}
 \shot{figures/A20_dashboard.png}{1.0}{Reaction to the shooting of 13 July 2024 (Power BI, live connection to the cube).}{fig:a20}
-\textit{[Why this event, what the dashboard shows, the 20:00 note.]}
+
+\textbf{Why this event.} On 13 July 2024 Donald Trump survived an assassination attempt at a rally in Butler, Pennsylvania (18:11 US Eastern), and the Republican
+National Convention followed on 15-18 July. In 2024, 15-19 July are five of the six busiest days on the server
+(L-04). It is also the one event in the data with a known time to the minute, so the reaction can be followed hour by
+hour. The two events overlap, so the dashboard names both.
+
+\textbf{Why it is interesting.} A count for one week cannot show a reaction, so every visual has a baseline:
+\begin{itemize}
+  \item \textbf{Volume.} Engagement (likes, retruths, replies) in 13-19 July was 406,148, 66\% above the week before
+        (244,303). The busiest day is 18 July, the last day of the convention (74,280).
+  \item \textbf{The hour after the shooting.} 13 July is below 12 July in every hour until 17:00, then reaches 8,477
+        at 19:00, 4.2 times the June-July average for that hour (2,011).
+  \item \textbf{What people engaged with.} Campaign and candidates went from 16.6\% to 27.5\% of the engagement, and
+        Biden, Democrats and the left fell from 18.1\% to 8.2\%. Election and January 6 fell too (5.2\% to 2.1\%):
+        the reaction was about the candidate, not the election in general.
+\end{itemize}
+
+\textbf{Reading it right.} Engagement drops at 20:00 US Eastern on 53 of the other 59 days of June-July: 20:00 is
+00:00 UTC, and the server stores these events in UTC (D2), so that drop comes from the collection, not from behaviour.
+164,349 more engagement events on posts of that week have an unknown date (L-01) and drop out of the date filters, so
+the reaction is larger than shown.
 
 \subsection{Donald Trump on Truth Social, 2022 (21)}
 \shot{figures/A21_dashboard.png}{1.0}{Donald Trump's posts in 2022 (Power BI, live connection to the cube).}{fig:a21}
-\textit{[Why 2022, reach, topics against the news, daily rhythm, what is left out.]}
+
+\textbf{Why 2022.} The server has events for 2022-2024 only. Trump has 1,237 posts of 2022 and 24 of 2024 in the
+warehouse, and his 35,190 archive posts of 2025-2026 have no events, so 2022 is the period where his activity can be
+followed. It covers his return to posting (April), the January 6 committee hearings (June-July) and the FBI search at
+Mar-a-Lago (8 August).
+
+\textbf{Why it is interesting.} It measures his reach against the platform and follows his topics against the news:
+\begin{itemize}
+  \item \textbf{Reach.} His posts are 0.16\% of 2022's posts but get 17\% of its engagement (5,895,853 events):
+        3,300 likes per post against 30 for all users. His share of all engagement grows from 10\% in May to 24\% in
+        August.
+  \item \textbf{Topics follow the news.} Justice, FBI and conspiracy theories is 7-15 of his posts a month in May-July,
+        then 70 of 389 in August (18\%), after the FBI search. Election and January 6 is largest in June and July
+        (37 and 42 posts), the months of the hearings. These are matches in time, not measures of cause.
+  \item \textbf{His own rhythm.} He posts more than other users at 7-8 am (14.1\% of his posts against 6.9\%) and at
+        9 pm, and less late at night. Post times come from the post ids, so they are exact (D1).
+\end{itemize}
+
+\textbf{What is left out.} The events with Trump as the acting user (1,062,790 likes in 2022, 90\% of them repeats,
+on about 103,000 different posts) come from how the events were generated (D4b), not from what he did, so the
+dashboard shows his posts and the reactions to them. None of his posts has copied counters (L-13).
 
 % =====================================================================
 \section{Limitations and further work}% about 0.25 page
