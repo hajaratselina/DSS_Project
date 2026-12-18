@@ -1,0 +1,192 @@
+% LDS project report, Group ID 21 -- Overleaf template (format and outline)
+% Compile with pdfLaTeX. Upload the university logo as unipi_logo.png and the screenshots into a folder figures/.
+% Missing images show as grey boxes, so the file compiles from the start.
+% Page budget: 10 pages in all (the numbers in each section are a guide). Body text stays at 11 pt.
+
+\documentclass[11pt,a4paper]{article}
+
+% ---------- Page and fonts ----------
+\usepackage[a4paper,top=2cm,bottom=2cm,left=2.2cm,right=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+% ---------- Tables, figures, colours ----------
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf,skip=4pt]{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=1.2em}
+
+% ---------- Headings: compact, to save space ----------
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{unipiblue}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+
+% ---------- Header and footer ----------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small LDS project, Group ID 21}
+\fancyhead[R]{\small Truth Social events data warehouse}
+\fancyfoot[C]{\small \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---------- Links ----------
+\usepackage[colorlinks=true,linkcolor=unipiblue,urlcolor=unipiblue,citecolor=unipiblue]{hyperref}
+
+\definecolor{unipiblue}{RGB}{0,51,102}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+% A figure that shows a grey placeholder box until the image is uploaded.
+% Usage: \shot{figures/file.png}{width as a fraction of the line}{caption}{label}
+\newcommand{\shot}[4]{%
+  \begin{figure}[H]\centering
+  \IfFileExists{#1}{\includegraphics[width=#2\linewidth]{#1}}%
+    {\fcolorbox{gray}{gray!10}{\parbox[c][0.28\linewidth][c]{#2\linewidth}{\centering\small\color{gray} Screenshot: \texttt{\detokenize{#1}}}}}%
+  \caption{#3}\label{#4}
+  \end{figure}}
+
+% A short reference to the repository: file names in typewriter, no hyphenation trouble.
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+
+\begin{document}
+
+% =====================================================================
+% Title block (on page 1, not a separate title page, to save a page)
+% =====================================================================
+\begin{minipage}[c]{0.22\linewidth}
+  \IfFileExists{unipi_logo.png}{\includegraphics[width=\linewidth]{unipi_logo.png}}%
+    {\fcolorbox{gray}{gray!10}{\parbox[c][2.2cm][c]{0.9\linewidth}{\centering\small\color{gray} UniPi logo}}}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.74\linewidth}
+  \raggedleft
+  {\small University of Pisa, MSc in Data Science}\\[2pt]
+  {\small Decision Support Systems (801AA), Module II: Laboratory of Data Science, a.y. 2026/27}\\[8pt]
+  {\LARGE\bfseries\color{unipiblue} Truth Social Events Data Warehouse}\\[4pt]
+  {\normalsize Project report, Group ID 21}\\[4pt]
+  {\small Selina Hajarat, Diandra Chioze, Leslie Azucena Zamora Huamancha}\\[2pt]
+  {\small Repository: \url{https://github.com/hajaratselina/DSS_Project}}
+\end{minipage}
+
+\vspace{6pt}\hrule\vspace{6pt}
+
+% =====================================================================
+\section{Introduction and data}% about 0.5 page
+% =====================================================================
+% What: the dataset (posts, users, follow graph, the provided events sample), the server's events table
+% (39,457,587 events, 2022-2024 only), the two copies of the warehouse (_python, _IS), Group_ID_21_DB.
+% How the repository is organised (one folder per assignment, DECISIONS.md, DECISION_LOG.md).
+% Sources: root README (index), DECISIONS.md D6, Assignment 03 README.
+
+\textit{[One paragraph on the data and the goal, one on how the work is organised.]}
+
+% =====================================================================
+\section{Assumptions}% about 2 pages: the project asks for them; DECISIONS.md is the source
+% =====================================================================
+% Keep it to the choices that change results. One short paragraph per group, or the table below.
+% Reading the data: D1 (placeholder dates -> unknown date, L-01), D2 (US Eastern keys, L-07), D3 (likes = LI events),
+%   D4a/L-13 (retruths with copied counters: flagged, second result), D4b (repeats counted and flagged), D6.
+% Warehouse: W1-W2 (one fact per event), W5 (twin accounts linked), W8 (media: two readings), W10 (seasons, night),
+%   W16 (schema v5 simplification: what was dropped and why), W17 (junk dimension DIM_FLAGS).
+% Loading: L2 (merged post ids, repeated creations), L3 (the SQL exceptions in SSIS and why), L4 (chunked load).
+% Queries: Q8-Q21 readings, one line each where the project text left room.
+
+\begin{table}[H]\centering\small
+\caption{The assumptions that change results (full list and reasons in \file{DECISIONS.md}).}
+\begin{tabularx}{\linewidth}{@{}l X X@{}}
+\toprule
+Code & Assumption & Why \\
+\midrule
+D1 & \textit{[placeholder dates get the unknown date]} & \textit{[...]} \\
+D2 & \textit{[US Eastern date and hour keys]} & \textit{[...]} \\
+D4b & \textit{[repeated events counted and flagged]} & \textit{[...]} \\
+L-13 & \textit{[retruths with copied counters: second result]} & \textit{[...]} \\
+W16 & \textit{[no bridge tables, indicators instead]} & \textit{[...]} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+\section{Data preparation and the warehouse (Assignments 1-7)}% about 1.5 pages
+% =====================================================================
+\subsection{Cleaning and post categories (1-2)}
+% A1: what was cleaned and the three findings that shaped everything (merged posts, placeholder times,
+% generated events with repeats). A2: 14 categories, how they were made, the human check of 50 labels by all
+% three of us (66% fit, 84% fit or arguable), the AI-assisted reading of 200 as a second check.
+\textit{[...]}
+
+\subsection{Schema (3)}
+\shot{figures/schema_v6.pdf}{0.85}{Star schema v6 (the \file{_IS} copy, main columns): one fact table of events and its seven dimension tables.}{fig:schema}
+\textit{[Grain, dimensions, the junk dimension, what v5 simplified.]}
+
+\subsection{CSV export, Python load, download and SSIS load (4-7)}
+% A4 one CSV per table; A5 the _python load (pyodbc, batches); A6 the 5% download (event_id \% 20 = 0);
+% A7 the SSIS load of 39,457,587 events in 20 chunks, the SQL exceptions, the checks against the server.
+\textit{[...]}
+
+% =====================================================================
+\section{Queries in SSIS (Assignments 8-13)}% about 2 pages: one short result per query
+% =====================================================================
+% For each: the reading (one line), the result (a number or a 3-5 row table), the check (equal to SQL).
+% A11: the project asks to document the edge cases in the report (one post, sd 0, ...).
+% A12 and A13 are our own questions: say why each is interesting (the project asks for it).
+\subsection{Night-day score (8)} \textit{[...]}
+\subsection{Cumulative likes per category and month (9)} \textit{[...]}
+\subsection{Category average against the others (10)} \textit{[...]}
+\subsection{Trending and flopping, and reposts of Trump (11)} \textit{[edge cases]}
+\subsection{Accounts with a million followers (12)} \textit{[why it is interesting]}
+\subsection{Engagement concentration (13)} \textit{[why it is interesting]}
+
+% =====================================================================
+\section{The datacube (Assignment 14)}% about 1 page: the project asks to document the creation process
+% =====================================================================
+% Data source view, dimensions and hierarchies (Calendar, Seasons, Day part), User in two roles,
+% measures and calculated measures, the review and the ten checks equal to SQL.
+\shot{figures/cube_dsv.pdf}{0.55}{Data source view of the cube \file{TruthSocial} (drawn from \file{DW_IS.dsv}): seven tables, the user table in two roles (actor, author); \textit{f} marks the named calculations. No post table (W16).}{fig:dsv}
+\shot{figures/cube_structure.png}{0.75}{Cube structure: the measure group on \file{FACT_EVENTS_IS} and the dimensions (User in two roles).}{fig:cubestructure}
+\shot{figures/cube_date_hierarchies.png}{0.6}{The Date dimension: the Calendar and Seasons hierarchies and their attribute relationships.}{fig:datehier}
+\shot{figures/cube_calculations.png}{0.6}{The calculated measures in the cube's calculation script.}{fig:calc}
+\textit{[Steps of the creation, the hierarchies, the measures, the checks.]}
+
+% =====================================================================
+\section{MDX queries (Assignments 15-19)}% about 1.5 pages
+% =====================================================================
+\subsection{Events per account and month (15)} \textit{[...]}
+\subsection{Average yearly media storage (16)}
+% The project asks: state which reading the query implements and how to change the MDX for the other.
+\textit{[Every use (Media KB) vs each file once (Media KB First Use): switch the measure.]}
+\subsection{Events per category against the previous year (17)} \textit{[coverage note]}
+\subsection{Seasons above the previous year's average (18)} \textit{[...]}
+\subsection{Our query: engagement against share of posts (19)}
+% The project asks to justify it analytically. Use the report draft's A19 section.
+\textit{[The index, why it matters, the 2022-2024 table.]}
+
+% =====================================================================
+\section{Dashboards (Assignments 20-21)}% about 1.5 pages: a screenshot and why it is interesting
+% =====================================================================
+\subsection{The reaction to 13 July 2024 (20)}
+\shot{figures/A20_dashboard.png}{1.0}{Reaction to the shooting of 13 July 2024 (Power BI, live connection to the cube).}{fig:a20}
+\textit{[Why this event, what the dashboard shows, the 20:00 note.]}
+
+\subsection{Donald Trump on Truth Social, 2022 (21)}
+\shot{figures/A21_dashboard.png}{1.0}{Donald Trump's posts in 2022 (Power BI, live connection to the cube).}{fig:a21}
+\textit{[Why 2022, reach, topics against the news, daily rhythm, what is left out.]}
+
+% =====================================================================
+\section{Limitations and further work}% about 0.25 page
+% =====================================================================
+% Generated events and repeats (D4b); copied counters (L-13); two collections, 2023 thin (A17);
+% the events with an unknown date; place names mentioned in posts were explored for A20 but not used
+% (outside the warehouse, mentions rather than locations): Leslie's idea, as promised.
+\textit{[...]}
+
+\end{document}

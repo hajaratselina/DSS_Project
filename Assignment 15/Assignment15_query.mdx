@@ -1,3 +1,16 @@
+// Assignment 15: events per account and month, and the total over all accounts (MDX)
+// SSAS: http://131.114.50.57/olap/msmdpump.dll, database Group_ID_21_Cube. Run one query at a time (select it, F5).
+//
+// The reading it implements (DECISIONS.md Q15, DECISION_LOG.md L-22):
+// - Account = the acting user (the cube's Actor role), counted per account: same_account_as if set, else the
+//   user id (W5, L-10). The unknown user is one row, Unknown, so the accounts add up to the total.
+// - Events = all event types (creations, likes, retruths, replies), repeats counted as given (D3, D4b).
+// - Month = the month of the event's date, US Eastern (D2). The 729,844 events with an unknown date are left
+//   out of the months and shown apart in Q3.
+// - Overall total = the All member of Actor > Account, listed first in each month.
+// - Q2 gives the same without repeats (D4b: results that compare users are also given without them).
+// Q3 = C1 and Q4 = C2 of Assignment15_check.sql; C3 gives the row count of Q1.
+
 // Q1. Main result: for each month, the total over all accounts (Actor = All), then every account
 //     with events in that month, largest first. Repeats counted as given (D4b).
 WITH

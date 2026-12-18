@@ -1,3 +1,16 @@
+// Assignment 16: average yearly media storage and the grand total (MDX)
+// SSAS: http://131.114.50.57/olap/msmdpump.dll, database Group_ID_21_Cube. Run one query at a time (select it, F5).
+//
+// The reading it implements (DECISIONS.md Q16, W8, DECISION_LOG.md L-22):
+// - Sizes: JPG 400 KB, PNG 2 MB, GIF 10 MB, already summed per post in the warehouse (W8).
+// - Q1, our approach: a file counts every time it is used (measure Media KB).
+// - Q2, the other approach: each file counts once, on the first post that uses it (Media KB First Use).
+//   Switching approach = switching the measure; nothing else in the query changes.
+// - Year = the year the post was created (the sizes sit on its counted creation, post_created = 1, L2).
+// - Media are known only for the 2022 truths posts (L-02), so the query keeps Flags > Media = Media known and
+//   averages over the years with posts (Posts > 0, not NonEmpty: likes dated 2023 on 2022 posts count as 0).
+// Q1 and Q2 = Assignment16_check.sql.
+
 // Q1. Our approach: a file counts every time it is used (Media KB)
 WITH
   SET [Media Years] AS

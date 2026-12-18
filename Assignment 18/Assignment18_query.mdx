@@ -1,5 +1,15 @@
-// Assignment 18: per season, the categories whose likes exceed the average likes per category
-// of the same season a year earlier, with the % increase
+// Assignment 18: per season, the categories whose likes exceed the average of the same season a year earlier (MDX)
+// SSAS: http://131.114.50.57/olap/msmdpump.dll, database Group_ID_21_Cube. Run one query at a time (select it, F5).
+//
+// The reading it implements (DECISIONS.md Q18, DECISION_LOG.md L-22):
+// - Season = season of season_year y (December counts with the following winter, W10).
+// - Average of the same season in the previous year = that season's likes in y-1 divided by the categories
+//   with likes (all 14 in every season compared).
+// - A category passes when its likes in season s of y exceed that average; % increase = (likes - average) / average.
+// - Likes = the cube's Likes measure (LI events, D3), by the date of the like.
+// - Previous season = ParallelPeriod on the Seasons hierarchy (Season Year -> Season). The seasons of 2022 have no
+//   comparison (their previous year is Unknown).
+// The result = Assignment18_check.sql (46 rows).
 
 // Unknown seasons and category left out. Seasons whose previous year is Unknown have no comparison.
 WITH
