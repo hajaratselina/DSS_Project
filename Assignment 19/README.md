@@ -34,7 +34,7 @@
 - **The SQL check** computes the shares with `SUM(...) OVER (PARTITION BY year)` on the per-category counts.
 
 ## Running it
-1. SSMS > Analysis Services, `http://131.114.50.57/olap/msmdpump.dll`, Windows Authentication; New Query > MDX, database `Group_ID_21_Cube`; run Q1-Q4 of `Assignment19_query.mdx` one at a time.
+1. SSMS > Analysis Services, `http://131.114.50.57/olap/msmdpump.dll`, Windows Authentication. New Query > MDX, database `Group_ID_21_Cube`, then run Q1-Q4 of `Assignment19_query.mdx` one at a time.
 2. `Assignment19_check.sql` on the database engine (`131.114.50.57`, `Group_ID_21_DB`), C1-C6 one at a time.
 3. What should match: Q1 = C1 (Q1 has the 3 year totals on top), Q2 = C2, Q3 = C3, Q4 = C4. Q3 should give the posts of Assignment 14 C5 (761,250 in 2022, 12,740 in 2023, 116,287 in 2024, none in the Unknown year) and 38,422,890 engagement events in all (Assignment 14 C4).
 
@@ -106,4 +106,4 @@ C5 changes nothing in 2023 and 2024: the retruths with copied counters are all f
 
 ## Final check
 
-We ran Q1-Q4 of `Assignment19_query.mdx` and C1-C6 of `Assignment19_check.sql` on 14 Dec. Q1 = C1 and Q2 = C2 on all 42 rows, Q4 = C4 on all 14, Q3 = C3 on all 5, every value equal to two decimals. Q3 matches Assignment 14's C4 and C5 (890,277 posts, 38,422,890 engagement events; 761,250, 12,740 and 116,287 posts by year). C6's years add up to the 38,422,890 engagement events. Two things that look odd but aren't: in 2023 Other and Culture tie at 0.52 and come in a different order in MDX and SQL, and C4 ends with SQL Server's note *Null value is eliminated by an aggregate*, which comes from the `MAX(CASE ...)` that puts the years side by side.
+We ran Q1-Q4 of `Assignment19_query.mdx` and C1-C6 of `Assignment19_check.sql` on 14 Dec. Q1 = C1 and Q2 = C2 on all 42 rows, Q4 = C4 on all 14, Q3 = C3 on all 5, every value equal to two decimals. Q3 matches Assignment 14's C4 and C5 (890,277 posts, 38,422,890 engagement events, and 761,250, 12,740 and 116,287 posts by year). C6's years add up to the 38,422,890 engagement events. Two things that look odd but aren't: in 2023 Other and Culture tie at 0.52 and come in a different order in MDX and SQL, and C4 ends with SQL Server's note *Null value is eliminated by an aggregate*, which comes from the `MAX(CASE ...)` that puts the years side by side.

@@ -1,21 +1,16 @@
-% LDS project report, Group ID 21 -- Overleaf template (format and outline)
-% Compile with pdfLaTeX. Upload the university logo as unipi_logo.png and the screenshots into a folder figures/.
-% Missing images show as grey boxes, so the file compiles from the start.
-% Page budget: 10 pages in all (the numbers in each section are a guide). Body text stays at 11 pt.
-
 \documentclass[11pt,a4paper]{article}
 
-% ---------- Page and fonts ----------
 \usepackage[a4paper,top=2cm,bottom=2cm,left=2.2cm,right=2.2cm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
 \usepackage{microtype}
 
-% ---------- Tables, figures, colours ----------
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{needspace}
 \usepackage{array}
 \usepackage{xcolor}
 \usepackage[font=small,labelfont=bf,skip=4pt]{caption}
@@ -23,14 +18,12 @@
 \usepackage{enumitem}
 \setlist{nosep,leftmargin=1.2em}
 
-% ---------- Headings: compact, to save space ----------
 \usepackage{titlesec}
 \titleformat{\section}{\large\bfseries\color{unipiblue}}{\thesection}{0.6em}{}
 \titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
 \titlespacing*{\section}{0pt}{10pt}{4pt}
 \titlespacing*{\subsection}{0pt}{6pt}{2pt}
 
-% ---------- Header and footer ----------
 \usepackage{fancyhdr}
 \pagestyle{fancy}
 \fancyhf{}
@@ -39,30 +32,33 @@
 \fancyfoot[C]{\small \thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 
-% ---------- Links ----------
 \usepackage[colorlinks=true,linkcolor=unipiblue,urlcolor=unipiblue,citecolor=unipiblue]{hyperref}
 
 \definecolor{unipiblue}{RGB}{0,51,102}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{4pt}
+\setlength{\parskip}{3pt}
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.7}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.8}
 
-% A figure that shows a grey placeholder box until the image is uploaded.
-% Usage: \shot{figures/file.png}{width as a fraction of the line}{caption}{label}
 \newcommand{\shot}[4]{%
-  \begin{figure}[H]\centering
+  \begin{figure}[tbp]\centering
   \IfFileExists{#1}{\includegraphics[width=#2\linewidth]{#1}}%
     {\fcolorbox{gray}{gray!10}{\parbox[c][0.28\linewidth][c]{#2\linewidth}{\centering\small\color{gray} Screenshot: \texttt{\detokenize{#1}}}}}%
   \caption{#3}\label{#4}
   \end{figure}}
 
-% A short reference to the repository: file names in typewriter, no hyphenation trouble.
+\newcommand{\dash}[4]{%
+  \begin{figure}[tbp]\centering
+  \includegraphics[width=#2\linewidth,trim=12 12 12 12,clip]{#1}%
+  \caption{#3}\label{#4}
+  \end{figure}}
+
 \newcommand{\file}[1]{\texttt{\detokenize{#1}}}
 
 \begin{document}
 
-% =====================================================================
-% Title block (on page 1, not a separate title page, to save a page)
-% =====================================================================
 \begin{minipage}[c]{0.22\linewidth}
   \IfFileExists{unipi_logo.png}{\includegraphics[width=\linewidth]{unipi_logo.png}}%
     {\fcolorbox{gray}{gray!10}{\parbox[c][2.2cm][c]{0.9\linewidth}{\centering\small\color{gray} UniPi logo}}}
@@ -73,157 +69,356 @@
   {\small Decision Support Systems (801AA), Module II: Laboratory of Data Science, a.y. 2026/27}\\[8pt]
   {\LARGE\bfseries\color{unipiblue} Truth Social Events Data Warehouse}\\[4pt]
   {\normalsize Project report, Group ID 21}\\[4pt]
-  {\small Selina Hajarat, Diandra Chioze, Leslie Azucena Zamora Huamancha}\\[2pt]
+  {\small Selina Hajarat (720229), Diandra Chioze (723038), Leslie Azucena Zamora Huamancha (682500)}\\[2pt]
   {\small Repository: \url{https://github.com/hajaratselina/DSS_Project}}
 \end{minipage}
 
 \vspace{6pt}\hrule\vspace{6pt}
 
-% =====================================================================
-\section{Introduction and data}% about 0.5 page
-% =====================================================================
-% What: the dataset (posts, users, follow graph, the provided events sample), the server's events table
-% (39,457,587 events, 2022-2024 only), the two copies of the warehouse (_python, _IS), Group_ID_21_DB.
-% How the repository is organised (one folder per assignment, DECISIONS.md, DECISION_LOG.md).
-% Sources: root README (index), DECISIONS.md D6, Assignment 03 README.
+\section{Introduction and data}
 
-\textit{[One paragraph on the data and the goal, one on how the work is organised.]}
+In this project we built a data warehouse of the activity on Truth Social and used it to answer questions with SSIS,
+an Analysis Services cube, MDX and Power BI. The data come from public collections provided by the course
+\cite{gerard2023,shah2024,stiles}: 929,591 posts collected in 2022 and around the 2024 election, plus Donald Trump's
+archive of 2025-2026, 487,296 users with their follow graph, and a sample of 716,643 events. The facts come from the
+server's events table (\file{ProjectAdditionalData2627.dbo.events}): \textbf{39,457,587 likes, retruths, replies and
+post creations of 2022-2024}. Like the posts, they come from two collections, one in 2022 and one around the 2024
+election, with very little in between. The warehouse exists twice in
+\file{Group_ID_21_DB}: the \file{_python} copy, loaded from the sample with Python, and the \file{_IS} copy, loaded
+from the server with SSIS, which Assignments 7-21 use.
 
-% =====================================================================
-\section{Assumptions}% about 2 pages: the project asks for them; DECISIONS.md is the source
-% =====================================================================
-% Keep it to the choices that change results. One short paragraph per group, or the table below.
-% Reading the data: D1 (placeholder dates -> unknown date, L-01), D2 (US Eastern keys, L-07), D3 (likes = LI events),
-%   D4a/L-13 (retruths with copied counters: flagged, second result), D4b (repeats counted and flagged), D6.
-% Warehouse: W1-W2 (one fact per event), W5 (twin accounts linked), W8 (media: two readings), W10 (seasons, night),
-%   W16 (schema v5 simplification: what was dropped and why), W17 (junk dimension DIM_FLAGS).
-% Loading: L2 (merged post ids, repeated creations), L3 (the SQL exceptions in SSIS and why), L4 (chunked load).
-% Queries: Q8-Q21 readings, one line each where the project text left room.
+Truth Social is a social network launched in February 2022. A \textbf{post} (a ``truth'') is an ordinary post, a reply
+to another post, or a \textbf{retruth} (a repost of someone else's post). Posts carry text, links and media, and we gave
+each one of 14 \textbf{categories} (Section~\ref{sec:cat}). An \textbf{event} is one action on a post, and the fact
+table holds one row per event. There are four types:
+\begin{itemize}
+  \item \textbf{creation} (\texttt{CR}): the post being written, at the time of the post.
+  \item \textbf{like} (\texttt{LI}), \textbf{retruth} (\texttt{RET}) and \textbf{reply} (\texttt{REP}): another
+        user reacting to the post. Together these three are the post's \textbf{engagement}.
+\end{itemize}
+Every event involves two users: the \textbf{actor}, who does it, and the \textbf{author}, who wrote the post. We count
+a post once, on its creation event (L2). Cleaning merged duplicate copies of the same post, so ``posts'' (890,277) and
+``creation events'' (1,034,697) are not the same number. The repository has one folder per assignment, each with a
+README (question, answer, method, checks).
 
-\begin{table}[H]\centering\small
-\caption{The assumptions that change results (full list and reasons in \file{DECISIONS.md}).}
-\begin{tabularx}{\linewidth}{@{}l X X@{}}
+\section{Assumptions}
+
+Wherever the assignments or the data left room for interpretation, we made a choice and wrote it down as an
+assumption. Each rule has a code (D for reading the data, W for the warehouse, L for loading, Q for the queries) and
+its reason in \file{DECISIONS.md}, and the codes in this report (D1, W16, L-13) point there. Each later change has a
+dated entry in \file{DECISION_LOG.md} (L-01 to L-29) with its course source \cite{albano2023,lds2026}. One principle
+runs through all of them: \textbf{flag, never delete}. Data we doubt stay in the counts with a flag, and any result
+they could affect is shown with and without them.
+
+\subsection{Reading the data}
+{\small
+\begin{xltabular}{\linewidth}{@{}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
 \toprule
-Code & Assumption & Why \\
+Code & Assumption & Reason and effect \\
 \midrule
-D1 & \textit{[placeholder dates get the unknown date]} & \textit{[...]} \\
-D2 & \textit{[US Eastern date and hour keys]} & \textit{[...]} \\
-D4b & \textit{[repeated events counted and flagged]} & \textit{[...]} \\
-L-13 & \textit{[retruths with copied counters: second result]} & \textit{[...]} \\
-W16 & \textit{[no bridge tables, indicators instead]} & \textit{[...]} \\
+\endhead
+D1, L-01 & A creation event takes the post's time (from the post id). A like, retruth or reply at exact midnight gets the \textbf{unknown date and hour} ($-1$, \texttt{date\_usable = 0}) and stays in every count. &
+On the server, 729,844 non-creation events are at exact midnight on 86 days of June-October 2024. 729,843 of them fall on their post's creation day, so the date is the post's, not the event's. Time-based queries leave them out and say how many. \\ \addlinespace
+D2, L-07 & \textbf{One clock: US Eastern time} (with daylight saving) for every date and hour key, in both copies. The stored times stay UTC. & It is a US platform, and the questions are about behaviour: in UTC, ``night'' (20:00-07:59) would be 16:00-04:00 in New York. The server's likes, retruths and replies are read as UTC and converted. \\ \addlinespace
+D3 & \textbf{A like is an \texttt{LI} event}. The post's \texttt{like\_count} stays a post attribute for comparison. & This matches the event grain and can be sliced by time and user. 94.6\% of posts have exactly as many \texttt{LI} events as their counter. \\ \addlinespace
+D4b & \textbf{Repeated events are counted as given and flagged} (\texttt{is\_repeat}). Results that compare users (Q8, Q11, Q12, Q15, Q21) are also given without repeats. & The events were generated from the posts' counters: 61\% of likes, 53\% of retruths and 37\% of replies repeat a (type, post, user), and 20 users make 62\% of the repeats, so per-user results could be driven by them. \\ \addlinespace
+D4a, L-13 & \textbf{Retruths with copied counters are kept and flagged} (\texttt{has\_copied\_counters}). Assignments 9-13 also give their result without them. The 8 rows that copy Trump's first post are flagged \texttt{dominant\_post}. & Such a retruth carries its original's counters and events. 5,756 of these posts in 2022 (0.65\% of the posts) hold 26.6\% of the likes with a known date. Without them, No text falls from 252.9 to 19.0 likes per post. \\ \addlinespace
+D6 & \textbf{Assignments 7-21 use only the server's events} (2022-2024, clarification sheet). Dimension rows without facts are allowed. & The sample's ARFF events are not on the server, so Trump's archive posts of 2025-2026 have no events in \file{_IS}. \\
+\bottomrule
+\end{xltabular}
+}
+
+\subsection{Warehouse and loading}
+{\small
+\begin{xltabular}{\linewidth}{@{}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+Code & Assumption & Reason and effect \\
+\midrule
+\endhead
+W1, W11 & \textbf{Grain: one fact row per event} (creation, like, retruth, reply). Unknown members have key $-1$. & The finest level, from which everything rolls up. No foreign key is NULL. \\ \addlinespace
+W16 & \textbf{No bridge tables} (schema v5): hashtags and media became indicators on the post (\texttt{hashtag\_count}, \texttt{media\_kb}, \texttt{media\_kb\_first\_use}). The post's category sits on every event. & After the advice we got at the project check, we went through Assignments 8-21 against the schema: none uses hashtags and only 16 uses media. What we give up: questions at hashtag or file level. \\ \addlinespace
+W8, L-02 & \textbf{Media sizes stored in two readings}: a file counted every time it is used, and once on its first post. Media are known only for the posts of the 2022 collection, and \texttt{media\_known} tells unknown from none. & The two readings of Assignment 16 become two measures. The 2024 and archive posts have no media data. \\ \addlinespace
+W5, L-10 & \textbf{User ids with the same username are linked, not merged} (\texttt{same\_account\_as}): 126 ids under 78 usernames. & Each is almost certainly one account, but merging would rewrite keys. Queries count per account. \\ \addlinespace
+W10, L-08 & \textbf{Meteorological seasons} with a \texttt{season\_year} (December counts with the next winter). Night is 20:00-07:59. Quarters and seasons get unique keys. & ``The same season of the previous year'' (A18) is well defined, and the cube's levels get unique, ordered keys. \\ \addlinespace
+W17, L-09 & \textbf{A junk dimension} \texttt{DIM\_FLAGS} for the four status flags (16 rows). & The cube has to slice by the flags. A dimension built on the fact table would have 39.5 million members. \\ \addlinespace
+L2 & \textbf{A post is counted once}, on its creation event that is not a repeat (\texttt{post\_created = 1}). & Cleaning merged 144,420 duplicate post ids, and each still has its own creation on the server. Those are flagged as repeats, which gives 890,277 posts instead of 1,034,697 creation events. \\ \addlinespace
+L3, L4 & \textbf{SSIS with native components}. The only SQL is the source query (casts, the chunk filter, the conversion to US Eastern time, and \texttt{ROW\_NUMBER} for \texttt{is\_repeat}). The 39,457,587 events load in 20 restartable chunks. & SSIS expressions have no time-zone function, and a Sort or Aggregate over 39.5 million rows is blocking. After a dropped connection, only the chunk is reloaded, not the whole table. \\
+\bottomrule
+\end{xltabular}
+}
+
+\subsection{Reading the queries}
+
+The same readings hold in every query unless its section says otherwise (Q8-Q21 in \file{DECISIONS.md}).
+\textbf{Posts} are counted creations (L2), retruths included. \textbf{Likes, retruths and replies} are events of that
+type, repeats counted (D3, D4b), and \textbf{engagement} is their sum. \textbf{Months, years and seasons} come from the
+event's date in US Eastern time, so a like counts in the period it was given, not when its post was created.
+\textbf{Averages over groups are pooled}: the sum over the number of units, not the mean of the group averages. We
+leave the \textbf{unknown} category and date out of the rows and state their numbers. The unknown user is kept as one
+row, \textit{Unknown}, so the accounts still add up to the total.
+
+\section{Data preparation and the warehouse (Assignments 1-7)}
+
+\subsection{Cleaning and post categories (1-2)}\label{sec:cat}
+\textbf{Cleaning (1).} We profiled each source file and wrote cleaned copies with Python's standard library only, so
+we could reuse the code in Assignments 4-6, where pandas is not allowed. The cleaned data hold 929,591 posts (894,401
+from the two collections and 35,190 from Trump's archive), 487,296 users and 716,643 sample events. Three things we
+found shaped the rest of the work:
+\begin{itemize}
+  \item \textbf{Duplicate posts.} Some posts were scraped more than once. We merged them on author and external id, and
+        \file{post_id_map.csv} maps the 144,420 old ids to the kept post (L2).
+  \item \textbf{Placeholder dates.} Some events carry a placeholder midnight time instead of a real one (D1).
+  \item \textbf{Copied counters.} Some retruths carry the likes and other counters of the post they repost (D4a, L-13).
+\end{itemize}
+We flagged and measured each of them, and deleted none.
+
+\textbf{Post categories (2).} Each post gets one main category out of 14: 11 topics, plus Reactions, Other and No text
+(Table~\ref{tab:categories}). We built them in four steps: a profile of the texts, hand-made rules (hashtags, web
+domains, mentions, key words), data mining to find topics the rules missed, and a classifier for the remaining posts,
+which also gives each label a confidence.
+
+\begin{table}[tbp]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{0.9}
+\caption{The 14 post categories, with their share of the 929,591 posts. Full definitions are in \file{categories.csv}.}
+\label{tab:categories}
+\begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}X r@{}}
+\toprule
+Category & What's in it & Posts \\
+\midrule
+Election and January 6 & the 2020 election, fraud claims, ballots, voting machines, January 6 & 3.1\% \\
+Campaign and candidates & Trump, Harris, Vance, rallies, debates, endorsements, primaries & 7.5\% \\
+Biden, Democrats and the left & the administration, Obama, Clinton, Pelosi, liberals, ``woke'' & 7.1\% \\
+Justice, FBI and conspiracy theories & raids, trials, the DOJ, the deep state, Q, globalists & 5.2\% \\
+Foreign affairs and war & Ukraine, Russia, China, Israel, Iran, NATO, the military & 3.1\% \\
+Economy, energy and border & inflation, gas prices, taxes, crypto, immigration, fentanyl & 2.6\% \\
+COVID and health & the virus, vaccines, mandates, Fauci, big pharma & 1.8\% \\
+Faith, family and social issues & God, church, family, schools, abortion, guns, LGBT, race & 3.9\% \\
+Media, news links and big tech & mostly shared news or video links, plus the media, big tech, censorship & 14.0\% \\
+Culture, sports and entertainment & sports, music, film, celebrities, games, memes & 4.1\% \\
+Community and greetings & follow trains, chat groups, thanks, greetings, holidays & 5.6\% \\
+Reactions & three words or fewer and no topic (``lol'', ``amen'') & 16.3\% \\
+Other (general comment) & more than three words, no topic signal, no confident prediction & 24.3\% \\
+No text / media only & no usable text & 1.3\% \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-% =====================================================================
-\section{Data preparation and the warehouse (Assignments 1-7)}% about 1.5 pages
-% =====================================================================
-\subsection{Cleaning and post categories (1-2)}
-% A1: what was cleaned and the three findings that shaped everything (merged posts, placeholder times,
-% generated events with repeats). A2: 14 categories, how they were made, the human check of 50 labels by all
-% three of us (66% fit, 84% fit or arguable), the AI-assisted reading of 200 as a second check.
-\textit{[...]}
+To check them, all of us read the same 50 posts. Two of us read them blind (66\% and 70\% fit, agreement 70\%,
+Cohen's kappa 0.32), and the third settled the cases where the two disagreed. \textbf{33 of the 50 labels fit (66\%),
+and 84\% fit or are arguable.} This measures how plausible the labels are, not how accurate, since there is no gold
+standard of correct labels. An earlier AI-assisted reading of 200 posts, done with Claude, gave 71.5\% (weighted by
+group size), and we report it only as a second reference.
+
+Two caveats come with this. Other and Media hold 38\% of the posts (Media is mostly shared links, and Other is the
+leftover class, where data mining found no hidden topic), so per-category results always show them as their own rows.
+The doubtful labels also matter little: without the low-confidence ones (4.4\% of the server's posts, L-16),
+Assignments 9 and 10 keep every category's rank and Assignment 11 only swaps neighbouring categories.
 
 \subsection{Schema (3)}
-\shot{figures/schema_v6.pdf}{0.85}{Star schema v6 (the \file{_IS} copy, main columns): one fact table of events and its seven dimension tables.}{fig:schema}
-\textit{[Grain, dimensions, the junk dimension, what v5 simplified.]}
+\shot{figures/schema_v7.pdf}{0.62}{Star schema v6 (the \file{_IS} copy, main columns): one fact table of events and seven dimension tables. The dashed lines are the post's own keys. The cube (Section~\ref{sec:cube}) has six dimensions: the post table is left out (W16) and the user table is used twice.}{fig:schema}
+
+The warehouse is a \textbf{star schema with one fact row per event} (W1). It exists twice: \file{_python}, loaded from
+Python, and \file{_IS}, loaded with SSIS (16 tables in all). The fact table holds the keys of the seven dimensions,
+four flags (\texttt{is\_repeat}, \texttt{post\_created}, \texttt{dominant\_post}, \texttt{media\_known}) and the media
+sizes. These are the design choices we would point out:
+\begin{itemize}
+  \item The \textbf{user dimension plays two roles}: the user who acts and the author of the post (W4).
+  \item A \textbf{junk dimension} holds the 16 combinations of the flags, so the cube can slice by them (W17).
+  \item \textbf{Unknown members} have key $-1$, not NULL (W11). Dates and hours are in US Eastern time (D2).
+  \item \textbf{Schema v5 simplified v4} after the project check. We turned the four bridge tables for media and
+        hashtags into counts and sizes on the post, since no query uses hashtags and only Assignment 16 uses media
+        (W16). We also copied the post's category onto each event, so the cube needs no post dimension with 930,000
+        members.
+\end{itemize}
 
 \subsection{CSV export, Python load, download and SSIS load (4-7)}
-% A4 one CSV per table; A5 the _python load (pyodbc, batches); A6 the 5% download (event_id \% 20 = 0);
-% A7 the SSIS load of 39,457,587 events in 20 chunks, the SQL exceptions, the checks against the server.
-\textit{[...]}
+\begin{itemize}
+  \item \textbf{One CSV per table (4).} Eight CSVs, standard library only. We create the surrogate keys here and both
+        copies share them, so an event has the same key in \file{_python} and \file{_IS} (W14). Every check passed:
+        keys, uniqueness, read-back, the flag formula and the US Eastern keys.
+  \item \textbf{Load of \file{_python} (5).} 2,135,283 rows in 5.0 minutes with \texttt{pyodbc}, using prepared
+        inserts in batches with a commit per batch, so the load can restart after a dropped connection. The tables
+        match the files.
+  \item \textbf{Download of 5\% (6).} The events with \texttt{event\_id \% 20 = 0}: exactly 1,972,879 events
+        (5.000\%), selected on the server and the same on every run. Their shares of event types, years and unknown
+        users match the full table within 0.019 points.
+  \item \textbf{SSIS load of \file{_IS} (7).} We redid the Assignment 1 event rules with native SSIS components, and
+        the only SQL is the source query (L3). All 39,457,587 server events load in 20 restartable chunks (L4).
+        Events on the 144,420 merged post ids (2,077,007 events) find their kept post through a cached Lookup, and the
+        729,844 placeholder dates get the unknown date. Every \file{_IS} dimension equals its \file{_python} twin, the
+        row counts match the server, and every foreign key is checked and trusted.
+\end{itemize}
 
-% =====================================================================
-\section{Queries in SSIS (Assignments 8-13)}% about 2 pages: one short result per query
-% =====================================================================
-% For each: the reading (one line), the result (a number or a 3-5 row table), the check (equal to SQL).
-% A11: the project asks to document the edge cases in the report (one post, sd 0, ...).
-% A12 and A13 are our own questions: say why each is interesting (the project asks for it).
-\subsection{Night-day score (8)} \textit{[...]}
-\subsection{Cumulative likes per category and month (9)} \textit{[...]}
-\subsection{Category average against the others (10)} \textit{[...]}
-\subsection{Trending and flopping, and reposts of Trump (11)} \textit{[edge cases]}
-\subsection{Accounts with a million followers (12)} \textit{[why it is interesting]}
-\subsection{Engagement concentration (13)} \textit{[why it is interesting]}
+\section{Queries in SSIS (Assignments 8-13)}
 
-% =====================================================================
-\section{The datacube (Assignment 14)}% about 1 page: the project asks to document the creation process
-% =====================================================================
-% Data source view, dimensions and hierarchies (Calendar, Seasons, Day part), User in two roles,
-% measures and calculated measures, the review and the ten checks equal to SQL.
-\shot{figures/cube_structure.png}{0.75}{Cube structure: the measure group on \file{FACT_EVENTS_IS} and the dimensions (User in two roles).}{fig:cubestructure}
-\shot{figures/cube_date_hierarchies.png}{0.6}{The Date dimension: the Calendar and Seasons hierarchies and their attribute relationships.}{fig:datehier}
-\shot{figures/cube_calculations.png}{0.6}{The calculated measures in the cube's calculation script.}{fig:calc}
-\textit{[Steps of the creation, the hierarchies, the measures, the checks.]}
+Each query is an SSIS package that writes a CSV, built from native components only (no SQL beyond the source's
+column list), run on both copies and checked against a read-only SQL script and a Python computation on the sample. Results that compare users are also given
+without repeats (D4b), and per-category results without the retruths with copied counters (L-13).
 
-% =====================================================================
+\subsection{Night-day score (8)}
+For each user, the ratio of posts at night (20:00-07:59, US Eastern) to posts by day, and the same for likes. 249,421
+users get a score. A user with no day posts gets no score, rather than a division by zero. Over all users the post
+ratio is \textbf{0.564} and the like ratio \textbf{0.965} (0.947 without repeats): \textbf{posting follows a daily
+cycle, while liking is almost flat across the hours}. With one or two posts a single post decides the score, so we read
+the post scores from 10 posts on (median 0.535).
+
+\subsection{Cumulative likes per category and month (9)}
+For each category and month, the likes up to that month over the posts up to that month. This gives 462 rows (14
+categories by 33 months), and a month without activity carries the totals over. In October 2024 No text leads with
+252.92 likes per post, then Election 58.26, down to Reactions 11.09. \textbf{Without the retruths with copied counters,
+Election comes first (36.55) and No text falls to 18.98}, so the order at the top comes from posts that carry another
+post's likes.
+
+\subsection{Category average against the others (10)}
+Average likes per post of the category over the pooled average of all the other categories (their likes over their
+posts, not the mean of their averages). \textbf{Election's posts get 2.13 times the likes of the others}, Media 1.69,
+Justice 1.60, down to Culture 0.53 and Reactions 0.35. No text's 9.26 falls to 0.93 without the copied counters, which
+carry 94.8\% of its likes.
+
+\subsection{Trending and flopping, and reposts of Trump (11)}
+A post is \textbf{trending} when its likes are at least its author's mean plus one standard deviation, and
+\textbf{flopping} when they are at most the mean minus one (over all the author's posts). 6.5\% of the 890,277 posts
+trend and 1.0\% flop. Campaign posts trend most (10.8\%) and Reactions least (3.8\%).
+
+The second file keeps only the reposts of Trump: retruths of his posts and, after L-15, quotes of them (32,813
+retruths, 685 quotes). Only 45 of them trend, 44 of which are quotes, and 260 flop, all retruths. So plain retruths
+of Trump rarely stand out for their authors, while quotes, which add a comment, sometimes do.
+
+\textbf{Edge cases.} 10,193 of the 18,672 authors have a standard deviation of 0 (8,860 with a single post). We list
+them with no trending or flopping posts and factor 0, instead of leaving them out. When the mean minus one standard
+deviation is below 0, a post cannot flop. The eight
+rows that copy Trump's first post are not in the Trump file, since their original is not in the data (L-18).
+
+\subsection{Accounts with a million followers (12): our own question}
+For the 12 accounts with at least a million followers, we measure their reach (likes per post, and per 1,000
+followers) and how concentrated their audience is (the share of the top 10 likers, with and without repeats).
+
+\textbf{Why it is interesting.} Followers are the potential audience, and likes are the actual one. Dividing by
+followers puts accounts of different size on one scale. The top-10 share tests whether a big account's success rests
+on broad support or on a few super-fans, as earlier results suggested (20 users make 62\% of all repeats).
+
+\textbf{Result.} \textbf{People get 0.63-1.07 likes per post per 1,000 followers} (Trump, his sons, Scavino), against
+\textbf{0.15-0.34 for media brands} (NewsMax, Hannity, Bongino, BabylonBee), even though the brands post far more. On
+every account the same 10 heavy likers give 36-44\% of the known likes, almost all through repeats. Counting each liker
+once per post, their share drops to 1.2-8.4\%.
+
+\subsection{Engagement concentration (13): our own question}
+Is engagement concentrated in a few posts? For likes, retruths, replies and their sum, we measure the share held by the
+top 1, 5, 10, 25 and 50\% of the 890,277 posts.
+
+\textbf{Why it is interesting.} It measures the skew that kept showing up in Assignments 10-12 (medians of 0-4 likes
+against averages of 11-253, rare flopping, a few heavy likers). It also tells the reader how to take every average in
+this report: if a few posts hold most of the engagement, likes per post describe those posts, not the typical one.
+
+\textbf{Result.} \textbf{The top 1\% of the posts hold 58.6\% of the engagement and the top 5\% hold 86.4\%}, while
+41.6\% have none (all from the 2022 collection, mostly retruths, which get no likes of their own). The concentration
+holds without the copied counters (51.2\% and 83.3\%) and without repeats (44.4\% and 78.3\%). It is stronger in 2022
+(61.2\%, 90.2\%) than in 2024 (31.7\%, 54.9\%), where every post has some reaction.
+
+\section{The datacube (Assignment 14)}\label{sec:cube}
+
+The cube \file{TruthSocial} (Analysis Services database \file{Group_ID_21_Cube}) sits on the server's events only:
+\file{FACT_EVENTS_IS} and its dimension tables. We created it in six steps:
+\begin{figure}[t]\centering
+\begin{minipage}[b]{0.55\linewidth}\centering
+  \IfFileExists{figures/cube_structure.png}{\includegraphics[width=\linewidth]{figures/cube_structure.png}}{\fbox{cube\_structure.png}}
+  \caption{Cube structure: the measure group on \file{FACT_EVENTS_IS}, the dimensions (User in two roles: Actor, Author) and the data source view.}\label{fig:cubestructure}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.42\linewidth}\centering
+  \IfFileExists{figures/cube_date_hierarchies.png}{\includegraphics[width=\linewidth]{figures/cube_date_hierarchies.png}}{\fbox{cube\_date\_hierarchies.png}}
+  \caption{The Date dimension: the Calendar and Seasons hierarchies.}\label{fig:datehier}
+  \vspace{6pt}
+  \IfFileExists{figures/cube_calculations.png}{\includegraphics[width=\linewidth]{figures/cube_calculations.png}}{\fbox{cube\_calculations.png}}
+  \caption{The calculated measures in the cube's calculation script.}\label{fig:calc}
+\end{minipage}
+\end{figure}
+\begin{enumerate}
+  \item \textbf{Data source and data source view} on \file{Group_ID_21_DB}, with seven tables and their relationships
+        (the user table twice). Readable labels, sort keys and the account key are \textbf{named calculations} in the
+        view (for example \texttt{month\_label}, \texttt{part\_of\_day\_key}, \texttt{account\_key}), so the warehouse
+        stays unchanged. \texttt{post\_created\_n} casts the bit flag to an integer so it can be summed.
+  \item \textbf{Dimensions with hierarchies.} Date has \textbf{Calendar} (Year, Quarter, Month, Day) and
+        \textbf{Seasons} (Season Year, Season, Day), on keys unique across years (\texttt{month\_key},
+        \texttt{quarter\_key}, \texttt{season\_key}, L-08). Time has \textbf{Day part} (Day Night, Part of Day, Hour,
+        in time order, L-03). Category (with its kind), Event Type and Flags (W17) complete the set.
+  \item \textbf{User in two roles}: the same dimension serves as \textbf{Actor} (who likes, retruths, replies) and as
+        \textbf{Author} (whose post), each with an Account attribute that joins linked ids (W5, L-10).
+  \item \textbf{Measures}: Events (row count), Posts (sum of \texttt{post\_created\_n}, L2), Media Count, Media KB
+        (every use) and Media KB First Use (each file once, W8).
+  \item \textbf{Calculated measures} in the cube's script (Figure~\ref{fig:calc}): Creations, Likes, Retruths and
+        Replies (Events of one type, D3), Engagement (their sum), Likes per Post (empty without posts) and Media GB.
+  \item \textbf{Deploy, process and check.} The \textit{Unknown} members ($-1$) are ordinary members (W11). All ten
+        checks of \file{Assignment14_check.mdx} equal \file{Assignment14_check.sql}: 39,457,587 events, 890,277 posts,
+        4,137,965 likes on Trump's posts, the 57 category-year cells, the 182 season-category cells, the top accounts of
+        September 2022 and the member counts.
+\end{enumerate}
+After the first deployment we reviewed the cube together, fixed names, labels and the order of the parts of the day,
+and added the Posts measure and the calculated measures. Since there is no post dimension (W16), a query on a post's
+own attributes uses SQL.
+
 \section{MDX queries (Assignments 15-19)}
-% =====================================================================
-Each query has an MDX file whose header states the reading it implements, a read-only SQL check on the
-\file{_IS} tables, and a README. Every result below is equal in MDX and SQL. Two traits of the cube shape all
-queries: the \textit{Unknown} members (key $-1$) sort first, so \texttt{PrevMember} or \texttt{ParallelPeriod} on 2022
-would land on them, and the events of 2023 are few, because the server's events come from two collections (2022 and
-the 2024 election).
+
+Each query has an MDX file whose header states the reading it implements, a read-only SQL check on the \file{_IS}
+tables, and a README. Every result below is the same in MDX and SQL. Two things shape all the queries: the
+\textit{Unknown} members (key $-1$) sort first, so \texttt{PrevMember} on 2022 lands on them, and 2023 has few events
+because of the two collections.
 
 \subsection{Events per account and month (15)}
-\textbf{Reading.} The account is the acting user (the Actor role), with linked ids counted as one account (W5,
-L-10); events are all types, repeats counted (D4b); months by the event's date, US Eastern (D2). For each month the
-total (the \textit{All} member of Actor) comes first, then every account, largest first (\texttt{Generate} over the
-months, \texttt{Order} within each). The 729,844 events with an unknown date are shown apart, so the totals add up.
+\textbf{Reading.} The account is the acting user (the Actor role), with linked ids counted as one account (W5, L-10).
+Events are of all types, repeats counted (D4b), and months come from the event's date (D2). Each month's total comes
+first, then its accounts, largest first (\texttt{Generate}, \texttt{Order}).
 
 \textbf{Result.} 33 months (February 2022 to October 2024) and 844,285 account-month rows. The busiest month is
 September 2022, with 8,480,226 events by 135,861 accounts, led by TUBA1956 (551,780) and realDonaldTrump (386,076).
-Without repeats (Q2, slicer \texttt{[Flags].[Repeat].[First time]}) the month has 4,200,049 events and the leaders
-fall to about a tenth (TUBA1956 54,876): the busiest accounts are mostly repeats.
+Without repeats (Q2, slicer \texttt{[Flags].[Repeat].[First time]}) the month has 4,200,049 events and the leaders fall
+to about a tenth (TUBA1956 54,876), so the busiest accounts are mostly repeats.
 
 \subsection{Average yearly media storage (16)}
 \textbf{Reading.} The sizes (JPG 400 KB, PNG 2 MB, GIF 10 MB) are summed per post in the warehouse (W8). The year is
-the post's creation year, and only the posts with known media are kept (the 2022 truths posts, L-02), so the average
-runs over the years with such posts. \textbf{Our query counts a file every time it is used} (measure
-\texttt{Media KB}): the storage needed if every post keeps its own copy.
+the post's creation year, and we keep only the posts with known media (the posts of the 2022 collection, L-02), so
+the average runs over the years with such posts. \textbf{Our query counts a file every time it is used} (measure
+\texttt{Media KB}), which gives the storage needed if every post keeps its own copy.
 
 \textbf{Result.} 75,713,536 KB, \textbf{72.21 GB}. 2022 is the only year with media data, so the average per year
-equals the grand total.
-
-\textbf{The other approach} counts each file once, on the first post that uses it: \textbf{51.82 GB}. To get it,
-only the measure changes, from \texttt{[Measures].[Media KB]} to \texttt{[Measures].[Media KB First Use]} (Q2 of
-\file{Assignment16_query.mdx}); the sets, the slicer and the average stay the same.
+equals the grand total. \textbf{The other approach} counts each file once, on the first post that uses it:
+\textbf{51.82 GB}. To get it, only the measure changes, from \texttt{[Measures].[Media KB]} to
+\texttt{[Measures].[Media KB First Use]} (Q2 of \file{Assignment16_query.mdx}). The sets, the slicer and the average
+stay the same.
 
 \subsection{Events per category against the previous year (17)}
-\textbf{Reading.} Events of all types by the event's year; previous year = \texttt{PrevMember} on the Calendar
-hierarchy; change = (events $-$ previous) / previous. 2022 has no change, because its previous member is the
+\textbf{Reading.} Events of all types by the event's year. The previous year is \texttt{PrevMember} on the Calendar
+hierarchy, and the change is (events $-$ previous) / previous. 2022 has no change, because its previous member is the
 \textit{Unknown} year.
 
 \textbf{Result.} 42 rows. Every category falls by 95.2-99.9\% in 2023 and rises by 804-2,269\% in 2024. These swings
-measure the two collections, not activity: 2023 has 12,740 posts against 761,250 in 2022 and 116,287 in 2024. The
-fairer reading is each category's share within a year: Campaign and candidates goes from 6.9\% of 2022's events to
-31.3\% of 2024's, while Media, news links and big tech falls from 22.3\% to 7.9\%. This is the question Assignment 19
-takes up.
+measure the collections, not activity (2023 has 12,740 posts, 2022 has 761,250). A fairer reading is each category's
+share within a year. Campaign and candidates goes from 6.9\% of 2022's events to 31.3\% of 2024's, while Media, news
+links and big tech falls from 22.3\% to 7.9\%. We take this question up in Assignment 19.
 
 \subsection{Seasons above the previous year's average (18)}
-\textbf{Reading.} Season of \texttt{season\_year} $y$ (December counts with the following winter, W10). The
-reference is the average likes per category in the same season of $y-1$, found with \texttt{ParallelPeriod} on the
-Seasons hierarchy and \texttt{Avg} over the 14 categories; \texttt{Filter} keeps the categories above it and checks
-that the average is not empty (an empty cell counts as 0 in MDX).
+\textbf{Reading.} A season belongs to its \texttt{season\_year} $y$ (December counts with the following winter, W10).
+The reference is the average likes per category in the same season of $y-1$, found with \texttt{ParallelPeriod} on the
+Seasons hierarchy and \texttt{Avg} over the 14 categories. \texttt{Filter} keeps the categories above it and checks
+that the average is not empty, since an empty cell counts as 0 in MDX.
 
 \textbf{Result.} 46 season-category pairs: Winter 2023 (3 categories), Winter 2024 (11), Spring 2024 (12), Summer 2024
 (all 14, the election collection) and Autumn 2024 (6). The largest increase is Campaign and candidates in Summer 2024,
-541,125 likes against an average of 1,964.71 a year earlier. The same coverage effect drives it.
+with 541,125 likes against an average of 1,964.71 a year earlier. Again, this is mostly the coverage effect we saw in
+Assignment 17.
 
 \subsection{Our query: engagement against share of posts (19)}
-\textbf{The question} (Leslie's, rebuilt, L-25). In each year, which categories get more engagement (likes,
-retruths, replies) than their share of the posts would give them, and did that change from 2022 to 2024?
+\textbf{The question.} In each year, which categories get more engagement (likes, retruths, replies) than their share
+of the posts would give them, and did that change from 2022 to 2024?
 
-\textbf{Why it matters analytically.} The earlier results leave a gap. Assignment 10 shows that categories differ a
-lot in likes per post, but over the whole period; Assignment 17 shows shares of events moving from 2022 to 2024, but
-counts follow the collections; Assignment 13 shows engagement sits in a few posts. None says whether a topic gets
-attention because it is posted a lot or because each post gets more. Raw engagement per post cannot answer that across
-years (45.06 in 2022, 14.78 in 2023, 27.54 in 2024), but within one year both shares come from the same collection,
-so an index compares the categories on equal terms. For decision support, it shows that volume and engagement per post
-can move in opposite directions.
+\textbf{Why it matters analytically.} The earlier results left a gap. Assignment 10 shows that categories differ a lot
+in likes per post, but only over the whole period. Assignment 17 shows shares of events moving from 2022 to 2024, but
+its counts follow the collections. Assignment 13 shows that engagement sits in a few posts. None of them says whether
+a topic gets attention because it is posted a lot or because each post gets more. Raw engagement per post changes
+across years with the collections (45.06 in 2022, 27.54 in 2024), but within one year both shares come from the same
+collection, so an index compares the categories on equal terms.
 
 \textbf{Reading.} Index = (category's share of the year's engagement) / (its share of the year's posts), so 1 is the
-year's average. Posts = the cube's \texttt{Posts} measure (890,277 counted creations, not the 1,034,697 creation
+year's average. Posts are the cube's \texttt{Posts} measure (890,277 counted creations, not the 1,034,697 creation
 events, L2). In short, with the year's totals taken from the \textit{All} member of Category:
 {\small
 \begin{verbatim}
@@ -233,8 +428,8 @@ MEMBER [Measures].[Engagement Index] AS
 \end{verbatim}
 }
 
-\begin{table}[H]\centering\small
-\caption{Engagement index by category, 2022 and 2024 (Q4 = C4 of the SQL check; the full table has all 14).}
+\begin{table}[tbp]\centering\footnotesize
+\caption{Engagement index by category, 2022 and 2024 (Q4, equal to C4 of the SQL check). The full table has all 14.}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
 Category & Share of posts 2022 & Share of posts 2024 & Index 2022 & Index 2024 \\
@@ -250,73 +445,86 @@ Reactions & 18.90\% & 3.03\% & 0.36 & 0.58 \\
 \end{tabular}
 \end{table}
 
-\textbf{Result.} In 2022 the political and news topics got more than their share; by 2024 most of that edge was
-gone. Campaign and candidates grew to a third of the posts but got only about the average per post (0.97), and
+\textbf{Result.} In 2022 the political and news topics got more than their share, and by 2024 most of that edge was
+gone. Campaign and candidates grew to a third of the posts but got only about the average per post (0.97), while
 Community and greetings rose from 0.50 to 1.69. The picture holds without repeats and by the year the post was created
-(SQL C6). Two readings need care: No text's 13.02 in 2022 comes from the retruths with copied counters (1.14 without
-them, L-13), and 2023 changes with the reading by creation year, so the comparison is 2022 against 2024.
+(SQL C6). Two readings need care. No text's 13.02 in 2022 comes from the retruths with copied counters (1.14 without
+them, L-13). And 2023 changes with the reading by creation year, so we compare 2022 with 2024.
 
-% =====================================================================
 \section{Dashboards (Assignments 20-21)}
-% =====================================================================
-Both dashboards are Power BI pages with a live connection to the cube, so they use its measures and hierarchies as
-they are (no DAX) and every number matches the MDX queries and a read-only SQL check
-(\file{Assignment20_check.sql}, \file{Assignment21_check.sql}).
+
+Both dashboards are Power BI pages with a live connection to the cube, using its measures as they are (no DAX). Every
+number on them matches a read-only SQL check (\file{Assignment20_check.sql}, \file{Assignment21_check.sql}).
 
 \subsection{The reaction to 13 July 2024 (20)}
-\shot{figures/A20_dashboard.png}{1.0}{Reaction to the shooting of 13 July 2024 (Power BI, live connection to the cube).}{fig:a20}
+\dash{figures/A20_dashboard.pdf}{0.78}{Reaction to the shooting of 13 July 2024 (Power BI, live connection to the cube).}{fig:a20}
 
-\textbf{Why this event.} On 13 July 2024 Donald Trump survived an assassination attempt at a rally in Butler, Pennsylvania (18:11 US Eastern), and the Republican
-National Convention followed on 15-18 July. In 2024, 15-19 July are five of the six busiest days on the server
-(L-04). It is also the one event in the data with a known time to the minute, so the reaction can be followed hour by
-hour. The two events overlap, so the dashboard names both.
+\textbf{Why this event.} On 13 July 2024 Donald Trump survived an assassination attempt at a rally in Butler,
+Pennsylvania (18:11 US Eastern), and the Republican National Convention followed on 15-18 July. In 2024, 15-19 July are
+five of the six busiest days on the server (L-04), and we know the time of the shooting to the minute. The two events
+overlap, so the dashboard names both.
 
-\textbf{Why it is interesting.} A count for one week cannot show a reaction, so every visual has a baseline:
+\textbf{Why it is interesting.} One week alone cannot show a reaction, so every visual has a baseline:
 \begin{itemize}
-  \item \textbf{Volume.} Engagement (likes, retruths, replies) in 13-19 July was 406,148, 66\% above the week before
-        (244,303). The busiest day is 18 July, the last day of the convention (74,280).
-  \item \textbf{The hour after the shooting.} 13 July is below 12 July in every hour until 17:00, then reaches 8,477
-        at 19:00, 4.2 times the June-July average for that hour (2,011).
+  \item \textbf{Volume.} Engagement in 13-19 July was 406,148, 66\% above the week before
+        (244,303). The busiest day is 18 July (74,280), the last day of the convention.
+  \item \textbf{The first hour after the shooting.} 13 July is below 12 July in every hour until 17:00. The shooting
+        (18:11) falls inside the 18:00 bar, and at 19:00, the first full hour after it, engagement reaches 8,477, 4.2
+        times the June-July average for that hour (2,011).
   \item \textbf{What people engaged with.} Campaign and candidates went from 16.6\% to 27.5\% of the engagement, and
-        Biden, Democrats and the left fell from 18.1\% to 8.2\%. Election and January 6 fell too (5.2\% to 2.1\%):
-        the reaction was about the candidate, not the election in general.
+        Biden, Democrats and the left fell from 18.1\% to 8.2\%. Election and January 6 fell too (5.2\% to 2.1\%), so
+        the reaction was about the candidate, not about the election in general.
 \end{itemize}
 
-\textbf{Reading it right.} Engagement drops at 20:00 US Eastern on 53 of the other 59 days of June-July: 20:00 is
-00:00 UTC, and the server stores these events in UTC (D2), so that drop comes from the collection, not from behaviour.
-164,349 more engagement events on posts of that week have an unknown date (L-01) and drop out of the date filters, so
-the reaction is larger than shown.
+\textbf{Reading it right.} Engagement drops at 20:00 US Eastern on 53 of the other 59 days of June-July. 20:00 is 00:00
+UTC, and the server stores these events in UTC (D2), so that drop comes from the collection, not from behaviour.
+Another 164,349 engagement events on posts of that week have an unknown date (L-01), so the reaction is larger
+than shown.
 
 \subsection{Donald Trump on Truth Social, 2022 (21)}
-\shot{figures/A21_dashboard.png}{1.0}{Donald Trump's posts in 2022 (Power BI, live connection to the cube).}{fig:a21}
+\dash{figures/A21_dashboard.pdf}{0.78}{Donald Trump's posts in 2022 (Power BI, live connection to the cube). The dark bars in the hourly chart are the hours where his share of posts is above that of other users.}{fig:a21}
 
 \textbf{Why 2022.} The server has events for 2022-2024 only. Trump has 1,237 posts of 2022 and 24 of 2024 in the
-warehouse, and his 35,190 archive posts of 2025-2026 have no events, so 2022 is the period where his activity can be
-followed. It covers his return to posting (April), the January 6 committee hearings (June-July) and the FBI search at
+warehouse, and his 35,190 archive posts of 2025-2026 have no events, so 2022 is the year where we can follow his
+activity. It covers his return to posting (April), the January 6 hearings (June-July) and the FBI search at
 Mar-a-Lago (8 August).
 
-\textbf{Why it is interesting.} It measures his reach against the platform and follows his topics against the news:
+\textbf{Why it is interesting.} It compares his reach with the platform and his topics with the news:
 \begin{itemize}
-  \item \textbf{Reach.} His posts are 0.16\% of 2022's posts but get 17\% of its engagement (5,895,853 events):
-        3,300 likes per post against 30 for all users. His share of all engagement grows from 10\% in May to 24\% in
-        August.
-  \item \textbf{Topics follow the news.} Justice, FBI and conspiracy theories is 7-15 of his posts a month in May-July,
-        then 70 of 389 in August (18\%), after the FBI search. Election and January 6 is largest in June and July
-        (37 and 42 posts), the months of the hearings. These are matches in time, not measures of cause.
+  \item \textbf{Reach.} His posts are 0.16\% of 2022's posts but get 17.2\% of its engagement (5,895,853 events), with
+        3,300 likes per post against 30 for all users, about 110 times as many. Without repeats (D4b, check C10) he
+        still gets 14.6\% of the engagement and about 92 times the likes per post (1,268 against 14). His share of all
+        engagement grows from 10\% in May to 24\% in August.
+  \item \textbf{Topics follow the news.} Justice, FBI and conspiracy theories (dark red) accounts for 7-15 of his posts
+        a month in May-July, then 70 of 389 in August (18\%), after the FBI search. Election and January 6 (gold) is
+        largest in June and July (37 and 42 posts), the months of the hearings. These are matches in time, not proof
+        of cause.
   \item \textbf{His own rhythm.} He posts more than other users at 7-8 am (14.1\% of his posts against 6.9\%) and at
-        9 pm, and less late at night. Post times come from the post ids, so they are exact (D1).
+        9 pm, which are the dark bars, and less late at night. Post times come from the post ids, so they are exact
+        (D1).
 \end{itemize}
 
-\textbf{What is left out.} The events with Trump as the acting user (1,062,790 likes in 2022, 90\% of them repeats,
-on about 103,000 different posts) come from how the events were generated (D4b), not from what he did, so the
-dashboard shows his posts and the reactions to them. None of his posts has copied counters (L-13).
+We left out the events with Trump as the acting user (1,062,790 likes in 2022, 90\% repeats, D4b).
 
-% =====================================================================
-\section{Limitations and further work}% about 0.25 page
-% =====================================================================
-% Generated events and repeats (D4b); copied counters (L-13); two collections, 2023 thin (A17);
-% the events with an unknown date; place names mentioned in posts were explored for A20 but not used
-% (outside the warehouse, mentions rather than locations): Leslie's idea, as promised.
-\textit{[...]}
+\section{Conclusions and limitations}
 
+We brought three post collections and 39.5 million server events into one star schema, loaded it twice with matching
+results and built a cube on it, and every result matches an independent SQL check. Engagement sits in very few posts, political topics led in 2022 while community posts got the most per
+post in 2024, and both the shooting and Trump's reach show up clearly in the cube.
+
+The main limits come from the data. The events were generated from the posts' counters, so they repeat heavily, and
+almost all of them come from 2022 and the 2024 election, so changes between years measure coverage (A17-A18).
+\textbf{Further work:} place names in posts could show where the reaction of July 2024 centred (Butler, Milwaukee).
+We left them out of A20 because they sit outside the warehouse and describe what posts mention, not where users are.
+
+\begingroup\footnotesize
+\renewcommand{\section}[2]{\subsection*{References}}
+\begin{thebibliography}{9}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{gerard2023} P. Gerard, N. Botzer, T. Weninger. \textit{Truth Social Dataset}. ICWSM 2023, \href{https://doi.org/10.1609/icwsm.v17i1.22211}{doi:10.1609/icwsm.v17i1.22211}.
+\bibitem{shah2024} K. Shah et al. \textit{Unfiltered Conversations: A Dataset of 2024 U.S. Presidential Election Discourse on Truth Social}. arXiv:2411.01330.
+\bibitem{stiles} \textit{trump-truth-social-archive}, GitHub repository. \url{https://github.com/stiles/trump-truth-social-archive}.
+\bibitem{albano2023} A. Albano, S. Ruggieri. \textit{Decision Support Databases Essentials}. University of Pisa, revision of 20 December 2023.
+\bibitem{lds2026} Laboratory of Data Science (801AA): lessons and project text. University of Pisa, a.y. 2026/27.
+\end{thebibliography}
+\endgroup
 \end{document}

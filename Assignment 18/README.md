@@ -7,7 +7,7 @@
 ## How we read it (`DECISIONS.md` Q18, `DECISION_LOG.md` L-22)
 - **Season** = season of `season_year` y (December counts with the following winter, W10).
 - **The average of the same season in the previous year** = the average likes per category in that season of y-1: its likes divided by the categories with likes (all 14 in every season compared).
-- **A category passes** when its likes in season s of y exceed that average; **% increase** = (likes - average) / average.
+- **A category passes** when its likes in season s of y exceed that average, and **% increase** = (likes - average) / average.
 - **Likes** = events of type like (the cube's Likes measure, D3), by the date of the like.
 - **What we leave out:** the Unknown season and category, and the seasons of 2022, since their previous year is the Unknown year (the -1 date).
 
@@ -25,7 +25,7 @@
 - The SQL check does the same with `season_key - 10` (the season key is `season_year × 10 + season`, L-08).
 
 ## Running it
-1. SSMS > Analysis Services, `http://131.114.50.57/olap/msmdpump.dll`, Windows Authentication; New Query > MDX, database `Group_ID_21_Cube`; run `Assignment18_query.mdx`.
+1. SSMS > Analysis Services, `http://131.114.50.57/olap/msmdpump.dll`, Windows Authentication. New Query > MDX, database `Group_ID_21_Cube`, then run `Assignment18_query.mdx`.
 2. `Assignment18_check.sql` on the database engine (`131.114.50.57`, `Group_ID_21_DB`).
 
 ## Results

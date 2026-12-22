@@ -20,12 +20,12 @@
 
 ## The query
 - **Known Years:** the Calendar years without Unknown.
-- **Events Previous Year:** the events of the same category one year earlier, `([Measures].[Events], CurrentMember.PrevMember)`; empty when the previous member is Unknown.
+- **Events Previous Year:** the events of the same category one year earlier, `([Measures].[Events], CurrentMember.PrevMember)`, empty when the previous member is Unknown.
 - **Change %:** the change, empty when there is no previous year.
 - **Rows:** `NonEmpty(categories × years, Events)`. We didn't use the `NON EMPTY` keyword: it looks at every column, so 2025 (days in the date dimension with no events) showed up just because its previous year, 2024, has events.
 
 ## Running it
-1. SSMS > Analysis Services, `http://131.114.50.57/olap/msmdpump.dll`, Windows Authentication; New Query > MDX, database `Group_ID_21_Cube`; run `Assignment17_query.mdx`.
+1. SSMS > Analysis Services, `http://131.114.50.57/olap/msmdpump.dll`, Windows Authentication. New Query > MDX, database `Group_ID_21_Cube`, then run `Assignment17_query.mdx`.
 2. `Assignment17_check.sql` on the database engine (`131.114.50.57`, `Group_ID_21_DB`).
 
 ## Results

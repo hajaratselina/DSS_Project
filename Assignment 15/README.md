@@ -53,8 +53,8 @@ Run on 9 Dec (cube of 7 Dec, L-20). We saved Q1 and Q2 to files (844,318 and 843
 **Checks: everything matches.**
 - Q3 = SQL C1 on all 35 rows (33 months, Unknown, All): events, events without repeats, accounts, accounts without repeats.
 - Q4 = SQL C2: the 5 accounts of September 2022, with and without repeats (and Assignment 14's C8).
-- Q1 has 844,318 rows = SQL C3 (844,285 account-month pairs + 33 totals). In every month the account rows add up to the total row and match Q3's number of accounts; Q2 likewise against Q3's columns without repeats (843,967 rows).
-- The monthly totals add up to 38,727,743 events; with the 729,844 of unknown date (Q3, Unknown) they make the 39,457,587 of the fact table.
+- Q1 has 844,318 rows = SQL C3 (844,285 account-month pairs + 33 totals). In every month the account rows add up to the total row and match Q3's number of accounts, and Q2 does the same against Q3's columns without repeats (843,967 rows).
+- The monthly totals add up to 38,727,743 events. With the 729,844 of unknown date (Q3, Unknown) they make the 39,457,587 of the fact table.
 
 **By year** (sum of the monthly totals):
 
@@ -63,7 +63,7 @@ Run on 9 Dec (cube of 7 Dec, L-20). We saved Q1 and Q2 to files (844,318 and 843
 | Events (Q1) | 35,064,112 | 202,295 | 3,461,336 |
 | Without repeats (Q2) | 17,568,750 | 144,619 | 2,372,662 |
 
-**The busiest months:** September 2022 (8,480,226 events, 135,861 accounts) and August 2022 (8,106,310; 135,835); in 2024, July (1,350,222; 44,091). The months of 2023 hold 8,039 to 28,508 events each.
+**The busiest months:** September 2022 (8,480,226 events, 135,861 accounts) and August 2022 (8,106,310 events, 135,835 accounts). In 2024 the busiest is July (1,350,222 events, 44,091 accounts). The months of 2023 hold 8,039 to 28,508 events each.
 
 **September 2022, the leading accounts:**
 
@@ -80,8 +80,8 @@ Run on 9 Dec (cube of 7 Dec, L-20). We saved Q1 and Q2 to files (844,318 and 843
 - **The unknown user never repeats** (the load marks repeats only for known users, L3), so its count is the same in Q2, where it is 30.0% of September 2022.
 
 ## Notes for the report
-- **Coverage, as in Assignments 17 and 18:** the months come from two collections, 2022 and mid-2024, with a trickle in 2023; so a month's total shows how much was collected as well as how active the accounts were.
-- **The heavy accounts include the users** that Assignment 12 found among the likers of the big accounts (in September 2022: TUBA1956, realDonaldTrump, UltraMAGA2020, angelajwood, Alan0354; Assignment 14 C8); Q2 shows how much of their activity is repeats.
+- **Coverage, as in Assignments 17 and 18:** the months come from two collections, 2022 and mid-2024, with a trickle in 2023, so a month's total shows how much was collected as well as how active the accounts were.
+- **The heavy accounts include the users** that Assignment 12 found among the likers of the big accounts (in September 2022: TUBA1956, realDonaldTrump, UltraMAGA2020, angelajwood, Alan0354, Assignment 14 C8). Q2 shows how much of their activity is repeats.
 - **The Unknown account** holds the events whose acting user is unknown (1,259,025 in September 2022 alone, Assignment 14 C8). We list it so that the accounts add up to the month's total.
 
 ## Final check
