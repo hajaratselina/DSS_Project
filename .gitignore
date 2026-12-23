@@ -30,3 +30,7 @@ ProjectData/
 truth_social/
 trump-truth-social-archive-main/
 TruthSocial_2024ElectionInitiative-main/
+
+# The submission zips (built from the tracked files)
+LDS_project_Group_ID_21.zip
+report/DSS_report_final_draft1.pdf

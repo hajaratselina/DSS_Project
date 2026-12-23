@@ -65,6 +65,8 @@ We build a data warehouse on posts, users and events (likes, retruths, replies a
 
 **In the zip for Part 1** (`LDS_project_Group_ID_21.zip`): the code, READMEs, check scripts and results of Assignments 1-14, without any data. The project asks not to include the original dataset, and the derived data are rebuilt from it, so of `cleaned/` the zip keeps only its README, `categories.csv` (the 14 category definitions) and the hand-check files of Assignment 2. To rebuild the rest: the Assignment 1 notebooks, then Assignment 2, on the course files (the order is in each README). Assignment 4 then writes `dw_csv`.
 
+**In the zip for Part 2** (`LDS_project_Group_ID_21.zip`): Assignments 15-21 (MDX queries, dashboards, check scripts and READMEs), the report (`LDS_report_Group_ID_21.pdf`, also in `report/` with its LaTeX source and figures), this README, `DECISIONS.md`, `DECISION_LOG.md` and `CHANGES_after_Part1.md`. Nothing in Assignments 1-14 changed after the first deadline.
+
 ## Repository structure
 
 ```
